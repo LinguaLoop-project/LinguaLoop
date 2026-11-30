@@ -236,7 +236,7 @@ export default function WordDetailPage() {
         </div>
         <EmptyState
           icon="book-open-text"
-          mascotSrc=""
+          mood={null}
           title={notFound ? t("dictionary:lookup.notFound", { word: rawWord }) : t("dictionary:lookup.error")}
           description={t("dictionary:search.hint")}
           actionText={notFound ? undefined : t("dictionary:lookup.retry")}

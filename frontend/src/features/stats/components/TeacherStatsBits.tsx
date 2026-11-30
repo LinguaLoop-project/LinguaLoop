@@ -45,7 +45,7 @@ export function StatsLoadError({ error, onRetry, retrying }: Readonly<{ error: u
 export function ForbiddenState({ title, fallback }: Readonly<{ title: string; fallback: string }>) {
   const { t } = useTranslation("statsTeacher");
   const navigate = useNavigate();
-  return <EmptyState icon="lock" mascotSrc="" title={title} actionText={t("back")} onAction={() => navigate(fallback)} />;
+  return <EmptyState icon="lock" mood={null} title={title} actionText={t("back")} onAction={() => navigate(fallback)} />;
 }
 
 export interface RankItem {

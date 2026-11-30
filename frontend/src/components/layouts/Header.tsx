@@ -140,7 +140,7 @@ export default function Header() {
       <span className="lg:hidden xl:inline">{t("header.logout")}</span>
     </Button>
   ) : (
-    <Link to="/auth/login" className={buttonClasses({ variant: "ghost" })}>
+    <Link to="/auth/login" className={`${buttonClasses({ variant: "ghost" })} !border-transparent`}>
       {t("header.login")}
     </Link>
   );
@@ -207,7 +207,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
-          <div className="flex h-10 items-center gap-0.5 rounded-full border border-border bg-surface p-1 shadow-xs">
+          <div className="flex h-10 items-center gap-0.5">
             <LanguageSwitcher variant="compact" />
             <span aria-hidden="true" className={DIVIDER} />
             <button
@@ -222,7 +222,6 @@ export default function Header() {
           </div>
           {authButton}
           <Link to={primaryTo} className={`${buttonClasses({})} whitespace-nowrap`}>
-            <Icon name="sparkles" />
             {primaryLabel}
           </Link>
         </div>
@@ -284,7 +283,6 @@ export default function Header() {
             <div className="grid grid-cols-2 gap-2">
               {authButton}
               <Link to={primaryTo} className={buttonClasses({})}>
-                <Icon name="sparkles" />
                 {primaryLabel}
               </Link>
             </div>

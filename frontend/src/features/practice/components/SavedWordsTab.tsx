@@ -246,7 +246,7 @@ export default function SavedWordsTab() {
     <div className="flex flex-col gap-4">
       <ListState query={query} skeletonRows={4}>
         {all.length === 0 ? (
-          <EmptyState title={t("words.emptyTitle")} description={t("words.emptyDesc")} />
+          <EmptyState mood="hello" title={t("words.emptyTitle")} description={t("words.emptyDesc")} />
         ) : (
           <>
             <div role="group" aria-label={t("words.stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">

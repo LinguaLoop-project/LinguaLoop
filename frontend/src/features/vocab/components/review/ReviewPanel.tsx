@@ -33,7 +33,7 @@ function NothingDue({ queue }: { queue: ReviewQueue }) {
       })
     : t("review.nextNone");
   return (
-    <EmptyState title={t("review.emptyTitle")} description={`${t("review.emptyDesc")} ${next}`}>
+    <EmptyState mood="relaxed" title={t("review.emptyTitle")} description={`${t("review.emptyDesc")} ${next}`}>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <Link to="/student/vocab" className={buttonClasses({ variant: "primary" })}>
           <Icon name="layers" className="h-4 w-4" />

@@ -1,4 +1,10 @@
-export type MascotMood = "hello" | "listening" | "speaking" | "correct" | "encourage" | "celebrate";
+/**
+ * Cảm xúc của Loopi theo trạng thái màn hình (DESIGN.md §6.3):
+ * hello = chào hoặc mời bắt đầu, listening/speaking = đang luyện, correct = làm đúng,
+ * encourage = trả lời sai hoặc lỗi, celebrate = vừa hoàn thành, searching = lọc/tìm không ra,
+ * relaxed = đã xử lý hết, không còn việc chờ.
+ */
+export type MascotMood = "hello" | "listening" | "speaking" | "correct" | "encourage" | "celebrate" | "searching" | "relaxed";
 
 const ALT: Record<MascotMood, string> = {
   hello: "Loopi vẫy tay chào",
@@ -7,6 +13,8 @@ const ALT: Record<MascotMood, string> = {
   correct: "Loopi vui vì bạn làm đúng",
   encourage: "Loopi động viên bạn",
   celebrate: "Loopi ăn mừng",
+  searching: "Loopi cầm kính lúp tìm kiếm",
+  relaxed: "Loopi thư thái vì đã xong việc",
 };
 
 export interface MascotProps {

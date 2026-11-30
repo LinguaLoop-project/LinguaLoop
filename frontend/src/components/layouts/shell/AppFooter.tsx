@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
+import { LogoMark, LogoWordmark } from "@/components/common/Logo";
 import type { ShellConfig } from "./shellConfig";
 
 type FooterLink = { key: string; to?: string };
@@ -67,10 +68,8 @@ export default function AppFooter({ config }: { config: ShellConfig }) {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col items-start gap-3">
             <Link to={config.homePath} className="flex items-center gap-2.5 font-display text-xl font-bold leading-none text-text no-underline" aria-label={t("student.sidebar.homeLabel")}>
-              <img src="/app-icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
-              <span className="tracking-[-0.03em]">
-                Lingua<b className="font-bold text-primary-text">Loop</b>
-              </span>
+              <LogoMark size={32} />
+              <LogoWordmark size={26} />
             </Link>
             <p className="text-[13px] leading-normal text-text-muted">{t("shell.footer.tagline")}</p>
             <div className="flex items-center gap-2">

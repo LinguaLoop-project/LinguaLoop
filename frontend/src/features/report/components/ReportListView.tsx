@@ -63,6 +63,7 @@ export default function ReportListView(props: Readonly<ReportListViewProps>) {
   } else if (items.length === 0) {
     body = (
       <EmptyState
+        mood="relaxed"
         title={t("list.emptyWaiting")}
         actionText={t("list.showAll")}
         onAction={() => set({ status: "all" })}

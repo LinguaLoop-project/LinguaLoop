@@ -78,12 +78,38 @@ export function Delta({ metric, upIsGood = true }: Readonly<{ metric: Metric; up
   );
 }
 
-/** Ô chỉ số: nhãn, giá trị, dòng phụ (mức tăng giảm hoặc chú thích). */
-export function StatTile({ label, value, sub }: Readonly<{ label: string; value: string; sub?: ReactNode }>) {
+/** Màu ô icon theo nhóm chỉ số; "warning" dành cho việc đang chờ xử lý (cả ô đổi viền và màu số). */
+export type StatTone = "primary" | "dictation" | "shadowing" | "vocab" | "assessment" | "warning";
+
+const TONE_ICON: Record<StatTone, string> = {
+  primary: "bg-primary-soft text-primary-text",
+  dictation: "bg-fn-dictation-soft text-fn-dictation",
+  shadowing: "bg-fn-shadowing-soft text-fn-shadowing",
+  vocab: "bg-fn-vocab-soft text-fn-vocab",
+  assessment: "bg-fn-assessment-soft text-fn-assessment",
+  warning: "bg-warning/15 text-warning",
+};
+
+/** Ô chỉ số: icon nhóm (tuỳ chọn), nhãn, giá trị, dòng phụ (mức tăng giảm hoặc chú thích). */
+export function StatTile({
+  label,
+  value,
+  sub,
+  icon,
+  tone = "primary",
+}: Readonly<{ label: string; value: string; sub?: ReactNode; icon?: string; tone?: StatTone }>) {
+  const warn = tone === "warning";
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-border bg-surface p-4">
-      <span className="text-sm text-text-muted">{label}</span>
-      <span className="truncate text-2xl font-semibold text-text">{value}</span>
+    <div className={`flex min-w-0 flex-col gap-1 rounded-xl border bg-surface p-4 ${warn ? "border-warning/40" : "border-border"}`}>
+      <span className="flex items-center gap-2 text-sm text-text-muted">
+        {icon && (
+          <span className={`grid size-7 shrink-0 place-items-center rounded-md text-base ${TONE_ICON[tone]}`}>
+            <Icon name={icon} />
+          </span>
+        )}
+        {label}
+      </span>
+      <span className={`truncate text-2xl font-semibold ${warn ? "text-warning" : "text-text"}`}>{value}</span>
       {sub && <div className="min-h-4">{sub}</div>}
     </div>
   );

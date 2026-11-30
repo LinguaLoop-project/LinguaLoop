@@ -230,6 +230,19 @@ Bộ vật thể cố định: **orb (quả cầu), torus (vòng xuyến), ngôi
 - Một nhân vật riêng (gợi ý: một "vòng lặp" nhỏ phát sáng có mắt, hình dạng lấy từ torus của bộ 3D).
 - Xuất hiện ở: màn Hôm nay (chào), khi đạt streak, trạng thái trống, khi trả lời sai (động viên), màn chúc mừng.
 - Dùng **Lottie** cho các trạng thái: idle, vui, buồn, ăn mừng.
+- **Chỉ ở khu học viên.** Khu giáo viên và quản trị là công cụ làm việc: trạng thái trống và lỗi dùng ô icon thay mascot (`AppShell` tắt mascot qua `MascotContext`).
+- Chọn biểu cảm theo nghĩa của trạng thái, không dùng một biểu cảm cho mọi màn trống (`public/mascot/loopi-<mood>.svg`):
+
+| Trạng thái | Mood | Icon thay thế ở khu GV/QTV |
+|---|---|---|
+| Lọc hoặc tìm không ra kết quả (mặc định của `EmptyState`) | `searching` | `search` |
+| Đã xử lý hết, không còn việc chờ (hết báo cáo, ôn xong) | `relaxed` | `circle-check` |
+| Lần đầu, mời tạo hoặc bắt đầu (chưa có bài, bộ thẻ, ghi chú) | `hello` | `plus` |
+| Trả lời sai, lỗi tải trang | `encourage` | `triangle-alert` |
+| Hoàn thành phiên học | `celebrate` | — |
+| Đang luyện nghe / nói | `listening` / `speaking` | — |
+| Làm đúng | `correct` | — |
+| Khoá gói Pro, không có quyền | không dùng mascot (`mood={null}`) | `crown` / `lock` |
 
 ### 6.4 Icon
 - **Tuyệt đối không dùng emoji làm icon UI.**

@@ -152,7 +152,7 @@ export default function AdminContentTransferPage() {
           onRetry={() => void query.refetch()}
         />
       )}
-      {state === "empty" && <EmptyState icon="circle-check" title={t("transfer.empty")} />}
+      {state === "empty" && <EmptyState mood="relaxed" icon="circle-check" title={t("transfer.empty")} />}
       {state === "noResult" && (
         <EmptyState
           icon="search"

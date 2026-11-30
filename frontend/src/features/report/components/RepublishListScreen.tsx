@@ -27,7 +27,7 @@ export default function RepublishListScreen() {
     const error = query.error as unknown as ReportApiError;
     body = <ErrorState kind={error.kind === "network" ? "network" : "server"} onRetry={() => void query.refetch()} />;
   } else if (items.length === 0) {
-    body = <EmptyState title={t("republish.empty")} />;
+    body = <EmptyState mood="relaxed" title={t("republish.empty")} />;
   } else {
     body = (
       <ul className="flex flex-col gap-2.5">

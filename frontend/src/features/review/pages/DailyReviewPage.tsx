@@ -31,7 +31,7 @@ function NothingToReview({ plan }: { plan: DailyPlan }) {
       })
     : t("empty.nextNone");
   return (
-    <EmptyState title={t("empty.title")} description={`${plan.cardsMore > 0 ? t("empty.descQuota", { count: plan.cardsMore }) : t("empty.desc")} ${next}`}>
+    <EmptyState mood="relaxed" title={t("empty.title")} description={`${plan.cardsMore > 0 ? t("empty.descQuota", { count: plan.cardsMore }) : t("empty.desc")} ${next}`}>
       {plan.cardsMore > 0 && (
         <div className="mt-4">
           <Link to="/student/review/daily?more=1" className={buttonClasses({ variant: "ghost" })}>
