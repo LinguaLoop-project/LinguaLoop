@@ -6,7 +6,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://lingualoop-backend-u275.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://api.lingualoop.tech/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
