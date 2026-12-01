@@ -29,6 +29,19 @@ Sổ này chỉ tóm tắt. Mô tả, các bước tái hiện, kết quả mong
 
 `Mới` → `Đã xác nhận` → `Đang sửa` → `Đã sửa` → `Đã kiểm lại` → `Đóng`
 
+Nhãn GitHub tương ứng:
+
+| Trạng thái | Nhãn |
+|---|---|
+| Mới | `status:new` |
+| Đã xác nhận | `status:confirmed` |
+| Đang sửa | `status:in-progress` |
+| Đã sửa | `status:fixed` |
+| Đã kiểm lại | `status:verified` |
+| Đóng | đóng issue |
+
+Mỗi lỗi gắn thêm một nhãn `severity:blocker|critical|major|minor` và một nhãn `priority:P1|P2|P3` khi xác nhận (dropdown trong mẫu không tự gắn nhãn). Lỗi không sửa: đóng kèm `duplicate` hoặc `wontfix`.
+
 Điều kiện đóng: có bản sửa đã gộp vào `main`, có **test hồi quy** tái hiện lỗi và pass trên CI, người báo hoặc người khác đã kiểm lại.
 
 ## Danh sách lỗi

@@ -1,7 +1,7 @@
 name: Báo lỗi
 description: Ghi nhận một lỗi để theo dõi vòng đời và viết test hồi quy
 title: "[Lỗi] "
-labels: ["bug", "trạng-thái:mới"]
+labels: ["bug", "status:new"]
 body:
   - type: input
     id: ac
