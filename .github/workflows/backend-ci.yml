@@ -323,46 +323,53 @@ jobs:
   # JOB 6 — TRIỂN KHAI STAGING
   # Chỉ chạy khi push vào main. PR không bao giờ deploy: PR từ fork có thể
   # chứa mã lạ, và secrets không nên lộ cho fork.
+  # Backend chạy bằng docker compose trên VPS (/opt/lingualoop). Job SSH vào
+  # VPS bằng key riêng của CI; authorized_keys ép key này chỉ chạy được
+  # /opt/lingualoop/deploy.sh (forced command), nên lệnh gửi qua SSH chỉ là
+  # tag ảnh. Script kiểm tag, ghi IMAGE_TAG vào .env rồi pull + up backend.
   # ===========================================================================
   deploy:
     name: "6 · Triển khai staging"
     runs-on: ubuntu-latest
     needs: docker
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Hai lần merge liền nhau không deploy chồng lên nhau; lần sau chờ lần trước.
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
     environment:
       name: staging
       url: ${{ vars.STAGING_URL }}
     env:
-      DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}
+      VPS_HOST: ${{ secrets.VPS_HOST }}
       STAGING_URL: ${{ vars.STAGING_URL }}
     steps:
-      - name: Cảnh báo khi chưa cấu hình deploy hook
-        if: env.DEPLOY_HOOK == ''
-        run: echo "::notice::Bỏ qua deploy vì chưa có secret DEPLOY_HOOK."
+      - name: Cảnh báo khi chưa cấu hình VPS
+        if: env.VPS_HOST == ''
+        run: echo "::notice::Bỏ qua deploy vì chưa có secret VPS_HOST."
 
-      - name: Gọi deploy hook
-        if: env.DEPLOY_HOOK != ''
+      - name: Deploy lên VPS
+        if: env.VPS_HOST != ''
+        env:
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          # Dòng host key của VPS (ssh-keyscan). Không dùng
+          # StrictHostKeyChecking=no để tránh bị giả mạo server.
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
-          # Service Render chạy từ ảnh có sẵn (Existing Image) trên ghcr.io, không
-          # tự build nữa: build trên Render tải dependency từ Maven Central và
-          # hay bị chặn 429. Deploy hook của Render không đọc body, chỉ đọc
-          # query imgURL để biết kéo ảnh nào; thiếu imgURL thì deploy lại ảnh cũ.
-          # metadata-action cắt SHA còn 7 ký tự nên ở đây cắt cho khớp.
-          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-          IMAGE="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-$SHORT_SHA"
-          # Tên ảnh trên ghcr.io luôn viết thường, còn github.repository giữ chữ hoa.
-          IMAGE=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
-          ENCODED=$(jq -rn --arg v "$IMAGE" '$v|@uri')
-          # Hook của Render đã có ?key=..., nên nối thêm bằng &.
-          case "$DEPLOY_HOOK" in *\?*) SEP='&' ;; *) SEP='?' ;; esac
-          echo "Deploy ảnh: $IMAGE"
-          # --fail-with-body: HTTP >= 400 thì lệnh trả lỗi VÀ in body để debug.
-          curl --fail-with-body -sS -X POST "${DEPLOY_HOOK}${SEP}imgURL=${ENCODED}"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # metadata-action cắt SHA còn 7 ký tự nên ở đây cắt cho khớp tag sha-xxxxxxx.
+          TAG="sha-$(echo "${{ github.sha }}" | cut -c1-7)"
+          echo "Deploy ảnh tag: $TAG"
+          ssh -o BatchMode=yes -o ConnectTimeout=20 "$VPS_USER@$VPS_HOST" "$TAG"
 
       - name: Kiểm tra /actuator/health
-        if: env.DEPLOY_HOOK != '' && env.STAGING_URL != ''
+        if: env.VPS_HOST != '' && env.STAGING_URL != ''
         run: |
-          # Deploy hook trả về ngay lập tức, container cần thời gian khởi động.
+          # Container mới cần thời gian khởi động (Flyway, Hibernate).
           # Poll tối đa 20 lần x 15s = 5 phút rồi mới kết luận thất bại.
           for i in $(seq 1 20); do
             body=$(curl -sS --max-time 10 "$STAGING_URL/actuator/health" || true)
@@ -378,5 +385,5 @@ jobs:
           exit 1
 
       - name: Cảnh báo khi thiếu STAGING_URL
-        if: env.DEPLOY_HOOK != '' && env.STAGING_URL == ''
-        run: echo "::notice::Đã gọi deploy hook nhưng bỏ qua health check vì chưa có variable STAGING_URL."
+        if: env.VPS_HOST != '' && env.STAGING_URL == ''
+        run: echo "::notice::Đã deploy lên VPS nhưng bỏ qua health check vì chưa có variable STAGING_URL."
