@@ -54,6 +54,7 @@ export default function MyDecksPanel() {
     if (query.data.length === 0) {
       return (
         <EmptyState
+          mood="hello"
           icon="layers"
           title={t("mine.empty.title")}
           description={t("mine.empty.desc")}

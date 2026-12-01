@@ -81,6 +81,7 @@ export default function LessonManageList(props: Readonly<LessonManageListProps>)
     const canCreate = role === "teacher" && filter.status !== "deleted";
     body = (
       <EmptyState
+        mood="hello"
         title={filter.status === "deleted" ? t("list.emptyDeleted") : t("list.empty")}
         actionText={canCreate ? t("list.create") : undefined}
         onAction={canCreate ? props.onCreate : undefined}

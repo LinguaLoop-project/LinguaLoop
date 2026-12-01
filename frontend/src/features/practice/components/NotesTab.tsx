@@ -167,7 +167,7 @@ export default function NotesTab() {
       <p className="text-sm text-text-muted">{t("notes.hint")}</p>
       <ListState query={query} skeletonRows={2}>
         {all.length === 0 ? (
-          <EmptyState title={t("notes.emptyTitle")} description={t("notes.emptyDesc")} />
+          <EmptyState mood="hello" title={t("notes.emptyTitle")} description={t("notes.emptyDesc")} />
         ) : (
           <>
             <div className="flex flex-col flex-wrap items-stretch gap-3 sm:flex-row sm:items-center">

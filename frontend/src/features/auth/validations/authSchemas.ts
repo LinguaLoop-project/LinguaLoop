@@ -16,7 +16,6 @@ export const loginSchema = yup.object().shape({
   password: yup
     .string()
     .required(msg("loginPasswordRequired")),
-  remember: yup.boolean().default(true),
 });
 
 export type LoginFormData = yup.InferType<typeof loginSchema>;

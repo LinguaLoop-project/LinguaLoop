@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Badge from "@/components/common/Badge";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
+import { LogoMark, LogoWordmark } from "@/components/common/Logo";
 import Mascot from "@/components/common/Mascot";
 import { useReviewEntries } from "@/features/practice";
 import { type ReportBadgeKind, useReportBadge } from "@/features/report";
@@ -201,10 +202,16 @@ export default function Sidebar({ config, collapsed, drawerOpen, onToggleCollaps
           }}
           aria-label={t(`${config.ns}.sidebar.homeLabel`)}
         >
-          <img src="/app-icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className={`font-display text-xl font-bold leading-none tracking-[-0.03em] ${hide}`}>
-            Lingua<b className="font-bold text-primary-text">Loop</b>
-          </span>
+          <LogoMark size={32} />
+          {config.role === "student" ? (
+            <LogoWordmark size={26} className={hide} />
+          ) : (
+            // Khu giáo viên/quản trị: tên khu ngay dưới chữ thương hiệu để biết đang ở đâu
+            <span className={`flex flex-col gap-1 ${hide}`}>
+              <LogoWordmark size={24} />
+              <span className="text-[11px] font-semibold leading-none text-primary-text">{t(`${config.ns}.sidebar.role`)}</span>
+            </span>
+          )}
         </button>
         <Button
           variant="ghost"

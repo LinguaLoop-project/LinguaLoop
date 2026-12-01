@@ -130,6 +130,7 @@ export default function ManageDeckList(props: ManageDeckListProps) {
       )}
       {state.kind === "empty" && (
         <EmptyState
+          mood="hello"
           title={t("manage.empty")}
           actionText={state.canCreate ? t("manage.create") : undefined}
           onAction={state.canCreate ? props.onCreate : undefined}

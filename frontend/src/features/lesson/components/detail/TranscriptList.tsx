@@ -99,6 +99,8 @@ export default function TranscriptList({
     if (locked) {
       return (
         <EmptyState
+          mood={null}
+          icon="crown"
           title={t("student.lessonDetail.proRequiredTitle", "Bài học dành cho gói Pro")}
           description={t("student.lessonDetail.proRequiredDesc", "Nâng cấp lên gói Pro để xem transcript và luyện tập bài này.")}
         />

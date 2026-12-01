@@ -163,7 +163,7 @@ export default function ReviewTab() {
       </div>
       <ListState query={query} skeletonRows={3}>
         {all.length === 0 ? (
-          <EmptyState title={t("review.emptyTitle")} description={t("review.emptyDesc")} />
+          <EmptyState mood="relaxed" title={t("review.emptyTitle")} description={t("review.emptyDesc")} />
         ) : (
           <>
             <div role="group" aria-label={t("review.filter.label")} className="grid grid-cols-1 gap-3 sm:grid-cols-3">

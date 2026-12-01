@@ -81,7 +81,7 @@ export default function StatsDashboard() {
           <>
             {isBrandNew(data) && (
               <div className="rounded-lg border border-border bg-surface shadow-[var(--shadow-card)]">
-                <EmptyState icon="sparkles" title={t("empty.title")} description={t("empty.desc")}>
+                <EmptyState mood="hello" icon="sparkles" title={t("empty.title")} description={t("empty.desc")}>
                   <div className="mt-4 flex flex-wrap justify-center gap-3">
                     <Link to="/student/lessons" className={buttonClasses({ variant: "primary" })}>
                       {t("empty.lessons")}

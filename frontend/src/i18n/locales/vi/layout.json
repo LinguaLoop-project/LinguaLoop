@@ -31,7 +31,7 @@
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "logout": "Đăng xuất",
-    "start": "Bắt đầu ngay",
+    "start": "Tạo tài khoản miễn phí",
     "learnNow": "Vào học ngay"
   },
   "student": {
@@ -83,6 +83,7 @@
     "sidebar": {
       "aria": "Điều hướng giáo viên",
       "homeLabel": "LinguaLoop Giáo viên",
+      "role": "Giáo viên",
       "groups": {
         "queue": "CẦN XỬ LÝ",
         "content": "NỘI DUNG"
@@ -120,6 +121,7 @@
     "sidebar": {
       "aria": "Điều hướng Admin",
       "homeLabel": "LinguaLoop Quản trị",
+      "role": "Quản trị",
       "groups": {
         "accounts": "TÀI KHOẢN",
         "queue": "CẦN XỬ LÝ",

@@ -9,7 +9,6 @@ import { errorMessage, toApiError } from "../errors";
 import GoogleSignInButton from "../components/GoogleSignInButton";
 import Button from "@/components/common/Button";
 import FormAlert from "@/components/common/FormAlert";
-import Checkbox from "@/components/common/Checkbox";
 import { PasswordField, TextField } from "@/components/common/TextField";
 
 export const Login = () => {
@@ -31,7 +30,7 @@ export const Login = () => {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: yupResolver(loginSchema),
-    defaultValues: { email: "", password: "", remember: true },
+    defaultValues: { email: "", password: "" },
     mode: "onTouched",
   });
 
@@ -130,13 +129,6 @@ export const Login = () => {
         }
         error={errors.password?.message as string | undefined}
         {...register("password")}
-      />
-
-      {/* Remember me */}
-      <Checkbox
-        id="liRemember"
-        label={t("login.remember")}
-        {...register("remember")}
       />
 
       {/* Submit */}

@@ -117,6 +117,7 @@ export default function DeckDetailView({ role, deckId, hideUnpublishReason = fal
   if (error?.kind === "forbidden") {
     return (
       <EmptyState
+        mood={null}
         icon="lock"
         title={t("manage.detail.forbidden")}
         actionText={t("manage.detail.back")}
@@ -250,6 +251,7 @@ export default function DeckDetailView({ role, deckId, hideUnpublishReason = fal
 
       {!showGroups && canEdit && (
         <EmptyState
+          mood="hello"
           icon="layers"
           title={t("content.emptyDeck")}
           description={t("content.emptyDeckHint")}
@@ -335,6 +337,7 @@ export default function DeckDetailView({ role, deckId, hideUnpublishReason = fal
             {cards.isError && <ErrorState kind="server" onRetry={() => void cards.refetch()} />}
             {cards.data && cards.data.items.length === 0 && canEdit && !q && (
               <EmptyState
+                mood="hello"
                 icon="sticky-note"
                 title={t("content.emptyGroup")}
                 description={t("content.emptyGroupHint")}

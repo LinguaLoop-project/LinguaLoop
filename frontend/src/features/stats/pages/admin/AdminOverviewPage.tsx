@@ -44,6 +44,7 @@ export default function AdminOverviewPage() {
         <div className={`flex flex-col gap-5 transition-opacity ${query.isPlaceholderData ? "opacity-60" : ""}`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatTile
+              icon="users"
               label={t("overview.accounts")}
               value={int(data.accounts.total)}
               sub={
@@ -57,6 +58,7 @@ export default function AdminOverviewPage() {
               }
             />
             <StatTile
+              icon="mail"
               label={t("overview.verified")}
               value={int(data.accounts.emailVerified)}
               sub={
@@ -70,11 +72,15 @@ export default function AdminOverviewPage() {
               }
             />
             <StatTile
+              icon="trending-up"
+              tone="vocab"
               label={t("overview.newAccounts")}
               value={int(data.newAccounts.current ?? 0)}
               sub={<Delta metric={data.newAccounts} />}
             />
             <StatTile
+              icon="crown"
+              tone="assessment"
               label={t("overview.activePro")}
               value={int(data.accounts.activePro)}
               sub={
@@ -84,15 +90,20 @@ export default function AdminOverviewPage() {
               }
             />
             <StatTile
+              icon="credit-card"
+              tone="shadowing"
               label={t("overview.revenue")}
               value={formatVnd(data.recognizedRevenueVnd, language)}
               sub={<span className="text-xs text-text-muted">{t("overview.revenueSub")}</span>}
             />
             <StatTile
+              icon="library"
               label={t("overview.published")}
               value={t("overview.publishedValue", { lessons: int(data.publishedLessons), decks: int(data.publishedDecks) })}
             />
             <StatTile
+              icon={data.pendingAdminReports > 0 ? "flag" : "circle-check"}
+              tone={data.pendingAdminReports > 0 ? "warning" : "primary"}
               label={t("overview.pendingReports")}
               value={int(data.pendingAdminReports)}
               sub={

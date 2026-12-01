@@ -67,7 +67,7 @@ export default function ShadowingPage() {
       <div className="py-6">
         <EmptyState
           icon="crown"
-          mascotSrc=""
+          mood={null}
           title={t(`${K}.locked.title`)}
           description={t(`${K}.locked.body`)}
           className="mx-auto max-w-md"

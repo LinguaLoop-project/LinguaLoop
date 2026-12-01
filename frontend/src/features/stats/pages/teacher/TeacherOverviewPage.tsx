@@ -37,7 +37,7 @@ export default function TeacherOverviewPage() {
     return (
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-6">
         <h1 className="text-2xl font-bold text-text">{t("overview.title")}</h1>
-        <EmptyState title={t("overview.noContent")} description={t("overview.noContentDesc")}>
+        <EmptyState mood="hello" title={t("overview.noContent")} description={t("overview.noContentDesc")}>
           <div className="flex flex-wrap justify-center gap-2">
             <Button leftIcon={<Icon name="plus" />} onClick={() => navigate("/teacher/lessons")}>
               {t("overview.createLesson")}
@@ -66,6 +66,7 @@ export default function TeacherOverviewPage() {
         <div className={`flex flex-col gap-5 transition-opacity ${query.isPlaceholderData ? "opacity-60" : ""}`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatTile
+              icon="library"
               label={t("overview.content")}
               value={t("overview.contentValue", {
                 lessons: int(data.content.publishedLessons + data.content.draftLessons),
@@ -78,12 +79,16 @@ export default function TeacherOverviewPage() {
               }
             />
             <StatTile
+              icon="headphones"
+              tone="dictation"
               label={t("overview.attempts")}
               value={int(data.practiceAttempts.current ?? 0)}
               sub={<Delta metric={data.practiceAttempts} />}
             />
-            <StatTile label={t("overview.learners")} value={int(data.learners)} />
+            <StatTile icon="users" tone="vocab" label={t("overview.learners")} value={int(data.learners)} />
             <StatTile
+              icon={data.openReports > 0 ? "flag" : "circle-check"}
+              tone={data.openReports > 0 ? "warning" : "primary"}
               label={t("overview.openReports")}
               value={int(data.openReports)}
               sub={

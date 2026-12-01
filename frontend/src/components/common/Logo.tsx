@@ -39,18 +39,25 @@ export function LogoMark({ size = 32, variant = "full" }: Pick<LogoProps, "size"
   );
 }
 
+const LOOP_GRADIENT = "linear-gradient(90deg, var(--ll-s1), var(--ll-s2) 55%, var(--ll-s3))";
+
+/** Chữ "LinguaLoop" với "Loop" tô gradient của mark; cỡ chữ theo `size` của mark đi kèm. */
+export function LogoWordmark({ size = 32, className = "" }: Pick<LogoProps, "size" | "className">) {
+  return (
+    <span
+      className={`font-display font-bold tracking-[-0.035em] leading-none text-text ${className}`}
+      style={{ fontSize: size * 0.78 }}
+    >
+      Lingua<span className="bg-clip-text text-transparent" style={{ backgroundImage: LOOP_GRADIENT }}>Loop</span>
+    </span>
+  );
+}
+
 export default function Logo({ size = 32, showText = true, variant = "full", className = "" }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-[0.35em] no-underline select-none ${className}`} role="img" aria-label="LinguaLoop">
       <LogoMark size={size} variant={variant} />
-      {showText && (
-        <span
-          className="font-display font-bold tracking-[-0.035em] leading-none text-text"
-          style={{ fontSize: size * 0.78 }}
-        >
-          Lingua<span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(90deg, var(--ll-s1), var(--ll-s2) 55%, var(--ll-s3))" }}>Loop</span>
-        </span>
-      )}
+      {showText && <LogoWordmark size={size} />}
     </span>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { MascotContext } from "@/components/common/mascotContext";
 import RouteErrorBoundary from "@/components/common/RouteErrorBoundary";
 import ToastHost from "@/components/common/ToastHost";
 import AppFooter from "./AppFooter";
@@ -38,7 +39,7 @@ export default function AppShell({ config, children }: { config: ShellConfig; ch
   }, [drawerOpen]);
 
   return (
-    <>
+    <MascotContext value={config.role === "student"}>
       {children}
       <ToastHost />
       <CommandPalette config={config} open={paletteOpen} onOpenChange={setPaletteOpen} />
@@ -73,6 +74,6 @@ export default function AppShell({ config, children }: { config: ShellConfig; ch
           <AppFooter config={config} />
         </div>
       </div>
-    </>
+    </MascotContext>
   );
 }

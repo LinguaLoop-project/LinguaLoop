@@ -121,6 +121,7 @@ function Locked({ slug }: { slug: string }) {
   const openUpgrade = useQuotaStore((s) => s.setShowUpgradeModal);
   return (
     <EmptyState
+      mood={null}
       icon="crown"
       title={t("learn.locked.title")}
       description={t("learn.locked.desc")}

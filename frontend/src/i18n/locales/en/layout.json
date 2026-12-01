@@ -31,7 +31,7 @@
     "login": "Sign in",
     "register": "Sign up",
     "logout": "Sign out",
-    "start": "Start now",
+    "start": "Create free account",
     "learnNow": "Open workspace"
   },
   "student": {
@@ -83,6 +83,7 @@
     "sidebar": {
       "aria": "Teacher navigation",
       "homeLabel": "LinguaLoop Teacher",
+      "role": "Teacher",
       "groups": {
         "queue": "NEEDS ACTION",
         "content": "CONTENT"
@@ -120,6 +121,7 @@
     "sidebar": {
       "aria": "Admin navigation",
       "homeLabel": "LinguaLoop Admin",
+      "role": "Admin",
       "groups": {
         "accounts": "ACCOUNTS",
         "queue": "NEEDS ACTION",

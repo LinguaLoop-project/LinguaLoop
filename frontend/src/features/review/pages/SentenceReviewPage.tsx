@@ -117,7 +117,7 @@ export default function SentenceReviewPage() {
 
   if (query.data.length === 0) {
     return (
-      <EmptyState title={run > 0 ? t("sentences.allDoneTitle") : t("sentences.emptyTitle")} description={t("sentences.emptyDesc")}>
+      <EmptyState mood="relaxed" title={run > 0 ? t("sentences.allDoneTitle") : t("sentences.emptyTitle")} description={t("sentences.emptyDesc")}>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <Link to="/student/mywords?tab=review" className={buttonClasses({ variant: "primary" })}>
             {t("sentences.backToList")}

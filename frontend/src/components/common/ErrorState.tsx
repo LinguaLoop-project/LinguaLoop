@@ -3,8 +3,11 @@ import { useTranslation } from "react-i18next";
 import Button from "./Button";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
+import { useMascotEnabled } from "./mascotContext";
 
 export type ErrorKind = "server" | "network" | "notFound";
+
+const ERROR_ICON: Record<ErrorKind, string> = { server: "triangle-alert", network: "wifi-off", notFound: "search" };
 
 export interface ErrorStateProps {
   kind?: ErrorKind;
@@ -23,12 +26,19 @@ export interface ErrorStateProps {
 /** `.err-state` của mockup: thẻ giữa trang có mascot 120, h2, mô tả, mã lỗi và nút (docs/ux/STATES.md §2). */
 export default function ErrorState({ kind = "server", code, onRetry, retrying = false, action, title, className = "" }: ErrorStateProps) {
   const { t } = useTranslation("common");
+  const mascotEnabled = useMascotEnabled();
   return (
     <div
       role="alert"
       className={`flex flex-col items-center rounded-lg border border-border bg-surface px-6 py-12 text-center shadow-[var(--shadow-card)] ${className}`}
     >
-      <Mascot mood="encourage" size={120} alt="" />
+      {mascotEnabled ? (
+        <Mascot mood="encourage" size={120} alt="" />
+      ) : (
+        <div className="grid h-16 w-16 place-items-center rounded-lg border border-border bg-surface-hover text-3xl text-text-muted">
+          <Icon name={ERROR_ICON[kind]} />
+        </div>
+      )}
       <h2 className="mt-2 font-display text-2xl font-bold">{title ?? t(`error.${kind}.title`)}</h2>
       <p className="mt-2 max-w-md text-text-muted">{t(`error.${kind}.desc`)}</p>
       {code && <p className="mt-2 text-[13px] text-text-subtle">{t("error.code", { code })}</p>}

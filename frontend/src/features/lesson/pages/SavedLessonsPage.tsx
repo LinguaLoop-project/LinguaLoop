@@ -252,14 +252,14 @@ export default function SavedLessonsPage() {
       return filtered ? (
         <EmptyState
           icon="search"
-          mascotSrc=""
+          mood={null}
           title={t("noMatch.title")}
           description={t("noMatch.desc")}
           actionText={t("noMatch.clear")}
           onAction={reset}
         />
       ) : (
-        <EmptyState title={t("empty.title")} description={t("empty.desc")}>
+        <EmptyState mood="hello" title={t("empty.title")} description={t("empty.desc")}>
           <div className="flex flex-wrap justify-center gap-3">
             <Button leftIcon={<Icon name="library" />} onClick={() => navigate("/student/lessons")}>
               {t("empty.library")}
