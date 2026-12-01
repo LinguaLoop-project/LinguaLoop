@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 /** Danh sách nội dung cần giao và giao các mục đã chọn (UC-QT-05, UC-QT-06). Chỉ quản trị viên (BR-QT-01). */
 @Validated
 @RestController
-@RequestMapping("/api/v1/admin/content-transfers")
+@RequestMapping("/admin/content-transfers")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminContentTransferController {

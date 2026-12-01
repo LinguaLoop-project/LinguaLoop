@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
  * tham số nào cho phép chỉ định học viên khác. {@code range} là {@code 7d}, {@code 30d} (mặc định) hoặc {@code all}.
  */
 @RestController
-@RequestMapping("/api/v1/stats")
+@RequestMapping("/stats")
 @PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class StatsController {

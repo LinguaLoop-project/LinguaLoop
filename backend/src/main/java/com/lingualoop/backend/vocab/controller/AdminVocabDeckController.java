@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
  * Không có sửa, xóa, khôi phục (AC-BT-63).
  */
 @RestController
-@RequestMapping("/api/v1/admin/vocab/decks")
+@RequestMapping("/admin/vocab/decks")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminVocabDeckController {

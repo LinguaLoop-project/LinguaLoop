@@ -23,7 +23,7 @@ import com.lingualoop.backend.security.CurrentUserId;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/lessons")
+@RequestMapping("/lessons")
 @RequiredArgsConstructor
 public class LessonController {
 

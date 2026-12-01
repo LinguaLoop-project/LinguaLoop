@@ -19,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/v1/payments/vnpay")
+@RequestMapping("/payments/vnpay")
 @RequiredArgsConstructor
 public class VnpayIpnController {
 

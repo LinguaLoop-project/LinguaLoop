@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Ôn thẻ từ vựng đến hạn (UC-HT-03). Chấm từng thẻ bằng {@code POST /vocab/sessions/{id}/answers}. */
 @RestController
-@RequestMapping("/api/v1/vocab/review")
+@RequestMapping("/vocab/review")
 @RequiredArgsConstructor
 public class VocabReviewController {
 

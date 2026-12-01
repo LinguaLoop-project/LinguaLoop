@@ -32,7 +32,7 @@ import lombok.RequiredArgsConstructor;
  */
 @Validated
 @RestController
-@RequestMapping("/api/v1/admin/lessons")
+@RequestMapping("/admin/lessons")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminLessonController {

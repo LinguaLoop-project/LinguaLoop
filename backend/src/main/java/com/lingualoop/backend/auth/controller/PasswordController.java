@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Đường dẫn nằm dưới {@code /users/**} nên cần Bearer token mà {@code SecurityConfig} không phải sửa. */
 @RestController
-@RequestMapping("/api/v1/users/me/password")
+@RequestMapping("/users/me/password")
 @RequiredArgsConstructor
 public class PasswordController {
 

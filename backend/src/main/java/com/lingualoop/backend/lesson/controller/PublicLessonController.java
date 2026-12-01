@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /** API công khai cho trang chủ, không cần đăng nhập (BR-TC-20). */
 @RestController
-@RequestMapping("/api/v1/public/lessons")
+@RequestMapping("/public/lessons")
 @RequiredArgsConstructor
 public class PublicLessonController {
 

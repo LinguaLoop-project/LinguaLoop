@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Học từ mới một phần (UC-HT-02). Số phần trên đường dẫn tính từ 1. */
 @RestController
-@RequestMapping("/api/v1/vocab")
+@RequestMapping("/vocab")
 @RequiredArgsConstructor
 public class VocabLearnController {
 
