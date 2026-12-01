@@ -1,0 +1,9 @@
+# Vercel chỉ build frontend (Root Directory = frontend) nhưng CLI phải chạy ở gốc repo.
+# Chỉ tải lên frontend/, tránh đưa backend, tài liệu và ghi âm cá nhân (backend/samples) lên Vercel.
+/*
+!/frontend
+/frontend/node_modules
+/frontend/dist
+/frontend/.vercel
+/frontend/.env*
+!/frontend/.env.example
