@@ -114,7 +114,7 @@ export const reportApi = {
       return res.data.data;
     }),
 
-  /** Giáo viên gửi yêu cầu xuất bản lại kèm ghi chú (UC-BT-05, UC-BH-06 nhánh 2b, BR-XL-13). */
+  /** Giáo viên gửi yêu cầu xuất bản lại kèm ghi chú (UC-BT-05, UC-BH-06 nhánh 2b, BR-XL-16). */
   requestRepublish: (targetType: RepublishTarget, targetId: string, note: string | null = null) =>
     wrap(async () => {
       await axiosClient.post(

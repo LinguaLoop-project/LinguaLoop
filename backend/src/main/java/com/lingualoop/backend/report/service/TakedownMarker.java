@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Gắn dấu "Bị quản trị viên gỡ" cho bài học hoặc bộ thẻ, dùng chung cho gỡ từ báo cáo (UC-XL-04) và gỡ tay (UC-BH-07,
- * UC-BT-06) (BR-XL-13): đóng mọi báo cáo Phản cảm đang mở của nội dung, lưu bản chụp câu hoặc thẻ của các báo cáo đã
+ * UC-BT-06) (BR-XL-15): đóng mọi báo cáo Phản cảm đang mở của nội dung, lưu bản chụp câu hoặc thẻ của các báo cáo đã
  * đóng, ghi nguồn gỡ, báo giáo viên chủ và ghi nhật ký. Việc đưa nội dung về Nháp do feature nội dung làm. Chạy trong
  * transaction của nơi gọi.
  */

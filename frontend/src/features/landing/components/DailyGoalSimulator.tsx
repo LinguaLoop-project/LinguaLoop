@@ -5,7 +5,7 @@ import Icon from "@/components/common/Icon";
 
 type DailyMinutesOption = 10 | 15 | 20 | 30;
 
-/** Định mức khớp chính xác với `DailyQuota.java` ở backend (BR-HT-24). */
+/** Định mức khớp chính xác với `DailyQuota.java` ở backend (BR-HT-33). */
 const DAILY_QUOTAS: Record<DailyMinutesOption, { cards: number; sentencesPerMode: number }> = {
   10: { cards: 15, sentencesPerMode: 1 },
   15: { cards: 20, sentencesPerMode: 2 },

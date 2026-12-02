@@ -127,12 +127,12 @@ class ReportModerationServiceImpl implements ReportModerationService {
             throw new BusinessException(ErrorCode.REPUBLISH_NOT_FIXED,
                     Map.of("unchanged", unchanged.size(), "items", unchanged));
         }
-        // Bản chụp rỗng (gỡ tay không kèm báo cáo): gửi được ngay nhưng phải nêu đã sửa gì (BR-XL-13).
+        // Bản chụp rỗng (gỡ tay không kèm báo cáo): gửi được ngay nhưng phải nêu đã sửa gì (BR-XL-16).
         String text = takedown.snapshotEmpty() ? ReportTexts.required("note", note) : ReportTexts.optional("note", note);
         try {
             repository.insertRequest(takedown.id(), teacherId, text, clock.instant());
         } catch (DataIntegrityViolationException ex) {
-            // Hai lần gửi đồng thời: chỉ mục uq_republish_pending chặn lần sau (BR-XL-13).
+            // Hai lần gửi đồng thời: chỉ mục uq_republish_pending chặn lần sau (BR-XL-16).
             throw new BusinessException(ErrorCode.REPUBLISH_PENDING);
         }
     }

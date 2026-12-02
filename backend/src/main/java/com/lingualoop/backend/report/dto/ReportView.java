@@ -66,7 +66,7 @@ public final class ReportView {
      * Chi tiết một dòng (UC-XL-01 Bước 8). {@code snapshot} là nội dung lúc báo của báo cáo mới nhất (BR-BC-10),
      * {@code current} là nội dung hiện tại; khóa là tên cột. {@code actions} là các thao tác tác nhân được làm:
      * {@code resolve}, {@code reject}, {@code takedown}, {@code assign}. {@code takedownCount} là số báo cáo sẽ được
-     * đóng nếu gỡ nội dung (dòng này và mọi báo cáo Phản cảm đang mở của bài học hoặc bộ thẻ, BR-XL-13), 0 nếu không
+     * đóng nếu gỡ nội dung (dòng này và mọi báo cáo Phản cảm đang mở của bài học hoặc bộ thẻ, BR-XL-15), 0 nếu không
      * được gỡ. {@code imageUrl} là URL đọc của ảnh minh họa hiện tại của thẻ, để xem nội dung như học viên thấy
      * (UC-XL-01 nhánh 8a); {@code null} với câu hoặc thẻ không có ảnh.
      */

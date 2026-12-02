@@ -14,7 +14,7 @@ import { useDailyCards } from "../hooks";
 import type { DailyCardSource } from "../types";
 
 export interface DailyCardsProps {
-  /** Lượt "Ôn thêm": chỉ thẻ đến hạn, không tính định mức (BR-HT-24). */
+  /** Lượt "Ôn thêm": chỉ thẻ đến hạn, không tính định mức (BR-HT-36). */
   extra: boolean;
   /** Tăng mỗi lần "Ôn tiếp" để mở lượt và phiên mới. */
   run: number;

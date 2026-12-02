@@ -322,7 +322,7 @@ class VocabDeckManageServiceImpl implements VocabDeckManageService {
         DeckStateRow deck = teacherDeck(repository.lockState(deckId), teacherId);
         repository.softDelete(deckId, clock.instant());
         auditor.deck(teacherId, AuditAction.DELETE, deckId, deck.getName(), null, null);
-        // Yêu cầu xuất bản lại đang chờ tự hủy, dấu giữ nguyên qua khôi phục (UC-BT-07, BR-BT-10, BR-XL-13).
+        // Yêu cầu xuất bản lại đang chờ tự hủy, dấu giữ nguyên qua khôi phục (UC-BT-07, BR-BT-10, BR-XL-13, BR-XL-16).
         takedownCommands.cancelPendingForDeletedDeck(deckId);
     }
 

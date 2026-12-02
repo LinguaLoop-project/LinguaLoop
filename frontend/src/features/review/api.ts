@@ -13,7 +13,7 @@ export const reviewApi = {
   },
 
   /**
-   * Thẻ của phần ôn thẻ theo khung bài ngày (BR-HT-29); `extra` là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-24).
+   * Thẻ của phần ôn thẻ theo khung bài ngày (BR-HT-29); `extra` là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-36).
    */
   getDailyCards: async (extra: boolean): Promise<DailyCards> => {
     const response = await axiosClient.get<ApiResponse<DailyCards>>("/review/daily-cards", {

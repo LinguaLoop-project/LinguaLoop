@@ -86,7 +86,7 @@ export interface ReportDetail {
   current: Record<string, string | null>;
   reports: ReportEntry[];
   actions: ReportAction[];
-  /** Số báo cáo sẽ được đóng nếu gỡ nội dung (BR-XL-13); 0 nếu không được gỡ. */
+  /** Số báo cáo sẽ được đóng nếu gỡ nội dung (BR-XL-15); 0 nếu không được gỡ. */
   takedownCount: number;
   /** Ảnh minh họa hiện tại của thẻ; null với câu hoặc thẻ không có ảnh (UC-XL-01 nhánh 8a). */
   imageUrl: string | null;
@@ -146,7 +146,7 @@ export interface TakedownStatus {
   reason: string | null;
   pending: boolean;
   lastRejectReason: string | null;
-  /** Câu hoặc thẻ bị báo trong bản chụp lúc gỡ; `fixed` là đã khác lúc gỡ hoặc đã xóa (BR-XL-13). */
+  /** Câu hoặc thẻ bị báo trong bản chụp lúc gỡ; `fixed` là đã khác lúc gỡ hoặc đã xóa (BR-XL-15). */
   items: TakedownItem[];
   source: TakedownSource | null;
   /** Bản chụp rỗng (gỡ tay không kèm báo cáo): gửi được ngay nhưng phải kèm ghi chú. */

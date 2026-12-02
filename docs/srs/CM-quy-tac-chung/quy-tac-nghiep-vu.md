@@ -23,4 +23,4 @@ Các quy tắc dùng cho nhiều phân hệ. Mỗi quy tắc chỉ định nghĩ
 | Mã | Quy tắc | Được dẫn chiếu bởi |
 |---|---|---|
 | BR-CM-05 | Mỗi yêu cầu nộp câu trả lời hoặc bài làm mang một mã định danh duy nhất theo từng học viên; yêu cầu được gửi lại do mất kết nối mạng không tạo bản ghi thứ hai. | BR-DI-21, BR-HT-16 |
-| BR-CM-06 | Ngày của học viên (ngày đã học, ngày ôn, khung giờ nhắc học) tính theo ngày lịch trên múi giờ cá nhân, mặc định là `Asia/Ho_Chi_Minh`. Thống kê hệ thống tính theo giờ Việt Nam (BR-NK-07). | BR-HT-21, BR-HT-24, BR-TH-02, BR-TK-23 |
+| BR-CM-06 | Ngày của học viên (ngày đã học, ngày ôn, khung giờ nhắc học) tính theo ngày lịch trên múi giờ cá nhân, mặc định là `Asia/Ho_Chi_Minh`. Thống kê hệ thống tính theo giờ Việt Nam (BR-NK-07). | BR-HT-21, BR-HT-34, BR-TH-02, BR-TK-23 |

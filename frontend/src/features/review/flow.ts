@@ -12,11 +12,11 @@ export interface PlanLike {
 
 /**
  * Số thẻ của lượt: phần định mức ngày còn lại; ở lượt "Ôn thêm" thì lấy theo số thẻ còn đến hạn, không tính định mức vì
- * học viên đã chọn ôn vượt mức (BR-HT-24).
+ * học viên đã chọn ôn vượt mức (BR-HT-36).
  */
 export const cardCount = (plan: PlanLike, extraRound: boolean) => (extraRound ? plan.cardsMore : plan.cardsInPlan);
 
-/** Số câu của phiên: "Ôn thêm" chỉ lấy thêm thẻ và không lấy thêm câu (BR-HT-24, AC-HT-37). */
+/** Số câu của phiên: "Ôn thêm" chỉ lấy thêm thẻ và không lấy thêm câu (BR-HT-36, AC-HT-37). */
 const sentenceCount = (plan: PlanLike, extraRound: boolean) => (extraRound ? 0 : plan.sentences.length);
 
 /**

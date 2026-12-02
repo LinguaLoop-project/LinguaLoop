@@ -81,7 +81,7 @@ function learnBgStyle(bg: LearnBackground, theme: Theme, compact = false): CSSPr
 }
 
 /**
- * Tab Giao diện & ngôn ngữ trong Cài đặt (UC-TK-10, BR-TK-21):
+ * Tab Giao diện & ngôn ngữ trong Cài đặt (UC-TK-10, BR-TK-21, BR-TK-25):
  * - Card 1: Giao diện hiển thị (xem trước trực tiếp, preset 1 chạm, chế độ màu gồm Auto, bảng màu đồng bộ, kiểu bo góc,
  *   cỡ chữ câu luyện tập, nền giao diện, giảm chuyển động — tất cả lưu trên trình duyệt).
  * - Card 2: Ngôn ngữ giao diện (đổi ngay, rồi lưu vào hồ sơ để lần đăng nhập sau giữ nguyên).

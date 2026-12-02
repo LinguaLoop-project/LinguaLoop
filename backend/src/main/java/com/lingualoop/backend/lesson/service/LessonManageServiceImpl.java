@@ -463,7 +463,7 @@ class LessonManageServiceImpl implements LessonManageService {
         }
         lesson.setDeletedAt(clock.instant());
         flushLesson(lesson);
-        // Yêu cầu xuất bản lại đang chờ (nếu có) tự hủy; dấu giữ nguyên (UC-BH-08, BR-BH-06, BR-XL-13).
+        // Yêu cầu xuất bản lại đang chờ (nếu có) tự hủy; dấu giữ nguyên (UC-BH-08, BR-BH-06, BR-XL-13, BR-XL-16).
         takedownCommands.cancelPendingForDeletedLesson(lessonId);
         audit(teacherId, Role.TEACHER, AuditAction.DELETE, AuditEntityType.LESSON, lessonId, lesson.getTitle(), null,
                 null);

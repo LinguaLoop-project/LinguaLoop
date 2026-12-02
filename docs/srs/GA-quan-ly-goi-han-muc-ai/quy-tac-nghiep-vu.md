@@ -11,7 +11,7 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-GA-02 | Thông số quy đổi gồm: giá trị 1 credit tính bằng đồng (số nguyên từ 1 đến 1.000; mặc định 25), phí cổng thanh toán (từ 0% đến 99%, tối đa 1 chữ số thập phân; mặc định 3%) và biên lợi nhuận tối thiểu (từ 0% đến 99%, tối đa 1 chữ số thập phân; mặc định 40%). Tổng phí cổng thanh toán và biên lợi nhuận tối thiểu phải nhỏ hơn 100%. Biên lợi nhuận tối thiểu là ngưỡng để hệ thống cảnh báo khi đặt số credit cho gói Pro (BR-GA-05), không dùng để tính credit trừ mỗi lần dùng. | UC-GA-01 (Bước 2), UC-GA-02 (5a, 5b), AC-GA-01, 08, 09 |
-| BR-GA-04 | Bảng dịch vụ tính credit có 5 hàng cố định, mỗi hàng là một tính năng với đơn vị tính riêng: nhận xét AI cho lượt đọc (học viên, mỗi lần nhận xét), phiên gia sư theo câu (học viên, mỗi phiên), thực hành với AI theo bài (học viên, mỗi cuộc trò chuyện, cả giọng nói lẫn chat chữ), gợi ý bản dịch khi soạn bài (giáo viên, mỗi câu) và tạo bài từ link YouTube (giáo viên và học viên Pro, mỗi bài). Mỗi hàng gồm: **credit mỗi đơn vị** (số nguyên từ 1 đến 1.000; mặc định lần lượt 2, 3, 5, 1, 10) là số credit trừ của người dùng; **đơn giá phần đầu vào và đơn giá phần đầu ra** tính bằng đồng cho mỗi một triệu đơn vị xử lý của dịch vụ AI và **chi phí cố định mỗi lần** tính bằng đồng (mỗi giá trị là số nguyên từ 0 đến 100.000.000) dùng để tính chi phí thực tế (BR-GA-12), không dùng để trừ credit. Giá trị mặc định lấy theo bảng giá niêm yết của nhà cung cấp lúc triển khai, quy đổi theo tỷ giá 26.100 đồng/USD: nhận xét AI cho lượt đọc và gợi ý bản dịch (mô hình văn bản) có đơn giá đầu vào 19.575 và đầu ra 97.875; phiên gia sư và thực hành với AI theo bài (mô hình giọng nói trực tiếp, tính theo âm thanh) có đơn giá đầu vào 78.300 và đầu ra 313.200; tạo bài từ link YouTube có chi phí cố định 131 đồng mỗi lần (dịch vụ lấy phụ đề tính 5 USD cho 1.000 lần lấy thành công); các ô còn lại bằng 0. Khi nhà cung cấp đổi giá hoặc tỷ giá thay đổi, quản trị viên sửa lại theo hóa đơn (UC-GA-02). Quản trị viên chỉ sửa giá trị, không thêm hay bớt tính năng. Các tính năng shadowing, nghe chép, tra từ điển và tạo IPA không tốn credit. | UC-GA-01 (Bước 4), UC-GA-02 (5a), AC-GA-01, 05, 08 |
+| BR-GA-04 | Bảng dịch vụ tính credit có đúng 5 tính năng theo mục "Bảng dịch vụ tính credit" bên dưới. Mỗi tính năng gồm **credit mỗi đơn vị** (số nguyên từ 1 đến 1.000) là số credit trừ của người dùng; **đơn giá đầu vào, đơn giá đầu ra** (đồng cho mỗi một triệu đơn vị xử lý của dịch vụ AI) và **chi phí cố định mỗi lần** (đồng), mỗi giá trị là số nguyên từ 0 đến 100.000.000, chỉ dùng để tính chi phí thực tế (BR-GA-12), không dùng để trừ credit. Quản trị viên chỉ sửa giá trị, không thêm hay bớt tính năng; khi nhà cung cấp đổi giá hoặc tỷ giá thay đổi thì sửa lại theo hóa đơn (UC-GA-02). Shadowing, nghe chép, tra từ điển và tạo IPA không tốn credit. | UC-GA-01 (Bước 4), UC-GA-02 (5a), AC-GA-01, 05, 08 |
 | BR-GA-07 | Gói Pro gồm: tên gói (1 đến 50 ký tự, không trùng tên với gói khác, BR-CM-04), thời hạn (số nguyên từ 1 đến 36 tháng), giá (số nguyên từ 0 đến 100.000.000 đồng) và số credit mỗi tháng (số nguyên từ 0 đến 1.000.000), cùng trạng thái Đang bán hoặc Ngừng bán. Gói mới tạo luôn ở trạng thái Ngừng bán. Không xóa gói, chỉ ngừng bán. Danh sách gói sắp xếp theo thời hạn tăng dần. Số lượt đã mua của một gói là số đơn của gói đó ở trạng thái Đã thanh toán (BR-PR-08). | UC-GA-03 (Bước 2), UC-GA-04 (6a, 6b), UC-GA-05 (6a, 6b), AC-GA-14, 17, 20, 21, 27, 28 |
 
 ## Điều kiện
@@ -31,3 +31,17 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-GA-03 | Credit dùng thử: mỗi tài khoản học viên được tặng **một lần** một số credit dùng thử (số nguyên từ 0 đến 10.000; mặc định 100) khi dùng ứng dụng lần đầu với vai trò Học viên. Credit dùng thử không hết hạn, không đặt lại theo ngày hay tháng và không được tặng lại; dùng hết thì phải nâng cấp gói Pro để tiếp tục dùng các tính năng tính credit. Tài khoản đổi từ Giáo viên sang Học viên không được tặng. Khi học viên kích hoạt gói Pro, số credit dùng thử còn lại bị bỏ và số dư được đặt bằng số credit mỗi tháng của gói (BR-GA-10); khi gói Pro hết hạn, số dư về 0 và không được tặng lại. Khi quản trị viên sửa số credit dùng thử, giá trị mới chỉ áp dụng cho các học viên được tặng sau thời điểm lưu; số dư của các học viên đã được tặng không đổi. | UC-GA-01 (Bước 3), UC-GA-02 (5a), AC-GA-01, 04, 12 |
+
+## Bảng dịch vụ tính credit (BR-GA-04)
+
+Giá trị mặc định:
+
+| Tính năng | Người dùng | Đơn vị | Credit mỗi đơn vị | Đơn giá đầu vào | Đơn giá đầu ra | Chi phí cố định |
+|---|---|---|---|---|---|---|
+| Nhận xét AI cho lượt đọc | Học viên | Lần nhận xét | 2 | 19.575 | 97.875 | 0 |
+| Phiên gia sư theo câu | Học viên | Phiên | 3 | 78.300 | 313.200 | 0 |
+| Thực hành với AI theo bài (cả giọng nói lẫn chat chữ) | Học viên | Cuộc trò chuyện | 5 | 78.300 | 313.200 | 0 |
+| Gợi ý bản dịch khi soạn bài | Giáo viên | Câu | 1 | 19.575 | 97.875 | 0 |
+| Tạo bài từ link YouTube | Giáo viên, học viên Pro | Bài | 10 | 0 | 0 | 131 |
+
+Đơn giá mặc định lấy theo bảng giá niêm yết của nhà cung cấp lúc triển khai, tỷ giá 26.100 đồng/USD: nhận xét AI và gợi ý bản dịch dùng mô hình văn bản; phiên gia sư và thực hành theo bài dùng mô hình giọng nói trực tiếp, tính theo âm thanh; dịch vụ lấy phụ đề tính 5 USD cho 1.000 lần lấy thành công.
