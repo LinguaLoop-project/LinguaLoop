@@ -16,7 +16,7 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-PR-04 | Một tài khoản được xác định là Học viên pro khi có gói Pro ở trạng thái "Đang hoạt động" mà thời điểm kết thúc của gói vẫn lớn hơn thời điểm hiện tại. Ngay khi vượt quá thời điểm kết thúc mà không được gia hạn, gói tự động chuyển sang trạng thái "Đã hết hạn" và tài khoản trở về vai trò Học viên thường (gói Free). | UC-PR-01 (4a), UC-PR-04 (2a), AC-PR-02, AC-PR-03 |
-| BR-PR-09 | Khi gói Pro hết hạn và tài khoản chuyển về gói Free, toàn bộ dữ liệu lịch sử học tập, từ đã lưu, câu cần ôn và tiến độ mà học viên đã tích lũy trong thời gian dùng Pro đều được bảo toàn nguyên vẹn; chỉ các quyền truy cập mới vào nội dung khóa Pro bị giới hạn lại theo quy tắc của gói Free. | UC-PR-01 (4a), AC-PR-03 |
+| BR-PR-09 | Khi gói Pro hết hạn và tài khoản chuyển về gói Free, dữ liệu học tích lũy trong thời gian dùng Pro được giữ theo BR-CM-11; chỉ quyền truy cập mới vào nội dung khóa Pro bị giới hạn theo quy tắc của gói Free. | UC-PR-01 (4a), AC-PR-03 |
 
 ## Dữ liệu hợp lệ
 

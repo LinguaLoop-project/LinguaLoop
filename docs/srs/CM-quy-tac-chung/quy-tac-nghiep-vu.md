@@ -13,7 +13,7 @@ Các quy tắc dùng cho nhiều phân hệ. Mỗi quy tắc chỉ định nghĩ
 
 | Mã | Quy tắc | Được dẫn chiếu bởi |
 |---|---|---|
-| BR-CM-03 | Với trường chữ dẫn chiếu quy tắc này, khoảng trắng đầu và cuối được cắt trước khi kiểm tra và lưu; giá trị chỉ có khoảng trắng coi là trống; giới hạn độ dài tính trên giá trị đã cắt. | BR-AI-06, BR-BC-06, BR-BT-03, BR-DI-06, BR-HT-25, BR-NT-02, BR-NT-03, BR-SH-14, BR-TK-11 |
+| BR-CM-03 | Với trường chữ dẫn chiếu quy tắc này, khoảng trắng đầu và cuối được cắt trước khi kiểm tra và lưu; giá trị chỉ có khoảng trắng coi là trống; giới hạn độ dài tính trên giá trị đã cắt. | BR-AI-06, BR-BC-06, BR-BT-03, BR-HT-25, BR-NT-02, BR-NT-03, BR-TK-11 |
 | BR-CM-04 | Kiểm tra trùng tên hoặc tiêu đề không phân biệt chữ hoa, chữ thường. Phạm vi kiểm tra trùng và việc có tính mục đã xóa hay không do quy tắc phân hệ quy định. | BR-BH-08, BR-BT-03, BR-CD-01, BR-CD-02, BR-GA-07, BR-HT-25, BR-NT-02, BR-QT-07 |
 | BR-CM-07 | Ảnh minh họa của bộ thẻ và thẻ không bắt buộc, chỉ nhận JPG hoặc PNG, tối đa 2 MB (2.097.152 byte). Máy chủ kiểm kích thước và chữ ký tệp, không tin đuôi tệp hoặc Content-Type do phía client gửi. | BR-BT-13, BR-NT-03 |
 | BR-CM-08 | Lý do khi khóa tài khoản, quản trị viên gỡ xuất bản, từ chối báo cáo hoặc yêu cầu xuất bản lại, và ghi chú xử lý báo cáo là bắt buộc, dài 1 đến 500 ký tự. | BR-BH-04, BR-BT-08, BR-QT-03, BR-XL-04 |
@@ -24,3 +24,11 @@ Các quy tắc dùng cho nhiều phân hệ. Mỗi quy tắc chỉ định nghĩ
 |---|---|---|
 | BR-CM-05 | Mỗi yêu cầu nộp câu trả lời hoặc bài làm mang một mã định danh duy nhất theo từng học viên; yêu cầu được gửi lại do mất kết nối mạng không tạo bản ghi thứ hai. | BR-DI-21, BR-HT-16 |
 | BR-CM-06 | Ngày của học viên (ngày đã học, ngày ôn, khung giờ nhắc học) tính theo ngày lịch trên múi giờ cá nhân, mặc định là `Asia/Ho_Chi_Minh`. Thống kê hệ thống tính theo giờ Việt Nam (BR-NK-07). | BR-HT-21, BR-HT-34, BR-TH-02, BR-TK-23 |
+
+## Học tập
+
+| Mã | Quy tắc | Được dẫn chiếu bởi |
+|---|---|---|
+| BR-CM-09 | Danh sách Câu cần ôn: hệ thống không tự thêm hay tự gỡ câu. Lượt đạt dưới 60 điểm mà câu chưa có trong danh sách thì hỏi lưu câu; lượt đạt từ 80 điểm trở lên mà câu đang có trong danh sách thì hỏi bỏ câu; từ 60 đến 79 điểm thì không hỏi và giữ nguyên. Đóng hộp hỏi được coi là giữ nguyên trạng thái, và lựa chọn "Không" khi hỏi lưu không được ghi nhớ cho các lượt sau. Gỡ câu khỏi danh sách không làm mất lịch sử các lượt đã làm. | BR-DI-15, BR-HT-22, BR-SH-18, BR-SH-19 |
+| BR-CM-10 | Ở mỗi chế độ luyện (Nghe chép, Shadowing), học viên có tối đa một ghi chú cho mỗi câu, dài 1 đến 1000 ký tự (BR-CM-03); ghi chú của hai chế độ trên cùng một câu hoàn toàn độc lập. | BR-DI-06, BR-SH-14 |
+| BR-CM-11 | Gỡ xuất bản hoặc xóa tạm bài học, bộ thẻ, bật yêu cầu gói Pro cho nội dung hay gói Pro hết hạn không làm mất tiến độ, lịch sử học, từ đã lưu và câu cần ôn mà học viên đã có; chỉ quyền truy cập nội dung thay đổi (BR-CM-02, BR-PR-13, BR-PR-14). Việc xóa riêng một câu hoặc thẻ theo quy tắc phân hệ (BR-BH-13, BR-BT-07). | BR-BH-04, BR-BH-05, BR-BH-12, BR-BT-06, BR-BT-08, BR-BT-09, BR-PR-09, BR-TH-06 |
