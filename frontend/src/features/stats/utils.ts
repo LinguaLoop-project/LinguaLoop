@@ -285,7 +285,7 @@ export function signedDelta(delta: number): string {
   return delta > 0 ? `+${delta}` : String(delta);
 }
 
-/** Đường dẫn của nút "Luyện ngay": bài gần nhất đọc sai âm đó, hoặc thư viện Shadowing nếu không có (BR-TH-10). */
+/** Đường dẫn của nút "Luyện ngay": bài gần nhất đọc sai âm đó, hoặc thư viện Shadowing nếu không có (BR-TH-19). */
 export function practiceHref(detail: Pick<PhonemeDetail, "practiceLessonId">): string {
   return detail.practiceLessonId ? `/student/shadowing/${detail.practiceLessonId}` : "/student/shadowing";
 }

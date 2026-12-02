@@ -6,7 +6,7 @@ Các quy tắc dùng cho nhiều phân hệ. Mỗi quy tắc chỉ định nghĩ
 
 | Mã | Quy tắc | Được dẫn chiếu bởi |
 |---|---|---|
-| BR-CM-01 | Người dùng chỉ xem và thao tác trên dữ liệu cá nhân của chính mình; mọi yêu cầu truy cập hoặc tác động lên dữ liệu cá nhân của người khác bị hệ thống từ chối và báo không tìm thấy. Quyền của giáo viên và quản trị viên trên dữ liệu của người khác chỉ có khi quy tắc phân hệ cho phép. | BR-AI-03, BR-DI-02, BR-HT-06, BR-PR-03, BR-SH-02, BR-TC-02, BR-TH-01, BR-TK-17 |
+| BR-CM-01 | Người dùng chỉ xem và thao tác trên dữ liệu cá nhân của chính mình; mọi yêu cầu truy cập hoặc tác động lên dữ liệu cá nhân của người khác bị hệ thống từ chối và báo không tìm thấy. Quyền của giáo viên và quản trị viên trên dữ liệu của người khác chỉ có khi quy tắc phân hệ cho phép. | BR-AI-03, BR-DI-02, BR-HT-06, BR-PR-03, BR-SH-02, BR-TC-02, BR-TH-01, BR-TK-17, BR-TK-19 |
 | BR-CM-02 | Với bài học và bộ thẻ thư viện, học viên chỉ thấy, mở, luyện và báo cáo được nội dung Đã xuất bản và chưa bị xóa; nội dung Nháp, đã gỡ xuất bản hoặc đã xóa bị ẩn và bị từ chối khi truy cập trực tiếp. Nội dung cá nhân của học viên và lịch sử học đã có theo quy tắc phân hệ. | BR-AI-01, BR-BC-01, BR-SH-01, BR-TC-03 |
 
 ## Dữ liệu hợp lệ

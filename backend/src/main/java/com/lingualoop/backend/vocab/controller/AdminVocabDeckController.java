@@ -26,7 +26,7 @@ import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Bộ thẻ thư viện Đã xuất bản cho quản trị viên (BR-BT-01): danh sách, xem chi tiết và gỡ xuất bản (UC-BT-01, 04, 06).
+ * Bộ thẻ thư viện Đã xuất bản cho quản trị viên (BR-BT-18): danh sách, xem chi tiết và gỡ xuất bản (UC-BT-01, 04, 06).
  * Không có sửa, xóa, khôi phục (AC-BT-63).
  */
 @RestController

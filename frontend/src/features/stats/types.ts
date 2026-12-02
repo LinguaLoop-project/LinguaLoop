@@ -176,7 +176,7 @@ export interface PhonemeDetail {
   tip: string | null;
   /** Đủ 8 tuần gần nhất; rỗng khi âm chưa đủ dữ liệu. */
   trend: WeekPoint[];
-  /** Bài để "Luyện ngay"; null thì mở thư viện bài ở chế độ Shadowing (BR-TH-10). */
+  /** Bài để "Luyện ngay"; null thì mở thư viện bài ở chế độ Shadowing (BR-TH-19). */
   practiceLessonId: string | null;
 }
 

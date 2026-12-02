@@ -95,7 +95,7 @@ class TeacherLessonImportServiceImpl implements TeacherLessonImportService {
             requireFreeTitle(teacherId, typedTitle);
         }
 
-        // Bước 5: số dư đủ cho một bài (5e), kiểm trước khi gọi YouTube và dịch vụ lấy phụ đề (BR-BH-14)
+        // Bước 5: số dư đủ cho một bài (5e), kiểm trước khi gọi YouTube và dịch vụ lấy phụ đề (BR-BH-19)
         credits.requireCanStart(teacherId, AiFeature.LESSON_IMPORT);
 
         // Bước 6: thông tin video (6a, 6c, 6d)
@@ -122,7 +122,7 @@ class TeacherLessonImportServiceImpl implements TeacherLessonImportService {
         Lesson lesson = draft.lesson();
         List<SentenceIpa> ipa = draft.ipa();
         int sentenceCount = ipa.size();
-        // Chỉ trừ khi bài đã lưu Nháp; chi phí thật là chi phí cố định mỗi lần lấy phụ đề (BR-BH-14, BR-GA-12)
+        // Chỉ trừ khi bài đã lưu Nháp; chi phí thật là chi phí cố định mỗi lần lấy phụ đề (BR-BH-19, BR-GA-12)
         int charged = credits.charge(teacherId, AiFeature.LESSON_IMPORT, AiUsage.once());
 
         int ipaCount = (int) ipa.stream().map(SentenceIpa::us).filter(Objects::nonNull).count();

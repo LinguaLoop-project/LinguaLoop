@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { deckActions } from "./deckActions";
 
-describe("deckActions (UC-BT-01 bước 7, BR-BT-01)", () => {
+describe("deckActions (UC-BT-01 bước 7, BR-BT-01, BR-BT-18)", () => {
   it("bộ đã xóa hiện ngày xóa, chỉ có Khôi phục và không mở được (AC-BT-04, dương)", () => {
     const result = deckActions({ status: "draft", deletedAt: "2026-11-08T03:00:00Z" }, "teacher");
 

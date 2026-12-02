@@ -31,7 +31,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Không đánh dấu {@code @Transactional}: gọi Gemini mất nhiều giây, không giữ kết nối DB. Gợi ý dịch trừ credit mỗi câu
- * (BR-BH-14): kiểm số dư đủ cho mọi câu đã chọn trước khi gọi AI, chỉ trừ cho các câu có gợi ý. IPA không tốn credit.
+ * (BR-BH-20): kiểm số dư đủ cho mọi câu đã chọn trước khi gọi AI, chỉ trừ cho các câu có gợi ý. IPA không tốn credit.
  */
 @Service
 @RequiredArgsConstructor

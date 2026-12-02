@@ -683,7 +683,7 @@ class LessonManageApiIntegrationTest {
                 .andExpect(jsonPath("$.data.creditsCharged").value(1)) // BR-GA-06: hiện credit đã trừ và số dư
                 .andExpect(jsonPath("$.data.creditBalance").value(99));
 
-        // gợi ý chỉ điền vào ô, không lưu; trừ 1 credit cho câu có gợi ý (BR-BH-14)
+        // gợi ý chỉ điền vào ô, không lưu; trừ 1 credit cho câu có gợi ý (BR-BH-20)
         assertThat(jdbc.queryForObject("SELECT text_vi FROM sentences WHERE id = ?", String.class, s.get(2)))
                 .isEqualTo("Câu 2");
         assertThat(balance(teacherA)).isEqualTo(99);

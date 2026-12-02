@@ -113,7 +113,7 @@ public class ShadowingStatsRepository {
 
     /**
      * Bài gần nhất học viên từng đọc sai âm đích này mà còn mở được: đã xuất bản, chưa xóa, là bài thư viện hoặc của
-     * chính học viên, và không phải bài Pro khi học viên chưa có gói (BR-TH-10).
+     * chính học viên, và không phải bài Pro khi học viên chưa có gói (BR-TH-19).
      */
     public Optional<UUID> latestOpenLessonWithError(UUID userId, String symbol, boolean pro) {
         return jdbc.sql("""
