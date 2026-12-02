@@ -128,6 +128,8 @@ public enum ErrorCode {
     SHADOWING_NO_SPEECH(HttpStatus.UNPROCESSABLE_CONTENT, "Không nghe thấy giọng nói trong bản ghi âm"),
     SHADOWING_SCORING_UNAVAILABLE(HttpStatus.BAD_GATEWAY, "Dịch vụ chấm phát âm tạm thời không dùng được"),
     SHADOWING_SCORING_BUSY(HttpStatus.SERVICE_UNAVAILABLE, "Hệ thống chấm phát âm đang bận, vui lòng thử lại sau ít phút"),
+    SHADOWING_SCORING_IN_PROGRESS(HttpStatus.TOO_MANY_REQUESTS, "Lượt chấm trước của bạn chưa xong, hãy chờ một chút"),
+    SHADOWING_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Bạn đã dùng nhiều lượt chấm, hãy thử lại sau"),
     AI_FEEDBACK_UNAVAILABLE(HttpStatus.BAD_GATEWAY, "Dịch vụ nhận xét AI tạm thời không dùng được"),
     AI_FEEDBACK_BUSY(HttpStatus.SERVICE_UNAVAILABLE, "AI đang bận, vui lòng thử lại sau ít phút"),
     AI_CHAT_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy cuộc trò chuyện này"),

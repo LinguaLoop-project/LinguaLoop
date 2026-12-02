@@ -325,7 +325,10 @@
           "pickWord": "Click a word in the sentence to choose what to practise.",
           "wordOutOfAttempts": "\"{{word}}\" has used all {{max}} attempts. Click it again to practise with fresh attempts, or pick another word.",
           "holdTooShort": "Hold the button a little longer and read clearly before releasing.",
-          "switchFailed": "Could not switch the word."
+          "switchFailed": "Could not switch the word.",
+          "scoreInProgress": "Your previous recording is still being scored. Wait a moment and try again.",
+          "scoreLimitMinute": "You are recording too fast, try again in a minute.",
+          "scoreLimitDay": "You have used all of today's scoring attempts. Come back tomorrow."
         }
       },
       "result": {
@@ -495,6 +498,10 @@
         "micStep2": "Choose “Microphone” → “Allow”, then reload the page.",
         "retry": "Try again",
         "listenFirst": "Listen to the model first, record later",
+        "inProgress": "Your previous recording is still being scored. Wait a moment and try again.",
+        "limitTitle": "Scoring limit reached",
+        "limitMinute": "You are recording too fast, try again in a minute.",
+        "limitDay": "You have used all of today's scoring attempts. Come back tomorrow.",
         "busyTitle": "Scoring is busy",
         "busyBody": "Many learners are practicing right now. Your recording is kept, try again in a few seconds.",
         "errorTitle": "Could not score this",

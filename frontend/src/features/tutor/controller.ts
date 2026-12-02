@@ -57,6 +57,15 @@ export type TutorParams = {
 
 type PendingScoring = { callId: string | null; name: string; target: AttemptTarget; word: string | null };
 
+/** Lời nhắn khi một Lượt chấm bị từ chối: lỗi hạn mức (BR-SH-24) được dịch ở giao diện, lỗi khác hiện câu của backend. */
+function scoringNotice(failure: api.TutorApiError): TutorNotice {
+  if (failure.code === "SHADOWING_SCORING_IN_PROGRESS") return { code: "scoreInProgress" };
+  if (failure.code === "SHADOWING_RATE_LIMITED") {
+    return { code: failure.limit === "day" ? "scoreLimitDay" : "scoreLimitMinute" };
+  }
+  return { code: "server", message: failure.message };
+}
+
 const KICKOFF_TEXT = "[Hệ thống] Người học đã vào phiên. Hãy bắt đầu theo quy trình.";
 const WRAP_UP_TEXT =
   "[Hệ thống] Còn khoảng 1 phút nữa là hết thời gian. Hãy chốt lại trong 1–2 câu ngắn (từ nào đã đạt, từ nào " +
@@ -392,7 +401,7 @@ export class TutorSessionController {
         instruction: result.instruction,
       });
     } else if (failure) {
-      this.#set({ phase: "live", scoringTarget: null, scoringWord: null, notice: { code: "server", message: failure.message } });
+      this.#set({ phase: "live", scoringTarget: null, scoringWord: null, notice: scoringNotice(failure) });
       this.#answerScoring(pending, {
         error: failure.message,
         instruction:
