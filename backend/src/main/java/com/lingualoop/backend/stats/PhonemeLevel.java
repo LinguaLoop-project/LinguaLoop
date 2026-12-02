@@ -3,7 +3,7 @@ package com.lingualoop.backend.stats;
 /** Mức hiển thị của một âm vị trên Bản đồ 44 âm vị (BR-TH-09). */
 final class PhonemeLevel {
 
-    /** Số lần gặp tối thiểu để một âm được tính tỷ lệ lỗi (BR-TH-11). */
+    /** Số lần gặp tối thiểu để một âm được tính tỷ lệ lỗi (BR-TH-09). */
     static final int MIN_ENCOUNTERS = 5;
 
     static final String INSUFFICIENT = "insufficient";

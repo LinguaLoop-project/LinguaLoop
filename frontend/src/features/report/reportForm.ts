@@ -1,6 +1,6 @@
 import type { ReportFilter, ReportReason, ReportTargetType, SubmitReportInput } from "./types";
 
-/** Độ dài tối đa của bản sửa, mô tả, ghi chú và lý do (BR-BC-06, BR-BC-09, BR-XL-04). */
+/** Độ dài tối đa của bản sửa, mô tả, ghi chú và lý do (BR-BC-06, BR-XL-04). */
 export const REPORT_TEXT_MAX = 500;
 
 /** Lý do theo loại nội dung, đúng thứ tự hiển thị (BR-BC-05). */

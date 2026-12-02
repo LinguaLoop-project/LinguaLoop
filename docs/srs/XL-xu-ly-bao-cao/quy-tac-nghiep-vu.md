@@ -20,7 +20,7 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-XL-04 | Lý do từ chối báo cáo, ghi chú xử lý, lý do gỡ và lý do từ chối yêu cầu xuất bản lại đều bắt buộc, dài 1 đến 500 ký tự. Tất cả được lưu trong lịch sử xử lý, hiển thị cho giáo viên chủ và quản trị viên, và không gửi cho học viên. | UC-XL-02 (7a), UC-XL-03 (5a, 2a), UC-XL-04 (5a), UC-XL-05 (5a), AC-XL-25, 35, 46, 50 |
+| BR-XL-04 | Lý do từ chối báo cáo, ghi chú xử lý, lý do gỡ và lý do từ chối yêu cầu xuất bản lại đều theo BR-CM-08. Tất cả được lưu trong lịch sử xử lý, hiển thị cho giáo viên chủ và quản trị viên, và không gửi cho học viên. | UC-XL-02 (7a), UC-XL-03 (5a, 2a), UC-XL-04 (5a), UC-XL-05 (5a), AC-XL-25, 35, 46, 50 |
 
 ## Điều kiện
 

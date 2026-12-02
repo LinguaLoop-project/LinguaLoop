@@ -28,7 +28,7 @@ import {
 } from "../notifications";
 import { useNotificationView } from "../useNotificationView";
 
-/** Trang Thông báo đầy đủ của học viên (UC-TK-09, BR-TK-18): phân nhóm theo ngày, icon theo loại, lọc Tất cả / Chưa đọc. */
+/** Trang Thông báo đầy đủ của học viên (UC-TK-09, BR-TK-24): phân nhóm theo ngày, icon theo loại, lọc Tất cả / Chưa đọc. */
 export default function NotificationsPage() {
   const { t, i18n } = useTranslation("layout");
   const [params, setParams] = useSearchParams();

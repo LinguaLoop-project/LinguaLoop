@@ -36,7 +36,7 @@
 | Vai trò người thực hiện | Đối tượng | Thao tác được ghi | Quy tắc nguồn |
 |---|---|---|---|
 | Giáo viên | Bài học | Tạo (thêm từ YouTube), xuất bản, gỡ xuất bản, xóa, khôi phục | UC-BH-03, 06 đến 09 |
-| Giáo viên | Bộ thẻ | Tạo, xuất bản, gỡ xuất bản, xóa, khôi phục; nhập thẻ từ tệp (một mục cho cả lần nhập) | BR-BT-16, BR-NT-10 |
+| Giáo viên | Bộ thẻ | Tạo, xuất bản, gỡ xuất bản, xóa, khôi phục; nhập thẻ từ tệp (một mục cho cả lần nhập) | BR-BT-17, BR-NT-10 |
 | Giáo viên | Báo cáo | Xử lý (kể cả áp dụng bản sửa đề xuất), từ chối | BR-XL-07 |
 | Quản trị viên | Tài khoản | Khóa, mở khóa, đổi vai trò, giao lại nội dung, cấp credit cho giáo viên | BR-QT-09, BR-GA-09 |
 | Quản trị viên | Cấu hình credit | Sửa cấu hình | BR-GA-09 |

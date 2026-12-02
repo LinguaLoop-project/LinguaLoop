@@ -4,7 +4,7 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-BC-01 | Chức năng Báo cáo nội dung chỉ dành cho Học viên đã đăng nhập. Học viên chỉ báo cáo trên **câu** (trong bài học) hoặc **thẻ** (trong bộ từ vựng); nút "Báo cáo" chỉ có ở câu và thẻ, không có ở cấp bài học, bộ từ vựng hay video (BR-XL-01). Câu hoặc thẻ phải đang hiển thị hợp lệ cho học viên (bài học hoặc bộ chứa nó đã xuất bản và chưa bị xóa); hệ thống từ chối nhận báo cáo cho nội dung không tồn tại, thuộc bản Nháp, đã gỡ xuất bản hoặc đã xóa. | UC-BC-01 (1, 2a), UC-TC-04 (3f), AC-BC-01, AC-BC-05, AC-TC-31 |
+| BR-BC-01 | Chức năng Báo cáo nội dung chỉ dành cho Học viên đã đăng nhập. Học viên chỉ báo cáo trên **câu** (trong bài học) hoặc **thẻ** (trong bộ từ vựng); nút "Báo cáo" chỉ có ở câu và thẻ, không có ở cấp bài học, bộ từ vựng hay video (BR-XL-01). Câu hoặc thẻ phải thuộc bài học hoặc bộ mà học viên được truy cập theo BR-CM-02; hệ thống từ chối nhận báo cáo cho nội dung không truy cập được. | UC-BC-01 (1, 2a), UC-TC-04 (3f), AC-BC-01, AC-BC-05, AC-TC-31 |
 | BR-BC-02 | Học viên chỉ gửi báo cáo. Học viên không xem được danh sách báo cáo đã gửi, trạng thái hay phản hồi của báo cáo; báo cáo chỉ được xem và xử lý bởi Giáo viên và Quản trị viên trong module XL. | UC-BC-01 |
 
 ## Trạng thái
@@ -19,8 +19,8 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-BC-05 | Khi gửi báo cáo, học viên chọn đúng một lý do theo loại nội dung. **Với câu:** `Sai phụ đề tiếng Anh`, `Sai phiên âm (IPA)`, `Sai bản dịch` (bắt buộc kèm bản sửa đúng), `Phụ đề lệch thời gian`, `Phản cảm`, `Khác` (bắt buộc nhập mô tả lỗi). **Với thẻ:** `Sai từ vựng`, `Sai phiên âm (IPA)`, `Sai nghĩa hoặc định nghĩa`, `Sai câu ví dụ` (bắt buộc kèm bản sửa đúng), `Phản cảm`, `Khác` (bắt buộc nhập mô tả lỗi). Lý do `Phụ đề lệch thời gian`, `Phản cảm` và `Khác` bắt buộc nhập mô tả lỗi. Một báo cáo chỉ có một lý do; muốn báo nhiều lỗi thì gửi nhiều báo cáo. | UC-BC-01 (3, 4, 5a), AC-BC-01, AC-BC-02, AC-BC-03, AC-BC-07 |
-| BR-BC-06 | Bản sửa đúng và mô tả lỗi được tự động cắt khoảng trắng ở hai đầu, không được chỉ chứa khoảng trắng và có độ dài từ 1 đến 500 ký tự. Bản sửa đúng không được giống hệt nội dung hiện tại của trường cần sửa đã chọn (BR-BC-11). | UC-BC-01 (5a), AC-BC-01, AC-BC-02, AC-BC-03 |
-| BR-BC-11 | Mỗi bản sửa đúng gắn với đúng một trường cần sửa. Lý do chỉ có một trường thì trường đó được chọn sẵn: `Sai phụ đề tiếng Anh` → câu tiếng Anh, `Sai bản dịch` → bản dịch, `Sai từ vựng` → từ vựng. Lý do gồm nhiều trường thì học viên chọn một trường trong danh sách kèm giá trị hiện tại: `Sai phiên âm (IPA)` và `Sai phiên âm (IPA)` → IPA Mỹ hoặc IPA Anh; `Sai nghĩa hoặc định nghĩa` → nghĩa tiếng Việt, định nghĩa tiếng Anh hoặc định nghĩa tiếng Việt; `Sai câu ví dụ` → câu ví dụ hoặc bản dịch câu ví dụ. Giáo viên thấy trường đã chọn cạnh bản sửa (UC-XL-01) và bản sửa được áp dụng vào đúng trường đó (BR-XL-10). | UC-BC-01 (Bước 4, 5a), AC-BC-03 |
+| BR-BC-06 | Bản sửa đúng và mô tả lỗi có độ dài từ 1 đến 500 ký tự (BR-CM-03). Bản sửa đúng không được giống hệt nội dung hiện tại của trường cần sửa đã chọn (BR-BC-11). | UC-BC-01 (5a), AC-BC-01, AC-BC-02, AC-BC-03 |
+| BR-BC-11 | Mỗi bản sửa đúng gắn với đúng một trường cần sửa. Lý do chỉ có một trường thì trường đó được chọn sẵn: `Sai phụ đề tiếng Anh` → câu tiếng Anh, `Sai bản dịch` → bản dịch, `Sai từ vựng` → từ vựng. Lý do gồm nhiều trường thì học viên chọn một trường trong danh sách kèm giá trị hiện tại: `Sai phiên âm (IPA)` (của câu và của thẻ) → IPA Mỹ hoặc IPA Anh; `Sai nghĩa hoặc định nghĩa` → nghĩa tiếng Việt, định nghĩa tiếng Anh hoặc định nghĩa tiếng Việt; `Sai câu ví dụ` → câu ví dụ hoặc bản dịch câu ví dụ. Giáo viên thấy trường đã chọn cạnh bản sửa (UC-XL-01) và bản sửa được áp dụng vào đúng trường đó (BR-XL-10). | UC-BC-01 (Bước 4, 5a), AC-BC-03 |
 
 ## Điều kiện
 
@@ -33,7 +33,7 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-BC-09 | Mô tả chi tiết trong mỗi báo cáo dài tối đa 500 ký tự. | UC-BC-01 (5a), AC-BC-03 |
+| BR-BC-09 | Đã gộp vào BR-BC-06. | — |
 
 ## Bản chụp nội dung
 

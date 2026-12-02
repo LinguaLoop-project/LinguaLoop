@@ -4,8 +4,8 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-SH-01 | Mọi chức năng của chế độ Shadowing đều yêu cầu học viên đã đăng nhập; câu được luyện phải thuộc bài học đã xuất bản và chưa bị xóa. Nếu bài học được gắn nhãn Pro thì chỉ học viên có gói Pro còn hạn mới được mở bài và gửi chấm phát âm (theo BR-PR-13); học viên gói Free bị hệ thống từ chối và mời nâng cấp. | UC-SH-01 (2b), AC-SH-10 |
-| BR-SH-02 | Học viên chỉ được xem kết quả lượt đọc, lịch sử các lượt đọc, ghi chú và danh sách câu cần ôn của chính mình; mọi thao tác truy cập vào dữ liệu lượt đọc của học viên khác đều bị hệ thống từ chối và báo không tìm thấy. | UC-SH-01, AC-SH-02, AC-SH-07 |
+| BR-SH-01 | Mọi chức năng của chế độ Shadowing đều yêu cầu học viên đã đăng nhập; câu được luyện phải thuộc bài học được truy cập theo BR-CM-02. Nếu bài học được gắn nhãn Pro thì chỉ học viên có gói Pro còn hạn mới được mở bài và gửi chấm phát âm (theo BR-PR-13); học viên gói Free bị hệ thống từ chối và mời nâng cấp. | UC-SH-01 (2b), AC-SH-10 |
+| BR-SH-02 | Áp dụng BR-CM-01 cho kết quả lượt đọc, lịch sử các lượt đọc, ghi chú và danh sách câu cần ôn. | UC-SH-01, AC-SH-02, AC-SH-07 |
 | BR-SH-03 | Mẹo sửa phát âm bằng tiếng Việt của các âm được hiển thị cho cả học viên gói Free và gói Pro. Quyền xem video khẩu hình theo BR-PR-15. | UC-SH-02 (5b), AC-SH-18, AC-SH-19 |
 
 ## Trạng thái
@@ -26,7 +26,7 @@
 | BR-SH-11 | Đối với mỗi âm vị trong lượt đọc, hệ thống lưu đồng thời ký hiệu gốc, âm thực tế đã chuyển đổi, âm đích (được ghép theo đúng vị trí từ phiên âm mẫu của câu khi số lượng âm bằng nhau) và âm ứng viên khác có điểm cao nhất. | UC-SH-02, AC-SH-17, AC-SH-21 |
 | BR-SH-12 | Mẹo sửa phát âm bằng tiếng Việt và video khẩu hình luôn được lấy theo âm đích cần sửa của từ (hoặc theo âm thực tế nếu không ghép được âm đích), dựa trên bộ mẹo chuẩn cho 44 âm vị của hệ thống; nếu âm chưa có mẹo riêng thì để trống, không lấy mô tả giọng Anh chung để tránh sai lệch với bài giọng Mỹ. | UC-SH-02, AC-SH-18, AC-SH-20, AC-SH-21 |
 | BR-SH-13 | Hệ thống chỉ giữ tạm bản ghi âm của lượt vừa đọc ngay trên trình duyệt để học viên nghe lại ("Giọng tôi") hoặc nghe nối tiếp với câu mẫu ("So sánh"); hệ thống không lưu trữ tệp âm thanh của học viên về lâu dài nên khi xem lại các lượt đọc cũ trong lịch sử sẽ không còn âm thanh để nghe lại. | UC-SH-01 (8a), AC-SH-06, AC-SH-07 |
-| BR-SH-14 | Học viên chỉ được tạo ghi chú ở chế độ Shadowing cho câu đã có ít nhất một lượt đọc Shadowing; nội dung ghi chú không được chỉ chứa khoảng trắng và dài tối đa 1000 ký tự. Mỗi câu có tối đa một ghi chú ở chế độ Shadowing, hoàn toàn độc lập với ghi chú của câu đó ở chế độ Nghe chép. | UC-SH-01 (8b), AC-SH-08 |
+| BR-SH-14 | Học viên chỉ được tạo ghi chú ở chế độ Shadowing cho câu đã có ít nhất một lượt đọc Shadowing; nội dung ghi chú dài 1 đến 1000 ký tự (BR-CM-03). Mỗi câu có tối đa một ghi chú ở chế độ Shadowing, hoàn toàn độc lập với ghi chú của câu đó ở chế độ Nghe chép. | UC-SH-01 (8b), AC-SH-08 |
 
 ## Điều kiện
 
