@@ -122,6 +122,12 @@ app:
     speech:
       key: ${AZURE_SPEECH_KEY:}
       region: ${AZURE_SPEECH_REGION:southeastasia}
+    # tài nguyên dự phòng (thường là bậc F0), chỉ dùng khi tài nguyên chính bận hoặc lỗi; để trống thì không dùng
+    speech-backup:
+      key: ${AZURE_SPEECH_BACKUP_KEY:}
+      region: ${AZURE_SPEECH_BACKUP_REGION:southeastasia}
+      # F0 chỉ cho 1 yêu cầu đồng thời
+      max-concurrent: 1
   ai:
     gemini:
       api-key: ${GEMINI_API_KEY:}
