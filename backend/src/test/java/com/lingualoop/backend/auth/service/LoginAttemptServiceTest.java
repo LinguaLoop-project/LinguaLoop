@@ -47,7 +47,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void recordFailure_firstFourFailures_countDownRemainingAttempts_AC12() {
+    void recordFailure_firstFourFailures_countDownRemainingAttempts_AC_TK_11() {
         String email = uniqueEmail();
 
         assertThat(service.recordFailure(email)).isEqualTo(new FailureResult(4, null));
@@ -58,7 +58,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void recordFailure_fifthFailure_locksFor15Minutes_AC14() {
+    void recordFailure_fifthFailure_locksFor15Minutes_AC_TK_13() {
         String email = uniqueEmail();
         for (int i = 0; i < 4; i++) {
             service.recordFailure(email);
@@ -72,7 +72,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void assertNotLocked_whileLocked_throwsWithLockedUntil_AC15() {
+    void assertNotLocked_whileLocked_throwsWithLockedUntil_AC_TK_14() {
         String email = uniqueEmail();
         for (int i = 0; i < 5; i++) {
             service.recordFailure(email);
@@ -86,7 +86,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void assertNotLocked_after15Minutes_unlocksAndCountStartsOver_AC14() {
+    void assertNotLocked_after15Minutes_unlocksAndCountStartsOver_AC_TK_14() {
         String email = uniqueEmail();
         for (int i = 0; i < 5; i++) {
             service.recordFailure(email);
@@ -99,7 +99,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void assertNotLocked_justBefore15Minutes_stillLocked() {
+    void assertNotLocked_justBefore15Minutes_stillLocked_AC_TK_14() {
         String email = uniqueEmail();
         for (int i = 0; i < 5; i++) {
             service.recordFailure(email);
@@ -111,7 +111,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void clear_resetsCounter_AC08() {
+    void clear_resetsCounter_AC_TK_07() {
         String email = uniqueEmail();
         service.recordFailure(email);
         service.recordFailure(email);
@@ -122,7 +122,7 @@ class LoginAttemptServiceTest {
     }
 
     @Test
-    void recordFailure_emailCaseDoesNotMatter_AC13() {
+    void recordFailure_emailCaseDoesNotMatter_AC_TK_11() {
         String email = uniqueEmail();
         service.recordFailure(email);
 

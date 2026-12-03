@@ -97,7 +97,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_returningGoogleUser_logsIntoSameAccountWithSessionClaim_AC17() throws Exception {
+    void google_returningGoogleUser_logsIntoSameAccountWithSessionClaim_AC_TK_16() throws Exception {
         String sub = uniqueSub();
         UserAccountView user = userAccountService.createFromGoogle(sub, uniqueEmail(), "Gia", null);
         tokenResolvesTo(new GoogleIdentity(sub, user.email(), "Gia", null));
@@ -118,7 +118,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_newEmail_createsVerifiedStudentWithoutPasswordOrTerms_AC18() throws Exception {
+    void google_newEmail_createsVerifiedStudentWithoutPasswordOrTerms_AC_TK_17() throws Exception {
         String sub = uniqueSub();
         String email = uniqueEmail();
         tokenResolvesTo(new GoogleIdentity(sub, email, "Hoa Tran", "https://img/h.png"));
@@ -138,7 +138,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_emailOfVerifiedLocalAccount_linksAndKeepsPassword_AC19() throws Exception {
+    void google_emailOfVerifiedLocalAccount_linksAndKeepsPassword_AC_TK_18() throws Exception {
         UserAccountView local = userAccountService.createLocal(uniqueEmail(), "Minh", passwordEncoder.encode(PASSWORD));
         userAccountService.markEmailVerified(local.id());
         String sub = uniqueSub();
@@ -154,7 +154,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_emailOfUnverifiedLocalAccount_dropsPasswordAndRevokesOldSessions_AC20() throws Exception {
+    void google_emailOfUnverifiedLocalAccount_dropsPasswordAndRevokesOldSessions_AC_TK_19() throws Exception {
         UserAccountView local = userAccountService.createLocal(uniqueEmail(), "Minh", passwordEncoder.encode(PASSWORD));
         String oldRefresh = refreshTokenService.startSession(local.id()).rawToken();
         tokenResolvesTo(new GoogleIdentity(uniqueSub(), local.email(), "Minh G", null));
@@ -174,7 +174,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_invalidIdToken_returns401_AC22() throws Exception {
+    void google_invalidIdToken_returns401_AC_TK_21() throws Exception {
         when(exchanger.exchange("bad")).thenThrow(new BusinessException(ErrorCode.AUTH_GOOGLE_TOKEN_INVALID));
 
         googleLogin("bad")
@@ -183,7 +183,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_jwksUnavailable_returns503_AC23() throws Exception {
+    void google_jwksUnavailable_returns503_AC_TK_22() throws Exception {
         when(exchanger.exchange("tok")).thenThrow(new GoogleUnavailableException("down"));
 
         googleLogin("tok")
@@ -192,7 +192,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_disabledAccount_returns403_AC24() throws Exception {
+    void google_disabledAccount_returns403_AC_TK_23() throws Exception {
         String sub = uniqueSub();
         UserAccountView user = userAccountService.createFromGoogle(sub, uniqueEmail(), "Gia", null);
         jdbcTemplate.update("UPDATE users SET locked_at = now(), locked_reason = 'test' WHERE id = ?", user.id());
@@ -204,7 +204,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_emailAlreadyLinkedToOtherGoogleAccount_returns409_AC54() throws Exception {
+    void google_emailAlreadyLinkedToOtherGoogleAccount_returns409_AC_TK_24() throws Exception {
         UserAccountView user = userAccountService.createFromGoogle(uniqueSub(), uniqueEmail(), "Gia", null);
         tokenResolvesTo(new GoogleIdentity(uniqueSub(), user.email(), "Gia", null));
 

@@ -105,7 +105,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_validToken_marksEmailVerified_AC28() throws Exception {
+    void verify_validToken_marksEmailVerified_AC_TK_28() throws Exception {
         String email = uniqueEmail();
         String token = registerAndCaptureToken(email);
 
@@ -118,7 +118,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void registerThenVerifyThenLogin_loginOnlyWorksAfterVerification_AC28() throws Exception {
+    void registerThenVerifyThenLogin_loginOnlyWorksAfterVerification_AC_TK_28() throws Exception {
         String email = uniqueEmail();
         String token = registerAndCaptureToken(email);
         String loginBody = "{\"email\":\"%s\",\"password\":\"password123\"}".formatted(email);
@@ -137,7 +137,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_emailAlreadyVerified_returnsAlreadyVerifiedNotError_AC30() throws Exception {
+    void verify_emailAlreadyVerified_returnsAlreadyVerifiedNotError_AC_TK_30() throws Exception {
         String email = uniqueEmail();
         String token = registerAndCaptureToken(email);
         verifyEmail(token).andExpect(status().isOk());
@@ -148,7 +148,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_unknownToken_returnsLinkInvalid_AC32() throws Exception {
+    void verify_unknownToken_returnsLinkInvalid_AC_TK_32() throws Exception {
         verifyEmail("not-a-real-token")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("AUTH_LINK_INVALID"));
@@ -162,7 +162,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_tokenOlderThan24Hours_returnsLinkInvalidAndKeepsUnverified_AC32() throws Exception {
+    void verify_tokenOlderThan24Hours_returnsLinkInvalidAndKeepsUnverified_AC_TK_32() throws Exception {
         String email = uniqueEmail();
         String token = registerAndCaptureToken(email);
 
@@ -175,7 +175,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_tokenJustInsideTtl_isAccepted_AC28() throws Exception {
+    void verify_tokenJustInsideTtl_isAccepted_AC_TK_28() throws Exception {
         String email = uniqueEmail();
         String token = registerAndCaptureToken(email);
 
@@ -185,7 +185,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_afterCooldown_sendsNewMailAndInvalidatesOldLink_AC29() throws Exception {
+    void resend_afterCooldown_sendsNewMailAndInvalidatesOldLink_AC_TK_29() throws Exception {
         String email = uniqueEmail();
         String oldToken = registerAndCaptureToken(email);
         clock.advance(Duration.ofSeconds(61));
@@ -201,7 +201,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_unknownEmail_returns202WithoutSendingMail_AC29() throws Exception {
+    void resend_unknownEmail_returns202WithoutSendingMail_AC_TK_29() throws Exception {
         String email = uniqueEmail();
 
         resend(email).andExpect(status().isAccepted());
@@ -210,7 +210,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_withinCooldown_returns202WithoutSendingNewMail_AC31() throws Exception {
+    void resend_withinCooldown_returns202WithoutSendingNewMail_AC_TK_31() throws Exception {
         String email = uniqueEmail();
         registerAndCaptureToken(email);
         clock.advance(Duration.ofSeconds(59));
@@ -233,7 +233,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_emailInDifferentCase_stillMatchesAccount_AC29() throws Exception {
+    void resend_emailInDifferentCase_stillMatchesAccount_AC_TK_29() throws Exception {
         String email = uniqueEmail();
         registerAndCaptureToken(email);
         clock.advance(Duration.ofSeconds(61));
@@ -252,7 +252,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_mailSendFails_stillReturns202() throws Exception {
+    void resend_mailSendFails_stillReturns202_AC_TK_78() throws Exception {
         String email = uniqueEmail();
         registerAndCaptureToken(email);
         clock.advance(Duration.ofSeconds(61));

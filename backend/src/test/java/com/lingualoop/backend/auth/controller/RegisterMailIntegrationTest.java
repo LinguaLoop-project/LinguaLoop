@@ -59,7 +59,7 @@ class RegisterMailIntegrationTest {
     }
 
     @Test
-    void register_smtpDown_returns201WithMailSentFalseAndKeepsAccount_AC07() throws Exception {
+    void register_smtpDown_returns201WithMailSentFalseAndKeepsAccount_AC_TK_06() throws Exception {
         String email = "mailfail-" + UUID.randomUUID() + "@x.com";
         doThrow(new MailSendException("connection refused")).when(javaMailSender).send(any(MimeMessage.class));
 
@@ -72,7 +72,7 @@ class RegisterMailIntegrationTest {
     }
 
     @Test
-    void register_smtpOk_sendsMailAndReportsMailSentTrue_AC01() throws Exception {
+    void register_smtpOk_sendsMailAndReportsMailSentTrue_AC_TK_01() throws Exception {
         String email = "mailok-" + UUID.randomUUID() + "@x.com";
         doNothing().when(javaMailSender).send(any(MimeMessage.class));
 
