@@ -106,12 +106,12 @@ class SecurityIntegrationTest {
     @RestController
     static class ProbeController {
 
-        @GetMapping("/api/v1/probe/me")
+        @GetMapping("/probe/me")
         ApiResponse<UUID> me(@CurrentUserId UUID userId) {
             return ApiResponse.ok(userId);
         }
 
-        @GetMapping("/api/v1/admin/probe")
+        @GetMapping("/admin/probe")
         ApiResponse<String> adminProbe() {
             return ApiResponse.ok("ok");
         }
