@@ -25,7 +25,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Quản trị viên duyệt yêu cầu xuất bản lại bài học hoặc bộ thẻ bị gỡ do báo cáo (UC-XL-05). */
 @RestController
-@RequestMapping("/api/v1/admin/republish-requests")
+@RequestMapping("/admin/republish-requests")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminRepublishController {

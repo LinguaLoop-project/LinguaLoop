@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Bộ từ hệ thống và tiến độ của học viên. */
 @RestController
-@RequestMapping("/api/v1/vocab/decks")
+@RequestMapping("/vocab/decks")
 @RequiredArgsConstructor
 public class VocabDeckController {
 

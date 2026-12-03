@@ -17,7 +17,7 @@ import com.lingualoop.backend.dictionary.service.DictionaryQueryService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/dictionary")
+@RequestMapping("/dictionary")
 @RequiredArgsConstructor
 public class DictionaryController {
 

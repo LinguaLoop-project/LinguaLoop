@@ -36,7 +36,7 @@ import lombok.RequiredArgsConstructor;
  * học viên chủ bộ và không có ảnh.
  */
 @RestController
-@RequestMapping("/api/v1/vocab/my-decks")
+@RequestMapping("/vocab/my-decks")
 @RequiredArgsConstructor
 public class MyDeckContentController {
 

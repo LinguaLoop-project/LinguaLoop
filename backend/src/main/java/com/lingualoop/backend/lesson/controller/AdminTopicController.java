@@ -26,7 +26,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Quản lý chủ đề bài học (UC-CD-01 đến 03). Chỉ quản trị viên. */
 @RestController
-@RequestMapping("/api/v1/admin/topics")
+@RequestMapping("/admin/topics")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminTopicController {

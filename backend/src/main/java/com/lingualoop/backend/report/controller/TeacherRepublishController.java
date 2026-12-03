@@ -25,7 +25,7 @@ import lombok.RequiredArgsConstructor;
  * UC-BT-05 nhánh 2b đến 2d). {@code targetType}: {@code lesson} hoặc {@code deck}.
  */
 @RestController
-@RequestMapping("/api/v1/teacher/republish-requests")
+@RequestMapping("/teacher/republish-requests")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherRepublishController {

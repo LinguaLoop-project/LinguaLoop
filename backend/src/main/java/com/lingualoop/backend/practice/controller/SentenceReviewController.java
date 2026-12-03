@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Danh sách Câu cần ôn; {@code mode} là {@code dictation} hoặc {@code shadowing}. */
 @RestController
-@RequestMapping("/api/v1/review")
+@RequestMapping("/review")
 @RequiredArgsConstructor
 public class SentenceReviewController {
 

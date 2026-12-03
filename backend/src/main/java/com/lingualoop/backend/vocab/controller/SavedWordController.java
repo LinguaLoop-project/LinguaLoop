@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Từ đã lưu của học viên: mỗi dòng là một nghĩa của một mục từ, được ôn như một thẻ. */
 @RestController
-@RequestMapping("/api/v1/vocab/saved-words")
+@RequestMapping("/vocab/saved-words")
 @RequiredArgsConstructor
 public class SavedWordController {
 

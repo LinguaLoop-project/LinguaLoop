@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
  * chat chữ ({@code /sessions}) là dự phòng.
  */
 @RestController
-@RequestMapping("/api/v1/lessons/{lessonId}/ai-chat")
+@RequestMapping("/lessons/{lessonId}/ai-chat")
 @PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class LessonChatController {

@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Học viên gửi báo cáo về câu hoặc thẻ (UC-BC-01). Học viên không xem được báo cáo đã gửi (BR-BC-02). */
 @RestController
-@RequestMapping("/api/v1/reports")
+@RequestMapping("/reports")
 @PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class ReportController {

@@ -17,7 +17,7 @@ import com.lingualoop.backend.security.CurrentUserId;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/topics")
+@RequestMapping("/topics")
 @RequiredArgsConstructor
 public class TopicController {
 

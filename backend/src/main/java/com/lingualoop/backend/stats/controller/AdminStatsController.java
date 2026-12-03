@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Thống kê hệ thống (UC-NK-02 đến 04). Chỉ quản trị viên (BR-NK-01); mặc định 30 ngày gần nhất (BR-NK-07). */
 @RestController
-@RequestMapping("/api/v1/admin/stats")
+@RequestMapping("/admin/stats")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminStatsController {

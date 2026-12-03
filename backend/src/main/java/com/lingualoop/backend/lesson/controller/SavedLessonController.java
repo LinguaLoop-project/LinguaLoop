@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Bài đã lưu (UC-TC-05): chỉ học viên. */
 @RestController
-@RequestMapping("/api/v1/lessons")
+@RequestMapping("/lessons")
 @PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class SavedLessonController {

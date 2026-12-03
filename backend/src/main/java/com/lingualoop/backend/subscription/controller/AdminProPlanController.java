@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Gói Pro (UC-GA-03 đến 06). Chỉ quản trị viên (BR-GA-01). */
 @RestController
-@RequestMapping("/api/v1/admin/pro-plans")
+@RequestMapping("/admin/pro-plans")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminProPlanController {

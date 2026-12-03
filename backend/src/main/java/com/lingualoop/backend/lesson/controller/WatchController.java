@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Học thụ động (UC-TC-04): lướt video ngắn của bài học, thích video và lưu câu. */
 @RestController
-@RequestMapping("/api/v1/watch")
+@RequestMapping("/watch")
 @PreAuthorize("hasRole('STUDENT')")
 @RequiredArgsConstructor
 public class WatchController {

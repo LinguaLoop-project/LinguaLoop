@@ -37,7 +37,7 @@ import lombok.RequiredArgsConstructor;
  * trên nhóm thẻ và thẻ (BR-NT-01), nên lớp này chỉ nhận vai trò giáo viên.
  */
 @RestController
-@RequestMapping("/api/v1/teacher/vocab/decks")
+@RequestMapping("/teacher/vocab/decks")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherVocabContentController {

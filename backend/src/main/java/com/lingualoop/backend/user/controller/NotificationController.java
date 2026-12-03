@@ -30,7 +30,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Chuông thông báo trên thanh trên, dùng cho mọi vai trò: xem thông báo mới nhất và đánh dấu đã đọc. */
 @RestController
-@RequestMapping("/api/v1/notifications")
+@RequestMapping("/notifications")
 @RequiredArgsConstructor
 public class NotificationController {
 

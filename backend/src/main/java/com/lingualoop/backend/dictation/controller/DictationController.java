@@ -27,7 +27,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/dictation")
+@RequestMapping("/dictation")
 @RequiredArgsConstructor
 public class DictationController {
 

@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
  * cả quản trị viên vào {@code /teacher/**}, nên lớp này chỉ nhận giáo viên.
  */
 @RestController
-@RequestMapping("/api/v1/teacher/stats")
+@RequestMapping("/teacher/stats")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherStatsController {
