@@ -75,7 +75,16 @@ export default function TakedownNotice({ targetType, targetId, contentVersion }:
           }
           closeConfirm();
           // Danh sách bên dưới tự tải lại sau mỗi lần gửi nên chỉ cần nhắc ngắn.
-          if (e.kind === "notFixed") {
+          if (e.code === "LESSON_NOT_PUBLISHABLE") {
+            // Bài chưa đạt BR-BH-11 nên chưa gửi được yêu cầu (UC-BH-06 nhánh 2a được kiểm trước 2b)
+            const missing = (e.details.missingTranslation as number[] | undefined) ?? [];
+            toast(
+              missing.length > 0
+                ? t("takedown.missingTranslation", { rows: missing.map((n) => `#${n}`).join(", ") })
+                : t("takedown.notPublishable"),
+              { icon: "circle-alert" },
+            );
+          } else if (e.kind === "notFixed") {
             toast(t("takedown.stillUnfixed"), { icon: "circle-alert" });
           } else if (e.kind === "conflict") {
             toast(t("takedown.pending"), { icon: "circle-alert" });

@@ -182,6 +182,8 @@
     "unfixed": "Chưa sửa",
     "readyHint": "Các nội dung bị báo đã được sửa. Gửi yêu cầu để quản trị viên duyệt xuất bản lại.",
     "stillUnfixed": "Vẫn còn nội dung bị báo chưa được sửa",
+    "notPublishable": "Bài cần có ít nhất 1 câu trước khi gửi yêu cầu xuất bản lại",
+    "missingTranslation": "Còn câu chưa có bản dịch: {{rows}}. Hãy bổ sung trước khi gửi yêu cầu xuất bản lại",
     "manualHint": "Quản trị viên đã gỡ nội dung này. Sửa theo lý do gỡ rồi gửi yêu cầu kèm ghi chú nêu những gì đã sửa để quản trị viên duyệt xuất bản lại.",
     "note": "Ghi chú cho quản trị viên",
     "noteOptional": "Ghi chú cho quản trị viên (không bắt buộc)",

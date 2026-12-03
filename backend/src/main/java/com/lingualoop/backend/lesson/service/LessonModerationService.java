@@ -22,6 +22,12 @@ public interface LessonModerationService {
     void publishApproved(UUID lessonId);
 
     /**
+     * Kiểm bài đạt điều kiện xuất bản BR-BH-11 trước khi giáo viên gửi yêu cầu xuất bản lại (UC-BH-06 nhánh 2a được kiểm
+     * trước 2b). Chưa đạt ném {@code LESSON_NOT_PUBLISHABLE} với cùng {@code details} như {@link #publishApproved}.
+     */
+    void requirePublishable(UUID lessonId);
+
+    /**
      * Ghi bản sửa đề xuất của học viên vào một trường của câu chưa xóa (UC-XL-02 nhánh 2a, BR-XL-10); quyền chủ bài do
      * feature {@code report} kiểm. {@code column} là {@code text_en}, {@code ipa_us}, {@code ipa_uk} hoặc
      * {@code text_vi}. Câu đã xóa ném {@code REPORT_TARGET_NOT_FOUND}. Trả về giá trị cũ của trường.

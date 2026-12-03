@@ -223,6 +223,31 @@ class CreditServiceIntegrationTest {
         assertThat(balanceOf(user)).isEqualTo(50 - 10 - 3);
     }
 
+    /** BR-BH-19, AC-BH-104: giữ trừ ngay khỏi số dư, lần giữ thứ hai bị từ chối, chốt thì ghi success, trả thì hoàn đủ. */
+    @Test
+    void heldCreditsAreTakenAtOnceAndEitherSettledOrReleased() {
+        UUID user = newUser();
+        TestData.setCredits(jdbc, user, 10);
+
+        CreditHold first = creditService.hold(user, AiFeature.LESSON_IMPORT);
+        assertThat(first.credits()).isEqualTo(10);
+        assertThat(balanceOf(user)).isZero();
+        assertThatThrownBy(() -> creditService.hold(user, AiFeature.LESSON_IMPORT))
+                .isInstanceOfSatisfying(BusinessException.class, e -> {
+                    assertThat(e.getErrorCode()).isEqualTo(ErrorCode.QUOTA_EXCEEDED);
+                    assertThat(e.getDetails()).containsEntry("balance", 0).containsEntry("cost", 10);
+                });
+
+        creditService.release(first);
+        assertThat(balanceOf(user)).isEqualTo(10);
+
+        CreditHold second = creditService.hold(user, AiFeature.LESSON_IMPORT);
+        assertThat(creditService.settle(second, AiUsage.once())).isEqualTo(10);
+        assertThat(balanceOf(user)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ai_usage_logs WHERE user_id = ? AND status = 'success' "
+                + "AND feature = 'lesson_import' AND credits_charged = 10", Integer.class, user)).isEqualTo(1);
+    }
+
     @Test
     void extraCostIsLoggedWithoutCharging() {
         UUID user = newUser();

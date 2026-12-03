@@ -21,6 +21,7 @@ import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.config.CreditProperties;
 import com.lingualoop.backend.credit.AiFeature;
 import com.lingualoop.backend.credit.AiUsage;
+import com.lingualoop.backend.credit.CreditHold;
 import com.lingualoop.backend.credit.CreditService;
 import com.lingualoop.backend.credit.dto.CreditBalance;
 import com.lingualoop.backend.credit.entity.AiFeaturePrice;
@@ -137,6 +138,40 @@ class CreditServiceImpl implements CreditService {
             logs.save(log(userId, feature, AiUsageLog.SUCCESS, usage, paid, price));
             return paid;
         }));
+    }
+
+    @Override
+    public CreditHold hold(UUID userId, AiFeature feature) {
+        int cost = priceOf(feature);
+        Integer shortBalance = tx.execute(status -> {
+            AiWallet wallet = refresh(userId).wallet();
+            int balance = wallet.getBalance();
+            if (balance >= cost) {
+                wallet.deduct(cost, clock.instant());
+                return null;
+            }
+            logs.save(AiUsageLog.of(userId, feature.dbValue(), AiUsageLog.REJECTED_NO_CREDIT));
+            return balance;
+        });
+        if (shortBalance != null) {
+            notifyExhausted(userId);
+            throw new BusinessException(ErrorCode.QUOTA_EXCEEDED,
+                    Map.of("feature", feature.dbValue(), "balance", shortBalance, "cost", cost));
+        }
+        return new CreditHold(userId, feature, cost);
+    }
+
+    @Override
+    public int settle(CreditHold hold, AiUsage usage) {
+        tx.executeWithoutResult(status -> logs.save(
+                log(hold.userId(), hold.feature(), AiUsageLog.SUCCESS, usage, hold.credits(), price(hold.feature()))));
+        return hold.credits();
+    }
+
+    @Override
+    public void release(CreditHold hold) {
+        tx.executeWithoutResult(status -> wallets.findForUpdate(hold.userId())
+                .ifPresent(wallet -> wallet.add(hold.credits(), clock.instant())));
     }
 
     @Override
