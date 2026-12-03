@@ -225,7 +225,7 @@ class CreditServiceIntegrationTest {
 
     /** BR-BH-19, AC-BH-104: giữ trừ ngay khỏi số dư, lần giữ thứ hai bị từ chối, chốt thì ghi success, trả thì hoàn đủ. */
     @Test
-    void heldCreditsAreTakenAtOnceAndEitherSettledOrReleased() {
+    void hold_takesCreditAtOnceThenSettlesOrReleases_AC_BH_104() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 10);
 
