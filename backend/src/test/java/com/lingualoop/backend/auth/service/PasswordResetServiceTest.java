@@ -83,7 +83,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_unknownEmail_doesNothing_AC34() {
+    void request_unknownEmail_doesNothing_AC_TK_34() {
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.empty());
 
         service.request("a@x.com");
@@ -93,7 +93,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_disabledAccount_doesNothing_AC34() {
+    void request_disabledAccount_doesNothing_AC_TK_79() {
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.of(account(true, "hash")));
 
         service.request("a@x.com");
@@ -103,7 +103,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_lastMailWithinCooldown_doesNothing_AC38() {
+    void request_lastMailWithinCooldown_doesNothing_AC_TK_38() {
         UserAccountView user = account(false, "hash");
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.of(user));
         when(tokens.findFirstByUserIdAndPurposeOrderByCreatedAtDesc(user.id(), EmailToken.RESET_PASSWORD))
@@ -116,7 +116,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_lastMailExactlyAtCooldown_issuesNewToken_AC38() {
+    void request_lastMailExactlyAtCooldown_issuesNewToken_AC_TK_38() {
         UserAccountView user = account(false, "hash");
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.of(user));
         when(tokens.findFirstByUserIdAndPurposeOrderByCreatedAtDesc(user.id(), EmailToken.RESET_PASSWORD))
@@ -128,7 +128,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_eligibleAccount_storesHashWith30MinuteExpiryAndMailsRawToken_AC33() {
+    void request_eligibleAccount_storesHashWith30MinuteExpiryAndMailsRawToken_AC_TK_33() {
         UserAccountView user = account(false, "hash");
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.of(user));
         when(tokens.findFirstByUserIdAndPurposeOrderByCreatedAtDesc(user.id(), EmailToken.RESET_PASSWORD))
@@ -147,7 +147,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void request_googleOnlyAccount_isMailedToo_AC36() {
+    void request_googleOnlyAccount_isMailedToo_AC_TK_36() {
         UserAccountView google = account(false, null);
         when(accounts.findByEmail("a@x.com")).thenReturn(Optional.of(google));
         when(tokens.findFirstByUserIdAndPurposeOrderByCreatedAtDesc(google.id(), EmailToken.RESET_PASSWORD))
@@ -159,7 +159,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void validate_unknownToken_throwsLinkInvalid_AC39() {
+    void validate_unknownToken_throwsLinkInvalid_AC_TK_39() {
         when(tokens.findByTokenHashAndPurpose(anyString(), anyString())).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.validate(RAW)).isInstanceOfSatisfying(BusinessException.class,
@@ -167,7 +167,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void validate_usedToken_throwsLinkInvalid_AC39() {
+    void validate_usedToken_throwsLinkInvalid_AC_TK_39() {
         EmailToken token = tokenOf(account(false, "hash"), NOW.minusSeconds(10), Duration.ofMinutes(30));
         token.markUsed(NOW.minusSeconds(5));
         givenToken(token);
@@ -177,7 +177,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void validate_expiredToken_throwsLinkInvalid_AC39() {
+    void validate_expiredToken_throwsLinkInvalid_AC_TK_39() {
         givenToken(tokenOf(account(false, "hash"), NOW.minus(Duration.ofMinutes(31)), Duration.ofMinutes(30)));
 
         assertThatThrownBy(() -> service.validate(RAW)).isInstanceOfSatisfying(BusinessException.class,
@@ -185,7 +185,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void validate_usableToken_hasNoSideEffects_AC39() {
+    void validate_usableToken_hasNoSideEffects_AC_TK_39() {
         EmailToken token = tokenOf(account(false, "hash"), NOW.minusSeconds(10), Duration.ofMinutes(30));
         givenToken(token);
 
@@ -196,7 +196,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void reset_usableToken_savesPasswordVerifiesEmailRevokesSessionsAndClearsLock_AC35() {
+    void reset_usableToken_savesPasswordVerifiesEmailRevokesSessionsAndClearsLock_AC_TK_35() {
         UserAccountView user = account(false, "old");
         EmailToken token = tokenOf(user, NOW.minusSeconds(10), Duration.ofMinutes(30));
         givenToken(token);
@@ -213,7 +213,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void reset_invalidToken_changesNothing_AC39() {
+    void reset_invalidToken_changesNothing_AC_TK_39() {
         when(tokens.findByTokenHashAndPurpose(anyString(), anyString())).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.reset(RAW, "newpassword456")).isInstanceOfSatisfying(BusinessException.class,
@@ -223,7 +223,7 @@ class PasswordResetServiceTest {
     }
 
     @Test
-    void reset_accountNoLongerExists_throwsLinkInvalid_AC39() {
+    void reset_accountNoLongerExists_throwsLinkInvalid_AC_TK_39() {
         UserAccountView user = account(false, "old");
         givenToken(tokenOf(user, NOW.minusSeconds(10), Duration.ofMinutes(30)));
         when(accounts.findById(user.id())).thenReturn(Optional.empty());

@@ -4,7 +4,7 @@
 
 1. **Lỗi nội dung thì người tạo sửa, vi phạm thì nền tảng xử lý.** Báo cáo được định tuyến theo lý do ngay khi học viên gửi (BR-XL-01), giống cách các nền tảng học tập lớn tách báo cáo lỗi nội dung khỏi báo cáo vi phạm chính sách.
 2. **Báo cáo không bị bỏ quên** nhờ nhắc nhở và giám sát (BR-XL-11), không chuyển qua lại giữa giáo viên và quản trị viên.
-3. **Kiểm chứng việc sửa bằng bản chụp**: so nội dung hiện tại với nội dung lúc học viên báo (BR-XL-05) hoặc lúc bị gỡ (BR-XL-13), không chỉ dựa vào nhật ký sửa.
+3. **Kiểm chứng việc sửa bằng bản chụp**: so nội dung hiện tại với nội dung lúc học viên báo (BR-XL-05) hoặc lúc bị gỡ (BR-XL-15), không chỉ dựa vào nhật ký sửa.
 4. **Học viên chỉ gửi báo cáo**, không xem trạng thái hay kết quả (BR-BC-02).
 
 ## 2. Nguồn báo cáo
@@ -89,7 +89,7 @@ Nếu giáo viên tự gỡ xuất bản hoặc xóa bài học, bộ thẻ trư
 | Giáo viên tự phán xử nội dung phản cảm của mình | Báo cáo Phản cảm không qua giáo viên | BR-XL-01 |
 | Giáo viên gỡ hoặc xóa trước để né, rồi xuất bản lại | Dấu "Bị quản trị viên gỡ" vẫn được gắn; xuất bản lại phải qua quản trị viên duyệt | BR-XL-13 |
 | Quản trị viên gỡ tay nhưng giáo viên tự xuất bản lại ngay | Gỡ tay của quản trị viên cũng gắn dấu "Bị quản trị viên gỡ"; xuất bản lại phải qua quản trị viên duyệt | BR-XL-13, BR-BH-04, BR-BT-08 |
-| Giáo viên xóa rồi khôi phục để xóa dấu | Dấu giữ nguyên sau khôi phục; yêu cầu đang chờ tự hủy khi xóa, phải gửi lại | BR-XL-13, BR-BH-06, BR-BT-10 |
+| Giáo viên xóa rồi khôi phục để xóa dấu | Dấu giữ nguyên sau khôi phục; yêu cầu đang chờ tự hủy khi xóa, phải gửi lại | BR-XL-13, BR-XL-16, BR-BH-06, BR-BT-10 |
 | Giáo viên sửa cho có (sửa trường khác, sửa rồi sửa lại) | So với bản chụp của đúng trường tương ứng | BR-XL-05 |
 | Giáo viên bỏ mặc báo cáo | Nhắc sau 7 ngày, quản trị viên giám sát, gỡ được sau 30 ngày | BR-XL-11 |
 | Học viên gửi lặp một báo cáo | Không nhận báo cáo trùng khi báo cáo cũ chưa xong | BR-BC-08 |

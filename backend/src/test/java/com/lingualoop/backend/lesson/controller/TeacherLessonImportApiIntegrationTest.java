@@ -204,7 +204,7 @@ class TeacherLessonImportApiIntegrationTest {
         assertThat(created.get("changes").toString()).contains("\"title\"", "Airport English", "\"cefrLevel\"",
                 "\"sentenceCount\": {\"new\": 24, \"old\": null}");
 
-        // tạo bài trừ 10 credit mỗi bài, một lần khi lưu Nháp (BR-BH-14)
+        // tạo bài trừ 10 credit mỗi bài, một lần khi lưu Nháp (BR-BH-19)
         assertThat(balance()).isEqualTo(90);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_usage_logs WHERE user_id = ? AND feature = 'lesson_import' "
                 + "AND status = 'success' AND credits_charged = 10 AND cost_vnd = 131", Integer.class, teacher)).isEqualTo(1);

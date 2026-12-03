@@ -29,7 +29,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Quản trị viên xem mọi báo cáo và xử lý báo cáo Phản cảm, báo cáo không có giáo viên xử lý, báo cáo rác. */
 @RestController
-@RequestMapping("/api/v1/admin/reports")
+@RequestMapping("/admin/reports")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminReportController {

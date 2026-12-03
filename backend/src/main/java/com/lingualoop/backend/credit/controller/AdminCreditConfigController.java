@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Cấu hình credit (UC-GA-01, UC-GA-02). Chỉ quản trị viên (BR-GA-01). */
 @RestController
-@RequestMapping("/api/v1/admin/credit-config")
+@RequestMapping("/admin/credit-config")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminCreditConfigController {

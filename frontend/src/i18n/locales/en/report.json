@@ -182,6 +182,8 @@
     "unfixed": "Not fixed",
     "readyHint": "All reported items are fixed. Send a request for an admin to approve republishing.",
     "stillUnfixed": "Some reported items are still not fixed",
+    "notPublishable": "The lesson needs at least 1 sentence before you request republishing",
+    "missingTranslation": "Sentences without a translation: {{rows}}. Add them before requesting republishing",
     "manualHint": "An admin took this content down. Fix it according to the reason, then send a request with a note describing what you changed.",
     "note": "Note for the admin",
     "noteOptional": "Note for the admin (optional)",

@@ -35,7 +35,7 @@ describe("startPhase (UC-HT-05, AC-HT-37, AC-HT-40, AC-HT-60)", () => {
     expect(startPhase(plan(15, 4), true)).toBe("cards");
   });
 
-  it("opens a more round on the cards still due once the daily quota is met (BR-HT-24)", () => {
+  it("opens a more round on the cards still due once the daily quota is met (BR-HT-36)", () => {
     // đã đủ định mức: phiên thường trống, nhưng "Ôn thêm" vẫn có 5 thẻ còn đến hạn
     expect(startPhase(plan(0, 0, 5), false)).toBe("empty");
     expect(startPhase(plan(0, 0, 5), true)).toBe("cards");

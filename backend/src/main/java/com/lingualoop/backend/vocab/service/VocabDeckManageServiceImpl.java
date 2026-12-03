@@ -322,7 +322,7 @@ class VocabDeckManageServiceImpl implements VocabDeckManageService {
         DeckStateRow deck = teacherDeck(repository.lockState(deckId), teacherId);
         repository.softDelete(deckId, clock.instant());
         auditor.deck(teacherId, AuditAction.DELETE, deckId, deck.getName(), null, null);
-        // Yêu cầu xuất bản lại đang chờ tự hủy, dấu giữ nguyên qua khôi phục (UC-BT-07, BR-BT-10, BR-XL-13).
+        // Yêu cầu xuất bản lại đang chờ tự hủy, dấu giữ nguyên qua khôi phục (UC-BT-07, BR-BT-10, BR-XL-13, BR-XL-16).
         takedownCommands.cancelPendingForDeletedDeck(deckId);
     }
 
@@ -354,7 +354,7 @@ class VocabDeckManageServiceImpl implements VocabDeckManageService {
                 AuditChanges.create().field("name", deck.getName(), name).build(), null);
     }
 
-    // ------------------------------------------------------------------ quyền (BR-BT-01)
+    // ------------------------------------------------------------------ quyền (BR-BT-01, BR-BT-18)
 
     /** Bộ thư viện của chính giáo viên, kể cả đã xóa; bộ khác loại hoặc không tồn tại = không tìm thấy. */
     private static DeckStateRow ownedDeck(Optional<DeckStateRow> found, UUID teacherId) {
@@ -376,7 +376,7 @@ class VocabDeckManageServiceImpl implements VocabDeckManageService {
     }
 
     /**
-     * Quản trị viên chỉ xem bộ thư viện Đã xuất bản chưa xóa (BR-BT-01, AC-BT-52); ngoại lệ là bộ Nháp đang bị gỡ do
+     * Quản trị viên chỉ xem bộ thư viện Đã xuất bản chưa xóa (BR-BT-18, AC-BT-52); ngoại lệ là bộ Nháp đang bị gỡ do
      * báo cáo, để xem toàn bộ nội dung trước khi duyệt xuất bản lại (UC-XL-05, AC-BT-76).
      */
     private void adminViewableDeck(UUID deckId) {

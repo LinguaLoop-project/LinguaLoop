@@ -390,10 +390,6 @@ class LessonManageServiceImpl implements LessonManageService {
         if (lesson.getStatus() == LessonStatus.PUBLISHED) {
             throw new BusinessException(ErrorCode.LESSON_ALREADY_PUBLISHED);
         }
-        // Bài mang dấu "Bị quản trị viên gỡ" chỉ xuất bản lại khi quản trị viên duyệt (UC-BH-06 nhánh 2b, BR-XL-13).
-        if (takedowns.isLessonTakenDown(lessonId)) {
-            throw new BusinessException(ErrorCode.REPORT_REVIEW_REQUIRED);
-        }
         List<Sentence> rows = sentences.findByLessonIdAndDeletedAtIsNullOrderByStartMsAsc(lessonId);
         List<Integer> missing = new ArrayList<>();
         for (int i = 0; i < rows.size(); i++) {
@@ -405,6 +401,11 @@ class LessonManageServiceImpl implements LessonManageService {
         if (rows.isEmpty() || !missing.isEmpty()) {
             throw new BusinessException(ErrorCode.LESSON_NOT_PUBLISHABLE,
                     Map.of("noSentences", rows.isEmpty(), "missingTranslation", missing));
+        }
+        // Đạt BR-BH-11 rồi mới xét dấu "Bị quản trị viên gỡ": bài mang dấu chỉ xuất bản lại khi quản trị viên duyệt
+        // (UC-BH-06 nhánh 2a trước 2b, BR-XL-13).
+        if (takedowns.isLessonTakenDown(lessonId)) {
+            throw new BusinessException(ErrorCode.REPORT_REVIEW_REQUIRED);
         }
         lesson.setStatus(LessonStatus.PUBLISHED);
         lesson.setUnpublishReason(null);
@@ -463,7 +464,7 @@ class LessonManageServiceImpl implements LessonManageService {
         }
         lesson.setDeletedAt(clock.instant());
         flushLesson(lesson);
-        // Yêu cầu xuất bản lại đang chờ (nếu có) tự hủy; dấu giữ nguyên (UC-BH-08, BR-BH-06, BR-XL-13).
+        // Yêu cầu xuất bản lại đang chờ (nếu có) tự hủy; dấu giữ nguyên (UC-BH-08, BR-BH-06, BR-XL-13, BR-XL-16).
         takedownCommands.cancelPendingForDeletedLesson(lessonId);
         audit(teacherId, Role.TEACHER, AuditAction.DELETE, AuditEntityType.LESSON, lessonId, lesson.getTitle(), null,
                 null);

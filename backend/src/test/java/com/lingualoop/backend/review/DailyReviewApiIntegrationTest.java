@@ -29,7 +29,7 @@ import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.vocab.VocabTestData;
 
 /**
- * Phiên Luyện tập hằng ngày (UC-HT-05) trên Postgres thật: định mức theo mục tiêu ngày (BR-HT-24), cách chọn câu
+ * Phiên Luyện tập hằng ngày (UC-HT-05) trên Postgres thật: định mức theo mục tiêu ngày (BR-HT-33), cách chọn câu
  * (BR-HT-20) và đánh dấu "đã ôn hôm nay" (BR-HT-21). Mỗi test dùng học viên và bài riêng nên không đụng nhau.
  */
 @SpringBootTest
@@ -108,7 +108,7 @@ class DailyReviewApiIntegrationTest {
                 ON CONFLICT DO NOTHING""", user);
     }
 
-    /** Học viên mục tiêu 15 phút đã ôn đủ 20 thẻ hôm nay: phiên trống nên trang gợi ý việc khác (BR-HT-24). */
+    /** Học viên mục tiêu 15 phút đã ôn đủ 20 thẻ hôm nay: phiên trống nên trang gợi ý việc khác (BR-HT-35). */
     private void quotaReached(UUID user) {
         answered(user, dueCards(user, 20), "review", "1 second");
     }
@@ -234,7 +234,7 @@ class DailyReviewApiIntegrationTest {
                 .andExpect(jsonPath("$.data.sentences[0].sentenceId").value(reviewedYesterday.toString()));
     }
 
-    // ── Định mức ôn tính cho cả ngày (BR-HT-24) ──
+    // ── Định mức ôn tính cho cả ngày (BR-HT-34) ──
 
     /**
      * Học viên chấm {@code cards} trong một phiên {@code kind} ({@code review} hoặc {@code learn}) cách đây {@code ago};

@@ -24,7 +24,7 @@ import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.vocab.DeckManageTestData;
 
 /**
- * API danh sách bộ thẻ của quản trị viên (UC-BT-01, BR-BT-01). Danh sách quản trị viên gồm bộ của mọi test chạy trên
+ * API danh sách bộ thẻ của quản trị viên (UC-BT-01, BR-BT-18). Danh sách quản trị viên gồm bộ của mọi test chạy trên
  * cùng cơ sở dữ liệu, nên mỗi test đặt tên bộ với tiền tố {@link #base} và lọc {@code q} theo tiền tố đó.
  */
 @SpringBootTest

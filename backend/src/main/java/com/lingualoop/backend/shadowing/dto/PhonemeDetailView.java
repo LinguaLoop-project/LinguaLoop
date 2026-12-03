@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Chi tiết một âm vị cho học viên (BR-TH-10).
+ * Chi tiết một âm vị cho học viên (BR-TH-10, BR-TH-19).
  *
  * @param stat         số lần gặp và lỗi trong khoảng đang chọn
  * @param confusedAs   âm khác âm đích mà học viên hay đọc nhầm thành nhất, null nếu không có

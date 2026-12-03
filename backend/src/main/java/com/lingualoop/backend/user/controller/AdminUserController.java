@@ -37,7 +37,7 @@ import lombok.RequiredArgsConstructor;
  */
 @Validated
 @RestController
-@RequestMapping("/api/v1/admin/users")
+@RequestMapping("/admin/users")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminUserController {

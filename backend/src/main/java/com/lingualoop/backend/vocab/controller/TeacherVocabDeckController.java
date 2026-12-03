@@ -31,10 +31,10 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Bộ thẻ của giáo viên (UC-BT-01 đến UC-BT-08). {@code SecurityConfig} cho cả quản trị viên vào {@code /teacher/**}, nên
- * lớp này chỉ nhận giáo viên: quản trị viên không thêm, sửa, xóa hay khôi phục bộ thẻ (BR-BT-01, AC-BT-63).
+ * lớp này chỉ nhận giáo viên: quản trị viên không thêm, sửa, xóa hay khôi phục bộ thẻ (BR-BT-18, AC-BT-63).
  */
 @RestController
-@RequestMapping("/api/v1/teacher/vocab/decks")
+@RequestMapping("/teacher/vocab/decks")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherVocabDeckController {

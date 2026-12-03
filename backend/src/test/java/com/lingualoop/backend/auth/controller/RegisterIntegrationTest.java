@@ -72,7 +72,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_validRequest_createsUnverifiedStudentAndVerifyToken_AC01() throws Exception {
+    void register_validRequest_createsUnverifiedStudentAndVerifyToken_AC_TK_01() throws Exception {
         String email = uniqueEmail();
 
         register(email, "password123", "Minh", true)
@@ -101,7 +101,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_invalidFields_returnsFieldErrorsAndCreatesNothing_AC02() throws Exception {
+    void register_invalidFields_returnsFieldErrorsAndCreatesNothing_AC_TK_02() throws Exception {
         register("not-an-email", "short", " ", true)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
@@ -113,7 +113,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_passwordLongerThan72Bytes_isRejectedNotServerError_AC02() throws Exception {
+    void register_passwordLongerThan72Bytes_isRejectedNotServerError_AC_TK_02() throws Exception {
         // 40 ký tự nhưng 120 byte UTF-8: BCrypt chỉ nhận tối đa 72 byte
         register(uniqueEmail(), "ế".repeat(40), "Minh", true)
                 .andExpect(status().isBadRequest())
@@ -121,7 +121,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_termsNotAccepted_returns400AndCreatesNothing_AC03() throws Exception {
+    void register_termsNotAccepted_returns400AndCreatesNothing_AC_TK_03() throws Exception {
         String email = uniqueEmail();
 
         register(email, "password123", "Minh", false)
@@ -133,7 +133,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_duplicateEmailCaseInsensitive_returns409_AC04() throws Exception {
+    void register_duplicateEmailCaseInsensitive_returns409_AC_TK_04() throws Exception {
         String email = uniqueEmail();
         register(email, "password123", "Minh", true).andExpect(status().isCreated());
 
@@ -143,7 +143,7 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_concurrentSameEmail_oneCreatedOtherConflict_AC04() throws Exception {
+    void register_concurrentSameEmail_oneCreatedOtherConflict_AC_TK_04() throws Exception {
         String email = uniqueEmail();
         CountDownLatch start = new CountDownLatch(1);
         ExecutorService pool = Executors.newFixedThreadPool(2);
@@ -166,13 +166,13 @@ class RegisterIntegrationTest {
     }
 
     @Test
-    void register_sameDisplayNameDifferentEmail_isAllowed_AC05() throws Exception {
+    void register_sameDisplayNameDifferentEmail_isAllowed_AC_TK_05() throws Exception {
         register(uniqueEmail(), "password123", "Minh", true).andExpect(status().isCreated());
         register(uniqueEmail(), "password123", "Minh", true).andExpect(status().isCreated());
     }
 
     @Test
-    void register_mailSendFails_stillCreatesAccountWithMailSentFalse_AC07() throws Exception {
+    void register_mailSendFails_stillCreatesAccountWithMailSentFalse_AC_TK_06() throws Exception {
         String email = uniqueEmail();
         doThrow(new IllegalStateException("smtp down")).when(authMailSender).sendVerifyEmail(any(), any(), any());
 

@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 /** Nhật ký thao tác (UC-NK-01). Chỉ quản trị viên, chỉ đọc (BR-NK-01, 02). */
 @Validated
 @RestController
-@RequestMapping("/api/v1/admin/audit-logs")
+@RequestMapping("/admin/audit-logs")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminAuditLogController {

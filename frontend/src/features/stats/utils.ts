@@ -23,7 +23,7 @@ export const HISTORY_DAYS_PER_PAGE = 3;
 /** Số hoạt động hiển thị mặc định cho mỗi ngày trước khi thu gọn vào nút "Xem thêm". */
 export const INITIAL_ITEMS_PER_DAY = 3;
 
-/** Số lần gặp tối thiểu để một âm có tỷ lệ lỗi (BR-TH-11); trùng ngưỡng của backend. */
+/** Số lần gặp tối thiểu để một âm có tỷ lệ lỗi (BR-TH-09); trùng ngưỡng của backend. */
 export const MIN_PHONEME_ENCOUNTERS = 5;
 
 /** Khoảng trên địa chỉ trang; giá trị lạ về mặc định 30 ngày. */
@@ -285,7 +285,7 @@ export function signedDelta(delta: number): string {
   return delta > 0 ? `+${delta}` : String(delta);
 }
 
-/** Đường dẫn của nút "Luyện ngay": bài gần nhất đọc sai âm đó, hoặc thư viện Shadowing nếu không có (BR-TH-10). */
+/** Đường dẫn của nút "Luyện ngay": bài gần nhất đọc sai âm đó, hoặc thư viện Shadowing nếu không có (BR-TH-19). */
 export function practiceHref(detail: Pick<PhonemeDetail, "practiceLessonId">): string {
   return detail.practiceLessonId ? `/student/shadowing/${detail.practiceLessonId}` : "/student/shadowing";
 }

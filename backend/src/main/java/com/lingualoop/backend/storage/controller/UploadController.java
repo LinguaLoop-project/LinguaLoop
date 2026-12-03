@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Cấp URL tải tệp thẳng lên S3, dùng chung cho mọi màn hình có tải tệp. */
 @RestController
-@RequestMapping("/api/v1/uploads")
+@RequestMapping("/uploads")
 @RequiredArgsConstructor
 public class UploadController {
 

@@ -14,6 +14,7 @@ import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.credit.AiFeature;
 import com.lingualoop.backend.credit.AiUsage;
+import com.lingualoop.backend.credit.CreditHold;
 import com.lingualoop.backend.credit.CreditService;
 import com.lingualoop.backend.lesson.dto.request.CreateLessonFromYouTubeRequest;
 import com.lingualoop.backend.lesson.dto.response.CreatedLessonResponse;
@@ -95,35 +96,42 @@ class TeacherLessonImportServiceImpl implements TeacherLessonImportService {
             requireFreeTitle(teacherId, typedTitle);
         }
 
-        // Bước 5: số dư đủ cho một bài (5e), kiểm trước khi gọi YouTube và dịch vụ lấy phụ đề (BR-BH-14)
-        credits.requireCanStart(teacherId, AiFeature.LESSON_IMPORT);
-
-        // Bước 6: thông tin video (6a, 6c, 6d)
-        YouTubeVideoInfo video = videoLookup.fetch(videoId);
-        String title = typedTitle.isEmpty() ? titleFromVideo(video) : typedTitle;
-        if (typedTitle.isEmpty()) {
-            requireFreeTitle(teacherId, title);
-        }
-
-        // Bước 7: lời thoại (6b khi không nhận được câu nào)
-        int durationMs = (int) video.duration().toMillis();
-        int durationSec = (int) Math.ceil(durationMs / 1000.0);
-        Transcript transcript = transcriber.transcribe(video);
+        // Bước 5: số dư đủ cho một bài (5e) và tạm giữ credit trước khi gọi YouTube và dịch vụ lấy phụ đề, để hai yêu
+        // cầu song song không cùng dùng một phần số dư (BR-BH-19, AC-BH-104)
+        CreditHold hold = credits.hold(teacherId, AiFeature.LESSON_IMPORT);
+        int durationSec;
         Draft draft;
         try {
-            draft = saveDraft(teacherId, request, title, videoId, durationMs, durationSec, transcript);
-        } catch (RuntimeException e) {
-            // Dịch vụ lấy phụ đề đã tính phí lần lấy này: ghi chi phí, không trừ credit (BR-GA-12)
-            if (transcript.billed()) {
-                credits.logFailedCost(teacherId, AiFeature.LESSON_IMPORT, AiUsage.once());
+            // Bước 6: thông tin video (6a, 6c, 6d)
+            YouTubeVideoInfo video = videoLookup.fetch(videoId);
+            String title = typedTitle.isEmpty() ? titleFromVideo(video) : typedTitle;
+            if (typedTitle.isEmpty()) {
+                requireFreeTitle(teacherId, title);
             }
+
+            // Bước 7: lời thoại (6b khi không nhận được câu nào)
+            int durationMs = (int) video.duration().toMillis();
+            durationSec = (int) Math.ceil(durationMs / 1000.0);
+            Transcript transcript = transcriber.transcribe(video);
+            try {
+                draft = saveDraft(teacherId, request, title, videoId, durationMs, durationSec, transcript);
+            } catch (RuntimeException e) {
+                // Dịch vụ lấy phụ đề đã tính phí lần lấy này: ghi chi phí, không trừ credit (BR-GA-12)
+                if (transcript.billed()) {
+                    credits.logFailedCost(teacherId, AiFeature.LESSON_IMPORT, AiUsage.once());
+                }
+                throw e;
+            }
+        } catch (RuntimeException e) {
+            // Không tạo được bài: trả lại toàn bộ credit đã giữ (BR-BH-19)
+            credits.release(hold);
             throw e;
         }
         Lesson lesson = draft.lesson();
         List<SentenceIpa> ipa = draft.ipa();
         int sentenceCount = ipa.size();
-        // Chỉ trừ khi bài đã lưu Nháp; chi phí thật là chi phí cố định mỗi lần lấy phụ đề (BR-BH-14, BR-GA-12)
-        int charged = credits.charge(teacherId, AiFeature.LESSON_IMPORT, AiUsage.once());
+        // Bài đã lưu Nháp: chốt credit đã giữ; chi phí thật là chi phí cố định mỗi lần lấy phụ đề (BR-BH-19, BR-GA-12)
+        int charged = credits.settle(hold, AiUsage.once());
 
         int ipaCount = (int) ipa.stream().map(SentenceIpa::us).filter(Objects::nonNull).count();
         int ipaUkCount = (int) ipa.stream().map(SentenceIpa::uk).filter(Objects::nonNull).count();

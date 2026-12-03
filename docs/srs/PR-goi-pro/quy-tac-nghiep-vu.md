@@ -5,8 +5,8 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-PR-01 | Chức năng Xem gói hiện tại và Thanh toán mở cho cả Học viên thường và Học viên pro đã đăng nhập. Chức năng Nâng cấp lên pro chỉ dành cho Học viên thường (chưa có gói Pro còn hạn); chức năng Gia hạn gói pro chỉ dành cho Học viên pro (đang có gói Pro còn hạn). | UC-PR-01, UC-PR-02 (2a), UC-PR-04 (2a), AC-PR-01, AC-PR-09, AC-PR-21 |
-| BR-PR-02 | Học viên pro còn hạn được mở khóa toàn bộ quyền lợi Pro trên hệ thống gồm: bài học Pro (BR-PR-13), bộ từ vựng Pro (BR-PR-14), video khẩu hình phát âm (BR-PR-15), credit hằng tháng của gói để dùng tính năng AI (BR-PR-10) và quản lý bài học cá nhân; tạo bài cá nhân từ link YouTube trừ credit hằng tháng của gói theo mức credit mỗi bài (BR-BH-14, BR-GA-04). | UC-PR-01, UC-PR-02, AC-PR-01, AC-PR-02, AC-PR-06, AC-PR-07 |
-| BR-PR-03 | Học viên chỉ được xem thông tin gói, đơn thanh toán và lịch sử giao dịch của chính mình; mọi yêu cầu truy cập hoặc thao tác trên đơn đăng ký của học viên khác đều bị hệ thống từ chối và báo không tìm thấy. | UC-PR-01, AC-PR-04 |
+| BR-PR-02 | Học viên pro còn hạn được mở khóa toàn bộ quyền lợi Pro trên hệ thống gồm: bài học Pro (BR-PR-13), bộ từ vựng Pro (BR-PR-14), video khẩu hình phát âm (BR-PR-15), credit hằng tháng của gói để dùng tính năng AI (BR-PR-10). Học viên Pro không tạo bài học cá nhân. | UC-PR-01, UC-PR-02, AC-PR-01, AC-PR-02, AC-PR-06, AC-PR-07 |
+| BR-PR-03 | Áp dụng BR-CM-01 cho thông tin gói, đơn thanh toán, đơn đăng ký và lịch sử giao dịch. | UC-PR-01, AC-PR-04 |
 | BR-PR-13 | Với bài học gắn nhãn Pro, học viên gói Free (hoặc gói Pro đã hết hạn theo BR-PR-04) chỉ xem được thông tin giới thiệu bài, bị khóa danh sách lời thoại và bị từ chối mở các chế độ luyện tập; học viên có gói Pro còn hạn được đọc lời thoại và luyện đầy đủ. | UC-DI-01 (1a), AC-DI-08, UC-TC-01, UC-TC-02 (4a, 4b), UC-TC-04, AC-TC-08, AC-TC-10, AC-TC-14, AC-TC-15, AC-TC-18, AC-TC-32 |
 | BR-PR-14 | Với bộ từ vựng gắn nhãn Pro (BR-BT-06), học viên gói Free (hoặc gói Pro đã hết hạn theo BR-PR-04) thấy bộ kèm nhãn Pro nhưng không mở và học được phần nào của bộ; học viên có gói Pro còn hạn được học toàn bộ các phần. | UC-HT-01, UC-HT-02 (1a), AC-HT-03, AC-HT-04, AC-HT-15 |
 | BR-PR-15 | Với video khẩu hình của âm đọc dưới 60 điểm, học viên gói Free (hoặc gói Pro đã hết hạn theo BR-PR-04) thấy hộp khóa và không nhận được đường dẫn video; học viên có gói Pro còn hạn xem được video khẩu hình. | UC-SH-02 (5b), AC-SH-18, AC-SH-19 |
@@ -16,7 +16,7 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-PR-04 | Một tài khoản được xác định là Học viên pro khi có gói Pro ở trạng thái "Đang hoạt động" mà thời điểm kết thúc của gói vẫn lớn hơn thời điểm hiện tại. Ngay khi vượt quá thời điểm kết thúc mà không được gia hạn, gói tự động chuyển sang trạng thái "Đã hết hạn" và tài khoản trở về vai trò Học viên thường (gói Free). | UC-PR-01 (4a), UC-PR-04 (2a), AC-PR-02, AC-PR-03 |
-| BR-PR-09 | Khi gói Pro hết hạn và tài khoản chuyển về gói Free, toàn bộ dữ liệu lịch sử học tập, từ đã lưu, câu cần ôn và tiến độ mà học viên đã tích lũy trong thời gian dùng Pro đều được bảo toàn nguyên vẹn; chỉ các quyền truy cập mới vào nội dung khóa Pro bị giới hạn lại theo quy tắc của gói Free. | UC-PR-01 (4a), AC-PR-03 |
+| BR-PR-09 | Khi gói Pro hết hạn và tài khoản chuyển về gói Free, dữ liệu học tích lũy trong thời gian dùng Pro được giữ theo BR-CM-11; chỉ quyền truy cập mới vào nội dung khóa Pro bị giới hạn theo quy tắc của gói Free. | UC-PR-01 (4a), AC-PR-03 |
 
 ## Dữ liệu hợp lệ
 

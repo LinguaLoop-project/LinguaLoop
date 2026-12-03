@@ -113,7 +113,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_validToken_changesPasswordAndEndsEverySession_AC35() throws Exception {
+    void reset_validToken_changesPasswordAndEndsEverySession_AC_TK_35() throws Exception {
         UserAccountView user = verifiedUser();
         String sessionA = loginAndGetRefreshCookie(user);
         String sessionB = loginAndGetRefreshCookie(user);
@@ -131,7 +131,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_doesNotIssueSessionOrCookie_AC35() throws Exception {
+    void reset_doesNotIssueSessionOrCookie_AC_TK_35() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 
@@ -142,7 +142,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_unverifiedAccount_becomesVerifiedAndCanLogin_AC35() throws Exception {
+    void reset_unverifiedAccount_becomesVerifiedAndCanLogin_AC_TK_35() throws Exception {
         UserAccountView user = userAccountService.createLocal(uniqueEmail(), "Minh", passwordEncoder.encode(OLD_PASSWORD));
         assertThat(user.emailVerified()).isFalse();
         String token = requestResetToken(user.email());
@@ -154,7 +154,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_lockedAccount_canLoginRightAway_AC35() throws Exception {
+    void reset_lockedAccount_canLoginRightAway_AC_TK_80() throws Exception {
         UserAccountView user = verifiedUser();
         for (int i = 0; i < 5; i++) {
             login(user.email(), "wrong-password");
@@ -169,7 +169,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_googleOnlyAccount_canLoginWithEmailPasswordAndStaysGoogleLinked_AC36() throws Exception {
+    void reset_googleOnlyAccount_canLoginWithEmailPasswordAndStaysGoogleLinked_AC_TK_36() throws Exception {
         String email = uniqueEmail();
         userAccountService.createFromGoogle("sub-" + UUID.randomUUID(), email, "Gia", null);
         mockMvc.perform(post("/api/v1/auth/forgot-password").contentType(MediaType.APPLICATION_JSON)
@@ -185,7 +185,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void validate_usableToken_returnsValidAndDoesNotConsumeIt_AC39() throws Exception {
+    void validate_usableToken_returnsValidAndDoesNotConsumeIt_AC_TK_39() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 
@@ -196,7 +196,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void validateAndReset_unknownToken_returnLinkInvalid_AC39() throws Exception {
+    void validateAndReset_unknownToken_returnLinkInvalid_AC_TK_39() throws Exception {
         validate("not-a-real-token").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("AUTH_LINK_INVALID"));
         reset("not-a-real-token", NEW_PASSWORD).andExpect(status().isBadRequest())
@@ -204,7 +204,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void validateAndReset_tokenAlreadyUsed_returnLinkInvalidAndKeepsNewPassword_AC39() throws Exception {
+    void validateAndReset_tokenAlreadyUsed_returnLinkInvalidAndKeepsNewPassword_AC_TK_39() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
         reset(token, NEW_PASSWORD).andExpect(status().isNoContent());
@@ -217,7 +217,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void validateAndReset_tokenOlderThan30Minutes_returnLinkInvalid_AC39() throws Exception {
+    void validateAndReset_tokenOlderThan30Minutes_returnLinkInvalid_AC_TK_39() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
         clock.advance(Duration.ofMinutes(30).plusSeconds(1));
@@ -230,7 +230,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_tokenJustInsideTtl_isAccepted_AC35() throws Exception {
+    void reset_tokenJustInsideTtl_isAccepted_AC_TK_35() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 
@@ -240,7 +240,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_verificationTokenCannotBeUsedAsResetToken_AC39() throws Exception {
+    void reset_verificationTokenCannotBeUsedAsResetToken_AC_TK_39() throws Exception {
         String email = uniqueEmail();
         mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(
                 "{\"email\":\"%s\",\"password\":\"password123\",\"displayName\":\"Minh\",\"acceptTerms\":true}"
@@ -254,7 +254,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_passwordTooShort_returns400AndKeepsLinkUsable_AC40() throws Exception {
+    void reset_passwordTooShort_returns400AndKeepsLinkUsable_AC_TK_40() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 
@@ -268,7 +268,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_passwordOver72Bytes_returns400_AC40() throws Exception {
+    void reset_passwordOver72Bytes_returns400_AC_TK_40() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 
@@ -278,7 +278,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_passwordWithMultibyteCharsOver72Bytes_returns400_AC40() throws Exception {
+    void reset_passwordWithMultibyteCharsOver72Bytes_returns400_AC_TK_40() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());
 

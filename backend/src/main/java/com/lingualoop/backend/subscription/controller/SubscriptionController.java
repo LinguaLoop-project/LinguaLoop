@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Gói đăng ký của người dùng đang đăng nhập (UC-PR-01 đến 04). */
 @RestController
-@RequestMapping("/api/v1/subscriptions")
+@RequestMapping("/subscriptions")
 @RequiredArgsConstructor
 public class SubscriptionController {
 

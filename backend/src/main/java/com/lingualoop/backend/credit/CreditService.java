@@ -38,6 +38,27 @@ public interface CreditService {
     int charge(UUID userId, AiFeature feature, AiUsage usage);
 
     /**
+     * Kiểm số dư và tạm giữ ngay credit mỗi đơn vị của {@code feature} cho một lần dùng (BR-BH-19): số credit được trừ
+     * khỏi ví trong cùng giao dịch có khoá dòng, nên các yêu cầu chạy song song không dùng chung một phần số dư. Không
+     * đủ thì ghi {@code rejected_no_credit} và không giữ gì.
+     *
+     * @throws com.lingualoop.backend.common.exception.BusinessException {@code QUOTA_EXCEEDED}
+     *         (details: feature, balance, cost)
+     */
+    CreditHold hold(UUID userId, AiFeature feature);
+
+    /**
+     * Chốt credit đã giữ thành đã trừ khi lần dùng thành công: số dư không đổi thêm, ghi {@code ai_usage_logs} success
+     * kèm chi phí thật (BR-GA-12).
+     *
+     * @return số credit đã trừ
+     */
+    int settle(CreditHold hold, AiUsage usage);
+
+    /** Trả lại toàn bộ credit đã giữ khi lần dùng thất bại (BR-BH-19); số dư về như trước khi giữ. */
+    void release(CreditHold hold);
+
+    /**
      * Ghi chi phí phát sinh thêm trong một lần dùng đã trừ credit (các lượt sau của cuộc trò chuyện, nhận xét tổng
      * quát): không trừ credit, không tính là một lần dùng.
      */

@@ -101,7 +101,7 @@ describe("validateReportForm (AC-BC-03)", () => {
     }
   });
 
-  it("501 ký tự bị chặn, 500 ký tự hợp lệ (BR-BC-09)", () => {
+  it("501 ký tự bị chặn, 500 ký tự hợp lệ (BR-BC-06)", () => {
     expect(validateReportForm({ reason: "other", ...empty, description: "x".repeat(501) })).toEqual({
       description: "Size",
     });

@@ -16,7 +16,7 @@ import com.lingualoop.backend.security.CurrentUserId;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/credits")
+@RequestMapping("/credits")
 @RequiredArgsConstructor
 public class CreditController {
 

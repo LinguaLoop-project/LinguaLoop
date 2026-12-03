@@ -113,7 +113,7 @@ class SmtpAuthMailSenderTest {
     }
 
     @Test
-    void sendResetPassword_googleOnlyAccount_usesSetPasswordTemplate_AC36() throws Exception {
+    void sendResetPassword_googleOnlyAccount_usesSetPasswordTemplate_AC_TK_36() throws Exception {
         sender.sendResetPassword("gia@x.com", "vi", "tok123", false);
 
         MimeMessage message = sentMessage();
@@ -124,7 +124,7 @@ class SmtpAuthMailSenderTest {
     }
 
     @Test
-    void sendResetPassword_googleOnlyAccountEn_usesSetPasswordTemplate_AC36() throws Exception {
+    void sendResetPassword_googleOnlyAccountEn_usesSetPasswordTemplate_AC_TK_36() throws Exception {
         sender.sendResetPassword("gia@x.com", "en", "tok123", false);
 
         assertThat(sentMessage().getSubject()).isEqualTo("Set a password for your LinguaLoop account");

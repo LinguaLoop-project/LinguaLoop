@@ -41,7 +41,19 @@ class LessonModerationServiceImpl implements LessonModerationService {
     public void publishApproved(UUID lessonId) {
         Lesson lesson = lessons.findLibraryForUpdate(lessonId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.LESSON_NOT_FOUND));
-        // Thứ tự câu theo mốc bắt đầu, như SentenceView.sortOrder (BR-BH-11).
+        checkPublishable(lessonId);
+        lesson.setStatus(LessonStatus.PUBLISHED);
+        lesson.setUnpublishReason(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void requirePublishable(UUID lessonId) {
+        checkPublishable(lessonId);
+    }
+
+    /** BR-BH-11: ít nhất 1 câu và câu nào cũng có bản dịch; thứ tự câu theo mốc bắt đầu, như SentenceView.sortOrder. */
+    private void checkPublishable(UUID lessonId) {
         List<Sentence> active = sentences.findByLessonIdAndDeletedAtIsNullOrderByStartMsAsc(lessonId);
         List<Integer> missing = new ArrayList<>();
         for (int i = 0; i < active.size(); i++) {
@@ -54,8 +66,6 @@ class LessonModerationServiceImpl implements LessonModerationService {
             throw new BusinessException(ErrorCode.LESSON_NOT_PUBLISHABLE,
                     Map.of("noSentences", active.isEmpty(), "missingTranslation", missing));
         }
-        lesson.setStatus(LessonStatus.PUBLISHED);
-        lesson.setUnpublishReason(null);
     }
 
     @Override

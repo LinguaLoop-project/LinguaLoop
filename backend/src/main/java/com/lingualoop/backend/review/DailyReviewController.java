@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Phiên Luyện tập hằng ngày (UC-HT-05). Thẻ lấy từ {@code GET /vocab/review?limit=}, câu từ danh sách trong kế hoạch này. */
 @RestController
-@RequestMapping("/api/v1/review")
+@RequestMapping("/review")
 @RequiredArgsConstructor
 public class DailyReviewController {
 
@@ -28,7 +28,7 @@ public class DailyReviewController {
         return ApiResponse.ok(dailyReviewService.plan(userId));
     }
 
-    /** Thẻ của phần ôn thẻ theo khung bài ngày; {@code extra=true} là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-24, BR-HT-29). */
+    /** Thẻ của phần ôn thẻ theo khung bài ngày; {@code extra=true} là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-36, BR-HT-29). */
     @GetMapping("/daily-cards")
     public ApiResponse<DailyCardsView> dailyCards(@CurrentUserId UUID userId,
             @RequestParam(defaultValue = "false") boolean extra) {

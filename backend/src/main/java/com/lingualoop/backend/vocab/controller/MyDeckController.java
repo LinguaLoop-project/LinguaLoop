@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /** "Bộ của tôi": bộ từ vựng cá nhân của học viên (UC-HT-08). */
 @RestController
-@RequestMapping("/api/v1/vocab/my-decks")
+@RequestMapping("/vocab/my-decks")
 @RequiredArgsConstructor
 public class MyDeckController {
 

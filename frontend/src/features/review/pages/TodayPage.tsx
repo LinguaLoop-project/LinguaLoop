@@ -68,7 +68,7 @@ function Stat({ icon, value, label, tone = "primary", progress, subLabel, action
 }
 
 /**
- * Tiến độ Định mức ôn ngày (BR-HT-24): "đã ôn/mục tiêu" kèm thanh tiến độ. Hôm nay không có việc nào để ôn (mục tiêu 0)
+ * Tiến độ Định mức ôn ngày (BR-HT-35): "đã ôn/mục tiêu" kèm thanh tiến độ. Hôm nay không có việc nào để ôn (mục tiêu 0)
  * thì chỉ báo số đang đến hạn.
  */
 function QuotaStat({
@@ -387,7 +387,7 @@ function ReviewCard({ plan, streak }: { plan: DailyPlan; streak?: Streak }) {
         <QuickExploreCards />
       )}
 
-      {/* Đã đủ định mức mà vẫn còn thẻ đến hạn: ôn thêm là tùy chọn, ở cả hai nhánh gợi ý (BR-HT-24). */}
+      {/* Đã đủ định mức mà vẫn còn thẻ đến hạn: ôn thêm là tùy chọn, ở cả hai nhánh gợi ý (BR-HT-36). */}
       {!hasWork && plan.cardsMore > 0 && (
         <div>
           <Link to="/student/review/daily?more=1" className={buttonClasses({ variant: "ghost" })}>

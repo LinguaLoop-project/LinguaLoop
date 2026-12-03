@@ -79,7 +79,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_correctCredentials_returnsAccessTokenAndProfile_AC08() throws Exception {
+    void login_correctCredentials_returnsAccessTokenAndProfile_AC_TK_07() throws Exception {
         UserAccountView user = createUser(true);
 
         MvcResult result = login(user.email(), PASSWORD)
@@ -101,7 +101,7 @@ class LoginIntegrationTest {
 
     @ParameterizedTest
     @ValueSource(strings = { "teacher", "admin" })
-    void login_nonStudentRole_isReturnedInBodyAndAccessTokenClaim_AC08(String role) throws Exception {
+    void login_nonStudentRole_isReturnedInBodyAndAccessTokenClaim_AC_TK_07(String role) throws Exception {
         UserAccountView user = createUser(true);
         jdbcTemplate.update("UPDATE users SET role = ? WHERE id = ?", role, user.id());
 
@@ -117,7 +117,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_studentWithoutOnboarding_responseSaysNotOnboarded_AC11() throws Exception {
+    void login_studentWithoutOnboarding_responseSaysNotOnboarded_AC_TK_10_AC_TK_46() throws Exception {
         UserAccountView user = createUser(true);
 
         login(user.email(), PASSWORD)
@@ -127,7 +127,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_studentWhoCompletedOnboarding_responseSaysOnboarded_AC11() throws Exception {
+    void login_studentWhoCompletedOnboarding_responseSaysOnboarded_AC_TK_10() throws Exception {
         UserAccountView user = createUser(true);
         jdbcTemplate.update("UPDATE users SET onboarded_at = now() WHERE id = ?", user.id());
 
@@ -142,14 +142,14 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_emailInDifferentCase_succeeds_AC08() throws Exception {
+    void login_emailInDifferentCase_succeeds_AC_TK_07() throws Exception {
         UserAccountView user = createUser(true);
 
         login(user.email().toUpperCase(), PASSWORD).andExpect(status().isOk());
     }
 
     @Test
-    void login_correctPasswordButEmailNotVerified_returns403AndNoSession_AC10() throws Exception {
+    void login_correctPasswordButEmailNotVerified_returns403AndNoSession_AC_TK_09() throws Exception {
         UserAccountView user = createUser(false);
 
         login(user.email(), PASSWORD)
@@ -159,7 +159,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_wrongPasswordOnUnverifiedAccount_doesNotRevealUnverified_AC10() throws Exception {
+    void login_wrongPasswordOnUnverifiedAccount_doesNotRevealUnverified_AC_TK_09() throws Exception {
         UserAccountView user = createUser(false);
 
         login(user.email(), "wrong-password")
@@ -168,7 +168,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_wrongPassword_returns401WithRemainingAttempts_AC12() throws Exception {
+    void login_wrongPassword_returns401WithRemainingAttempts_AC_TK_11() throws Exception {
         UserAccountView user = createUser(true);
 
         login(user.email(), "wrong-password")
@@ -180,7 +180,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_unknownEmail_getsSameResponseAsWrongPassword_AC13() throws Exception {
+    void login_unknownEmail_getsSameResponseAsWrongPassword_AC_TK_12() throws Exception {
         UserAccountView user = createUser(true);
         String unknown = uniqueEmail();
 
@@ -196,7 +196,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_googleOnlyAccountWithoutPassword_isReportedAsInvalidCredentials_AC13() throws Exception {
+    void login_googleOnlyAccountWithoutPassword_isReportedAsInvalidCredentials_AC_TK_12() throws Exception {
         UserAccountView user = userAccountService.createFromGoogle("sub-" + UUID.randomUUID(), uniqueEmail(), "Gg", null);
 
         login(user.email(), PASSWORD)
@@ -206,7 +206,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_fifthWrongPassword_locksAccountFor15Minutes_AC14() throws Exception {
+    void login_fifthWrongPassword_locksAccountFor15Minutes_AC_TK_13() throws Exception {
         UserAccountView user = createUser(true);
         for (int i = 0; i < 4; i++) {
             login(user.email(), "wrong-password").andExpect(status().isUnauthorized());
@@ -219,7 +219,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_whileLocked_rejectsEvenCorrectPassword_AC15() throws Exception {
+    void login_whileLocked_rejectsEvenCorrectPassword_AC_TK_14() throws Exception {
         UserAccountView user = createUser(true);
         for (int i = 0; i < 5; i++) {
             login(user.email(), "wrong-password");
@@ -231,7 +231,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_after15Minutes_lockExpiresAndCorrectPasswordWorks_AC14() throws Exception {
+    void login_after15Minutes_lockExpiresAndCorrectPasswordWorks_AC_TK_14() throws Exception {
         UserAccountView user = createUser(true);
         for (int i = 0; i < 5; i++) {
             login(user.email(), "wrong-password");
@@ -243,7 +243,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_successResetsFailureCounter_AC08() throws Exception {
+    void login_successResetsFailureCounter_AC_TK_07() throws Exception {
         UserAccountView user = createUser(true);
         login(user.email(), "wrong-password");
         login(user.email(), "wrong-password");
@@ -255,7 +255,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_disabledAccountWithCorrectPassword_returns403_AC16() throws Exception {
+    void login_disabledAccountWithCorrectPassword_returns403_AC_TK_15() throws Exception {
         UserAccountView user = createUser(true);
         jdbcTemplate.update("UPDATE users SET locked_at = now(), locked_reason = 'test' WHERE id = ?", user.id());
 
@@ -265,7 +265,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_disabledAccountWithWrongPassword_doesNotRevealDisabled_AC16() throws Exception {
+    void login_disabledAccountWithWrongPassword_doesNotRevealDisabled_AC_TK_15() throws Exception {
         UserAccountView user = createUser(true);
         jdbcTemplate.update("UPDATE users SET locked_at = now(), locked_reason = 'test' WHERE id = ?", user.id());
 
@@ -275,7 +275,7 @@ class LoginIntegrationTest {
     }
 
     @Test
-    void login_passwordLongerThan72Bytes_isJustWrongCredentialsNotServerError_AC12() throws Exception {
+    void login_passwordLongerThan72Bytes_isJustWrongCredentialsNotServerError_AC_TK_11() throws Exception {
         UserAccountView user = createUser(true);
 
         login(user.email(), "ế".repeat(100))

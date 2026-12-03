@@ -162,7 +162,7 @@
 
   }
 
-  /* Bảng màu đồng bộ theo màu nhấn học viên chọn ở Cài đặt (BR-TK-21): đổi cả nền, thẻ, viền, chữ phụ để không còn ám tím. */
+  /* Bảng màu đồng bộ theo màu nhấn học viên chọn ở Cài đặt (BR-TK-25): đổi cả nền, thẻ, viền, chữ phụ để không còn ám tím. */
   :root[data-theme="dark"][data-accent="blue"] {
     --bg-base: #050914;
     --bg-elevated: #0A1122;
@@ -419,7 +419,7 @@
   .practice-input { font-size: calc(20px * var(--sentence-scale)); }
   @media (min-width: 768px) { .practice-sentence { font-size: calc(26px * var(--sentence-scale)); } }
 
-  /* Nền giao diện toàn ứng dụng (BR-TK-21): đồng bộ theo bảng màu và chế độ sáng/tối đang chọn. */
+  /* Nền giao diện toàn ứng dụng (BR-TK-25): đồng bộ theo bảng màu và chế độ sáng/tối đang chọn. */
   :root[data-learn-bg="paper"][data-theme="light"] body { background-color: #F6F0E2; }
   :root[data-learn-bg="paper"][data-theme="dark"] body { background-color: #19150F; }
   :root[data-learn-bg="gradient"][data-theme="light"] body {

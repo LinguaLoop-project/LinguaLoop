@@ -44,7 +44,7 @@ import lombok.RequiredArgsConstructor;
  */
 @Validated
 @RestController
-@RequestMapping("/api/v1/teacher/lessons")
+@RequestMapping("/teacher/lessons")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherLessonController {

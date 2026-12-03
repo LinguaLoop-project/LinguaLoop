@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 /** Danh mục để giáo viên lọc danh sách bộ và chọn khi tạo, sửa bộ (UC-BT-01, UC-BT-02, BR-BT-14). */
 @RestController
-@RequestMapping("/api/v1/teacher/vocab/categories")
+@RequestMapping("/teacher/vocab/categories")
 @PreAuthorize("hasRole('TEACHER')")
 @RequiredArgsConstructor
 public class TeacherDeckCategoryController {

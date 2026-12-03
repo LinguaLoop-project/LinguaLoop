@@ -241,7 +241,7 @@ class ReportModerationApiIntegrationTest {
                 .andExpect(jsonPath("$.data.changes[0].deleted").value(true));
     }
 
-    // ---------------------------------------------------------------- quản trị viên gỡ tay (UC-BT-06, BR-XL-13)
+    // ---------------------------------------------------------------- quản trị viên gỡ tay (UC-BT-06, BR-XL-13, BR-XL-15)
 
     private static final String ADMIN_DECKS = "/api/v1/admin/vocab/decks";
     private static final String TEACHER_DECKS = "/api/v1/teacher/vocab/decks";
@@ -404,6 +404,23 @@ class ReportModerationApiIntegrationTest {
         publishLesson(lesson).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("REPORT_REVIEW_REQUIRED"));
 
+        assertThat(data.lessonStatus(lesson)).isEqualTo("draft");
+    }
+
+    @Test
+    @DisplayName("AC-BH-45: bài bị gỡ còn thiếu bản dịch báo thiếu bản dịch trước, không gửi được yêu cầu xuất bản lại")
+    void publishAndRepublish_takenDownLessonMissingTranslation_checksPublishableFirst_AC_BH_45() throws Exception {
+        UUID lesson = publishableLesson();
+        data.sentence(lesson, "No translation.", null, 8);
+        adminUnpublishLesson(lesson, "Tiêu đề chứa quảng cáo").andExpect(status().isNoContent());
+
+        publishLesson(lesson).andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("LESSON_NOT_PUBLISHABLE"))
+                .andExpect(jsonPath("$.details.missingTranslation[0]").value(2));
+        requestLessonRepublish(lesson, "Đã bỏ quảng cáo ở tiêu đề").andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("LESSON_NOT_PUBLISHABLE"));
+
+        assertThat(data.pendingRequestCount("lesson_id", lesson)).isZero();
         assertThat(data.lessonStatus(lesson)).isEqualTo("draft");
     }
 

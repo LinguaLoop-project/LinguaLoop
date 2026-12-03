@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 
 /** API thử Free/Pro; không tồn tại (404) khi {@code app.dev-tools.enabled} không bật. */
 @RestController
-@RequestMapping("/api/v1/dev")
+@RequestMapping("/dev")
 @ConditionalOnProperty(name = "app.dev-tools.enabled", havingValue = "true")
 @Validated
 @RequiredArgsConstructor

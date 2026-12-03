@@ -47,7 +47,7 @@ public final class PronunciationView {
      * @param mostlyOmitted   phần lớn lần lỗi không nghe ra âm nào
      * @param tip             mẹo sửa phát âm tiếng Việt
      * @param trend           đủ 8 tuần gần nhất từ cũ đến mới, tuần không luyện có 0
-     * @param practiceLessonId bài để "Luyện ngay"; null thì mở thư viện bài ở chế độ Shadowing (BR-TH-10)
+     * @param practiceLessonId bài để "Luyện ngay"; null thì mở thư viện bài ở chế độ Shadowing (BR-TH-19)
      */
     public record Detail(Cell cell, String confusedAs, boolean mostlyOmitted, String tip, List<WeekPoint> trend,
             UUID practiceLessonId) {

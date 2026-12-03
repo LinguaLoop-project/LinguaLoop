@@ -18,7 +18,7 @@ import com.lingualoop.backend.vocab.DeckManageTestData;
 import com.lingualoop.backend.vocab.repository.VocabDeckManageRepository.DeckManageRow;
 
 /**
- * Truy vấn danh sách bộ của giáo viên và quản trị viên (UC-BT-01, BR-BT-01, 10, 12, 14) trên Postgres thật. Giáo viên
+ * Truy vấn danh sách bộ của giáo viên và quản trị viên (UC-BT-01, BR-BT-01, BR-BT-18, 10, 12, 14) trên Postgres thật. Giáo viên
  * luôn tạo mới nên mỗi test chỉ thấy bộ của mình; danh sách quản trị viên lọc thêm theo tiền tố tên {@link #base}.
  */
 @SpringBootTest

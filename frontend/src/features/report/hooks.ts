@@ -129,7 +129,7 @@ export function useIsTakenDown(targetType: RepublishTarget, targetId: string | u
   return useTakedownStatus(targetType, targetId).data?.takenDown ?? false;
 }
 
-/** Có yêu cầu xuất bản lại đang chờ duyệt không; xóa nội dung sẽ hủy yêu cầu này (BR-XL-13). */
+/** Có yêu cầu xuất bản lại đang chờ duyệt không; xóa nội dung sẽ hủy yêu cầu này (BR-XL-16). */
 export function useHasPendingRepublish(targetType: RepublishTarget, targetId: string | undefined): boolean {
   return useTakedownStatus(targetType, targetId).data?.pending ?? false;
 }

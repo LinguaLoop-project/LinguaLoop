@@ -29,7 +29,7 @@ import lombok.RequiredArgsConstructor;
  * phần tử vẫn có {@code id} và {@code name}.
  */
 @RestController
-@RequestMapping("/api/v1/admin/vocab/categories")
+@RequestMapping("/admin/vocab/categories")
 @PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdminDeckCategoryController {

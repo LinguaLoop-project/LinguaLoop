@@ -28,4 +28,4 @@
 - [ ] Thêm E2E Playwright (`e2e/`) cho các luồng trong `TESTING-CONVENTION.md` mục 3.2.
 - [ ] Thêm test hiệu năng (`perf/`).
 - [ ] Mở rộng coverage frontend (`features/**`, `stores/**`, `hooks/**`) và điền ngưỡng.
-- [ ] Đổi chú thích mã AC cũ (`_AC08`...) trong test sang mã mới.
+- [x] Đổi chú thích mã AC cũ (`_AC08`...) trong test sang mã mới.

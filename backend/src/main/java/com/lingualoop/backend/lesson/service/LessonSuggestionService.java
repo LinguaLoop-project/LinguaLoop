@@ -9,7 +9,7 @@ import com.lingualoop.backend.lesson.dto.response.SentenceSuggestionResponse;
 public interface LessonSuggestionService {
 
     /**
-     * Gợi ý cho các câu được gửi, không lưu gì vào bài (BR-BH-14). Bản dịch dịch theo từng lô; AI lỗi thì trả phần đã
+     * Gợi ý cho các câu được gửi, không lưu gì vào bài (BR-BH-20). Bản dịch dịch theo từng lô; AI lỗi thì trả phần đã
      * có kèm {@code translationOutcome}, không ném lỗi. Chưa trừ credit (module credit làm sau). Bài không thuộc giáo viên ném {@code ForbiddenException}; bài đã xóa ném {@code LESSON_NOT_FOUND};
      * câu không thuộc bài ném {@code LESSON_SENTENCE_NOT_FOUND}; không chọn nội dung nào ném
      * {@code FieldValidationException}.

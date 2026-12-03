@@ -32,7 +32,7 @@ public interface NotificationService {
     /** {@code limit} thông báo mới nhất của người dùng, kèm tổng số chưa đọc. */
     NotificationsResponse latest(UUID userId, int limit);
 
-    /** Một trang thông báo của người dùng từ mới đến cũ; {@code page} từ 0, {@code unreadOnly} chỉ lấy chưa đọc (BR-TK-18). */
+    /** Một trang thông báo của người dùng từ mới đến cũ; {@code page} từ 0, {@code unreadOnly} chỉ lấy chưa đọc (BR-TK-24). */
     PageResponse<NotificationsResponse.Item> page(UUID userId, boolean unreadOnly, int page, int size);
 
     /** Đánh dấu đã đọc một thông báo của chính người dùng; không có ném {@code NOT_FOUND}. */

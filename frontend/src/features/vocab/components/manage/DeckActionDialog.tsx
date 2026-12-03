@@ -59,7 +59,7 @@ export default function DeckActionDialog({ role, action, deck, onClose, onDone, 
   const unpublish = useUnpublishDeck(role);
   const remove = useDeleteDeck();
   const restore = useRestoreDeck();
-  // Dấu "Bị quản trị viên gỡ" của bộ: xóa thì hủy yêu cầu đang chờ, khôi phục thì vẫn phải gửi duyệt (BR-XL-13).
+  // Dấu "Bị quản trị viên gỡ" của bộ: xóa thì hủy yêu cầu đang chờ, khôi phục thì vẫn phải gửi duyệt (BR-XL-13, BR-XL-16).
   const markTarget = role === "teacher" && (action === "delete" || action === "restore") ? deck.id : undefined;
   const takenDown = useIsTakenDown("deck", markTarget);
   const pendingRequest = useHasPendingRepublish("deck", markTarget);

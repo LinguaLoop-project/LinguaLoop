@@ -4,7 +4,7 @@ import java.util.UUID;
 
 /**
  * Kết quả tạo bài từ YouTube (UC-BH-03 Bước 9): bài Nháp vừa tạo. Bản dịch để trống; giáo viên tự nhập hoặc tạo gợi ý
- * (UC-BH-10). Tạo bài trừ credit cố định mỗi bài (BR-GA-04, BR-BH-14).
+ * (UC-BH-10). Tạo bài trừ credit cố định mỗi bài (BR-GA-04, BR-BH-19).
  *
  * @param ipaCount       số câu có IPA Mỹ (dùng chấm Shadowing)
  * @param ipaUkCount     số câu có IPA Anh (chỉ để hiển thị)

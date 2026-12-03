@@ -48,7 +48,7 @@ public class ModerationRepository {
         return jdbc.sql(sql).param("id", containerId).query(Boolean.class).single();
     }
 
-    /** Số báo cáo Phản cảm đang mở về nội dung của bài học hoặc bộ thẻ (BR-XL-13). */
+    /** Số báo cáo Phản cảm đang mở về nội dung của bài học hoặc bộ thẻ (BR-XL-15). */
     public long countOpenOffensive(ReportTargetType type, UUID containerId) {
         String sql = type == ReportTargetType.SENTENCE
                 ? "SELECT count(*) FROM content_reports cr JOIN sentences s ON s.id = cr.sentence_id "
@@ -61,7 +61,7 @@ public class ModerationRepository {
     private static final String CLOSE_OFFENSIVE = "UPDATE content_reports cr SET status = 'resolved', "
             + "handled_by = :actor, handled_at = :at, handling_note = :note, status_changed_at = :at";
 
-    /** Đóng mọi báo cáo Phản cảm đang mở về nội dung của bài học hoặc bộ thẻ, cùng lý do gỡ (BR-XL-13). */
+    /** Đóng mọi báo cáo Phản cảm đang mở về nội dung của bài học hoặc bộ thẻ, cùng lý do gỡ (BR-XL-15). */
     public List<UUID> closeOpenOffensive(ReportTargetType type, UUID containerId, UUID actorId, String note,
             Instant at) {
         String sql = type == ReportTargetType.SENTENCE
@@ -139,7 +139,7 @@ public class ModerationRepository {
 
     /**
      * Dấu đang hiệu lực: mã, lý do gỡ, lý do từ chối của yêu cầu gần nhất (nếu bị từ chối), có yêu cầu đang chờ, nguồn
-     * gỡ, bản chụp rỗng không (rỗng thì gửi yêu cầu được ngay nhưng ghi chú bắt buộc, BR-XL-13).
+     * gỡ, bản chụp rỗng không (rỗng thì gửi yêu cầu được ngay nhưng ghi chú bắt buộc, BR-XL-16).
      */
     public record TakedownRow(UUID id, String reason, String lastRejectReason, boolean pending, String source,
             boolean snapshotEmpty) {
@@ -181,7 +181,7 @@ public class ModerationRepository {
         return jdbc.sql(sql).param("id", takedownId).query(RepublishView.TakedownItem.class).list();
     }
 
-    /** Từ vựng của thẻ hoặc câu tiếng Anh còn giống bản chụp lúc gỡ (BR-XL-13, UC-BT-05 nhánh 2c). */
+    /** Từ vựng của thẻ hoặc câu tiếng Anh còn giống bản chụp lúc gỡ (BR-XL-16, UC-BT-05 nhánh 2c). */
     public List<String> findUnchanged(UUID takedownId, ReportTargetType type) {
         // Nội dung hiện tại chứa nguyên bản chụp (@>) = chưa sửa; bản chụp cũ thiếu khóa mới (image_url) vẫn so được.
         String sql = type == ReportTargetType.SENTENCE
@@ -205,7 +205,7 @@ public class ModerationRepository {
     }
 
     /**
-     * Hủy yêu cầu đang chờ của bài học hoặc bộ thẻ vừa bị xóa (BR-XL-13); dấu giữ nguyên. Trả về số yêu cầu đã hủy.
+     * Hủy yêu cầu đang chờ của bài học hoặc bộ thẻ vừa bị xóa (BR-XL-16); dấu giữ nguyên. Trả về số yêu cầu đã hủy.
      */
     public int cancelPending(ReportTargetType type, UUID containerId, Instant at) {
         String sql = type == ReportTargetType.SENTENCE
