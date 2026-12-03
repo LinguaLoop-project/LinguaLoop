@@ -19,7 +19,7 @@ export interface HandleReportDialogProps {
   groupSize: number;
   /** Học viên bị từ chối hàng loạt (rejectAll, BR-XL-14). */
   reporter?: { id: string; name: string };
-  /** Bài học hoặc bộ thẻ sẽ bị gỡ và số báo cáo sẽ được đóng cùng (takedown, BR-XL-13). */
+  /** Bài học hoặc bộ thẻ sẽ bị gỡ và số báo cáo sẽ được đóng cùng (takedown, BR-XL-15). */
   takedown?: { containerName: string; count: number };
   onClose: () => void;
   /** Dòng đã đóng (hoặc đã được xử lý ở nơi khác): trang chi tiết quay về danh sách. */

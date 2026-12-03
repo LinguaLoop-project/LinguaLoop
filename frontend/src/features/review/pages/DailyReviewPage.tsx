@@ -62,7 +62,7 @@ function NothingToReview({ plan }: { plan: DailyPlan }) {
 interface SessionProps {
   plan: DailyPlan;
   run: number;
-  /** Lượt "Ôn thêm": chỉ thẻ còn đến hạn, không tính định mức và không lấy thêm câu (BR-HT-24). */
+  /** Lượt "Ôn thêm": chỉ thẻ còn đến hạn, không tính định mức và không lấy thêm câu (BR-HT-36). */
   extra: boolean;
   onContinue: () => void;
 }

@@ -1035,6 +1035,18 @@
 - **Commit:** 585e909, 01b73fe, 2ce0e57
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-090
+
+- **Ngày:** 2026-12-02
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** DOCUMENTATION
+- **Loại công việc (`Task Type`):** DOCUMENTATION
+- **Prompt chính / yêu cầu:** Rà các quy tắc nghiệp vụ (BR) trong SRS xem có trùng không và nên tổ chức thế nào; sửa mã trùng và nội dung mâu thuẫn; tạo bộ quy tắc chung; gộp BR trùng; tách, lập bảng hoặc rút gọn các BR quá dài; cập nhật use case theo mã mới
+- **Vị trí code do AI sinh (`file:hàm`):** `docs/srs/CM-quy-tac-chung/quy-tac-nghiep-vu.md` (toàn file); `docs/srs/*/quy-tac-nghiep-vu.md`, `usecase.md`, `quy-trinh-nghiep-vu.md` (các dòng BR và dẫn chiếu đã đổi); comment dẫn mã BR trong `backend/src` và `frontend/src`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên quyết định giữ BR theo phân hệ và thêm file quy tắc chung, chọn tiêu chí giữ nguyên quy tắc chỉ nói một ý dù dài, duyệt danh sách quy tắc cần xử lý. Chưa sửa nội dung AI viết
+- **Commit:** 1a85cdc, cf42f73, 2baa8ea, 75e750a
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

@@ -20,7 +20,7 @@ public interface VocabReviewService {
 
     /**
      * Như {@link #queue(UUID, UUID)} nhưng lấy tối đa {@code limit} thẻ (1 đến 50, trống là 50): phiên Luyện tập hằng ngày
-     * lấy theo định mức của mục tiêu ngày (BR-HT-24).
+     * lấy theo định mức của mục tiêu ngày (BR-HT-33).
      */
     ReviewView.Queue queue(UUID userId, UUID deckId, Integer limit);
 
@@ -28,7 +28,7 @@ public interface VocabReviewService {
     ReviewView.DueSummary dueSummary(UUID userId);
 
     /**
-     * Số thẻ khác nhau đã chấm trong lượt ôn từ {@code since}, để trừ vào Định mức ôn ngày (BR-HT-24). Lượt học từ mới
+     * Số thẻ khác nhau đã chấm trong lượt ôn từ {@code since}, để trừ vào Định mức ôn ngày (BR-HT-34). Lượt học từ mới
      * không được tính.
      */
     int countReviewedSince(UUID userId, Instant since);

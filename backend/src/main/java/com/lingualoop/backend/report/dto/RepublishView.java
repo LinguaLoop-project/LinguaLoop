@@ -18,7 +18,7 @@ public final class RepublishView {
      * Tình trạng dấu "Bị quản trị viên gỡ" của một bài học hoặc bộ thẻ, cho màn của giáo viên. {@code takenDown} false
      * thì các trường còn lại rỗng. {@code items} là các câu hoặc thẻ trong bản chụp lúc gỡ, để giáo viên biết cần sửa gì
      * trước khi gửi yêu cầu (UC-BT-05 nhánh 2b, 2c); bản chụp rỗng thì {@code noteRequired} true: gửi được ngay nhưng
-     * phải kèm ghi chú (BR-XL-13).
+     * phải kèm ghi chú (BR-XL-16).
      */
     public record Status(boolean takenDown, String reason, boolean pending, String lastRejectReason,
             List<TakedownItem> items, String source, boolean noteRequired) {
@@ -30,7 +30,7 @@ public final class RepublishView {
 
     /**
      * Một câu hoặc thẻ của dấu đang hiệu lực: {@code label} là câu tiếng Anh hoặc từ vựng (lấy từ bản chụp nếu đã xóa);
-     * {@code fixed} là đã khác bản chụp lúc gỡ hoặc đã bị xóa (BR-XL-13).
+     * {@code fixed} là đã khác bản chụp lúc gỡ hoặc đã bị xóa (BR-XL-16).
      */
     public record TakedownItem(UUID id, String label, boolean fixed) {
     }

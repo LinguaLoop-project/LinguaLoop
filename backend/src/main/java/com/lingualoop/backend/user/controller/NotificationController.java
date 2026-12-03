@@ -49,7 +49,7 @@ public class NotificationController {
     }
 
     /**
-     * Trang Thông báo đầy đủ (BR-TK-18): {@code filter} là {@code all} (mặc định) hoặc {@code unread}; {@code page} từ 0,
+     * Trang Thông báo đầy đủ (BR-TK-24): {@code filter} là {@code all} (mặc định) hoặc {@code unread}; {@code page} từ 0,
      * mỗi trang {@value #PAGE_SIZE} thông báo.
      */
     @GetMapping("/all")

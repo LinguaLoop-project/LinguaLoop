@@ -16,7 +16,7 @@ const TREND_H = 88;
 const PAD_X = 24;
 const PAD_Y = 10;
 
-/** Chi tiết một âm vị: đối chiếu âm đích/âm nhầm, mẹo khẩu hình, biểu đồ xu hướng 8 tuần tương tác và nút "Luyện ngay" (BR-TH-10). */
+/** Chi tiết một âm vị: đối chiếu âm đích/âm nhầm, mẹo khẩu hình, biểu đồ xu hướng 8 tuần tương tác và nút "Luyện ngay" (BR-TH-10, BR-TH-19). */
 export default function PhonemePanel({ symbol, range }: { symbol: string | null; range: StatsRange }) {
   const { t, i18n } = useTranslation("stats");
   const [hoveredWeek, setHoveredWeek] = useState<{ symbol: string; index: number } | null>(null);

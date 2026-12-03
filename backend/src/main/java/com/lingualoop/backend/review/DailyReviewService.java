@@ -14,7 +14,7 @@ public interface DailyReviewService {
 
     /**
      * Thẻ của phần ôn thẻ: thẻ đến hạn, rồi từ mới, rồi thẻ củng cố, đủ phần định mức còn lại của ngày (BR-HT-29). Với
-     * {@code extra} (lượt "Ôn thêm") chỉ có thẻ đến hạn, tối đa bằng định mức thẻ, không tính định mức (BR-HT-24).
+     * {@code extra} (lượt "Ôn thêm") chỉ có thẻ đến hạn, tối đa bằng định mức thẻ, không tính định mức (BR-HT-36).
      */
     DailyCardsView dailyCards(UUID userId, boolean extra);
 

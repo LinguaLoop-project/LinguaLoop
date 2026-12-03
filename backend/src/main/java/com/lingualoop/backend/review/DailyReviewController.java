@@ -28,7 +28,7 @@ public class DailyReviewController {
         return ApiResponse.ok(dailyReviewService.plan(userId));
     }
 
-    /** Thẻ của phần ôn thẻ theo khung bài ngày; {@code extra=true} là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-24, BR-HT-29). */
+    /** Thẻ của phần ôn thẻ theo khung bài ngày; {@code extra=true} là lượt "Ôn thêm" chỉ có thẻ đến hạn (BR-HT-36, BR-HT-29). */
     @GetMapping("/daily-cards")
     public ApiResponse<DailyCardsView> dailyCards(@CurrentUserId UUID userId,
             @RequestParam(defaultValue = "false") boolean extra) {

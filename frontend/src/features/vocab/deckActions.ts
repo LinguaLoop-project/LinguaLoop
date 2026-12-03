@@ -1,4 +1,4 @@
-// Thao tác hiện trên mỗi bộ theo vai trò và trạng thái (UC-BT-01 bước 7, BR-BT-01). Bấm vào dòng của bộ chưa xóa thì
+// Thao tác hiện trên mỗi bộ theo vai trò và trạng thái (UC-BT-01 bước 7, BR-BT-01, BR-BT-18). Bấm vào dòng của bộ chưa xóa thì
 // mở trang bộ (xem và sửa tại chỗ, UC-BT-03, 04), nên danh sách không có nút "Xem" hay "Sửa" riêng.
 import type { ManageRole } from "./deckManageTypes";
 

@@ -17,7 +17,7 @@ public interface TakedownCommandService {
     /** Như {@link #markDeckByAdmin} cho bài học (UC-BH-07). */
     void markLessonByAdmin(UUID adminId, UUID lessonId, String lessonTitle, UUID ownerId, String reason);
 
-    /** Giáo viên xóa bộ thẻ: hủy yêu cầu xuất bản lại đang chờ (nếu có), dấu giữ nguyên (UC-BT-07, BR-XL-13). */
+    /** Giáo viên xóa bộ thẻ: hủy yêu cầu xuất bản lại đang chờ (nếu có), dấu giữ nguyên (UC-BT-07, BR-XL-16). */
     void cancelPendingForDeletedDeck(UUID deckId);
 
     /** Như {@link #cancelPendingForDeletedDeck} cho bài học (UC-BH-08). */

@@ -2,7 +2,7 @@ package com.lingualoop.backend.report.service;
 
 import com.lingualoop.backend.common.exception.FieldValidationException;
 
-/** Kiểm tra ô chữ của báo cáo: cắt khoảng trắng hai đầu, dài 1 đến 500 ký tự (BR-BC-06, BR-BC-09, BR-XL-04). */
+/** Kiểm tra ô chữ của báo cáo: cắt khoảng trắng hai đầu, dài 1 đến 500 ký tự (BR-BC-06, BR-XL-04). */
 final class ReportTexts {
 
     static final int MAX = 500;

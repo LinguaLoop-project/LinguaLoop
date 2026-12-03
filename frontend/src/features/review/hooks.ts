@@ -54,7 +54,7 @@ export const useDailyCards = (run: number, extra: boolean) =>
   });
 
 /**
- * Số thẻ còn đến hạn khi kết thúc phiên, để quyết định có hiện "Ôn tiếp" (BR-HT-24). Dùng khoá riêng để không làm đổi
+ * Số thẻ còn đến hạn khi kết thúc phiên, để quyết định có hiện "Ôn tiếp" (BR-HT-36). Dùng khoá riêng để không làm đổi
  * kế hoạch của phiên đang chạy.
  */
 export const useRemainingPlan = (run: number, enabled: boolean) =>

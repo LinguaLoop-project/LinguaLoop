@@ -32,6 +32,6 @@ public interface ShadowingStatsQueryService {
     /** Chi tiết một âm; rỗng nếu ký hiệu không thuộc bảng 44 âm vị. */
     Optional<PhonemeDetailView> phonemeDetail(UUID userId, String symbol, Instant since, ZoneId zone);
 
-    /** Bài gần nhất học viên từng đọc sai âm đó mà còn mở được với gói hiện tại (BR-TH-10). */
+    /** Bài gần nhất học viên từng đọc sai âm đó mà còn mở được với gói hiện tại (BR-TH-19). */
     Optional<UUID> latestOpenLessonWithError(UUID userId, String symbol, boolean pro);
 }

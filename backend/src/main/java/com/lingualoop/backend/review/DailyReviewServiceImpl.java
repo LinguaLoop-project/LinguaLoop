@@ -63,7 +63,7 @@ class DailyReviewServiceImpl implements DailyReviewService {
         int cardsDone = vocabReview.countReviewedSince(userId, dayStart);
         Map<PracticeMode, Integer> sentencesDone = sentenceReview.countReviewedSince(userId, dayStart);
 
-        // Định mức tính cho cả ngày (BR-HT-24): phiên chỉ lấy phần còn lại sau những gì đã ôn hôm nay, lấp theo khung bài
+        // Định mức tính cho cả ngày (BR-HT-34): phiên chỉ lấy phần còn lại sau những gì đã ôn hôm nay, lấp theo khung bài
         // ngày: thẻ đến hạn, rồi từ mới, rồi thẻ củng cố (BR-HT-29).
         DailyFrame frame = cardFrame(user, quota, dayStart, cardsDone, due.dueTotal());
         int cardsInPlan = frame.total();
@@ -101,7 +101,7 @@ class DailyReviewServiceImpl implements DailyReviewService {
         DailyQuota quota = DailyQuota.of(user.dailyMinutes());
         List<DailyCardsView.Item> items = new ArrayList<>();
         if (extra) {
-            // "Ôn thêm" chỉ gồm thẻ đến hạn, không tính định mức (BR-HT-24).
+            // "Ôn thêm" chỉ gồm thẻ đến hạn, không tính định mức (BR-HT-36).
             addAll(items, vocabReview.queue(userId, null, quota.cards()).cards(), DailyCardsView.Source.DUE);
             return new DailyCardsView(items);
         }

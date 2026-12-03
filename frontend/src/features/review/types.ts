@@ -69,7 +69,7 @@ export interface DailyCards {
 /** Kế hoạch Luyện tập hằng ngày (`DailyPlanView`). Thẻ của phiên lấy từ `GET /review/daily-cards`. */
 export interface DailyPlan {
   dailyMinutes: number;
-  /** Số thẻ tối đa của cả ngày theo mục tiêu ngày (Định mức ôn ngày, BR-HT-24). */
+  /** Số thẻ tối đa của cả ngày theo mục tiêu ngày (Định mức ôn ngày, BR-HT-33). */
   cardQuota: number;
   /** Tổng số thẻ đến hạn. */
   cardsDue: number;

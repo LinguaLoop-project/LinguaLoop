@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.lingualoop.backend.vocab.entity.VocabDeck;
 
 /**
- * Đọc và đổi bộ thư viện trên màn quản lý của giáo viên và quản trị viên (UC-BT-01, BR-BT-01, 10, 12, 14). Sắp bộ
+ * Đọc và đổi bộ thư viện trên màn quản lý của giáo viên và quản trị viên (UC-BT-01, BR-BT-01, BR-BT-18, 10, 12, 14). Sắp bộ
  * cập nhật gần nhất lên đầu, trùng thời điểm thì theo mã bộ; số nhóm và số thẻ chỉ đếm bản ghi chưa xóa (thẻ của nhóm
  * đã xóa cũng không tính). Tìm tên không phân biệt hoa thường với mẫu từ {@link #containsPattern}.
  */

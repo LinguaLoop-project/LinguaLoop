@@ -22,7 +22,7 @@ public interface VocabDeckManageService {
     PageResponse<DeckManageView.Item> listForTeacher(UUID teacherId, DeckListQuery query, int page);
 
     /**
-     * Bộ thư viện Đã xuất bản của mọi giáo viên và bộ hệ thống (BR-BT-01). Lọc trạng thái Nháp hoặc Đã xóa bị từ chối
+     * Bộ thư viện Đã xuất bản của mọi giáo viên và bộ hệ thống (BR-BT-18). Lọc trạng thái Nháp hoặc Đã xóa bị từ chối
      * với {@code ForbiddenException} (AC-BT-61).
      */
     PageResponse<DeckManageView.AdminItem> listForAdmin(DeckListQuery query, int page);
@@ -85,7 +85,7 @@ public interface VocabDeckManageService {
 
     /**
      * Xóa tạm bộ Nháp hoặc Đã xuất bản của giáo viên, giữ 30 ngày; yêu cầu xuất bản lại đang chờ (nếu có) bị hủy
-     * (UC-BT-07, BR-BT-09, 10, BR-XL-13).
+     * (UC-BT-07, BR-BT-09, 10, BR-XL-13, BR-XL-16).
      */
     void deleteDeck(UUID teacherId, UUID deckId);
 

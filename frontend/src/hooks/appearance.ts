@@ -1,7 +1,7 @@
 import type { ThemeMode } from "./useTheme";
 
 /**
- * Cá nhân hóa giao diện (UC-TK-10, BR-TK-21): màu nhấn (đồng bộ nền/viền/chữ phụ), cỡ chữ câu luyện tập, nền giao diện toàn ứng dụng, kiểu bo góc và giảm chuyển động. Lưu trên trình duyệt và áp qua thuộc tính `data-*` của thẻ html để CSS đổi biến
+ * Cá nhân hóa giao diện (UC-TK-10, BR-TK-21, BR-TK-25): màu nhấn (đồng bộ nền/viền/chữ phụ), cỡ chữ câu luyện tập, nền giao diện toàn ứng dụng, kiểu bo góc và giảm chuyển động. Lưu trên trình duyệt và áp qua thuộc tính `data-*` của thẻ html để CSS đổi biến
  * màu ngay, không cần tải lại trang.
  */
 export const ACCENTS = ["violet", "blue", "pink", "green", "amber", "slate"] as const;

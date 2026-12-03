@@ -241,7 +241,7 @@ class ReportModerationApiIntegrationTest {
                 .andExpect(jsonPath("$.data.changes[0].deleted").value(true));
     }
 
-    // ---------------------------------------------------------------- quản trị viên gỡ tay (UC-BT-06, BR-XL-13)
+    // ---------------------------------------------------------------- quản trị viên gỡ tay (UC-BT-06, BR-XL-13, BR-XL-15)
 
     private static final String ADMIN_DECKS = "/api/v1/admin/vocab/decks";
     private static final String TEACHER_DECKS = "/api/v1/teacher/vocab/decks";

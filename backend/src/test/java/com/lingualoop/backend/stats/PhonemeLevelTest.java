@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-/** Ngưỡng mức hiển thị của một âm vị (BR-TH-09, BR-TH-11). */
+/** Ngưỡng mức hiển thị của một âm vị (BR-TH-09). */
 class PhonemeLevelTest {
 
     @Test
