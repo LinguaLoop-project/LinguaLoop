@@ -1083,6 +1083,18 @@
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
 - **Commit:** 1608f7c, efc670c, 248f3f7
 
+### AI-LAM-095
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** SHADOWING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Gia sư theo câu chưa tắt được micro và nhấn Space thì trang học bị cuộn; thêm nút tắt mic như trò chuyện theo bài, Space bật/tắt mic, tạo issue trước khi làm
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/features/tutor/controller.ts:setMuted, #syncTranscriber`, `rules.ts:spaceKeyAction`, `components/TutorPanel.tsx` (phím tắt và nút mic); test đi kèm; BR-AI-24, AC-AI-32, AC-AI-33
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện hai bất cập, quyết định Space bật/tắt mic và yêu cầu tạo issue trước. Chưa sửa nội dung AI viết
+- **Commit:** 8d2d645
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
