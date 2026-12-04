@@ -3,6 +3,8 @@ package com.lingualoop.backend.tutor;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -337,6 +339,24 @@ class TutorSessionLifecycleIntegrationTest {
         attempt(s, "word").andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("đã đổi")));
 
+        assertThat(jdbc.queryForObject("SELECT attempts FROM tutor_session_words WHERE session_id = ? AND word = 'think'",
+                Integer.class, s.id)).isZero();
+    }
+
+    @Test
+    void attempt_overTheDailyScoringLimit_isRefusedWithoutCallingAzure_AC_SH_32() throws Exception {
+        S s = startedSession("Think about it", word("think", 45, "θ", 20));
+        jdbc.update("""
+                INSERT INTO scoring_daily_usage (user_id, usage_date, attempts)
+                VALUES (?, (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 300)""", s.user);
+        clearInvocations(scoring);
+
+        attempt(s, "word").andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.code").value("SHADOWING_RATE_LIMITED"))
+                .andExpect(jsonPath("$.details.instruction")
+                        .value(org.hamcrest.Matchers.containsString("hạn mức")));
+
+        verifyNoInteractions(scoring);
         assertThat(jdbc.queryForObject("SELECT attempts FROM tutor_session_words WHERE session_id = ? AND word = 'think'",
                 Integer.class, s.id)).isZero();
     }

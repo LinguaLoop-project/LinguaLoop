@@ -120,6 +120,9 @@
     "mic": "Can't use the microphone. Allow microphone access in your browser and try again.",
     "tooShort": "That recording is too short, please read the whole sentence.",
     "noSpeech": "We didn't hear any speech. Speak up and try again.",
+    "scoringInProgress": "Your previous recording is still being scored. Wait a moment and try again.",
+    "scoringLimitMinute": "You are recording too fast, try again in a minute.",
+    "scoringLimitDay": "You have used all of today's scoring attempts. Come back tomorrow.",
     "scoringBusy": "Pronunciation scoring is busy, please try again in a few minutes."
   },
   "summary": {

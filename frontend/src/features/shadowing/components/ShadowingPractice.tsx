@@ -751,6 +751,12 @@ function noteFromError(err: unknown, t: TFunction<"pages">): Note {
       return { kind: "message", title: t(`${K}.notes.busyTitle`), body: t(`${K}.notes.busyBody`), retry: true };
     case "SHADOWING_NO_SPEECH":
       return { kind: "message", body: t(`${K}.notes.noSpeech`), retry: false };
+    case "SHADOWING_SCORING_IN_PROGRESS":
+      return { kind: "message", body: t(`${K}.notes.inProgress`), retry: true };
+    case "SHADOWING_RATE_LIMITED":
+      return e.details.limit === "day"
+        ? { kind: "message", title: t(`${K}.notes.limitTitle`), body: t(`${K}.notes.limitDay`), retry: false }
+        : { kind: "message", title: t(`${K}.notes.limitTitle`), body: t(`${K}.notes.limitMinute`), retry: true };
     case "AI_CONSENT_REQUIRED":
       return { kind: "message", body: t(`${K}.notes.consent`), retry: false };
     case "SHADOWING_AUDIO_INVALID":

@@ -186,6 +186,26 @@ describe("Lượt chấm bị server trả 409", () => {
   });
 });
 
+describe("Lượt chấm vượt hạn mức (BR-SH-24)", () => {
+  it.each([
+    ["SHADOWING_RATE_LIMITED", "day", "scoreLimitDay"],
+    ["SHADOWING_RATE_LIMITED", "minute", "scoreLimitMinute"],
+    ["SHADOWING_SCORING_IN_PROGRESS", undefined, "scoreInProgress"],
+  ])("AC-SH-32 %s %s: hiện lời nhắn dịch theo giao diện, phiên vẫn mở", async (code, limit, notice) => {
+    vi.mocked(api.uploadAttempt).mockRejectedValue(
+      new api.TutorApiError("câu của backend", 429, code, "Chỉ dẫn", undefined, limit),
+    );
+    const controller = await openLive();
+    tutorSpeaks();
+
+    await holdAndRelease(controller);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(controller.getState().phase).toBe("live");
+    expect(controller.getState().notice).toEqual({ code: notice });
+  });
+});
+
 describe("không kết nối được", () => {
   it("gia sư không nói trong thời gian chờ bắt đầu: đóng phiên connect_failed và vào dự phòng với mẹo chữ", async () => {
     const controller = await openLive();

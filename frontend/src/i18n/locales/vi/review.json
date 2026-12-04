@@ -113,6 +113,9 @@
     "mic": "Chưa dùng được micro. Hãy cho phép trình duyệt truy cập micro rồi thử lại.",
     "tooShort": "Bản ghi quá ngắn, bạn đọc lại cả câu nhé.",
     "noSpeech": "Chưa nghe thấy giọng nói trong bản ghi, bạn đọc to hơn rồi thử lại nhé.",
+    "scoringInProgress": "Lượt đọc trước chưa chấm xong, chờ một chút rồi thử lại.",
+    "scoringLimitMinute": "Bạn đang đọc quá nhanh, hãy thử lại sau một phút.",
+    "scoringLimitDay": "Bạn đã dùng hết lượt chấm của hôm nay. Mai luyện tiếp nhé.",
     "scoringBusy": "Hệ thống chấm phát âm đang bận, bạn thử lại sau ít phút."
   },
   "summary": {

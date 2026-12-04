@@ -22,7 +22,12 @@ const clamp = (value: number, low: number, high: number) => Math.min(high, Math.
 
 /** Mã lỗi của server → khoá thông báo cho người học. */
 function errorKey(error: unknown): string {
-  switch (toApiError(error).code) {
+  const { code, details } = toApiError(error);
+  switch (code) {
+    case "SHADOWING_SCORING_IN_PROGRESS":
+      return "errors.scoringInProgress";
+    case "SHADOWING_RATE_LIMITED":
+      return details.limit === "day" ? "errors.scoringLimitDay" : "errors.scoringLimitMinute";
     case "SHADOWING_NO_SPEECH":
       return "errors.noSpeech";
     case "SHADOWING_SCORING_BUSY":
@@ -140,7 +145,7 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
         {error && (
           <div role="alert" className="flex items-center justify-between gap-3 rounded-md border border-dashed border-warning bg-[color-mix(in_srgb,var(--warning)_8%,transparent)] px-3.5 py-3 text-sm">
             <span>{t(error)}</span>
-            {lastWav && error !== "errors.mic" && error !== "errors.tooShort" && (
+            {lastWav && error !== "errors.mic" && error !== "errors.tooShort" && error !== "errors.scoringLimitDay" && (
               <Button variant="text" size="sm" onClick={() => submit(lastWav)}>
                 {t("retry")}
               </Button>
@@ -187,7 +192,7 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
       {error && (
         <div role="alert" className="flex items-center justify-between gap-3 rounded-md border border-dashed border-warning bg-[color-mix(in_srgb,var(--warning)_8%,transparent)] px-3.5 py-3 text-sm">
           <span>{t(error)}</span>
-          {lastWav && error !== "errors.mic" && error !== "errors.tooShort" && (
+          {lastWav && error !== "errors.mic" && error !== "errors.tooShort" && error !== "errors.scoringLimitDay" && (
             <Button variant="text" size="sm" onClick={() => submit(lastWav)}>
               {t("retry")}
             </Button>
