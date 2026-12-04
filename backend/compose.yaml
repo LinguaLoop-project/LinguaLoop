@@ -7,6 +7,11 @@ services:
       POSTGRES_PASSWORD: lingualoop
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lingualoop", "-d", "lingualoop"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   # Hộp thư giả cho môi trường local: SMTP :1025, xem thư tại http://localhost:8025
   mailpit:
