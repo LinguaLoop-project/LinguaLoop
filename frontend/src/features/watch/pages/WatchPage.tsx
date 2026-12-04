@@ -129,7 +129,7 @@ export default function WatchPage() {
         },
         onError: (error) => {
           if (isAxiosError(error) && error.response?.data?.code === "LESSON_PRO_REQUIRED") {
-            toast(t("errors.pro"), { icon: "crown", action: { label: t("upsell.cta"), onClick: () => navigate("/pricing") } });
+            toast(t("errors.pro"), { icon: "crown", action: { label: t("upsell.cta"), onClick: () => navigate("/student/subscription?choose=1") } });
           } else {
             toast(t("errors.saveVideo"), { icon: "circle-alert" });
           }

@@ -151,7 +151,7 @@ export default function SavedLessonRow({ lesson, now, busy, onUnsave }: Readonly
           </Button>
         )}
         {lesson.availability === "pro_required" && (
-          <Button size="sm" leftIcon={<Icon name="crown" />} onClick={() => navigate("/pricing")}>
+          <Button size="sm" leftIcon={<Icon name="crown" />} onClick={() => navigate("/student/subscription?choose=1")}>
             {t("row.tryPro")}
           </Button>
         )}

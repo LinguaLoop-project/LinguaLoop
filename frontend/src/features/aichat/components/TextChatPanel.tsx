@@ -173,7 +173,7 @@ export default function TextChatPanel({ lessonId, onAgain, onBack }: Readonly<Te
           <Icon name="circle-alert" className="mt-0.5 size-4 shrink-0 text-danger" />
           <span className="min-w-48 flex-1">{errorText(error.code)}</span>
           {error.code === "QUOTA_EXCEEDED" && !isPro && (
-            <Button size="sm" leftIcon={<Icon name="crown" />} onClick={() => navigate("/pricing")}>
+            <Button size="sm" leftIcon={<Icon name="crown" />} onClick={() => navigate("/student/subscription?choose=1")}>
               {t("upgrade")}
             </Button>
           )}
