@@ -1,6 +1,7 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 import type { FunctionCall, LiveServerMessage, Session } from "@google/genai";
-import { BrowserTranscriber } from "@/lib/browserTranscriber";
+import { BrowserTranscriber, wordsOf } from "@/lib/browserTranscriber";
+import { LearnerSpeech } from "@/lib/learnerSpeech";
 import { LiveUsageMeter } from "@/lib/liveUsage";
 import { MIC_RATE, MicCapture, encodeWav, int16Level, totalSamples } from "@/lib/pcmRecorder";
 import * as api from "./api";
@@ -53,6 +54,8 @@ export type TutorParams = {
   /** Lượt shadowing vừa chấm; backend tự đọc kết quả của lượt này. */
   attemptId: number;
   offerId: number | null;
+  /** Câu đang luyện, giúp chọn đúng từ khi trình duyệt chép lời. */
+  sentence?: string;
 };
 
 type PendingScoring = { callId: string | null; name: string; target: AttemptTarget; word: string | null };
@@ -119,8 +122,11 @@ export class TutorSessionController {
   #usage = new LiveUsageMeter();
   #mic: MicCapture | null = null;
   #player: PcmPlayer | null = null;
-  /** Chép lời bằng trình duyệt (khóa tiếng Anh); null khi trình duyệt không hỗ trợ thì dùng chữ của Gemini. */
+  /** Chép lời bằng trình duyệt (khóa tiếng Anh); null khi trình duyệt không hỗ trợ thì chỉ còn chữ của Gemini. */
   #stt: BrowserTranscriber | null = null;
+  #speech = new LearnerSpeech();
+  /** Dòng hội thoại đang hiện lời của lượt người học trong {@link LearnerSpeech}. */
+  #speechLine: { turn: number; id: number } | null = null;
   #micLevel = 0;
 
   #started = false;
@@ -422,6 +428,7 @@ export class TutorSessionController {
       if (content.interrupted) {
         this.#player?.flush();
         this.#flushTurn();
+        this.#speech.interrupt();
       }
       for (const part of content.modelTurn?.parts ?? []) {
         if (part.inlineData?.data) {
@@ -431,14 +438,14 @@ export class TutorSessionController {
       }
       if (content.inputTranscription?.text) {
         this.#learnerActivity();
-        // Chữ của Gemini hay sai ngôn ngữ; khi trình duyệt chép được thì chỉ lấy chữ của trình duyệt
-        if (!this.#stt?.working) this.#pushTranscript("learner", content.inputTranscription.text);
+        this.#showLearner(this.#speech.addGemini(content.inputTranscription.text), { fromGemini: true });
       }
       if (content.outputTranscription?.text) {
         this.#onTutorOutput();
-        this.#pushTranscript("tutor", content.outputTranscription.text);
+        this.#pushTutorLine(content.outputTranscription.text);
       }
       if (content.turnComplete) {
+        this.#speech.tutorTurnComplete();
         this.#flushTurn();
         if (this.#serverEnded && this.#serverEndedReplySeen) {
           void this.#finish(this.#serverEnded, { drain: true });
@@ -716,37 +723,46 @@ export class TutorSessionController {
       isActive: () => this.#state.phase === "live" && !this.#state.holding && !this.#state.tutorSpeaking,
       onText: (text) => {
         this.#learnerActivity();
-        this.#setLearnerTranscript(text);
+        this.#showLearner(this.#speech.setBrowser(text), { fromGemini: false });
       },
+      vocabulary: () =>
+        new Set([this.#params.sentence ?? "", ...this.#state.words.map((w) => w.word)].flatMap(wordsOf)),
     });
     this.#stt?.start();
   }
 
-  /** Chữ của trình duyệt là cả lượt nói đến lúc này, nên thay chứ không nối thêm như chữ của Gemini. */
-  #setLearnerTranscript(text: string) {
+  /** `text` là cả lượt người học nói đến lúc này nên thay chữ của dòng, không nối thêm. */
+  #showLearner(text: string, { fromGemini }: { fromGemini: boolean }) {
+    const line = this.#speechLine;
+    if (line && line.turn === this.#speech.turn) {
+      this.#set({ turns: this.#state.turns.map((t) => (t.id === line.id ? { ...t, text } : t)) });
+      return;
+    }
+    const id = ++this.#turnSeq;
+    this.#speechLine = { turn: this.#speech.turn, id };
+    const added = { id, role: "learner" as const, text };
     const open = this.#openTurn;
-    if (open && open.role === "learner") {
-      this.#set({ turns: this.#state.turns.map((t) => (t.id === open.id ? { ...t, text } : t)) });
+    // Chữ Gemini có thể đến sau khi gia sư đã trả lời: chèn trước dòng gia sư đang nói, không cắt đôi dòng đó
+    if (fromGemini && open?.role === "tutor") {
+      this.#set({ turns: this.#state.turns.flatMap((t) => (t.id === open.id ? [added, t] : [t])) });
       return;
     }
     this.#flushTurn();
-    const id = ++this.#turnSeq;
     this.#openTurn = { id, role: "learner" };
-    this.#set({ turns: [...this.#state.turns, { id, role: "learner", text }] });
+    this.#set({ turns: [...this.#state.turns, added] });
   }
 
-  #pushTranscript(role: "tutor" | "learner", text: string) {
-    if (role === "tutor" && this.#openTurn?.role !== "tutor") this.#stt?.reset();
+  #pushTutorLine(text: string) {
     const open = this.#openTurn;
-    if (open && open.role === role) {
-      const turns = this.#state.turns.map((t) => (t.id === open.id ? { ...t, text: t.text + text } : t));
-      this.#set({ turns });
+    if (open?.role === "tutor") {
+      this.#set({ turns: this.#state.turns.map((t) => (t.id === open.id ? { ...t, text: t.text + text } : t)) });
       return;
     }
+    this.#stt?.reset();
     this.#flushTurn();
     const id = ++this.#turnSeq;
-    this.#openTurn = { id, role };
-    this.#set({ turns: [...this.#state.turns, { id, role, text }] });
+    this.#openTurn = { id, role: "tutor" };
+    this.#set({ turns: [...this.#state.turns, { id, role: "tutor", text }] });
   }
 
   /** Chốt lượt đang mở. Hội thoại chỉ giữ trên màn hình, không gửi lên server (BR-TUTOR-09). */
@@ -856,6 +872,8 @@ export class TutorSessionController {
     this.#pending = null;
     this.#holdChunks = [];
     this.#openTurn = null;
+    this.#speech = new LearnerSpeech();
+    this.#speechLine = null;
     this.#toolQueue = Promise.resolve();
   }
 

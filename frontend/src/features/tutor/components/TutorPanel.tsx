@@ -53,7 +53,7 @@ export default function TutorPanel({
   onUpgrade,
 }: TutorPanelProps) {
   const { t } = useTranslation("pages");
-  const { state, controller } = useTutorSession({ attemptId, offerId });
+  const { state, controller } = useTutorSession({ attemptId, offerId, sentence });
   const { phase, limits } = state;
   const [showAllTurns, setShowAllTurns] = useState(false);
 

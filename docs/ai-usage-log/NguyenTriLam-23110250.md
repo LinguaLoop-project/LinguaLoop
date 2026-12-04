@@ -1059,6 +1059,18 @@
 - **Commit:** 593ae7e, f6650fa
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-092
+
+- **Ngày:** 2026-12-03
+- **Công cụ AI / model:** Claude Code (Opus 5.5, Sonnet 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** BUG_FIXING
+- **Prompt chính / yêu cầu:** Chép lời giọng người học ở trò chuyện với AI bằng Chrome nhận sai nhiều; tìm cách cải thiện miễn phí, rồi làm hai cách: ưu tiên chữ chép lời của Gemini và cho Chrome chọn phương án theo từ của bài
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/lib/learnerSpeech.ts:LearnerSpeech`, `lib/browserTranscriber.ts:wordsOf, bestAlternative`, `features/aichat/controller.ts:setLessonText, #showLearner, #pushTutorCaption`, `features/aichat/components/LiveChatPanel.tsx`, `features/tutor/controller.ts:#showLearner, #pushTutorLine`; test đi kèm; BUG-007
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phương án miễn phí thay cho phương án Azure trả phí và quyết định làm cả hai cách. Chưa sửa nội dung AI viết
+- **Commit:** 5202b0b
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

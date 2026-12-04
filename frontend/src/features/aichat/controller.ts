@@ -1,6 +1,7 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 import type { FunctionCall, LiveServerMessage, Session } from "@google/genai";
-import { BrowserTranscriber } from "@/lib/browserTranscriber";
+import { BrowserTranscriber, wordsOf } from "@/lib/browserTranscriber";
+import { LearnerSpeech } from "@/lib/learnerSpeech";
 import { LiveUsageMeter } from "@/lib/liveUsage";
 import { PcmPlayer, int16ToBase64 } from "@/features/tutor/audio";
 import { MIC_RATE, MicCapture, int16Level } from "@/lib/pcmRecorder";
@@ -115,8 +116,12 @@ export class LiveChatController {
   #usage = new LiveUsageMeter();
   #mic: MicCapture | null = null;
   #player: PcmPlayer | null = null;
-  /** Chép lời bằng trình duyệt (khóa tiếng Anh); null khi trình duyệt không hỗ trợ thì dùng chữ của Gemini. */
+  /** Chép lời bằng trình duyệt (khóa tiếng Anh); null khi trình duyệt không hỗ trợ thì chỉ còn chữ của Gemini. */
   #stt: BrowserTranscriber | null = null;
+  #speech = new LearnerSpeech();
+  /** Gia sư đang giữa lượt: chữ người học Gemini gửi lúc này là phần đến trễ, không cắt phụ đề của gia sư. */
+  #tutorTurnOpen = false;
+  #vocabulary: ReadonlySet<string> = new Set();
   #micLevel = 0;
 
   #playClipFn: PlayClip | null = null;
@@ -168,6 +173,11 @@ export class LiveChatController {
   /** Trang đặt hàm phát video bên cạnh; đổi được bất cứ lúc nào vì trình phát YouTube do trang quản lý. */
   setPlayClip(playClip: PlayClip | null) {
     this.#playClipFn = playClip;
+  }
+
+  /** Lời thoại của bài, giúp chọn đúng từ khi trình duyệt chép lời. */
+  setLessonText(sentences: string[]) {
+    this.#vocabulary = new Set(sentences.flatMap(wordsOf));
   }
 
   /** Bắt đầu phiên. Gọi từ click của người học để trình duyệt cho phép mic và loa. */
@@ -305,7 +315,11 @@ export class LiveChatController {
     if (this.#finishing) return;
     const content = message.serverContent;
     if (content) {
-      if (content.interrupted) this.#player?.flush();
+      if (content.interrupted) {
+        this.#player?.flush();
+        this.#speech.interrupt();
+        this.#tutorTurnOpen = false;
+      }
       for (const part of content.modelTurn?.parts ?? []) {
         if (part.inlineData?.data) {
           this.#onTutorOutput();
@@ -315,14 +329,16 @@ export class LiveChatController {
       if (content.inputTranscription?.text) {
         this.#clearNudge();
         this.#learnerActivity();
-        // Chữ của Gemini hay sai ngôn ngữ; khi trình duyệt chép được thì chỉ lấy chữ của trình duyệt
-        if (!this.#stt?.working) this.#pushCaption("learner", content.inputTranscription.text);
+        this.#showLearner(this.#speech.addGemini(content.inputTranscription.text));
+        if (!this.#tutorTurnOpen) this.#lastRole = "learner";
       }
       if (content.outputTranscription?.text) {
         this.#onTutorOutput();
-        this.#pushCaption("tutor", content.outputTranscription.text);
+        this.#pushTutorCaption(content.outputTranscription.text);
       }
       if (content.turnComplete) {
+        this.#speech.tutorTurnComplete();
+        this.#tutorTurnOpen = false;
         if (this.#wrapUpSent && this.#wrapUpReplySeen) void this.#finish({ drain: true });
         else this.#armNudge();
       }
@@ -685,20 +701,25 @@ export class LiveChatController {
         this.#clearNudge();
         this.#learnerActivity();
         this.#lastRole = "learner";
-        this.#learnerText = text;
-        this.#set({ captions: { ...this.#state.captions, learner: text } });
+        this.#showLearner(this.#speech.setBrowser(text));
       },
+      vocabulary: () => this.#vocabulary,
     });
     this.#stt?.start();
   }
 
-  #pushCaption(role: "tutor" | "learner", text: string) {
-    const fresh = this.#lastRole !== role;
-    this.#lastRole = role;
-    if (role === "tutor" && fresh) this.#stt?.reset();
-    if (role === "learner") this.#learnerText = fresh ? text : this.#learnerText + text;
-    const prev = fresh ? "" : this.#state.captions[role];
-    this.#set({ captions: { ...this.#state.captions, [role]: prev + text } });
+  #showLearner(text: string) {
+    this.#learnerText = text;
+    this.#set({ captions: { ...this.#state.captions, learner: text } });
+  }
+
+  #pushTutorCaption(text: string) {
+    const fresh = this.#lastRole !== "tutor";
+    this.#lastRole = "tutor";
+    this.#tutorTurnOpen = true;
+    if (fresh) this.#stt?.reset();
+    const prev = fresh ? "" : this.#state.captions.tutor;
+    this.#set({ captions: { ...this.#state.captions, tutor: prev + text } });
   }
 
   // --- kết thúc ---
@@ -812,6 +833,8 @@ export class LiveChatController {
     this.#nudges = 0;
     this.#lastRole = null;
     this.#learnerText = "";
+    this.#speech = new LearnerSpeech();
+    this.#tutorTurnOpen = false;
     this.#toolQueue = Promise.resolve();
   }
 
