@@ -1047,6 +1047,18 @@
 - **Commit:** 1a85cdc, cf42f73, 2baa8ea, 75e750a
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-091
+
+- **Ngày:** 2026-12-02
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** SHADOWING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Sau khi nâng Azure Speech lên S0, rà cơ chế chống spam và giới hạn độ dài lượt đọc; thêm hạn mức lượt chấm theo người dùng, lời nhắn khi hết hạn mức và tài nguyên Azure F0 dự phòng
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/.../shadowing/service/ScoringLimits.java`, `ScoringLimitsImpl.java:acquire, charge`, `shadowing/repository/ScoringUsageRepository.java`, `shadowing/azure/FallbackPronunciationScoringService.java:assess`, `tutor/TutorAttemptService.java:attempt`, migration `V20261202_1000__scoring_daily_usage.sql`; `frontend/src/features/tutor/controller.ts:scoringNotice`, `shadowing/components/ShadowingPractice.tsx:noteFromError`, `review/components/ShadowingReviewStep.tsx:errorKey`; test đi kèm; BR-SH-21, BR-SH-24, AC-SH-30 đến 32
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên quyết định làm hạn mức theo người dùng trước, yêu cầu thêm key F0 dự phòng và sửa lời nhắn ở phiên gia sư. Chưa sửa nội dung AI viết
+- **Commit:** 593ae7e, f6650fa
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

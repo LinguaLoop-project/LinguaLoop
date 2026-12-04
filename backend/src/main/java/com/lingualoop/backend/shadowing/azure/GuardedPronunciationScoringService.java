@@ -3,8 +3,8 @@ package com.lingualoop.backend.shadowing.azure;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import com.lingualoop.backend.common.exception.BusinessException;
@@ -23,7 +23,6 @@ import io.github.resilience4j.circuitbreaker.CircuitBreaker;
  * ngắn rồi báo {@code SHADOWING_SCORING_BUSY}. Báo bận, dù do giới hạn này hay do Azure trả "quá nhiều yêu cầu", không
  * tính là lỗi dịch vụ nên không làm mở mạch: quá tải chỉ là tạm thời, còn mở mạch sẽ chặn cả những người học khác.
  */
-@Primary
 @Service
 class GuardedPronunciationScoringService implements PronunciationScoringService {
 
@@ -32,13 +31,20 @@ class GuardedPronunciationScoringService implements PronunciationScoringService 
     private final Semaphore permits;
     private final long queueWaitNanos;
 
+    @Autowired
     GuardedPronunciationScoringService(
             @Qualifier("azurePronunciationScoringService") PronunciationScoringService delegate,
             ScoringGuardProperties properties) {
+        this(delegate, properties, "azure-scoring");
+    }
+
+    /** @param name tên circuit breaker trong log, để phân biệt tài nguyên chính và dự phòng */
+    GuardedPronunciationScoringService(PronunciationScoringService delegate, ScoringGuardProperties properties,
+            String name) {
         this.delegate = delegate;
         this.permits = new Semaphore(properties.maxConcurrent(), true);
         this.queueWaitNanos = properties.queueWait().toNanos();
-        this.guard = new ExternalCallGuard("azure-scoring", properties.windowSize(), properties.minimumCalls(),
+        this.guard = new ExternalCallGuard(name, properties.windowSize(), properties.minimumCalls(),
                 properties.failureRatePercent(), properties.openFor(),
                 GuardedPronunciationScoringService::isServiceFailure);
     }

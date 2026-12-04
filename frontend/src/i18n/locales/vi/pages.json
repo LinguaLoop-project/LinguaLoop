@@ -324,7 +324,10 @@
           "pickWord": "Hãy bấm vào một từ trong câu để chọn từ cần luyện.",
           "wordOutOfAttempts": "Từ \"{{word}}\" đã hết {{max}} lượt chấm. Bấm lại vào từ đó để luyện lại với lượt mới, hoặc chọn từ khác.",
           "holdTooShort": "Giữ nút lâu hơn một chút và đọc to, rõ rồi mới thả.",
-          "switchFailed": "Không đổi được từ."
+          "switchFailed": "Không đổi được từ.",
+          "scoreInProgress": "Lượt đọc trước chưa chấm xong, chờ một chút rồi thử lại.",
+          "scoreLimitMinute": "Bạn đang đọc quá nhanh, hãy thử lại sau một phút.",
+          "scoreLimitDay": "Bạn đã dùng hết lượt chấm của hôm nay. Mai luyện tiếp nhé."
         }
       },
       "result": {
@@ -494,6 +497,10 @@
         "micStep2": "Chọn “Micro” → “Cho phép”, rồi tải lại trang.",
         "retry": "Thử lại",
         "listenFirst": "Nghe mẫu trước, ghi âm sau",
+        "inProgress": "Lượt đọc trước chưa chấm xong, chờ một chút rồi thử lại.",
+        "limitTitle": "Đã chạm hạn mức chấm",
+        "limitMinute": "Bạn đang đọc quá nhanh, hãy thử lại sau một phút.",
+        "limitDay": "Bạn đã dùng hết lượt chấm của hôm nay. Mai luyện tiếp nhé.",
         "busyTitle": "Hệ thống chấm đang bận",
         "busyBody": "Nhiều bạn đang luyện cùng lúc. Bản ghi của bạn vẫn còn, hãy bấm thử lại sau vài giây.",
         "errorTitle": "Chưa chấm được",

@@ -100,6 +100,12 @@ app:
     speech:
       key: ${AZURE_SPEECH_KEY:}
       region: ${AZURE_SPEECH_REGION:southeastasia}
+    # tài nguyên dự phòng (thường là bậc F0), chỉ dùng khi tài nguyên chính bận hoặc lỗi; để trống thì không dùng
+    speech-backup:
+      key: ${AZURE_SPEECH_BACKUP_KEY:}
+      region: ${AZURE_SPEECH_BACKUP_REGION:southeastasia}
+      # F0 chỉ cho 1 yêu cầu đồng thời
+      max-concurrent: 1
   ai:
     gemini:
       api-key: ${GEMINI_API_KEY:}
@@ -121,6 +127,10 @@ app:
     translate-timeout: 30s
     thinking-level: ${GEMINI_THINKING_LEVEL:low}
   shadowing:
+    # Hạn mức lượt chấm phát âm của mỗi người (BR-SH-24), tính chung shadowing và Phiên gia sư
+    limits:
+      per-minute: ${SHADOWING_LIMIT_PER_MINUTE:20}
+      per-day: ${SHADOWING_LIMIT_PER_DAY:300}
     scoring:
       window-size: 10
       minimum-calls: 5

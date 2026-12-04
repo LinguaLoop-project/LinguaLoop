@@ -49,6 +49,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
 
     private final SentenceQueryService sentenceQueryService;
     private final PronunciationScoringService scoringService;
+    private final ScoringLimits scoringLimits;
     private final ShadowingAttemptRecorder recorder;
     private final ShadowingAttemptRepository repository;
     private final AttemptWordRepository wordRepository;
@@ -64,7 +65,10 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
                 .orElseThrow(() -> new NotFoundException("Sentence not found"));
         sentenceQueryService.assertCanPractice(userId, sentence.lessonId());
 
-        PronunciationAssessment assessment = scoringService.assess(wav, sentence.text());
+        PronunciationAssessment assessment;
+        try (ScoringLimits.Slot slot = scoringLimits.acquire(userId)) {
+            assessment = slot.charge(() -> scoringService.assess(wav, sentence.text()));
+        }
         List<List<String>> targets = PhonemeTargets.forAssessment(sentence, assessment);
         long attemptId = recorder.save(userId, sentence.lessonId(), sentenceId, assessment, targets,
                 audio.durationMs());

@@ -26,29 +26,40 @@ export class TutorApiError extends Error {
   readonly code: string;
   readonly instruction?: string;
   readonly words?: PracticeWord[];
+  /** Hạn mức đã chạm khi {@code code} là SHADOWING_RATE_LIMITED: `minute` hoặc `day` (BR-SH-24). */
+  readonly limit?: string;
 
-  constructor(message: string, status: number, code: string, instruction?: string, words?: PracticeWord[]) {
+  constructor(
+    message: string,
+    status: number,
+    code: string,
+    instruction?: string,
+    words?: PracticeWord[],
+    limit?: string,
+  ) {
     super(message);
     this.status = status;
     this.code = code;
     this.instruction = instruction;
     this.words = words;
+    this.limit = limit;
   }
 }
 
 export function toTutorError(err: unknown): TutorApiError {
   if (err instanceof TutorApiError) return err;
-  if (!isAxiosError<{ code?: string; message?: string; details?: { instruction?: unknown; words?: unknown } }>(err)) {
+  if (!isAxiosError<{ code?: string; message?: string; details?: { instruction?: unknown; words?: unknown; limit?: unknown } }>(err)) {
     return new TutorApiError(err instanceof Error ? err.message : "", 0, "INTERNAL_ERROR");
   }
   const body = err.response?.data;
-  const { instruction, words } = body?.details ?? {};
+  const { instruction, words, limit } = body?.details ?? {};
   return new TutorApiError(
     body?.message ?? err.message,
     err.response?.status ?? 0,
     err.response ? (body?.code ?? "INTERNAL_ERROR") : "NETWORK_ERROR",
     typeof instruction === "string" ? instruction : undefined,
     Array.isArray(words) ? (words as PracticeWord[]) : undefined,
+    typeof limit === "string" ? limit : undefined,
   );
 }
 
