@@ -31,7 +31,20 @@
     "topDecks": "Bộ thẻ nhiều học viên nhất",
     "learnersUnit": "{{value}} học viên",
     "lessonMeta": "{{attempts}} lượt · Nghe chép {{dictation}} · Shadowing {{shadowing}}",
-    "deckMeta": "{{reviews}} lượt ôn · Đúng {{pct}}"
+    "deckMeta": "{{reviews}} lượt ôn · Đúng {{pct}}",
+    "todo": {
+      "title": "Việc cần làm",
+      "none": "Không có việc nào đang chờ bạn.",
+      "reports_one": "{{value}} báo cáo đang chờ xử lý",
+      "reports_other": "{{value}} báo cáo đang chờ xử lý",
+      "reportsHint": "Học viên báo lỗi nội dung của bạn",
+      "draftLessons_one": "{{value}} bài học Nháp",
+      "draftLessons_other": "{{value}} bài học Nháp",
+      "draftLessonsHint": "Học viên chưa thấy",
+      "draftDecks_one": "{{value}} bộ thẻ Nháp",
+      "draftDecks_other": "{{value}} bộ thẻ Nháp",
+      "draftDecksHint": "Học viên chưa thấy"
+    }
   },
   "lesson": {
     "title": "Thống kê bài học",

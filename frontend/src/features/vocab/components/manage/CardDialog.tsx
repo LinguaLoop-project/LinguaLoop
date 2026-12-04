@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import SelectMenu from "@/components/common/SelectMenu";
 import Button from "@/components/common/Button";
 import Dialog from "@/components/common/Dialog";
 import { FormAlert } from "@/components/common/FormAlert";
@@ -339,14 +340,17 @@ export default function CardDialog({
           <div className="grid gap-4 sm:grid-cols-2">
             {field("word", { autoFocus: Boolean(card) })}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="card-pos" className="text-sm font-semibold text-text">
+              <span id="card-pos-label" className="text-sm font-semibold text-text">
                 {t("content.card.fields.pos")}
-              </label>
-              <select
+              </span>
+              <SelectMenu
                 id="card-pos"
+                size="md"
+                ariaLabelledBy="card-pos-label"
                 value={values.pos}
-                onChange={(e) => setField("pos", e.target.value)}
-                className="h-12 rounded-md border border-border-strong bg-surface px-3 text-[15px] text-text focus:border-primary focus:outline-none"
+                onChange={(pos) => setField("pos", pos)}
+                invalid={Boolean(errors.pos)}
+                className="!h-12 text-[15px]"
               >
                 <option value="">{t("content.card.fields.posNone")}</option>
                 {CARD_POS.map((pos) => (
@@ -354,7 +358,7 @@ export default function CardDialog({
                     {t(`content.pos.${pos}`)}
                   </option>
                 ))}
-              </select>
+              </SelectMenu>
               {errors.pos && <p className="text-[13px] text-danger">{errorText("pos")}</p>}
             </div>
             {field("ipaUk", { placeholder: "/səˈsteɪn/" })}

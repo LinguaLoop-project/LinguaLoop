@@ -98,7 +98,9 @@ export default function LessonManageList(props: Readonly<LessonManageListProps>)
             <li
               key={lesson.id}
               className={`group/lesson relative flex flex-wrap items-center gap-4 rounded-xl border border-border bg-surface p-3 transition-[border-color,box-shadow,transform] duration-150 sm:flex-nowrap ${
-                deleted ? "opacity-75" : "hover:-translate-y-px hover:border-border-strong hover:shadow-md"
+                deleted
+                  ? "opacity-75"
+                  : "hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] hover:shadow-[0_6px_20px_-12px_var(--primary)]"
               }`}
             >
               <div className="h-[72px] w-32 shrink-0 overflow-hidden rounded-lg bg-bg-elevated">
@@ -175,6 +177,11 @@ export default function LessonManageList(props: Readonly<LessonManageListProps>)
                     </Button>
                   );
                 })}
+                {!deleted && (
+                  <span className="pointer-events-none hidden text-lg text-text-subtle transition-transform group-hover/lesson:translate-x-0.5 group-hover/lesson:text-primary-text sm:block">
+                    <Icon name="chevron-right" />
+                  </span>
+                )}
               </div>
             </li>
           );

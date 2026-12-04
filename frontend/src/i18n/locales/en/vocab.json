@@ -412,6 +412,7 @@
       "save": "Save",
       "saveFailed": "Could not save, please try again",
       "changeImage": "Change cover image",
+      "chooseImage": "Choose image",
       "unsaved": "You have unsaved changes"
     },
     "unpublishedByAdmin": "Unpublished by an admin: {{reason}}",
