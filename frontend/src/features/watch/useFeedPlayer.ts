@@ -19,6 +19,8 @@ export interface UseFeedPlayerOptions {
   muted: boolean;
   /** Trình duyệt chặn tự phát có tiếng: video đã được tắt tiếng để phát tiếp. */
   onAutoplayBlocked: () => void;
+  /** Video vừa phát hết; trả true nếu đã chuyển đi nơi khác, false thì trình phát tự lặp lại. */
+  onEnded: () => boolean;
 }
 
 export interface FeedPlayer {
@@ -31,7 +33,7 @@ export interface FeedPlayer {
   retry: () => void;
 }
 
-/** Trình phát YouTube của một video trong luồng: tự phát khi hiện, tự lặp khi hết, đọc vị trí liên tục. */
+/** Trình phát YouTube của một video trong luồng: tự phát khi hiện, hết thì lặp hoặc chuyển tiếp, đọc vị trí liên tục. */
 export function useFeedPlayer({
   videoId,
   active,
@@ -39,16 +41,17 @@ export function useFeedPlayer({
   rate,
   muted,
   onAutoplayBlocked,
+  onEnded,
 }: UseFeedPlayerOptions): FeedPlayer {
   const [status, setStatus] = useState<FeedPlayerStatus>("idle");
   const [playing, setPlaying] = useState(false);
   const [currentMs, setCurrentMs] = useState(0);
   const [reloadKey, setReloadKey] = useState(0);
   const playerRef = useRef<YouTubePlayer | null>(null);
-  const settingsRef = useRef({ rate, muted, onAutoplayBlocked });
+  const settingsRef = useRef({ rate, muted, onAutoplayBlocked, onEnded });
 
   useEffect(() => {
-    settingsRef.current = { rate, muted, onAutoplayBlocked };
+    settingsRef.current = { rate, muted, onAutoplayBlocked, onEnded };
   });
 
   useEffect(() => {
@@ -129,6 +132,7 @@ export function useFeedPlayer({
             onStateChange: ({ data }) => {
               if (cancelled) return;
               if (data === YT_STATE.ENDED) {
+                if (settingsRef.current.onEnded()) return;
                 player.seekTo(0, true);
                 player.playVideo();
               } else if (data === YT_STATE.PLAYING) {
