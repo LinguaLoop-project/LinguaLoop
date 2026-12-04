@@ -55,6 +55,7 @@ Mỗi lỗi gắn thêm một nhãn `severity:blocker|critical|major|minor` và 
 | BUG-005 | Không đọc được Điều khoản và Chính sách trước khi bắt buộc đồng ý | Major | Mới | P2 | Kế | AC-TK-03, AC-TK-50 | #94 | — | 2026-12-03 | — |
 | BUG-006 | Biểu mẫu mật khẩu đòi có cả chữ và số dù quy tắc chỉ cần 8 ký tự | Minor | Mới | P3 | Kế | AC-TK-42, AC-TK-45 | #95 | — | 2026-12-03 | — |
 | BUG-007 | Chép lời giọng người học ở trò chuyện AI và gia sư nhận sai nhiều | Major | Đang sửa | P2 | Lâm | N/A | #98 | LearnerSpeech (learnerSpeech.test.ts); BrowserTranscriber (browserTranscriber.test.ts) | 2026-12-03 | — |
+| BUG-009 | Nhấn Space trong phiên gia sư theo câu làm trang bị cuộn | Minor | Đang sửa | P2 | Lâm | AC-AI-33 | #105 | phím Space trong phiên gia sư (rules.test.ts) | 2026-12-04 | — |
 
 <!-- Mẫu một dòng (đổi XXX thành số thứ tự, ví dụ BUG-001). Giữ nguyên thứ tự 4 cột đầu vì script báo cáo đọc theo vị trí:
 | BUG-XXX | Đăng nhập sai 5 lần không khóa | Critical | Đóng | P1 | Kế | AC-TK-13 | #123 | LoginIntegrationTest.login_fifthWrongPassword_locksAccountFor15Minutes_AC_TK_13 | 2026-11-01 | 2026-11-02 |
