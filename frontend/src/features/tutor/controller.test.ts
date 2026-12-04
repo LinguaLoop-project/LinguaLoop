@@ -218,3 +218,22 @@ describe("không kết nối được", () => {
     expect(state.fallbackWords.map((w) => w.word)).toEqual(["things"]);
   });
 });
+
+describe("hội thoại trên màn hình", () => {
+  it("chữ người học đến sau khi gia sư đã trả lời được chèn trước, không cắt đôi dòng của gia sư", async () => {
+    const controller = await openLive();
+    const says = (serverContent: Record<string, unknown>) => h.callbacks!.onmessage({ serverContent });
+
+    says({ outputTranscription: { text: "Nice " } });
+    says({ inputTranscription: { text: "I am " } });
+    says({ outputTranscription: { text: "try." } });
+    says({ inputTranscription: { text: "ready" }, turnComplete: true });
+    says({ inputTranscription: { text: "again" } });
+
+    expect(controller.getState().turns.map((t) => [t.role, t.text])).toEqual([
+      ["learner", "I am ready"],
+      ["tutor", "Nice try."],
+      ["learner", "again"],
+    ]);
+  });
+});
