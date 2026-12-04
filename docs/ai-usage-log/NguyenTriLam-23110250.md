@@ -1059,6 +1059,7 @@
 - **Commit:** 593ae7e, f6650fa
 - **Lỗi liên quan:** NONE
 
+
 ### AI-LAM-092
 
 - **Ngày:** 2026-12-03
@@ -1070,6 +1071,17 @@
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phương án miễn phí thay cho phương án Azure trả phí và quyết định làm cả hai cách. Chưa sửa nội dung AI viết
 - **Commit:** 5202b0b
 - **Lỗi liên quan:** NONE
+
+### AI-LAM-093
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** DEVOPS_CI
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
+- **Commit:** 1608f7c, efc670c, 248f3f7
 
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
