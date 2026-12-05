@@ -14,6 +14,7 @@ public interface UserMapper {
     // User không có thuộc tính googleLinked: suy ra từ việc đã gắn Google sub
     @Mapping(target = "googleLinked", expression = "java(user.getGoogleSub() != null)")
     @Mapping(target = "termsAccepted", expression = "java(user.getTermsAcceptedAt() != null)")
+    @Mapping(target = "levelAsked", expression = "java(user.getCefrAskedAt() != null)")
     UserAccountView toUserAccountView(User user);
 
     @Mapping(target = "role", expression = "java(view.role().value())")

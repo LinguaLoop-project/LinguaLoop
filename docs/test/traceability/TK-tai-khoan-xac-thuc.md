@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/TK-tai-khoan-xac-thuc/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 82 AC, 45 đã có test, 24 một phần, 12 thiếu, 1 thủ công.
+Tổng hợp: 85 AC, 46 đã có test, 25 một phần, 12 thiếu, 2 thủ công.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -62,6 +62,7 @@ Tổng hợp: 82 AC, 45 đã có test, 24 một phần, 12 thiếu, 1 thủ côn
 | AC-TK-50 | Chưa đồng ý điều khoản | UC-TK-08 | A | UserControllerIntegrationTest.saveLearningProfile_googleUserWithoutTerms_returns400_AC_TK_50; UserAccountServiceTest.saveLearningProfile_termsNotAcceptedYet_rejectsAndStoresNothing_AC_TK_50 | Một phần (chỉ backend; chưa test lời nhắc đồng ý điều khoản ở giao diện) |
 | AC-TK-51 | Không lưu được hồ sơ | UC-TK-08 | A |  | Thiếu (đã cài đặt ở frontend, chưa có test giao diện cho lỗi lưu hồ sơ) |
 | AC-TK-52 | Mở lại sau khi đã hoàn tất | UC-TK-08 | D |  | Thiếu (đã cài đặt ở frontend, chưa có test mở lại màn thiết lập sau khi hoàn tất) |
+| AC-TK-83 | Chọn trình độ ở bước thiết lập hồ sơ | UC-TK-08 | D | UserControllerIntegrationTest.cefrLevel_chooseUnsureAndKeep_drivesTheLevelUsedForSuggestions_AC_TK_83_AC_TK_84 | Một phần (backend; màn thiết lập kiểm tay) |
 | AC-TK-53 | Xem và đọc một thông báo | UC-TK-09 | D, A | NotificationApiIntegrationTest.latest_newestFirstWithUnreadCount_onlyOwn_AC_TK_53; NotificationApiIntegrationTest.markRead_oneThenAll_andNotOthers_AC_TK_53_AC_TK_55; `frontend/src/features/user/notifications.test.ts` (chưa test chuông, số chưa đọc và dấu chưa đọc ở giao diện) | Một phần |
 | AC-TK-54 | Số chưa đọc tự cập nhật | UC-TK-09 | D |  | Thiếu (chỉ có ở giao diện; chưa có test giao diện) |
 | AC-TK-55 | Đánh dấu tất cả đã đọc | UC-TK-09 | D | NotificationApiIntegrationTest.markRead_oneThenAll_andNotOthers_AC_TK_53_AC_TK_55 (chưa test chuông '99+' và nút Đánh dấu tất cả đã đọc ở giao diện) | Một phần |
@@ -88,3 +89,5 @@ Tổng hợp: 82 AC, 45 đã có test, 24 một phần, 12 thiếu, 1 thủ côn
 | AC-TK-70 | Cá nhân hóa giao diện | UC-TK-10 | D, B | `frontend/src/hooks/useAppearance.test.ts` (mặc định Tím Vũ Trụ, dữ liệu cũ, mục lạ hoặc hỏng, gói giao diện, 6 nền); `frontend/src/hooks/guestLook.test.ts` (khách thấy mặc định, đăng nhập lại về lựa chọn cũ, khách đổi sáng/tối không ghi đè, đặt lại mặc định xóa lựa chọn); `frontend/src/styles/contrast.test.ts` (tương phản 4,5:1 của 6 bảng màu ở cả hai chế độ, kể cả chữ phụ trên nền có vệt màu; giới hạn mức tô của nền; cực quang cố định khi cuộn) | Một phần (chưa có test giao diện) |
 | AC-TK-76 | Bật hoặc tắt loại thông báo nhắc học | UC-TK-10 | D, B | NotificationApiIntegrationTest.preferences_listConfigurableTypesDefaultOn_andToggleOnlyForTheCaller_AC_TK_76; NotificationApiIntegrationTest.preferences_rejectUnknownOrAlwaysOnTypesAndMissingBody_AC_TK_76 | Một phần (chưa có test giao diện) |
 | AC-TK-82 | Đổi mục tiêu mỗi ngày sau khi thiết lập hồ sơ | UC-TK-10 | D, A |  | Thiếu (dùng chung API với AC-TK-47 nhưng chưa có test đổi mục tiêu sau khi đã thiết lập) |
+| AC-TK-84 | Đổi trình độ trong Cài đặt | UC-TK-10 | D, A | UserControllerIntegrationTest.cefrLevel_chooseUnsureAndKeep_drivesTheLevelUsedForSuggestions_AC_TK_83_AC_TK_84; UserControllerIntegrationTest.cefrLevel_unknownValue_returns400AndStoresNothing_AC_TK_84 | Đã có |
+| AC-TK-85 | Nhắc người đã có tài khoản chọn trình độ | UC-TK-10 | D |  | Thủ công (kiểm tay: lời nhắc ở trang Hôm nay, "Chọn trình độ" và "Để sau") |

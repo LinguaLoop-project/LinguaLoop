@@ -159,14 +159,14 @@ class LessonQueryServiceImpl implements LessonQueryService {
     }
 
     @Override
-    public Optional<LessonSuggestionResponse> suggestDictationLesson(UUID userId, boolean userPro) {
-        return lessonRepository.findUnpracticedDictationLesson(userId, userPro).stream().findFirst()
+    public Optional<LessonSuggestionResponse> suggestDictationLesson(UUID userId, boolean userPro, String level) {
+        return lessonRepository.findUnpracticedDictationLesson(userId, userPro, level).stream().findFirst()
                 .map(l -> new LessonSuggestionResponse(l.getId(), l.getTitle(), l.getCefrLevel(), (int) l.getSentenceCount()));
     }
 
     @Override
-    public Optional<LessonSuggestionResponse> suggestShadowingLesson(UUID userId, boolean userPro) {
-        return lessonRepository.findUnpracticedShadowingLesson(userId, userPro).stream().findFirst()
+    public Optional<LessonSuggestionResponse> suggestShadowingLesson(UUID userId, boolean userPro, String level) {
+        return lessonRepository.findUnpracticedShadowingLesson(userId, userPro, level).stream().findFirst()
                 .map(l -> new LessonSuggestionResponse(l.getId(), l.getTitle(), l.getCefrLevel(), (int) l.getSentenceCount()));
     }
 

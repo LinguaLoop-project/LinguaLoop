@@ -140,7 +140,7 @@ class UserAccountServiceTest {
         assertThat(google.onboarded()).isFalse();
         assertThat(google.termsAccepted()).isFalse();
 
-        UserAccountView saved = service.saveLearningProfile(google.id(), "  Linh Nguyen ", 20, "en", "Asia/Tokyo", true);
+        UserAccountView saved = service.saveLearningProfile(google.id(), "  Linh Nguyen ", 20, "en", "Asia/Tokyo", true, null);
 
         assertThat(saved.onboarded()).isTrue();
         assertThat(saved.termsAccepted()).isTrue();
@@ -154,7 +154,7 @@ class UserAccountServiceTest {
     void saveLearningProfile_termsNotAcceptedYet_rejectsAndStoresNothing_AC_TK_50() {
         UserAccountView google = newGoogleStudent();
 
-        assertThatThrownBy(() -> service.saveLearningProfile(google.id(), "Linh", 15, "vi", "Asia/Ho_Chi_Minh", false))
+        assertThatThrownBy(() -> service.saveLearningProfile(google.id(), "Linh", 15, "vi", "Asia/Ho_Chi_Minh", false, null))
                 .isInstanceOfSatisfying(FieldValidationException.class,
                         e -> assertThat(e.fieldErrors().get(0).field()).isEqualTo("acceptTerms"));
 
@@ -168,7 +168,7 @@ class UserAccountServiceTest {
         UserAccountView local = service.createLocal("lp-" + UUID.randomUUID() + "@x.com", "Lan", "hash");
         assertThat(local.termsAccepted()).isTrue();
 
-        UserAccountView saved = service.saveLearningProfile(local.id(), "Lan", 10, "vi", "Asia/Ho_Chi_Minh", false);
+        UserAccountView saved = service.saveLearningProfile(local.id(), "Lan", 10, "vi", "Asia/Ho_Chi_Minh", false, null);
 
         assertThat(saved.onboarded()).isTrue();
         assertThat(saved.dailyMinutes()).isEqualTo(10);
@@ -177,9 +177,9 @@ class UserAccountServiceTest {
     @Test
     void saveLearningProfile_secondTime_updatesWithoutChangingOnboardedFlag() {
         UserAccountView google = newGoogleStudent();
-        service.saveLearningProfile(google.id(), "Linh", 15, "vi", "Asia/Ho_Chi_Minh", true);
+        service.saveLearningProfile(google.id(), "Linh", 15, "vi", "Asia/Ho_Chi_Minh", true, null);
 
-        UserAccountView saved = service.saveLearningProfile(google.id(), "Linh", 30, "en", "Asia/Seoul", false);
+        UserAccountView saved = service.saveLearningProfile(google.id(), "Linh", 30, "en", "Asia/Seoul", false, null);
 
         assertThat(saved.onboarded()).isTrue();
         assertThat(saved.termsAccepted()).isTrue();
@@ -192,15 +192,15 @@ class UserAccountServiceTest {
         UserAccountView local = service.createLocal("lp-" + UUID.randomUUID() + "@x.com", "Lan", "hash");
         UUID id = local.id();
 
-        assertThat(rejectedField(() -> service.saveLearningProfile(id, "   ", 15, "vi", "Asia/Ho_Chi_Minh", true)))
+        assertThat(rejectedField(() -> service.saveLearningProfile(id, "   ", 15, "vi", "Asia/Ho_Chi_Minh", true, null)))
                 .isEqualTo("displayName");
-        assertThat(rejectedField(() -> service.saveLearningProfile(id, "N".repeat(51), 15, "vi", "Asia/Ho_Chi_Minh", true)))
+        assertThat(rejectedField(() -> service.saveLearningProfile(id, "N".repeat(51), 15, "vi", "Asia/Ho_Chi_Minh", true, null)))
                 .isEqualTo("displayName");
-        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 25, "vi", "Asia/Ho_Chi_Minh", true)))
+        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 25, "vi", "Asia/Ho_Chi_Minh", true, null)))
                 .isEqualTo("dailyMinutes");
-        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 15, "fr", "Asia/Ho_Chi_Minh", true)))
+        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 15, "fr", "Asia/Ho_Chi_Minh", true, null)))
                 .isEqualTo("uiLanguage");
-        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 15, "vi", "Not/AZone", true)))
+        assertThat(rejectedField(() -> service.saveLearningProfile(id, "Lan", 15, "vi", "Not/AZone", true, null)))
                 .isEqualTo("timezone");
         assertThat(service.findById(id).orElseThrow().onboarded()).isFalse();
     }
@@ -209,14 +209,14 @@ class UserAccountServiceTest {
     void saveLearningProfile_nameWith50Chars_isAccepted_AC_TK_49() {
         UserAccountView local = service.createLocal("lp-" + UUID.randomUUID() + "@x.com", "Lan", "hash");
 
-        UserAccountView saved = service.saveLearningProfile(local.id(), "N".repeat(50), 15, "vi", "Asia/Ho_Chi_Minh", true);
+        UserAccountView saved = service.saveLearningProfile(local.id(), "N".repeat(50), 15, "vi", "Asia/Ho_Chi_Minh", true, null);
 
         assertThat(saved.displayName()).hasSize(50);
     }
 
     @Test
     void saveLearningProfile_unknownUser_throwsNotFound() {
-        assertThatThrownBy(() -> service.saveLearningProfile(UUID.randomUUID(), "A", 15, "vi", "Asia/Ho_Chi_Minh", true))
+        assertThatThrownBy(() -> service.saveLearningProfile(UUID.randomUUID(), "A", 15, "vi", "Asia/Ho_Chi_Minh", true, null))
                 .isInstanceOf(NotFoundException.class);
     }
 

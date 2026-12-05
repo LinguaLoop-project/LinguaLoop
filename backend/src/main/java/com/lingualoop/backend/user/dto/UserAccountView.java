@@ -24,7 +24,11 @@ public record UserAccountView(
         String timezone,
         boolean termsAccepted,
         /** Khóa ảnh đại diện tự tải lên; null nếu dùng ảnh Google hoặc chưa có ảnh. */
-        String avatarKey) {
+        String avatarKey,
+        /** Trình độ CEFR học viên tự chọn; null khi chưa chọn hoặc chưa chắc. */
+        String cefrLevel,
+        /** Học viên đã trả lời câu hỏi trình độ (BR-TK-26). */
+        boolean levelAsked) {
 
     public boolean hasPassword() {
         return passwordHash != null;

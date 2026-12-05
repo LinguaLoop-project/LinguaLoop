@@ -60,6 +60,14 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private String timezone = "Asia/Ho_Chi_Minh";
 
+    /** Trình độ CEFR học viên tự chọn (BR-TK-26); null khi chưa chọn hoặc chưa chắc. */
+    @Column(name = "cefr_level")
+    private String cefrLevel;
+
+    /** Lúc học viên trả lời câu hỏi trình độ; null thì còn nhắc ở trang Hôm nay. */
+    @Column(name = "cefr_asked_at")
+    private Instant cefrAskedAt;
+
     @Column(name = "locked_at")
     private Instant lockedAt;
 
@@ -151,6 +159,14 @@ public class User extends BaseEntity {
      */
     public void changeAvatarKey(String avatarKey) {
         this.avatarKey = avatarKey;
+    }
+
+    /** Ghi câu trả lời về trình độ (BR-TK-26); {@code level} null là "chưa chắc". Thời điểm trả lời đầu tiên được giữ. */
+    public void chooseCefrLevel(String level, Instant now) {
+        this.cefrLevel = level;
+        if (cefrAskedAt == null) {
+            this.cefrAskedAt = now;
+        }
     }
 
     public void saveLearningProfile(String displayName, short dailyMinutes, String uiLanguage, String timezone,

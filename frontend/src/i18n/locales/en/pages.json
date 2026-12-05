@@ -52,9 +52,11 @@
         "resume": "Continue {{title}}",
         "sentenceOf": "sentence {{current}}/{{total}}"
       },
-      "b1Section": {
-        "title": "Matches your B1 level",
-        "hint": "Suggested based on placement test"
+      "levelSection": {
+        "title": "Matched to your {{level}} level",
+        "CHOSEN": "Based on the level you chose",
+        "HISTORY": "Estimated from your recent practice",
+        "DEFAULT": "Choose your level in Settings for better suggestions"
       },
       "topicSec": {
         "count": "{{count}} lessons",

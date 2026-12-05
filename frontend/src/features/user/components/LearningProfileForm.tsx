@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -17,10 +18,11 @@ import FormAlert from "@/components/common/FormAlert";
 import Icon from "@/components/common/Icon";
 import SegmentedControl from "@/components/common/SegmentedControl";
 import { TextField } from "@/components/common/TextField";
+import LevelPicker from "./LevelPicker";
 import TimezonePicker from "./TimezonePicker";
 
 export type LearningProfileFormProps = {
-  /** `onboarding`: đủ 5 trường, lưu xong chuyển về trang Hôm nay. `settings`: chỉ thời lượng và múi giờ (tên ở tab Tài khoản, ngôn ngữ ở tab Giao diện). */
+  /** `onboarding`: đủ các trường, lưu xong chuyển về trang Hôm nay. `settings`: thời lượng, trình độ và múi giờ (tên ở tab Tài khoản, ngôn ngữ ở tab Giao diện). */
   mode: "onboarding" | "settings";
 };
 
@@ -29,6 +31,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
   const { t, i18n } = useTranslation("auth");
   const formId = useId();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const user = useAuthStore((state) => state.user);
   const setUser = useAuthStore((state) => state.setUser);
   const onboarding = mode === "onboarding";
@@ -52,6 +55,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
     defaultValues: {
       displayName: user?.displayName ?? "",
       dailyMinutes: user?.dailyMinutes ?? 15,
+      cefrLevel: user?.cefrLevel ?? "unsure",
       // Ngôn ngữ đang hiển thị (người dùng có thể đã chọn ở trang đăng nhập) được ưu tiên hơn giá trị mặc định đã lưu.
       uiLanguage: isLanguage(i18n.language) ? i18n.language : (user?.uiLanguage ?? "vi"),
       // Lần đầu: gợi ý múi giờ theo thiết bị. Từ lần sau: giữ múi giờ đã lưu.
@@ -64,6 +68,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
   const dailyMinutes = useWatch({ control, name: "dailyMinutes" });
   const uiLanguage = useWatch({ control, name: "uiLanguage" });
   const timezone = useWatch({ control, name: "timezone" });
+  const cefrLevel = useWatch({ control, name: "cefrLevel" });
   const quota = quotaFor(dailyMinutes);
 
   const onSubmit = async (data: LearningProfileFormData) => {
@@ -75,9 +80,13 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
         uiLanguage: data.uiLanguage as Language,
         timezone: data.timezone,
         acceptTerms: Boolean(data.acceptTerms),
+        cefrLevel: data.cefrLevel,
       });
       const updated = response.data.data;
       setUser(updated);
+      // Đổi trình độ hay định mức thì gợi ý và kế hoạch hôm nay phải tính lại
+      void queryClient.invalidateQueries({ queryKey: ["learner-level"] });
+      void queryClient.invalidateQueries({ queryKey: ["review"] });
       if (onboarding) {
         navigate("/student", { replace: true });
       } else {
@@ -99,6 +108,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
               dailyMinutes: "dailyMinutes",
               uiLanguage: "uiLanguage",
               timezone: "timezone",
+              cefrLevel: "cefrLevel",
               acceptTerms: "acceptTerms",
             })
           : 0;
@@ -201,6 +211,12 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
             t("learningProfile.dailyMinutesHint", { cards: quota.cards, sentences: quota.sentences })}
         </p>
       </div>
+
+      <LevelPicker
+        value={cefrLevel}
+        onChange={(level) => setValue("cefrLevel", level, { shouldValidate: true, shouldDirty: true })}
+        error={errors.cefrLevel?.message}
+      />
 
       {onboarding && (
         <div className="flex flex-col gap-1.5">

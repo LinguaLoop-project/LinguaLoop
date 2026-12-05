@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
 import { axiosClient } from "@/api/axiosClient";
-import type { ApiResponse, MeResponse } from "@/features/auth";
+import type { ApiResponse, MeResponse, CefrLevel, LevelChoice } from "@/features/auth";
 import type {
   AdminApiError,
   AdminUserDetail,
@@ -29,9 +29,16 @@ export type LearningProfilePayload = {
   timezone: string;
   /** Bắt buộc là true khi học viên chưa từng đồng ý điều khoản (BR-TK-14). */
   acceptTerms: boolean;
+  /** Bỏ trống thì giữ nguyên trình độ đang lưu (BR-TK-26). */
+  cefrLevel?: LevelChoice;
 };
 
+/** Trình độ đang dùng cho gợi ý và nguồn của nó (BR-HT-32). */
+export type LearnerLevel = { level: CefrLevel; source: "CHOSEN" | "HISTORY" | "DEFAULT" };
+
 export const userApi = {
+  learnerLevel: () => axiosClient.get<ApiResponse<LearnerLevel>>("/learner-level"),
+
   /** Lưu hồ sơ học tập (UC-TK-08). Lần đầu thành công thì học viên được đánh dấu đã thiết lập hồ sơ. */
   saveLearningProfile: (payload: LearningProfilePayload) => {
     return axiosClient.put<ApiResponse<MeResponse>>("/users/me/learning-profile", payload);

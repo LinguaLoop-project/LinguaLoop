@@ -13,7 +13,9 @@ public record LearningProfileRequest(
         @NotNull Integer dailyMinutes,
         @NotBlank String uiLanguage,
         @NotBlank String timezone,
-        boolean acceptTerms) {
+        boolean acceptTerms,
+        /** A1 đến C2, hoặc {@code unsure}; bỏ trống thì giữ nguyên trình độ đang lưu (BR-TK-26). */
+        @Size(max = 10) String cefrLevel) {
 
     public LearningProfileRequest {
         displayName = displayName == null ? null : displayName.trim();

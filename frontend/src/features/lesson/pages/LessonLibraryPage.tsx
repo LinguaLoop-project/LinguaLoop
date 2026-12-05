@@ -8,6 +8,7 @@ import LoopiSay from "@/components/common/LoopiSay";
 import type { MascotMood } from "@/components/common/Mascot";
 import Pagination from "@/components/common/Pagination";
 import SegmentedControl from "@/components/common/SegmentedControl";
+import { useLearnerLevel } from "@/features/user/level";
 import { useLessonOverview, useLessonSearch, useTopicList } from "../hooks/useLessons";
 import { useLibraryFilters, usePageClamp } from "../hooks/useLibraryFilters";
 import { LIBRARY_PAGE_SIZES, SHORT_MAX_SEC } from "../libraryFilters";
@@ -84,19 +85,16 @@ export const LessonLibraryPage = ({ mode = "all" }: { mode?: PracticeMode | "all
     [overview.data, mode],
   );
 
-  // Gợi ý hợp trình độ B1: bài chưa học, không Pro, nhiều lượt học nhất (gộp từ cả kết quả tìm kiếm và các hàng chủ đề để luôn đủ 6 bài)
-  const b1Lessons = useMemo(() => {
-    const seen = new Set<string>();
-    const combined = [...results, ...topicRows.flatMap((r) => r.lessons)];
-    return combined
-      .filter((l) => {
-        if (seen.has(l.id)) return false;
-        seen.add(l.id);
-        return l.cefrLevel === "B1" && progressOf(l, "all") === 0 && !l.pro;
-      })
-      .sort((a, b) => b.viewCount - a.viewCount)
-      .slice(0, RECOMMEND_COUNT);
-  }, [results, topicRows]);
+  // Gợi ý hợp trình độ của học viên (BR-TK-26): bài chưa học, không Pro, nhiều lượt học nhất
+  const learnerLevel = useLearnerLevel().data;
+  const levelSearch = useLessonSearch(
+    { cefrLevel: learnerLevel?.level, state: "todo", sort: "viewCount,desc", size: RECOMMEND_COUNT * 2 },
+    { enabled: Boolean(learnerLevel) && !filtered },
+  );
+  const levelLessons = useMemo(
+    () => (learnerLevel ? (levelSearch.data?.items ?? []).filter((l) => !l.pro).slice(0, RECOMMEND_COUNT) : []),
+    [learnerLevel, levelSearch.data],
+  );
 
   // Danh sách bài khả dụng (không bị khóa Pro) để phục vụ nút "Luyện ngẫu nhiên"
   const playablePool = useMemo(() => {
@@ -206,14 +204,14 @@ export const LessonLibraryPage = ({ mode = "all" }: { mode?: PracticeMode | "all
       <>
         <ContinueSection lessons={continueLessons} mode={mode} />
 
-        {b1Lessons.length > 0 && (
+        {learnerLevel && levelLessons.length > 0 && (
           <>
             <SectionHeading
               icon="sparkles"
-              title={t("pages:student.lessons.b1Section.title", "Hợp trình độ B1 của bạn")}
-              aside={<span className="text-[13px] text-text-muted">{t("pages:student.lessons.b1Section.hint", "Gợi ý từ bài kiểm tra trình độ")}</span>}
+              title={t("pages:student.lessons.levelSection.title", { level: learnerLevel.level })}
+              aside={<span className="text-[13px] text-text-muted">{t(`pages:student.lessons.levelSection.${learnerLevel.source}`)}</span>}
             />
-            <LessonGrid lessons={b1Lessons} mode={mode} />
+            <LessonGrid lessons={levelLessons} mode={mode} />
           </>
         )}
 

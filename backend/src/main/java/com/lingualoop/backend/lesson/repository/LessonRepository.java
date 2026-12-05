@@ -177,7 +177,7 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
     }
 
     /**
-     * Bài chưa từng luyện nghe chép để gợi ý, mức CEFR thấp trước rồi bài nhiều lượt xem trước. Bỏ bài Pro khi người học
+     * Bài chưa từng luyện nghe chép để gợi ý, đúng cấp độ trước, rồi cấp gần nhất thấp hơn, cao hơn, rồi bài nhiều lượt xem trước. Bỏ bài Pro khi người học
      * dùng gói Free và bài chưa có câu nào.
      */
     @Query(nativeQuery = true, value = """
@@ -190,13 +190,15 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
                   SELECT 1 FROM sentence_attempts a JOIN sentences s2 ON s2.id = a.sentence_id
                   WHERE a.user_id = :userId AND s2.lesson_id = l.id AND a.mode = 'dictation')
             GROUP BY l.id
-            ORDER BY l.cefr_level, l.view_count DESC, l.created_at, l.id
+            ORDER BY sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
+                     abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)), l.view_count DESC, l.created_at, l.id
             LIMIT 1""")
-    List<SuggestedLesson> findUnpracticedDictationLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro);
+    List<SuggestedLesson> findUnpracticedDictationLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro,
+            @Param("level") String level);
 
     /**
      * Bài chưa từng luyện Shadowing để gợi ý. Bài người học đã luyện nghe chép đứng trước (nghe rồi mới nói), sau đó tới
-     * mức CEFR thấp rồi bài nhiều lượt xem. Bỏ bài Pro khi người học dùng gói Free và bài chưa có câu nào.
+     * cấp độ gần học viên nhất rồi bài nhiều lượt xem. Bỏ bài Pro khi người học dùng gói Free và bài chưa có câu nào.
      */
     @Query(nativeQuery = true, value = """
             SELECT l.id AS id, l.title AS title, l.cefr_level AS cefrLevel, count(s.id) AS sentenceCount
@@ -211,9 +213,11 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
             ORDER BY EXISTS (
                          SELECT 1 FROM sentence_attempts a JOIN sentences s3 ON s3.id = a.sentence_id
                          WHERE a.user_id = :userId AND s3.lesson_id = l.id AND a.mode = 'dictation') DESC,
-                     l.cefr_level, l.view_count DESC, l.created_at, l.id
+                     sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
+                     abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)), l.view_count DESC, l.created_at, l.id
             LIMIT 1""")
-    List<SuggestedLesson> findUnpracticedShadowingLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro);
+    List<SuggestedLesson> findUnpracticedShadowingLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro,
+            @Param("level") String level);
 
     /**
      * Mức CEFR của bài người học luyện nhiều nhất (đếm số bài khác nhau có lượt Nghe chép hoặc Shadowing từ
