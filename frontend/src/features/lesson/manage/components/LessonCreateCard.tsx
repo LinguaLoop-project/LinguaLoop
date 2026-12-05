@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import Badge from "@/components/common/Badge";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
+import SelectMenu from "@/components/common/SelectMenu";
 import CreditCost from "@/features/subscription/components/CreditCost";
 import { AI_ACTION_LESSON_IMPORT } from "@/features/subscription/types";
 import { parseYouTubeId, youTubeThumbnail } from "@/lib/youtube";
@@ -116,10 +117,6 @@ export default function LessonCreateCard({ topics, initial, linkRef }: Readonly<
     toast(t("create.started"), { icon: "loader-circle" });
   };
 
-  const selectClass = (error?: string) =>
-    `h-10 min-w-0 cursor-pointer rounded-md border bg-surface px-3 text-sm text-text transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary ${
-      error ? "border-danger" : "border-border"
-    }`;
 
   return (
     <section
@@ -215,13 +212,15 @@ export default function LessonCreateCard({ topics, initial, linkRef }: Readonly<
                   {errors.title && <span className="font-normal text-danger">{errors.title}</span>}
                 </label>
                 <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,9rem)_auto]">
-                  <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-text-muted">
-                    {t("form.topic")}
-                    <select
+                  <div className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-text-muted">
+                    <span id="create-topic-label">{t("form.topic")}</span>
+                    <SelectMenu
+                      ariaLabelledBy="create-topic-label"
+                      icon="folders"
                       value={values.topicId}
-                      onChange={(e) => set({ topicId: e.target.value })}
-                      aria-invalid={errors.topicId ? true : undefined}
-                      className={selectClass(errors.topicId)}
+                      onChange={(topicId) => set({ topicId })}
+                      invalid={Boolean(errors.topicId)}
+                      className="font-normal"
                     >
                       <option value="">{t("form.choose")}</option>
                       {topics.map((topic) => (
@@ -229,16 +228,18 @@ export default function LessonCreateCard({ topics, initial, linkRef }: Readonly<
                           {topic.name}
                         </option>
                       ))}
-                    </select>
+                    </SelectMenu>
                     {errors.topicId && <span className="font-normal text-danger">{errors.topicId}</span>}
-                  </label>
-                  <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-text-muted">
-                    {t("form.level")}
-                    <select
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-text-muted">
+                    <span id="create-level-label">{t("form.level")}</span>
+                    <SelectMenu
+                      ariaLabelledBy="create-level-label"
+                      icon="graduation-cap"
                       value={values.cefrLevel}
-                      onChange={(e) => set({ cefrLevel: e.target.value as CefrLevel | "" })}
-                      aria-invalid={errors.cefrLevel ? true : undefined}
-                      className={selectClass(errors.cefrLevel)}
+                      onChange={(cefrLevel) => set({ cefrLevel: cefrLevel as CefrLevel | "" })}
+                      invalid={Boolean(errors.cefrLevel)}
+                      className="font-normal"
                     >
                       <option value="">{t("form.choose")}</option>
                       {CEFR_LEVELS.map((level) => (
@@ -246,9 +247,9 @@ export default function LessonCreateCard({ topics, initial, linkRef }: Readonly<
                           {level}
                         </option>
                       ))}
-                    </select>
+                    </SelectMenu>
                     {errors.cefrLevel && <span className="font-normal text-danger">{errors.cefrLevel}</span>}
-                  </label>
+                  </div>
                   <div className="flex flex-col gap-1 text-xs font-semibold text-text-muted">
                     <span aria-hidden="true">&nbsp;</span>
                     <ToggleChip icon="crown" label={t("form.pro")} checked={values.pro} onChange={(pro) => set({ pro })} />

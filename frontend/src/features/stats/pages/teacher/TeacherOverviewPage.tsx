@@ -64,6 +64,11 @@ export default function TeacherOverviewPage() {
 
       {data && (
         <div className={`flex flex-col gap-5 transition-opacity ${query.isPlaceholderData ? "opacity-60" : ""}`}>
+          <TodoBar
+            draftLessons={data.content.draftLessons}
+            draftDecks={data.content.draftDecks}
+            openReports={data.openReports}
+          />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatTile
               icon="library"
@@ -113,6 +118,7 @@ export default function TeacherOverviewPage() {
               format={int}
               ariaLabel={t("overview.dailyChart")}
               emptyText={noActivity ? t("empty") : undefined}
+              variant="stacked"
             />
           </Panel>
 
@@ -149,5 +155,62 @@ export default function TeacherOverviewPage() {
         </div>
       )}
     </main>
+  );
+}
+
+/**
+ * Việc cần làm của giáo viên (UC-TN-01 Bước 2, nhánh 4b): bài học Nháp, bộ thẻ Nháp và báo cáo đang chờ, mỗi mục mở đúng
+ * danh sách đã lọc. Không còn việc nào thì chỉ hiện một dòng xác nhận.
+ */
+function TodoBar({ draftLessons, draftDecks, openReports }: Readonly<{ draftLessons: number; draftDecks: number; openReports: number }>) {
+  const { t, i18n } = useTranslation("statsTeacher");
+  const int = (value: number) => formatInt(value, i18n.language);
+  const items = [
+    { key: "reports", count: openReports, icon: "flag", to: "/teacher/reports", urgent: true },
+    { key: "draftLessons", count: draftLessons, icon: "film", to: "/teacher/lessons?status=draft", urgent: false },
+    { key: "draftDecks", count: draftDecks, icon: "layers", to: "/teacher/decks?status=draft", urgent: false },
+  ].filter((item) => item.count > 0);
+
+  if (items.length === 0) {
+    return (
+      <p className="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text-muted">
+        <Icon name="circle-check" className="size-4 text-success" />
+        {t("overview.todo.none")}
+      </p>
+    );
+  }
+  return (
+    <section aria-labelledby="todo-heading" className="flex flex-col gap-2">
+      <h2 id="todo-heading" className="text-sm font-semibold text-text-muted">
+        {t("overview.todo.title")}
+      </h2>
+      <ul className="grid gap-2 sm:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.key}>
+            <Link
+              to={item.to}
+              className={`group flex h-full items-center gap-3 rounded-xl border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                item.urgent
+                  ? "border-[color-mix(in_srgb,var(--warning)_45%,transparent)] bg-[color-mix(in_srgb,var(--warning)_8%,var(--surface))] hover:bg-[color-mix(in_srgb,var(--warning)_14%,var(--surface))]"
+                  : "border-border bg-surface hover:border-border-strong hover:bg-surface-hover"
+              }`}
+            >
+              <span
+                className={`grid size-9 shrink-0 place-items-center rounded-lg ${
+                  item.urgent ? "bg-[color-mix(in_srgb,var(--warning)_18%,transparent)] text-warning" : "bg-primary-soft text-primary-text"
+                }`}
+              >
+                <Icon name={item.icon} className="size-4" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-sm font-semibold text-text">{t(`overview.todo.${item.key}`, { count: item.count, value: int(item.count) })}</span>
+                <span className="text-xs text-text-muted">{t(`overview.todo.${item.key}Hint`)}</span>
+              </span>
+              <Icon name="chevron-right" className="size-4 shrink-0 text-text-subtle transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

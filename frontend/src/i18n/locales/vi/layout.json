@@ -113,7 +113,9 @@
         "settings": "Cài đặt",
         "lessonDetail": "Chi tiết bài học",
         "deckDetail": "Chi tiết bộ thẻ",
-        "reportDetail": "Chi tiết báo cáo lỗi"
+        "reportDetail": "Chi tiết báo cáo lỗi",
+        "lessonStats": "Thống kê bài học",
+        "deckStats": "Thống kê bộ thẻ"
       }
     }
   },

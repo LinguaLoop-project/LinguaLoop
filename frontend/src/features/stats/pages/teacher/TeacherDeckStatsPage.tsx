@@ -54,7 +54,12 @@ export default function TeacherDeckStatsPage() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-6">
       <BackButton fallback={DECKS_PATH} />
       <StatsHeader title={data ? data.name : t("deck.title")} computedAt={data?.computedAt} period={period} onPeriod={setPeriod}>
-        {data && <Badge variant={data.status === "published" ? "success" : "default"}>{t(`status.${data.status}`)}</Badge>}
+        {data && (
+          <Badge variant={data.status === "published" ? "success" : "warning"}>
+            <Icon name={data.status === "published" ? "circle-check" : "pencil-line"} />
+            {t(`status.${data.status}`)}
+          </Badge>
+        )}
       </StatsHeader>
 
       {query.isLoading && <Skeleton className="h-96 w-full" />}
@@ -69,9 +74,9 @@ export default function TeacherDeckStatsPage() {
             <p className="rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text-muted">{t("empty")}</p>
           )}
           <div className="grid gap-3 sm:grid-cols-3">
-            <StatTile label={t("deck.learners")} value={int(data.learners)} />
-            <StatTile label={t("deck.reviews")} value={int(data.reviews)} />
-            <StatTile label={t("deck.correctRate")} value={pct(data.correctRatePct)} />
+            <StatTile icon="users" tone="vocab" label={t("deck.learners")} value={int(data.learners)} />
+            <StatTile icon="gallery-vertical-end" tone="vocab" label={t("deck.reviews")} value={int(data.reviews)} />
+            <StatTile icon="target" label={t("deck.correctRate")} value={pct(data.correctRatePct)} />
           </div>
 
           <Panel title={t("deck.dailyChart")}>
@@ -85,7 +90,9 @@ export default function TeacherDeckStatsPage() {
               }))}
               format={int}
               ariaLabel={t("deck.dailyChart")}
-              emptyText={isEmptySeries(data.daily) ? t("empty") : undefined}
+              // Thông báo "Chưa có dữ liệu" đã hiện một lần ở đầu trang (UC-TN-03 nhánh 2a) thì biểu đồ chỉ để trống.
+              emptyText={data.learners !== 0 && isEmptySeries(data.daily) ? t("empty") : undefined}
+              variant="nested"
             />
           </Panel>
 

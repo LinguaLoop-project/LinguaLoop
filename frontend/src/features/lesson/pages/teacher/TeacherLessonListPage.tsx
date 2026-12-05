@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import type { LessonAction } from "../../manage/actions";
 import CreatingLessons from "../../manage/components/CreatingLessons";
 import LessonActionDialog from "../../manage/components/LessonActionDialog";
@@ -23,7 +23,11 @@ import {
 export default function TeacherLessonListPage() {
   const { t } = useTranslation("lessonManage");
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<LessonListFilter>(DEFAULT_FILTER);
+  const [searchParams] = useSearchParams();
+  // Mở từ "Việc cần làm" của trang Tổng quan (UC-TN-01 nhánh 4b) thì lọc sẵn bài Nháp.
+  const [filter, setFilter] = useState<LessonListFilter>(() =>
+    searchParams.get("status") === "draft" ? { ...DEFAULT_FILTER, status: "draft" } : DEFAULT_FILTER,
+  );
   const [page, setPage] = useState(0);
   const query = useLessonList("teacher", filter, page);
   const topics = useLessonTopics();

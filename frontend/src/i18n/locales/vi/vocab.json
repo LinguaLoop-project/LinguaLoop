@@ -395,6 +395,7 @@
       "save": "Lưu",
       "saveFailed": "Lưu không thành công, vui lòng thử lại",
       "changeImage": "Đổi ảnh minh họa",
+      "chooseImage": "Chọn ảnh",
       "unsaved": "Bạn có thay đổi chưa lưu"
     },
     "unpublishedByAdmin": "Quản trị viên đã gỡ xuất bản: {{reason}}",

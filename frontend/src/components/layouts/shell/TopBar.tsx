@@ -21,18 +21,26 @@ const DIVIDER = "mx-0.5 h-4 w-px shrink-0 bg-border";
 const STAT_ITEM =
   "inline-flex h-8 select-none items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-text no-underline transition-colors hover:bg-surface-hover [&>svg]:h-[17px] [&>svg]:w-[17px]";
 
-/** Trang con `/admin/users/123` dùng khoá `userDetail`: số ít của đoạn đầu + "Detail". */
-function titleKeyFor(pathname: string, homePath: string): string {
-  const [first, second] = pathname.replace(homePath, "").split("/").filter(Boolean);
-  if (!first) return "overview";
-  return second ? `${first.replace(/s$/, "")}Detail` : first;
+/**
+ * Trang con `/admin/users/123` dùng khoá `userDetail`: số ít của đoạn đầu + "Detail"; trang con cấp ba như
+ * `/teacher/lessons/123/stats` thử khoá `lessonStats` trước, không có thì dùng khoá "Detail".
+ */
+function titleKeysFor(pathname: string, homePath: string): string[] {
+  const [first, second, third] = pathname.replace(homePath, "").split("/").filter(Boolean);
+  if (!first) return ["overview"];
+  if (!second) return [first];
+  const single = first.replace(/s$/, "");
+  const detail = `${single}Detail`;
+  return third ? [`${single}${third.charAt(0).toUpperCase()}${third.slice(1)}`, detail] : [detail];
 }
 
 function Breadcrumb({ config }: { config: ShellConfig }) {
   const { t, i18n } = useTranslation("layout");
   const { pathname } = useLocation();
-  const key = `${config.ns}.topbar.titles.${titleKeyFor(pathname, config.homePath)}`;
-  const title = i18n.exists(key, { ns: "layout" }) ? t(key) : t(`${config.ns}.topbar.titles.overview`);
+  const key = titleKeysFor(pathname, config.homePath)
+    .map((k) => `${config.ns}.topbar.titles.${k}`)
+    .find((k) => i18n.exists(k, { ns: "layout" }));
+  const title = key ? t(key) : t(`${config.ns}.topbar.titles.overview`);
   return (
     <nav className="flex min-w-0 items-center gap-1.5 text-sm" aria-label={t(`${config.ns}.topbar.breadcrumbAria`)}>
       <Link to={config.homePath} className="font-medium text-text-muted transition-colors hover:text-primary-text">
