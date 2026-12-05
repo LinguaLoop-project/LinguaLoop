@@ -8,7 +8,7 @@ import { toast } from "@/stores/toastStore";
 import { errorMessage, isStaleError } from "../errors";
 import { useLessonTopics, useUpdateLesson } from "../hooks";
 import { CEFR_LEVELS, type CefrLevel, type LessonApiError, type LessonDetail } from "../types";
-import { SelectField } from "./LessonBits";
+import { SelectField, ToggleChip } from "./LessonBits";
 
 const TITLE_ID = "lesson-info-title";
 const TITLE_MAX = 100;
@@ -139,10 +139,9 @@ export default function LessonInfoDialog({ lesson, onClose }: Readonly<{ lesson:
             </option>
           ))}
         </SelectField>
-        <label className="flex items-center gap-2 text-sm text-text">
-          <input type="checkbox" checked={pro} onChange={(e) => setPro(e.target.checked)} />
-          {t("form.pro")}
-        </label>
+        <div>
+          <ToggleChip icon="crown" label={t("form.pro")} checked={pro} onChange={setPro} />
+        </div>
 
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={requestClose} disabled={mutation.isPending}>

@@ -72,7 +72,7 @@ function Segments<T extends string | number>({ label, options, value, format, on
   );
 }
 
-/** Nút Cài đặt góc trên phải: tốc độ phát, phụ đề, bản dịch, phiên âm và cỡ chữ (BR-TC-15). */
+/** Nút Cài đặt góc trên phải: tốc độ phát, tự chuyển video, phụ đề, bản dịch, phiên âm và cỡ chữ (BR-TC-15, BR-TC-22). */
 export default function SettingsMenu({ prefs, onChange }: Readonly<SettingsMenuProps>) {
   const { t, i18n } = useTranslation("watch");
   const [open, setOpen] = useState(false);
@@ -125,6 +125,12 @@ export default function SettingsMenu({ prefs, onChange }: Readonly<SettingsMenuP
             onChange={(rate) => onChange({ ...prefs, rate })}
           />
           <div className="flex flex-col border-y border-border py-1.5">
+            <Toggle
+              label={t("settings.autoNext")}
+              icon="chevrons-down"
+              checked={prefs.autoNext}
+              onChange={(autoNext) => onChange({ ...prefs, autoNext })}
+            />
             <Toggle
               label={t("settings.captions")}
               icon="captions"

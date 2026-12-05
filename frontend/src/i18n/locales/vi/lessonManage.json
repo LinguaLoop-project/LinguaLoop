@@ -201,7 +201,7 @@
     "edited": "Đã sửa",
     "willDelete": "Sẽ xóa khi lưu",
     "undo": "Hoàn tác",
-    "select": "Chọn câu {{n}} để sinh gợi ý bản dịch",
+    "select": "Chọn câu {{n}} để AI gợi ý bản dịch",
     "timing": "Mốc thời gian",
     "timingHint": "Nhập mốc dạng mm:ss.s, hoặc bấm − / + để dời 0,1 giây.",
     "minus": "{{label}}: lùi 0,1 giây",
@@ -214,7 +214,7 @@
     "continuous": "Phát liên tục",
     "hintTeacher": "Bấm vào một câu để nghe. Bấm Sửa để chỉnh chữ, bản dịch và mốc thời gian; IPA được tạo lại khi lưu. Mọi thay đổi lưu một lần ở thanh dưới.",
     "hintAdmin": "Bấm vào một câu để nghe đoạn của câu.",
-    "suggestSelected": "Sinh gợi ý bản dịch cho {{count}} câu đã chọn",
+    "suggestSelected": "Gợi ý bản dịch cho {{count}} câu",
     "clearSelection": "Bỏ chọn",
     "unsaved_one": "{{count}} câu chưa lưu",
     "unsaved_other": "{{count}} câu chưa lưu",
@@ -227,6 +227,16 @@
     "splitTime": "nhập mốc",
     "structureLocked": "Bài đã từng xuất bản nên không tách, gộp câu được nữa; vẫn sửa nội dung, mốc thời gian hoặc xóa câu được.",
     "splitCancel": "Hủy tách",
-    "splitHere": "Tách giữa “{{before}}” và “{{after}}”"
+    "splitHere": "Tách giữa “{{before}}” và “{{after}}”",
+    "selectAll": "Chọn tất cả câu",
+    "selectedCount_one": "Đã chọn {{count}} câu",
+    "selectedCount_other": "Đã chọn {{count}} câu",
+    "selectHint": "Tích các câu cần AI gợi ý bản dịch, rồi bấm Gợi ý.",
+    "selectMissing_one": "Chọn {{count}} câu thiếu bản dịch",
+    "selectMissing_other": "Chọn {{count}} câu thiếu bản dịch",
+    "mergeShort": "Gộp",
+    "deleteShort": "Xóa",
+    "editTitle": "Sửa chữ, bản dịch và mốc thời gian",
+    "mergedAway": "Đã gộp vào câu trước, áp dụng khi lưu"
   }
 }

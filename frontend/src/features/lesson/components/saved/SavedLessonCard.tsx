@@ -167,7 +167,7 @@ export default function SavedLessonCard({ lesson, now, busy, onUnsave }: Readonl
                 leftIcon={<Icon name="crown" />}
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate("/pricing");
+                  navigate("/student/subscription?choose=1");
                 }}
               >
                 {t("row.tryPro")}

@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/BH-quan-ly-bai-hoc/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 105 AC, 69 đã có test, 3 một phần, 29 thiếu, 4 không áp dụng.
+Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp dụng.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -63,6 +63,7 @@ Tổng hợp: 105 AC, 69 đã có test, 3 một phần, 29 thiếu, 4 không áp
 | AC-BH-99 | Gộp hai câu | UC-BH-05 | D | LessonManageApiIntegrationTest.merge_twoSentences_keepsFirstIdAndDeletesSecond_AC_BH_99; sentenceDraft.test.ts "merges with the next sentence" | Đã có |
 | AC-BH-100 | Bài đã từng xuất bản không tách, gộp được | UC-BH-05 | A | LessonManageApiIntegrationTest.split_lessonPublishedBefore_isLockedEvenAfterUnpublish_AC_BH_100 | Đã có |
 | AC-BH-101 | Chưa nhập mốc tách | UC-BH-05 | B | LessonManageApiIntegrationTest.split_newSentenceWithoutSplitTime_reportsErrorOnItsKey_AC_BH_101; sentenceDraft.test.ts "splits at the cursor" | Đã có |
+| AC-BH-106 | Hoàn tác gộp câu | UC-BH-05 | D, B | sentenceDraft.test.ts "AC_BH_106 undoing a merge restores both sentences and leaves nothing to save"; sentenceDraft.test.ts "AC_BH_106 undoing an earlier merge also undoes the later ones on the same sentence" | Đã có |
 | AC-BH-43 | Xuất bản thành công | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_completeDraft_publishesAndAudits_AC_BH_43 | Đã có |
 | AC-BH-44 | Chủ đề trở thành hiển thị | UC-BH-06 |  |  | Thiếu |
 | AC-BH-45 | Thiếu bản dịch | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_missingTranslationsOrNoSentences_AC_BH_45_46; ReportModerationApiIntegrationTest.publishAndRepublish_takenDownLessonMissingTranslation_checksPublishableFirst_AC_BH_45 | Đã có |
@@ -108,6 +109,7 @@ Tổng hợp: 105 AC, 69 đã có test, 3 một phần, 29 thiếu, 4 không áp
 | AC-BH-75 | Gợi ý chưa lưu thì không đổi nội dung bài | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75 | Đã có |
 | AC-BH-91 | Mất kết nối khi tạo gợi ý | UC-BH-10 |  |  | Thiếu |
 | AC-BH-97 | (Bỏ) Tạo lại IPA khi hết credit | UC-BH-10 | A | UC-BH-10 chỉ gợi ý bản dịch; IPA tạo tự động không tốn credit | Không áp dụng |
+| AC-BH-107 | Chọn nhanh các câu thiếu bản dịch | UC-BH-10 |  |  | Thiếu |
 | AC-BH-22 | (Bỏ) Tạo bài không cần credit | UC-BH-03 | A | Tạo bài trừ credit mỗi bài (ADR 0013), thay bằng AC-BH-102 | Không áp dụng |
 | AC-BH-84 | (Bỏ) Lỗi AI khi gợi ý bản dịch lúc tạo bài | UC-BH-03 | A | Tạo bài không còn gọi AI dịch; TranscriptApiLessonImportIntegrationTest kiểm Gemini không được gọi | Không áp dụng |
 | AC-BH-85 | (Bỏ) Hết credit giữa chừng khi tạo bài | UC-BH-03 | A, B | Tạo bài không gọi AI dịch nên không trừ credit | Không áp dụng |

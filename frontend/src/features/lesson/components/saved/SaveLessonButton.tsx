@@ -22,7 +22,7 @@ export default function SaveLessonButton({ lessonId, saved, locked }: Readonly<S
   const needPro = () =>
     toast(t("button.needPro"), {
       icon: "crown",
-      action: { label: t("button.tryPro"), onClick: () => navigate("/pricing") },
+      action: { label: t("button.tryPro"), onClick: () => navigate("/student/subscription?choose=1") },
     });
 
   const onClick = () => {

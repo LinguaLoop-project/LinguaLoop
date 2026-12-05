@@ -1083,6 +1083,18 @@
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
 - **Commit:** 1608f7c, efc670c, 248f3f7
 
+### AI-LAM-094
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Nút "Dùng thử Pro" ở Học thụ động dẫn tới trang 404, người dùng Pro có còn thấy quảng cáo không; thêm tự chuyển video khi phát hết, có nút bật tắt
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/features/watch/feed.ts:autoNextIndex`, `useFeedPlayer.ts` (tùy chọn `onEnded`), `pages/WatchPage.tsx:goNextEntry`, `components/SettingsMenu.tsx`, `prefs.ts`; đổi liên kết nâng cấp ở các trang trò chuyện AI, bài học, bài đã lưu; `frontend/src/app/internalLinks.test.ts`; BR-TC-22, AC-TC-45
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện lỗi 404, đề xuất tính năng tự chuyển, yêu cầu chứng minh lỗi có thật trước khi tạo issue. Chưa sửa nội dung AI viết
+- **Commit:** c237531, 3b06484
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

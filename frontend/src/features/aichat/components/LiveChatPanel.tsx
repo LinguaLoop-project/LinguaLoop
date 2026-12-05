@@ -114,7 +114,7 @@ export default function LiveChatPanel({ lessonId, style, playClip, videoPlaying,
           <div className="flex flex-wrap gap-2">
             {state.fallbackCode === "QUOTA_EXCEEDED" ? (
               !isPro && (
-                <Button leftIcon={<Icon name="crown" />} onClick={() => navigate("/pricing")}>
+                <Button leftIcon={<Icon name="crown" />} onClick={() => navigate("/student/subscription?choose=1")}>
                   {t("upgrade")}
                 </Button>
               )

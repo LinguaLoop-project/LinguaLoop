@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/TN-xem-thong-ke-noi-dung/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 23 AC, 0 đã có test, 19 một phần, 4 thiếu.
+Tổng hợp: 24 AC, 0 đã có test, 19 một phần, 5 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -14,6 +14,7 @@ Tổng hợp: 23 AC, 0 đã có test, 19 một phần, 4 thiếu.
 | AC-TN-06 | Chưa có nội dung | UC-TN-01 | B | TeacherContentStatsServiceIntegrationTest.overview_noContent_AC_TN_06 (chưa test giao diện) | Một phần |
 | AC-TN-07 | Chưa có lượt học trong khoảng thời gian | UC-TN-01 | B | TeacherContentStatsServiceIntegrationTest.overview_noAttemptsInPeriod_isZeroWithEmptyRankings_AC_TN_07 (chưa test giao diện) | Một phần |
 | AC-TN-08 | Không tải được số liệu | UC-TN-01 | A | Chỉ có ở giao diện, chưa có test | Thiếu |
+| AC-TN-24 | Việc cần làm mở đúng danh sách đã lọc | UC-TN-01 |  |  | Thiếu |
 | AC-TN-09 | Xem thống kê một bài học | UC-TN-02 | D | TeacherContentStatsServiceIntegrationTest.lesson_countsStartedCompletedOncePerLearnerAndAverages_AC_TN_09 (chưa test giao diện) | Một phần |
 | AC-TN-10 | Đổi khoảng thời gian | UC-TN-02 | D | TeacherContentStatsServiceIntegrationTest.lesson_periodLimitsAttempts_AC_TN_10 (chưa test giao diện) | Một phần |
 | AC-TN-11 | Câu khó nhất tính riêng từng chế độ | UC-TN-02 | B | TeacherContentStatsServiceIntegrationTest.lesson_hardestSentencesPerModeSkipTooFewAttempts_AC_TN_11, TeacherContentStatsServiceIntegrationTest.lesson_hardestSentencesAreFiveTiesKeepLessonOrder_BR_TN_04 (chưa test giao diện) | Một phần |

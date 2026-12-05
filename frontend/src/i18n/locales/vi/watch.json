@@ -25,7 +25,9 @@
     "saveLine": "Lưu câu",
     "savedLine": "Đã lưu câu"
   },
+  "autoNextShort": "Tự chuyển",
   "settings": {
+    "autoNext": "Tự chuyển video",
     "title": "Cài đặt phụ đề",
     "speed": "Tốc độ phát",
     "captions": "Hiện phụ đề",
