@@ -19,6 +19,8 @@ export interface FeedVideoProps {
   prefs: WatchPrefs;
   muted: boolean;
   onAutoplayBlocked: () => void;
+  /** Video phát hết; trả true nếu luồng đã lướt sang ô kế tiếp. */
+  onEnded: () => boolean;
   onToggleLike: (item: WatchItem) => void;
   /** Lưu hoặc bỏ lưu câu đang hiện (BR-TC-17). */
   onToggleSave: (item: WatchItem, line: WatchLine) => void;
@@ -36,6 +38,7 @@ export default function FeedVideo({
   prefs,
   muted,
   onAutoplayBlocked,
+  onEnded,
   onToggleLike,
   onToggleSave,
   onToggleSaveVideo,
@@ -50,6 +53,7 @@ export default function FeedVideo({
     rate: prefs.rate,
     muted,
     onAutoplayBlocked,
+    onEnded,
   });
   const { play, pause, seekTo, playing, status } = player;
   const [lookupOpen, setLookupOpen] = useState(false);

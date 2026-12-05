@@ -24,7 +24,7 @@ export default function YouTubeImportButton() {
   const submit = () => {
     if (!isPro) {
       setOpen(false);
-      navigate("/pricing");
+      navigate("/student/subscription?choose=1");
       return;
     }
     setOpen(false);

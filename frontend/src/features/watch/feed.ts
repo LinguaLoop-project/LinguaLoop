@@ -53,6 +53,14 @@ export function activeWordIndex(words: readonly string[], line: Pick<WatchLine, 
   return index === -1 ? words.length - 1 : index;
 }
 
+/** Thời gian dừng ở thẻ mời nâng cấp trước khi tự lướt tiếp. */
+export const UPSELL_AUTO_NEXT_MS = 6000;
+
+/** Ô sẽ tự lướt tới khi ô `index` xem xong; null khi đang tắt tự chuyển hoặc đã ở ô cuối (BR-TC-22). */
+export function autoNextIndex(autoNext: boolean, index: number, total: number): number | null {
+  return autoNext && index + 1 < total ? index + 1 : null;
+}
+
 /** Seed của một phiên xem: giữ thứ tự luồng cố định khi tải thêm trang. */
 export function newSeed(): string {
   return Math.random().toString(36).slice(2, 10);

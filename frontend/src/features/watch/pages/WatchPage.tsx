@@ -9,7 +9,7 @@ import { toast } from "@/stores/toastStore";
 import FeedVideo from "../components/FeedVideo";
 import SettingsMenu from "../components/SettingsMenu";
 import UpsellSlide from "../components/UpsellSlide";
-import { buildEntries, newSeed } from "../feed";
+import { autoNextIndex, buildEntries, newSeed, UPSELL_AUTO_NEXT_MS } from "../feed";
 import { useToggleLike, useToggleSaved, useToggleVideoSaved, useWatchFeed } from "../hooks";
 import { loadPrefs, RATES, savePrefs, type WatchPrefs } from "../prefs";
 import type { WatchItem, WatchLine } from "../types";
@@ -76,6 +76,25 @@ export default function WatchPage() {
     if (scroller) scroller.scrollBy({ top: direction * scroller.clientHeight, behavior: "smooth" });
   }, []);
 
+  /** Lướt sang ô kế tiếp nếu đang bật tự chuyển; false khi không lướt (BR-TC-22). */
+  const goNextEntry = useCallback(
+    (index: number) => {
+      const next = autoNextIndex(prefs.autoNext, index, entries.length);
+      const target = next === null ? null : scrollerRef.current?.querySelector(`[data-index="${next}"]`);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return Boolean(target);
+    },
+    [prefs.autoNext, entries.length],
+  );
+
+  // Thẻ mời nâng cấp không có video để chờ hết: bật tự chuyển thì dừng vài giây rồi lướt tiếp
+  const onUpsell = entries[activeIndex]?.kind === "upsell";
+  useEffect(() => {
+    if (!onUpsell) return;
+    const timer = window.setTimeout(() => goNextEntry(activeIndex), UPSELL_AUTO_NEXT_MS);
+    return () => window.clearTimeout(timer);
+  }, [onUpsell, activeIndex, goNextEntry]);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
@@ -129,7 +148,7 @@ export default function WatchPage() {
         },
         onError: (error) => {
           if (isAxiosError(error) && error.response?.data?.code === "LESSON_PRO_REQUIRED") {
-            toast(t("errors.pro"), { icon: "crown", action: { label: t("upsell.cta"), onClick: () => navigate("/pricing") } });
+            toast(t("errors.pro"), { icon: "crown", action: { label: t("upsell.cta"), onClick: () => navigate("/student/subscription?choose=1") } });
           } else {
             toast(t("errors.saveVideo"), { icon: "circle-alert" });
           }
@@ -215,6 +234,20 @@ export default function WatchPage() {
             >
               IPA
             </button>
+            <button
+              type="button"
+              aria-pressed={prefs.autoNext}
+              title={t("settings.autoNext")}
+              onClick={() => changePrefs({ ...prefs, autoNext: !prefs.autoNext })}
+              className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-bold backdrop-blur-md transition-colors ${
+                prefs.autoNext
+                  ? "border-watch-video/70 bg-watch-video/25 text-watch-video"
+                  : "border-white/20 bg-black/50 text-white/80 hover:bg-white/20 hover:text-white"
+              }`}
+            >
+              <Icon name="chevrons-down" className="size-3.5" />
+              {t("autoNextShort")}
+            </button>
           </div>
           <button
             type="button"
@@ -277,6 +310,7 @@ export default function WatchPage() {
                   prefs={prefs}
                   muted={muted}
                   onAutoplayBlocked={onAutoplayBlocked}
+                  onEnded={() => goNextEntry(index)}
                   onToggleLike={toggleLike}
                   onToggleSave={toggleSave}
                   onToggleSaveVideo={toggleSaveVideo}

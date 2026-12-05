@@ -58,7 +58,7 @@ export default function PracticeModeCard({ mode, slug, sentenceCount, percent, r
     if (locked) {
       toast(t("student.lessons.lockedToast", "Bài này dành cho gói Pro"), {
         icon: "crown",
-        action: { label: t("student.lessons.tryPro", "Dùng thử Pro"), onClick: () => navigate("/pricing") },
+        action: { label: t("student.lessons.tryPro", "Dùng thử Pro"), onClick: () => navigate("/student/subscription?choose=1") },
       });
       return;
     }

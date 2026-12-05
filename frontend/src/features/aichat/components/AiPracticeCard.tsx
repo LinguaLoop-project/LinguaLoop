@@ -19,7 +19,7 @@ export default function AiPracticeCard({ lessonId, locked }: Readonly<AiPractice
     if (locked) {
       toast(t("errors.LESSON_PRO_REQUIRED"), {
         icon: "crown",
-        action: { label: t("upgrade"), onClick: () => navigate("/pricing") },
+        action: { label: t("upgrade"), onClick: () => navigate("/student/subscription?choose=1") },
       });
       return;
     }

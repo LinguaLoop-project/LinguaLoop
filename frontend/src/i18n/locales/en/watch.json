@@ -25,7 +25,9 @@
     "saveLine": "Save sentence",
     "savedLine": "Sentence saved"
   },
+  "autoNextShort": "Auto next",
   "settings": {
+    "autoNext": "Auto-advance videos",
     "title": "Caption settings",
     "speed": "Playback speed",
     "captions": "Show captions",

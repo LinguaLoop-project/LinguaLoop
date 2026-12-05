@@ -14,7 +14,7 @@ export default function UpsellSlide() {
       </span>
       <h2 className="text-xl font-bold">{t("upsell.title")}</h2>
       <p className="text-sm leading-relaxed text-white/75">{t("upsell.desc")}</p>
-      <Button leftIcon={<Icon name="sparkles" />} onClick={() => navigate("/pricing")}>
+      <Button leftIcon={<Icon name="sparkles" />} onClick={() => navigate("/student/subscription?choose=1")}>
         {t("upsell.cta")}
       </Button>
       <p className="flex items-center gap-1.5 text-xs text-white/55">

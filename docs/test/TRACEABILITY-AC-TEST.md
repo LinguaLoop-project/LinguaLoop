@@ -37,9 +37,9 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | [PR-goi-pro](traceability/PR-goi-pro.md) | 24 | 15 | 4 | 5 | 0 | 0 | 62% | 100% |
 | [QT-quan-tri-tai-khoan](traceability/QT-quan-tri-tai-khoan.md) | 55 | 36 | 5 | 14 | 0 | 0 | 65% | 100% |
 | [SH-shadowing](traceability/SH-shadowing.md) | 32 | 3 | 1 | 28 | 0 | 0 | 9% | 100% |
-| [TC-tra-cuu-hoc-thu-dong](traceability/TC-tra-cuu-hoc-thu-dong.md) | 44 | 9 | 3 | 27 | 5 | 0 | 20% | 70.6% |
+| [TC-tra-cuu-hoc-thu-dong](traceability/TC-tra-cuu-hoc-thu-dong.md) | 45 | 9 | 4 | 27 | 5 | 0 | 20% | 72.2% |
 | [TH-xem-thong-ke-hoc-tap](traceability/TH-xem-thong-ke-hoc-tap.md) | 35 | 26 | 5 | 0 | 4 | 0 | 74% | 88.6% |
 | [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 82 | 45 | 24 | 12 | 1 | 0 | 55% | 98.6% |
 | [TN-xem-thong-ke-noi-dung](traceability/TN-xem-thong-ke-noi-dung.md) | 24 | 0 | 19 | 5 | 0 | 0 | 0% | 100% |
 | [XL-xu-ly-bao-cao](traceability/XL-xu-ly-bao-cao.md) | 62 | 14 | 27 | 21 | 0 | 0 | 23% | 100% |
-| **Tổng** | **886** | **396** | **177** | **280** | **29** | **4** | **45%** | **95.2%** |
+| **Tổng** | **887** | **396** | **178** | **280** | **29** | **4** | **45%** | **95.2%** |
