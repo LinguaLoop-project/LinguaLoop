@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/AI-thuc-hanh-voi-ai/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 31 AC, 13 đã có test, 1 một phần, 17 thiếu.
+Tổng hợp: 33 AC, 14 đã có test, 2 một phần, 17 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -30,6 +30,8 @@ Tổng hợp: 31 AC, 13 đã có test, 1 một phần, 17 thiếu.
 | AC-AI-20 | Tự động đóng phiên khi quá trần 10 phút và bảo toàn lý do kết thúc | UC-AI-02 |  |  | Thiếu |
 | AC-AI-21 | Từ chối tạo phiên khi không đủ credit hoặc thao tác trên lượt của người khác | UC-AI-02 |  |  | Thiếu |
 | AC-AI-22 | Ghi nhận sự kiện bật tắt Chế độ gia sư | UC-AI-02 |  |  | Thiếu |
+| AC-AI-32 | Tắt micro khi trò chuyện với gia sư theo câu | UC-AI-02 | D, B | `frontend/src/features/tutor/controller.test.ts` | Đã có |
+| AC-AI-33 | Phím Space trong Phiên gia sư theo câu không cuộn trang | UC-AI-02 | D, B | `frontend/src/features/tutor/rules.test.ts` | Một phần (test thao tác theo giai đoạn; việc chặn cuộn trang kiểm tay trên trình duyệt) |
 | AC-AI-23 | Tạo nhận xét AI có cấu trúc lần đầu và trừ credit | UC-AI-03 |  |  | Thiếu |
 | AC-AI-24 | Xem lại nhận xét AI đã lưu hoặc gửi trùng đồng thời chỉ tính một lần credit | UC-AI-03 |  |  | Thiếu |
 | AC-AI-25 | Làm mới thẻ nhận xét AI khi đọc lượt mới | UC-AI-03 |  |  | Thiếu |

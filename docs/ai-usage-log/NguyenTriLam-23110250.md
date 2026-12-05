@@ -1095,6 +1095,18 @@
 - **Commit:** c237531, 3b06484
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-095
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** SHADOWING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Gia sư theo câu chưa tắt được micro và nhấn Space thì trang học bị cuộn; thêm nút tắt mic như trò chuyện theo bài, Space bật/tắt mic, tạo issue trước khi làm
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/features/tutor/controller.ts:setMuted, #syncTranscriber`, `rules.ts:spaceKeyAction`, `components/TutorPanel.tsx` (phím tắt và nút mic); test đi kèm; BR-AI-24, AC-AI-32, AC-AI-33
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện hai bất cập, quyết định Space bật/tắt mic và yêu cầu tạo issue trước. Chưa sửa nội dung AI viết
+- **Commit:** 8d2d645
+- **Lỗi liên quan:** NONE
+
 ### AI-LAM-096
 
 - **Ngày:** 2026-12-05
