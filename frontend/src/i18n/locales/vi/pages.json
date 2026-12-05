@@ -321,6 +321,10 @@
         "scoreWord": "Chấm «{{word}}»",
         "scoreCurrent": "Chấm từ đang luyện",
         "scoreSentence": "Chấm cả câu",
+        "mute": "Tắt mic",
+        "unmute": "Bật mic",
+        "muted": "Mic đang tắt. Bật lại để nói tiếp.",
+        "spaceHint": "Nhấn Space để tắt hoặc bật mic",
         "leave": "Tiếp tục bài",
         "notice": {
           "pickWord": "Hãy bấm vào một từ trong câu để chọn từ cần luyện.",

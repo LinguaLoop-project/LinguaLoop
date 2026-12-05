@@ -5,6 +5,7 @@ import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
 import CreditCost from "@/features/subscription/components/CreditCost";
 import { AI_ACTION_TUTOR } from "@/features/subscription/types";
+import { spaceKeyAction } from "../rules";
 import { useTutorSession } from "../useTutorSession";
 import type { TutorNotice, TutorSummary } from "../types";
 import { formatClock } from "../utils";
@@ -72,18 +73,22 @@ export default function TutorPanel({
     onEnded?.({ outcome: state.outcome, words: state.words });
   }, [phase, state.outcome, state.words, onEnded]);
 
-  // Giữ Space để đọc khi đang ở Lượt chấm
+  // Phím Space trong phiên: tắt/bật micro khi trò chuyện, giữ để đọc ở Lượt chấm, không cuộn trang (BR-AI-24)
   useEffect(() => {
-    if (phase !== "scoring") return;
+    const ignored = (e: KeyboardEvent) => e.code !== "Space" || isInteractive(e.target);
     const down = (e: KeyboardEvent) => {
-      if (e.code !== "Space" || e.repeat || isInteractive(e.target)) return;
+      if (ignored(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const { phase, muted } = controller.getState();
+      const action = spaceKeyAction(phase, e.repeat);
+      if (!action) return;
       e.preventDefault();
-      controller.startHolding();
+      if (action === "toggleMute") controller.setMuted(!muted);
+      else if (action === "startHold") controller.startHolding();
     };
     const up = (e: KeyboardEvent) => {
-      if (e.code !== "Space" || isInteractive(e.target)) return;
+      if (ignored(e) || !spaceKeyAction(controller.getState().phase, false)) return;
       e.preventDefault();
-      void controller.stopHolding();
+      void controller.stopHolding(); // chỉ có tác dụng khi đang giữ ở Lượt chấm
     };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
@@ -91,7 +96,7 @@ export default function TutorPanel({
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
     };
-  }, [phase, controller]);
+  }, [controller]);
 
   const active = phase === "live" || phase === "scoring" || phase === "assessing";
   const scoring = phase === "scoring" || phase === "assessing";
@@ -182,8 +187,8 @@ export default function TutorPanel({
         <>
           <TutorStage
             controller={controller}
-            mood={state.tutorSpeaking ? "speaking" : "listening"}
-            caption={state.tutorSpeaking ? t(`${K}.speaking`) : t(`${K}.listening`)}
+            mood={state.tutorSpeaking ? "speaking" : state.muted ? "hello" : "listening"}
+            caption={state.tutorSpeaking ? t(`${K}.speaking`) : state.muted ? t(`${K}.muted`) : t(`${K}.listening`)}
           />
           {turns.length > 0 && (
             <div className="flex flex-col gap-2">
@@ -236,6 +241,16 @@ export default function TutorPanel({
       <div className="flex flex-wrap items-center gap-2">
         {phase === "live" && (
           <>
+            <Button
+              variant={state.muted ? "primary" : "ghost"}
+              size="sm"
+              aria-pressed={state.muted}
+              title={t(`${K}.spaceHint`)}
+              leftIcon={<Icon name={state.muted ? "mic-off" : "mic"} />}
+              onClick={() => controller.setMuted(!state.muted)}
+            >
+              {state.muted ? t(`${K}.unmute`) : t(`${K}.mute`)}
+            </Button>
             <Button fn="shadowing" variant="fn" size="sm" leftIcon={<Icon name="target" />} onClick={() => controller.startScoring("word")}>
               {state.currentWord ? t(`${K}.scoreWord`, { word: state.currentWord }) : t(`${K}.scoreCurrent`)}
             </Button>

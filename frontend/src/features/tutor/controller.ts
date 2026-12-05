@@ -38,6 +38,8 @@ export type TutorState = {
   /** Người học đang giữ nút để đọc. */
   holding: boolean;
   tutorSpeaking: boolean;
+  /** Người học tắt micro khi trò chuyện: gia sư không nghe, trình duyệt không chép lời. Lượt chấm vẫn ghi âm. */
+  muted: boolean;
   /** Số Lượt lạc đề liên tiếp gần nhất, để hiện lời nhắc quay lại bài. */
   offTopicStreak: number;
   outcome: SessionOutcome | null;
@@ -98,6 +100,7 @@ const INITIAL_STATE: TutorState = {
   scoringWord: null,
   holding: false,
   tutorSpeaking: false,
+  muted: false,
   offTopicStreak: 0,
   outcome: null,
   fallbackWords: [],
@@ -167,7 +170,7 @@ export class TutorSessionController {
 
   /** Âm lượng hiện tại (0..1) của người học và gia sư; đọc mỗi khung hình, không đi qua state React. */
   getLevels = (): { learner: number; tutor: number } => ({
-    learner: this.#micLevel,
+    learner: this.#state.muted && this.#state.phase === "live" ? 0 : this.#micLevel,
     tutor: this.#state.tutorSpeaking ? (this.#player?.level() ?? 0) : 0,
   });
 
@@ -269,6 +272,20 @@ export class TutorSessionController {
   }
 
   // --- hành động của người học ---
+
+  /** Tắt hoặc bật micro khi đang trò chuyện (BR-AI-24). */
+  setMuted(muted: boolean) {
+    if (this.#state.phase !== "live" || this.#state.muted === muted) return;
+    this.#learnerActivity();
+    this.#set({ muted });
+    if (!muted) return;
+    // Ngừng gửi tiếng giữa chừng thì phải báo hết luồng, nếu không Gemini vẫn chờ câu nói dở
+    try {
+      this.#live?.sendRealtimeInput({ audioStreamEnd: true });
+    } catch (err) {
+      console.warn("sendRealtimeInput failed", err);
+    }
+  }
 
   /** Mở Lượt chấm do người học tự bấm (nút 🎯 cho từ đang luyện, hoặc cả câu). */
   startScoring(target: AttemptTarget = "word") {
@@ -640,8 +657,8 @@ export class TutorSessionController {
   #onMicChunk(pcm: Int16Array) {
     this.#micLevel = int16Level(pcm);
     if (this.#state.holding) this.#holdChunks.push(pcm);
-    // Gia sư chỉ nghe khi đang trò chuyện; không nghe lúc người học giữ nút đọc hay chờ chấm
-    if (this.#state.phase === "live" && this.#live && !this.#finishing) {
+    // Gia sư chỉ nghe khi đang trò chuyện và micro đang bật; không nghe lúc người học giữ nút đọc hay chờ chấm
+    if (this.#state.phase === "live" && !this.#state.muted && this.#live && !this.#finishing) {
       try {
         this.#live.sendRealtimeInput({ audio: { data: int16ToBase64(pcm), mimeType: `audio/pcm;rate=${MIC_RATE}` } });
       } catch (err) {
@@ -719,8 +736,8 @@ export class TutorSessionController {
 
   #startTranscriber() {
     this.#stt = BrowserTranscriber.create({
-      // Không chép lúc gia sư đang nói (tiếng loa) hay lúc người học giữ nút đọc để chấm
-      isActive: () => this.#state.phase === "live" && !this.#state.holding && !this.#state.tutorSpeaking,
+      // Không chép lúc gia sư đang nói (tiếng loa), lúc tắt micro hay ngoài chế độ trò chuyện
+      isActive: () => this.#state.phase === "live" && !this.#state.muted && !this.#state.tutorSpeaking,
       onText: (text) => {
         this.#learnerActivity();
         this.#showLearner(this.#speech.setBrowser(text), { fromGemini: false });
@@ -729,6 +746,13 @@ export class TutorSessionController {
         new Set([this.#params.sentence ?? "", ...this.#state.words.map((w) => w.word)].flatMap(wordsOf)),
     });
     this.#stt?.start();
+  }
+
+  /** Trình duyệt chỉ chép lời khi sắp hoặc đang trò chuyện với micro bật; lúc khác dừng hẳn việc nghe. */
+  #syncTranscriber() {
+    const { phase, muted } = this.#state;
+    if (!muted && (phase === "connecting" || phase === "live")) this.#stt?.start();
+    else this.#stt?.stop();
   }
 
   /** `text` là cả lượt người học nói đến lúc này nên thay chữ của dòng, không nối thêm. */
@@ -881,7 +905,9 @@ export class TutorSessionController {
     const next = { ...this.#state, ...patch };
     const changed = (Object.keys(patch) as Array<keyof TutorState>).some((key) => next[key] !== this.#state[key]);
     if (!changed) return;
+    const micChanged = next.phase !== this.#state.phase || next.muted !== this.#state.muted;
     this.#state = next;
+    if (micChanged) this.#syncTranscriber();
     this.#listeners.forEach((listener) => listener());
   }
 }

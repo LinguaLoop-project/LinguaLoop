@@ -1078,10 +1078,10 @@
 - **Công cụ AI / model:** Claude Code (Sonnet 5.5)
 - **Phạm vi (`Scope`):** DEVOPS_CI
 - **Loại công việc (`Task Type`):** CODE_GENERATION
-- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend
-- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven)
+- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend; sau đó job Lint hỏng vì Maven Central trả 429 khi dò plugin SpotBugs
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven; job Lint gọi plugin bằng tên đầy đủ và có cache riêng)
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
-- **Commit:** 1608f7c, efc670c, 248f3f7
+- **Commit:** 1608f7c, efc670c, 248f3f7, 58ea987
 
 ### AI-LAM-094
 
@@ -1093,6 +1093,18 @@
 - **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/features/watch/feed.ts:autoNextIndex`, `useFeedPlayer.ts` (tùy chọn `onEnded`), `pages/WatchPage.tsx:goNextEntry`, `components/SettingsMenu.tsx`, `prefs.ts`; đổi liên kết nâng cấp ở các trang trò chuyện AI, bài học, bài đã lưu; `frontend/src/app/internalLinks.test.ts`; BR-TC-22, AC-TC-45
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện lỗi 404, đề xuất tính năng tự chuyển, yêu cầu chứng minh lỗi có thật trước khi tạo issue. Chưa sửa nội dung AI viết
 - **Commit:** c237531, 3b06484
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-095
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** SHADOWING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Gia sư theo câu chưa tắt được micro và nhấn Space thì trang học bị cuộn; thêm nút tắt mic như trò chuyện theo bài, Space bật/tắt mic, tạo issue trước khi làm
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/features/tutor/controller.ts:setMuted, #syncTranscriber`, `rules.ts:spaceKeyAction`, `components/TutorPanel.tsx` (phím tắt và nút mic); test đi kèm; BR-AI-24, AC-AI-32, AC-AI-33
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện hai bất cập, quyết định Space bật/tắt mic và yêu cầu tạo issue trước. Chưa sửa nội dung AI viết
+- **Commit:** 8d2d645
 - **Lỗi liên quan:** NONE
 
 ### AI-LAM-096

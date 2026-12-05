@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseOutcome, parseTarget, parseTopic, tick } from "./rules";
+import { parseOutcome, parseTarget, parseTopic, spaceKeyAction, tick } from "./rules";
 import type { TickInput } from "./rules";
 import type { TutorLimits } from "./types";
 
@@ -25,6 +25,23 @@ const base: TickInput = {
   tutorSpeaking: false,
   limits,
 };
+
+describe("phím Space trong phiên gia sư (AC-AI-33)", () => {
+  it("đang trò chuyện thì tắt/bật micro, ở Lượt chấm thì giữ để đọc, chờ chấm thì chỉ chặn cuộn", () => {
+    expect(spaceKeyAction("live", false)).toBe("toggleMute");
+    expect(spaceKeyAction("scoring", false)).toBe("startHold");
+    expect(spaceKeyAction("assessing", false)).toBe("swallow");
+  });
+
+  it("giữ phím không làm lại thao tác nhưng vẫn chặn cuộn", () => {
+    expect(spaceKeyAction("live", true)).toBe("swallow");
+    expect(spaceKeyAction("scoring", true)).toBe("swallow");
+  });
+
+  it.each(["idle", "connecting", "ended", "fallback"] as const)("ngoài phiên (%s) để trình duyệt xử lý", (phase) => {
+    expect(spaceKeyAction(phase, false)).toBeNull();
+  });
+});
 
 describe("tick", () => {
   it("cộng thời gian đã học và thời gian im lặng", () => {
