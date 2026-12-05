@@ -720,6 +720,30 @@
 - **Commit:** 10791d1
 - **Lỗi liên quan:** NONE
 
+### AI-KE-063
+
+- **Ngày:** 2026-12-03
+- **Công cụ AI / model:** Claude Code (Opus 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** CODE_MODIFICATION
+- **Prompt chính / yêu cầu:** Sửa lỗi gộp câu rồi bấm "Hoàn tác" thì câu vẫn bị gộp và thanh "1 câu chưa lưu" vẫn hiện (phạm vi phụ: TESTING)
+- **Vị trí code do AI sinh (`file:hàm`):** `src/features/lesson/manage/sentenceDraft.ts:mergeWithNext`, `:undoMerge`, `:isDirty`, `:changeCount`, `:isRowChanged`; `src/features/lesson/manage/sentenceDraft.test.ts` (3 test `AC_BH_106`)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Kế phát hiện và báo lỗi khi chạy thử trang soạn bài.
+- **Commit:** 53c9c05
+- **Lỗi liên quan:** NONE
+
+### AI-KE-064
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Opus 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Làm lại giao diện các trang giáo viên cho thống nhất: ô chọn bo góc thay `<select>`, thẻ câu có nút ghi chữ và thanh chọn câu, khối "Việc cần làm" và biểu đồ cột ở tổng quan, biểu đồ cột và icon ở thống kê bài học/bộ thẻ, hover thống nhất ở các danh sách, ô chọn ảnh và nút bật/tắt Pro ở form tạo bộ thẻ; i18n vi/en
+- **Vị trí code do AI sinh (`file:hàm`):** `src/components/common/SelectMenu.tsx:SelectMenu`; `src/components/common/FilterSelect.tsx:FilterSelect`; `src/components/layouts/shell/TopBar.tsx:titleKeysFor`; `src/features/lesson/manage/components/SentenceCard.tsx:SentenceCard`, `:SelectBox`, `:CardAction`, `:cardTone`; `src/features/lesson/manage/components/LessonWorkspace.tsx:LessonWorkspace`, `:SelectionBar`; `src/features/lesson/manage/components/LessonBits.tsx:FilterSelect`, `:SelectField`; `src/features/lesson/manage/components/LessonCreateCard.tsx`; `src/features/lesson/manage/components/LessonInfoDialog.tsx`; `src/features/lesson/manage/components/LessonManageList.tsx`; `src/features/lesson/pages/teacher/TeacherLessonListPage.tsx`; `src/features/stats/components/LineChart.tsx:LineChart`; `src/features/stats/pages/teacher/TeacherOverviewPage.tsx:TodoBar`; `src/features/stats/pages/teacher/TeacherLessonStatsPage.tsx`; `src/features/stats/pages/teacher/TeacherDeckStatsPage.tsx`; `src/features/report/components/ReportListView.tsx`; `src/features/report/components/reportBits.tsx:FilterSelect`; `src/features/vocab/components/manage/DeckBits.tsx:FilterSelect`; `src/features/vocab/components/manage/CardDialog.tsx`; `src/features/vocab/pages/teacher/TeacherDeckCreatePage.tsx:TeacherDeckCreatePage`; `src/features/vocab/pages/teacher/TeacherDeckListPage.tsx`; `src/i18n/locales/vi/{layout,lessonManage,statsTeacher,vocab}.json` (và bản `en`)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Kế góp ý qua ảnh chụp: ô chủ đề bị vuông và tràn lên trên, ô tích không rõ chức năng, nút Gộp/Xóa thiếu chữ, màu chưa rõ, hover bài học khác bộ thẻ; yêu cầu rà hết các trang giáo viên cho thống nhất. Không sửa code.
+- **Commit:** eaeee40
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Icon from "@/components/common/Icon";
+import SelectMenu from "@/components/common/SelectMenu";
 
 /** Thành phần nhỏ dùng chung giữa danh sách bộ và trang bộ: nhãn trạng thái, chip thông tin, ô chọn có icon. */
 
@@ -46,26 +47,10 @@ export interface FilterSelectProps {
 /** Ô chọn có icon đầu và mũi tên riêng thay mũi tên mặc định của trình duyệt. */
 export function FilterSelect({ icon, label, value, active = false, onChange, children }: Readonly<FilterSelectProps>) {
   return (
-    <div className="relative">
-      <span
-        className={`pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 ${active ? "text-primary" : "text-text-subtle"}`}
-      >
-        <Icon name={icon} />
-      </span>
-      <select
-        aria-label={label}
-        title={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`h-10 cursor-pointer appearance-none rounded-md border bg-surface pl-9 pr-9 text-sm text-text transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary ${
-          active ? "border-primary" : "border-border"
-        }`}
-      >
+    <div className="w-full sm:w-44">
+      <SelectMenu icon={icon} ariaLabel={label} value={value} active={active} onChange={onChange}>
         {children}
-      </select>
-      <span className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 text-text-subtle">
-        <Icon name="chevron-down" />
-      </span>
+      </SelectMenu>
     </div>
   );
 }

@@ -113,7 +113,9 @@
         "settings": "Settings",
         "lessonDetail": "Lesson details",
         "deckDetail": "Deck details",
-        "reportDetail": "Error report details"
+        "reportDetail": "Error report details",
+        "lessonStats": "Lesson stats",
+        "deckStats": "Deck stats"
       }
     }
   },

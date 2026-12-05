@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Icon from "@/components/common/Icon";
+import SelectMenu from "@/components/common/SelectMenu";
 
 /** Thành phần nhỏ của màn quản lý bài học: nhãn trạng thái, chip thông tin, ô chọn có icon, nút bật/tắt. */
 
@@ -44,26 +45,10 @@ export interface FilterSelectProps {
 
 export function FilterSelect({ icon, label, value, active = false, onChange, children }: Readonly<FilterSelectProps>) {
   return (
-    <div className="relative">
-      <span
-        className={`pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 ${active ? "text-primary" : "text-text-subtle"}`}
-      >
-        <Icon name={icon} />
-      </span>
-      <select
-        aria-label={label}
-        title={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`h-10 cursor-pointer appearance-none rounded-md border bg-surface pl-9 pr-9 text-sm text-text transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary ${
-          active ? "border-primary" : "border-border"
-        }`}
-      >
+    <div className="w-full sm:w-40">
+      <SelectMenu icon={icon} ariaLabel={label} value={value} active={active} onChange={onChange}>
         {children}
-      </select>
-      <span className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 text-text-subtle">
-        <Icon name="chevron-down" />
-      </span>
+      </SelectMenu>
     </div>
   );
 }
@@ -105,20 +90,22 @@ export function SelectField({
   disabled?: boolean;
   children: ReactNode;
 }>) {
+  const labelId = `${id}-label`;
   return (
-    <label htmlFor={id} className="flex flex-col gap-1.5 text-sm font-medium text-text">
-      {label}
-      <select
+    <div className="flex flex-col gap-1.5 text-sm font-medium text-text">
+      <span id={labelId}>{label}</span>
+      <SelectMenu
         id={id}
+        size="md"
+        ariaLabelledBy={labelId}
         value={value}
         disabled={disabled}
-        onChange={(e) => onChange(e.target.value)}
-        aria-invalid={error ? true : undefined}
-        className={`h-11 rounded-md border bg-surface px-3 text-sm font-normal text-text ${error ? "border-danger" : "border-border"}`}
+        invalid={Boolean(error)}
+        onChange={onChange}
       >
         {children}
-      </select>
+      </SelectMenu>
       {error && <span className="text-xs font-normal text-danger">{error}</span>}
-    </label>
+    </div>
   );
 }

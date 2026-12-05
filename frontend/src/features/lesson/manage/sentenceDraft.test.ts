@@ -11,6 +11,7 @@ import {
   splitRow,
   suggestTargets,
   toDraft,
+  undoMerge,
   validateDraft,
 } from "./sentenceDraft";
 import { formatMs, parseMs } from "./time";
@@ -216,11 +217,35 @@ describe("splitRow and mergeWithNext", () => {
     expect(mergeWithNext(rows, "a")).toBeNull();
   });
 
-  it("merging an unsaved split part drops it instead of deleting", () => {
+  it("merging an unsaved split part does not send it", () => {
     const split = splitRow(toDraft(original), "a", "Like and share.".length, "new-1") ?? [];
     const merged = mergeWithNext(split, "a") ?? [];
-    expect(merged.map((r) => r.id)).toEqual(["a", "b"]);
+    expect(merged.filter((r) => !r.deleted).map((r) => r.id)).toEqual(["a", "b"]);
     expect(collectChanges(merged, original).added).toEqual([]);
+  });
+
+  it("AC_BH_106 undoing a merge restores both sentences and leaves nothing to save", () => {
+    const merged = mergeWithNext(toDraft(original), "a") ?? [];
+    expect(changeCount(merged, original)).toBe(2);
+    const undone = undoMerge(merged, "b") ?? [];
+    expect(undone).toEqual(toDraft(original));
+    expect(changeCount(undone, original)).toBe(0);
+    expect(isDirty(undone, original)).toBe(false);
+  });
+
+  it("AC_BH_106 undoing an earlier merge also undoes the later ones on the same sentence", () => {
+    const three = [...original, { id: "c", position: 3, startMs: 6000, endMs: 8000, textEn: "Now.", ipaUs: null, ipaUk: null, textVi: null }];
+    const twice = mergeWithNext(mergeWithNext(toDraft(three), "a") ?? [], "a") ?? [];
+    expect(twice.filter((r) => !r.deleted).map((r) => r.id)).toEqual(["a"]);
+    const undone = undoMerge(twice, "b") ?? [];
+    expect(undone).toEqual(toDraft(three));
+  });
+
+  it("AC_BH_106 undoing a merged unsaved split part brings it back as a new sentence", () => {
+    const split = splitRow(toDraft(original), "a", "Like and share.".length, "new-1") ?? [];
+    const undone = undoMerge(mergeWithNext(split, "a") ?? [], "new-1") ?? [];
+    expect(undone).toEqual(split);
+    expect(undoMerge(split, "b")).toBeNull();
   });
 });
 

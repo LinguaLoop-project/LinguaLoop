@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
 import DeckActionDialog from "../../components/manage/DeckActionDialog";
@@ -18,7 +18,11 @@ import type { DeckApiError, DeckListFilter, ManageDeckItem } from "../../deckMan
 export default function TeacherDeckListPage() {
   const { t } = useTranslation("vocab");
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<DeckListFilter>(DEFAULT_DECK_LIST_FILTER);
+  const [searchParams] = useSearchParams();
+  // Mở từ "Việc cần làm" của trang Tổng quan (UC-TN-01 nhánh 4b) thì lọc sẵn bộ thẻ Nháp.
+  const [filter, setFilter] = useState<DeckListFilter>(() =>
+    searchParams.get("status") === "draft" ? { ...DEFAULT_DECK_LIST_FILTER, status: "draft" } : DEFAULT_DECK_LIST_FILTER,
+  );
   const [page, setPage] = useState(0);
   const query = useTeacherDecks(filter, page);
   const categories = useDeckCategories("teacher");

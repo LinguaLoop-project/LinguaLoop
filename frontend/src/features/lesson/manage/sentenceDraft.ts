@@ -18,7 +18,14 @@ export interface DraftRow {
   deleted: boolean;
   /** Câu sinh ra khi tách câu, chưa lưu; `id` là khóa tạm trình duyệt đặt. */
   isNew?: boolean;
+  /** Câu bị xóa vì đã gộp vào câu `mergedInto`; hoàn tác thì tách ra lại (`undoMerge`). */
+  mergedInto?: string;
+  /** Lần gộp gần nhất vào câu này: câu bị gộp vào và nội dung câu này ngay trước khi gộp, để hoàn tác. */
+  lastMerge?: { nextId: string; before: DraftRow };
 }
+
+/** Câu mới tách rồi lại bị xóa hoặc gộp: chưa từng lưu nên không phải thay đổi. */
+const discarded = (row: DraftRow) => row.isNew === true && row.deleted;
 
 export type DraftField =
   "textEn" | "ipaUs" | "ipaUk" | "textVi" | "startMs" | "endMs";
@@ -71,6 +78,7 @@ export function isDirty(
 ): boolean {
   const byId = new Map(originals.map((s) => [s.id, s]));
   return rows.some((row) => {
+    if (discarded(row)) return false;
     const original = byId.get(row.id);
     return !original || row.deleted || changed(row, original);
   });
@@ -83,6 +91,7 @@ export function changeCount(
 ): number {
   const byId = new Map(originals.map((s) => [s.id, s]));
   return rows.filter((row) => {
+    if (discarded(row)) return false;
     const original = byId.get(row.id);
     return !original || row.deleted || changed(row, original);
   }).length;
@@ -93,6 +102,7 @@ export function isRowChanged(
   row: DraftRow,
   original: LessonSentence | undefined,
 ): boolean {
+  if (discarded(row)) return false;
   return !original || row.deleted || changed(row, original);
 }
 
@@ -262,7 +272,8 @@ export function nextAlive(rows: DraftRow[], id: string): DraftRow | null {
 
 /**
  * Gộp câu `id` với câu ngay sau: nối chữ và bản dịch, lấy mốc bắt đầu của câu trước và mốc kết thúc của câu sau, xóa
- * IPA để server tạo lại; câu sau bị xóa (câu mới chưa lưu thì bỏ hẳn). Không có câu sau thì trả `null`.
+ * IPA để server tạo lại; câu sau được đánh dấu xóa và nhớ đã gộp vào câu nào, câu trước nhớ nội dung trước khi gộp, để
+ * hoàn tác được (`undoMerge`). Câu mới chưa lưu bị gộp thì không gửi lên khi lưu. Không có câu sau thì trả `null`.
  */
 export function mergeWithNext(rows: DraftRow[], id: string): DraftRow[] | null {
   const row = rows.find((r) => r.id === id);
@@ -277,10 +288,29 @@ export function mergeWithNext(rows: DraftRow[], id: string): DraftRow[] | null {
     ipaUs: "",
     ipaUk: "",
     end: next.end,
+    lastMerge: { nextId: next.id, before: row },
   };
-  return rows
-    .filter((r) => !(r.id === next.id && r.isNew))
-    .map((r) =>
-      r.id === row.id ? merged : r.id === next.id ? { ...r, deleted: true } : r,
+  return rows.map((r) =>
+    r.id === row.id ? merged : r.id === next.id ? { ...r, deleted: true, mergedInto: row.id } : r,
+  );
+}
+
+/**
+ * Hoàn tác việc gộp câu `id` (câu đã bị gộp vào câu trước): câu trước trở về nội dung ngay trước lần gộp đó và câu
+ * `id` hiện lại. Nếu sau đó câu trước còn gộp thêm câu khác thì các lần gộp sau được hoàn tác trước, theo thứ tự ngược.
+ * Câu không phải bị gộp thì trả `null`.
+ */
+export function undoMerge(rows: DraftRow[], id: string): DraftRow[] | null {
+  const target = rows.find((r) => r.id === id);
+  if (!target?.mergedInto) return null;
+  let current = rows;
+  for (;;) {
+    const host = current.find((r) => r.id === target.mergedInto);
+    const last = host?.lastMerge;
+    if (!host || !last) return null;
+    current = current.map((r) =>
+      r.id === host.id ? last.before : r.id === last.nextId ? { ...r, deleted: false, mergedInto: undefined } : r,
     );
+    if (last.nextId === id) return current;
+  }
 }
