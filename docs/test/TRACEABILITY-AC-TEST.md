@@ -31,7 +31,7 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | [CD-quan-ly-chu-de-danh-muc](traceability/CD-quan-ly-chu-de-danh-muc.md) | 28 | 16 | 8 | 0 | 4 | 0 | 57% | 85.7% |
 | [DI-dictation-cau-da-luu](traceability/DI-dictation-cau-da-luu.md) | 45 | 0 | 0 | 45 | 0 | 0 | 0% | — |
 | [GA-quan-ly-goi-han-muc-ai](traceability/GA-quan-ly-goi-han-muc-ai.md) | 44 | 25 | 4 | 0 | 15 | 0 | 57% | 65.9% |
-| [HT-hoc-the-on-tap](traceability/HT-hoc-the-on-tap.md) | 81 | 15 | 23 | 43 | 0 | 0 | 19% | 100% |
+| [HT-hoc-the-on-tap](traceability/HT-hoc-the-on-tap.md) | 82 | 16 | 23 | 43 | 0 | 0 | 20% | 100% |
 | [NK-nhat-ky-thong-ke-he-thong](traceability/NK-nhat-ky-thong-ke-he-thong.md) | 27 | 0 | 19 | 8 | 0 | 0 | 0% | 100% |
 | [NT-quan-ly-nhom-the-the](traceability/NT-quan-ly-nhom-the-the.md) | 76 | 52 | 8 | 16 | 0 | 0 | 68% | 100% |
 | [PR-goi-pro](traceability/PR-goi-pro.md) | 24 | 15 | 4 | 5 | 0 | 0 | 62% | 100% |
@@ -39,7 +39,7 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | [SH-shadowing](traceability/SH-shadowing.md) | 32 | 3 | 1 | 28 | 0 | 0 | 9% | 100% |
 | [TC-tra-cuu-hoc-thu-dong](traceability/TC-tra-cuu-hoc-thu-dong.md) | 45 | 9 | 4 | 27 | 5 | 0 | 20% | 72.2% |
 | [TH-xem-thong-ke-hoc-tap](traceability/TH-xem-thong-ke-hoc-tap.md) | 35 | 26 | 5 | 0 | 4 | 0 | 74% | 88.6% |
-| [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 82 | 45 | 24 | 12 | 1 | 0 | 55% | 98.6% |
+| [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 85 | 46 | 25 | 12 | 2 | 0 | 54% | 97.3% |
 | [TN-xem-thong-ke-noi-dung](traceability/TN-xem-thong-ke-noi-dung.md) | 24 | 0 | 19 | 5 | 0 | 0 | 0% | 100% |
 | [XL-xu-ly-bao-cao](traceability/XL-xu-ly-bao-cao.md) | 62 | 14 | 27 | 21 | 0 | 0 | 23% | 100% |
-| **Tổng** | **889** | **397** | **179** | **280** | **29** | **4** | **45%** | **95.2%** |
+| **Tổng** | **893** | **399** | **180** | **280** | **30** | **4** | **45%** | **95.1%** |

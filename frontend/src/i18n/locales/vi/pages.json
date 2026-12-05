@@ -52,9 +52,11 @@
         "resume": "Tiếp tục {{title}}",
         "sentenceOf": "câu {{current}}/{{total}}"
       },
-      "b1Section": {
-        "title": "Hợp trình độ B1 của bạn",
-        "hint": "Gợi ý từ bài kiểm tra trình độ"
+      "levelSection": {
+        "title": "Hợp trình độ {{level}} của bạn",
+        "CHOSEN": "Theo trình độ bạn đã chọn",
+        "HISTORY": "Ước lượng từ các bài bạn luyện gần đây",
+        "DEFAULT": "Chọn trình độ trong Cài đặt để gợi ý sát hơn"
       },
       "topicSec": {
         "count": "{{count}} bài",

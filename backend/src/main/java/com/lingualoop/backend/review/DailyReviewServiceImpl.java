@@ -1,7 +1,6 @@
 package com.lingualoop.backend.review;
 
 import java.time.Clock;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -18,6 +17,7 @@ import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.lesson.enums.PracticeMode;
 import com.lingualoop.backend.lesson.service.LessonQueryService;
+import com.lingualoop.backend.level.LearnerLevelService;
 import com.lingualoop.backend.practice.dto.ReviewPlanSentence;
 import com.lingualoop.backend.practice.service.SentenceReviewService;
 import com.lingualoop.backend.subscription.service.SubscriptionQueryService;
@@ -39,9 +39,6 @@ class DailyReviewServiceImpl implements DailyReviewService {
     /** Số câu tối đa mỗi chế độ cho phiên Ôn câu riêng. */
     private static final int MAX_PER_MODE = 10;
 
-    /** Khoảng thời gian tính cấp độ hiện tại của học viên (BR-HT-32). */
-    private static final Duration LEVEL_WINDOW = Duration.ofDays(30);
-
     private static final List<PracticeMode> SENTENCE_MODES = List.of(PracticeMode.dictation, PracticeMode.shadowing);
 
     private final UserAccountService users;
@@ -50,6 +47,7 @@ class DailyReviewServiceImpl implements DailyReviewService {
     private final SentenceReviewService sentenceReview;
     private final VocabSuggestionService vocabSuggestions;
     private final LessonQueryService lessons;
+    private final LearnerLevelService levels;
     private final Clock clock;
 
     @Override
@@ -165,15 +163,16 @@ class DailyReviewServiceImpl implements DailyReviewService {
 
     private TodaySuggestions suggestionsFor(UUID userId) {
         boolean pro = subscriptions.isPro(userId);
+        String level = currentLevel(userId);
         return new TodaySuggestions(
-                vocabSuggestions.nextNewWords(userId, currentLevel(userId)).orElse(null),
-                lessons.suggestDictationLesson(userId, pro).orElse(null),
-                lessons.suggestShadowingLesson(userId, pro).orElse(null));
+                vocabSuggestions.nextNewWords(userId, level).orElse(null),
+                lessons.suggestDictationLesson(userId, pro, level).orElse(null),
+                lessons.suggestShadowingLesson(userId, pro, level).orElse(null));
     }
 
-    /** Cấp độ hiện tại của học viên: mức CEFR luyện nhiều nhất trong 30 ngày gần nhất, chưa luyện thì A1 (BR-HT-32). */
+    /** Cấp độ hiện tại của học viên (BR-HT-32). */
     private String currentLevel(UUID userId) {
-        return lessons.mostPracticedLevel(userId, clock.instant().minus(LEVEL_WINDOW)).orElse("A1");
+        return levels.currentLevel(userId).level();
     }
 
     @Override

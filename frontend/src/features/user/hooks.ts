@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminUserApi } from "./api";
+import { adminUserApi, userApi } from "./api";
 import type { ChangeableRole, TransferFilter, UserListFilter } from "./types";
 
 export const adminUserKeys = {
@@ -121,5 +121,17 @@ export function useTransferSelected() {
     mutationFn: (input: { recipientId: string; items: { type: string; id: string; ownerId: string | null }[] }) =>
       adminUserApi.transferSelected(input.recipientId, input.items),
     onSettled: invalidate,
+  });
+}
+
+export const learnerLevelKey = ["learner-level"] as const;
+
+/** Trình độ đang dùng cho gợi ý (BR-HT-32). Luôn hỏi lại khi mở trang vì lịch sử luyện làm mức suy ra thay đổi. */
+export function useLearnerLevel(enabled = true) {
+  return useQuery({
+    queryKey: learnerLevelKey,
+    queryFn: async () => (await userApi.learnerLevel()).data.data,
+    enabled,
+    staleTime: 0,
   });
 }

@@ -18,5 +18,7 @@ public record MeResponse(
         String timezone,
         boolean termsAccepted,
         /** true khi học viên đã tự tải ảnh đại diện lên (khác ảnh Google); dùng để hiện nút "Gỡ ảnh". */
-        boolean customAvatar) {
+        boolean customAvatar,
+        String cefrLevel,
+        boolean levelAsked) {
 }

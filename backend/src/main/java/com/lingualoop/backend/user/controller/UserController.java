@@ -42,7 +42,8 @@ public class UserController {
     public ApiResponse<MeResponse> saveLearningProfile(@CurrentUserId UUID userId,
             @Valid @RequestBody LearningProfileRequest request) {
         UserAccountView account = userAccountService.saveLearningProfile(userId, request.displayName(),
-                request.dailyMinutes(), request.uiLanguage(), request.timezone(), request.acceptTerms());
+                request.dailyMinutes(), request.uiLanguage(), request.timezone(), request.acceptTerms(),
+                request.cefrLevel());
         return ApiResponse.ok(userAccountService.toMe(account));
     }
 

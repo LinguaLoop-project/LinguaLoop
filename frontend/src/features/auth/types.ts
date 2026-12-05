@@ -22,7 +22,16 @@ export type MeResponse = {
   timezone: string;
   /** Đã đồng ý điều khoản; chưa thì biểu mẫu hồ sơ học tập phải có ô đồng ý (BR-TK-14). */
   termsAccepted: boolean;
+  /** Trình độ CEFR học viên tự chọn (BR-TK-26); null khi chưa chọn hoặc chưa chắc. */
+  cefrLevel: CefrLevel | null;
+  /** Học viên đã trả lời câu hỏi trình độ; chưa thì trang Hôm nay nhắc. */
+  levelAsked: boolean;
 };
+
+export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+export type CefrLevel = (typeof CEFR_LEVELS)[number];
+/** Lựa chọn trình độ gửi lên máy chủ; `unsure` là "Tôi chưa chắc". */
+export type LevelChoice = CefrLevel | "unsure";
 
 export const DAILY_MINUTES = [10, 15, 20, 30] as const;
 export type DailyMinutes = (typeof DAILY_MINUTES)[number];

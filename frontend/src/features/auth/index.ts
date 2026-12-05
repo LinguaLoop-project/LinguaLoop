@@ -46,3 +46,5 @@ export type {
   ForgotPasswordFormData,
   ResetPasswordFormData,
 } from "./validations/authSchemas";
+export { CEFR_LEVELS } from "./types";
+export type { CefrLevel, LevelChoice } from "./types";

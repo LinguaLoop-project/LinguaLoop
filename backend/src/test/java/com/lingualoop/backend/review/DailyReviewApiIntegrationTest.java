@@ -453,6 +453,26 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
+    void plan_chosenLevelWinsOverHistory_forNewWordsAndLessonSuggestions_AC_HT_82() throws Exception {
+        UUID user = student(15);
+        quotaReached(user);
+        UUID a2Deck = vocab.deck(base + "chA2", false);
+        UUID c1Deck = vocab.deck(base + "chC1", false);
+        vocab.fill(a2Deck, 1, 3, base + "ca");
+        vocab.fill(c1Deck, 1, 3, base + "cc");
+        jdbc.update("UPDATE vocab_decks SET cefr_level = 'A2' WHERE id = ?", a2Deck);
+        jdbc.update("UPDATE vocab_decks SET cefr_level = 'C1' WHERE id = ?", c1Deck);
+        UUID topic = lessonFixtures.topic("Chosen " + base);
+        practiceLessonAt(user, topic, "A2", "Đã luyện");
+        UUID c1Lesson = lessonFixtures.lesson(topic, "C1 mới " + base, false, "published", "C1", nextViews(), false);
+        lessonFixtures.sentence(c1Lesson, 0, "Nevertheless, we carried on.");
+        jdbc.update("UPDATE users SET cefr_level = 'C1' WHERE id = ?", user);
+
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.suggestions.newWords.deckId").value(c1Deck.toString()))
+                .andExpect(jsonPath("$.data.suggestions.dictationLesson.id").value(c1Lesson.toString()));
+    }
+
+    @Test
     void plan_nothingToReview_suggestsAnUnpracticedDictationLessonOfTheLowestLevel() throws Exception {
         UUID user = student(15);
         quotaReached(user);

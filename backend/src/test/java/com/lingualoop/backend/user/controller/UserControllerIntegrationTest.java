@@ -15,6 +15,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.security.JwtTokenService;
@@ -144,6 +145,58 @@ class UserControllerIntegrationTest {
                                  "timezone":"Asia/Ho_Chi_Minh","acceptTerms":false}"""))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].field").value("acceptTerms"));
+    }
+
+    @Test
+    void cefrLevel_chooseUnsureAndKeep_drivesTheLevelUsedForSuggestions_AC_TK_83_AC_TK_84() throws Exception {
+        UserAccountView account = userAccountService.createLocal(
+                "lv-" + UUID.randomUUID() + "@x.com", "Minh", "bcrypt-hash");
+
+        // Chưa trả lời: còn nhắc, gợi ý dùng mức mặc định A1.
+        mockMvc.perform(get("/api/v1/users/me").header(HttpHeaders.AUTHORIZATION, bearer(account.id())))
+                .andExpect(jsonPath("$.data.levelAsked").value(false));
+        expectLevel(account.id(), "A1", "DEFAULT");
+
+        saveLevel(account.id(), ",\"cefrLevel\":\"B2\"").andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.cefrLevel").value("B2"))
+                .andExpect(jsonPath("$.data.levelAsked").value(true));
+        expectLevel(account.id(), "B2", "CHOSEN");
+
+        // Lưu phần khác của hồ sơ không gửi trình độ thì giữ nguyên.
+        saveLevel(account.id(), "").andExpect(jsonPath("$.data.cefrLevel").value("B2"));
+
+        saveLevel(account.id(), ",\"cefrLevel\":\"unsure\"").andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.cefrLevel").value(org.hamcrest.Matchers.nullValue()))
+                .andExpect(jsonPath("$.data.levelAsked").value(true));
+        expectLevel(account.id(), "A1", "DEFAULT");
+    }
+
+    @Test
+    void cefrLevel_unknownValue_returns400AndStoresNothing_AC_TK_84() throws Exception {
+        UserAccountView account = userAccountService.createLocal(
+                "lv-" + UUID.randomUUID() + "@x.com", "Minh", "bcrypt-hash");
+
+        saveLevel(account.id(), ",\"cefrLevel\":\"D1\"").andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("cefrLevel"));
+
+        mockMvc.perform(get("/api/v1/users/me").header(HttpHeaders.AUTHORIZATION, bearer(account.id())))
+                .andExpect(jsonPath("$.data.levelAsked").value(false))
+                .andExpect(jsonPath("$.data.onboarded").value(false));
+    }
+
+    private ResultActions saveLevel(UUID userId, String levelJson) throws Exception {
+        return mockMvc.perform(put("/api/v1/users/me/learning-profile")
+                .header(HttpHeaders.AUTHORIZATION, bearer(userId))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"displayName\":\"Minh\",\"dailyMinutes\":15,\"uiLanguage\":\"vi\","
+                        + "\"timezone\":\"Asia/Ho_Chi_Minh\",\"acceptTerms\":true" + levelJson + "}"));
+    }
+
+    private void expectLevel(UUID userId, String level, String source) throws Exception {
+        mockMvc.perform(get("/api/v1/learner-level").header(HttpHeaders.AUTHORIZATION, bearer(userId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.level").value(level))
+                .andExpect(jsonPath("$.data.source").value(source));
     }
 
     @Test

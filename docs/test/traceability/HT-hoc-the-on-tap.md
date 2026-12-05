@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/HT-hoc-the-on-tap/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 81 AC, 15 đã có test, 23 một phần, 43 thiếu.
+Tổng hợp: 82 AC, 16 đã có test, 23 một phần, 43 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -57,6 +57,7 @@ Tổng hợp: 81 AC, 15 đã có test, 23 một phần, 43 thiếu.
 | AC-HT-79 | Câu luyện thêm lấp chỗ thiếu nhưng không vào danh sách Câu cần ôn | UC-HT-05 | D, A, B | DailyReviewApiIntegrationTest.plan_aShortListIsFilledWithPractisedSentencesBelowEighty_BR_HT_31_AC_HT_79; DailyReviewApiIntegrationTest.plan_extraSentences_neverTopUpTheOtherMode_andOnlyFillWhatTheListLacks_BR_HT_31; DailyReviewApiIntegrationTest.plan_extraSentence_isSkippedForTheDay_andNotCountedAsReviewed_BR_HT_31_BR_HT_21; DailyReviewApiIntegrationTest.markReviewed_extraSentenceWithoutARecentAttempt_isRefused_BR_HT_31; DailyReviewApiIntegrationTest.sentencePlan_separateReviewSession_neverUsesExtraSentences_BR_HT_31 (chưa test giao diện hộp hỏi lưu câu khi dưới 60 điểm và nhãn "Luyện thêm") | Một phần |
 | AC-HT-80 | Gói Free không lấp bằng nội dung Pro | UC-HT-05 | D, A | DailyFrameApiIntegrationTest.freeLearnerNeverGetsProCards_whileProLearnerDoes_AC_HT_80; DailyReviewApiIntegrationTest.plan_extraSentences_skipProLessonsForFreeLearners_AC_HT_80 | Đã có |
 | AC-HT-81 | Học viên chưa học bộ nào được chọn bộ khởi đầu theo cấp độ | UC-HT-05 | D, B | VocabSuggestionServiceTest.starterDeck_prefersTheDeckAtTheLearnersLevel_AC_HT_81; VocabSuggestionServiceTest.starterDeck_learnerWithoutPracticeIsTreatedAsA1_AC_HT_81; VocabSuggestionServiceTest.starterDeck_unleveledDeckIsTheLastResort_AC_HT_81; DailyReviewApiIntegrationTest.plan_neverStudied_startsWithTheDeckAtTheLearnersLevel_BR_HT_32_AC_HT_81; DailyFrameApiIntegrationTest.neverStudied_newWordsComeFromTheStarterDeckAtTheLearnersLevel_AC_HT_81 | Đã có |
+| AC-HT-82 | Trình độ đã chọn được ưu tiên hơn lịch sử luyện | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_chosenLevelWinsOverHistory_forNewWordsAndLessonSuggestions_AC_HT_82 | Đã có |
 | AC-HT-42 | Lưu một nghĩa mới từ từ điển | UC-HT-06 |  |  | Thiếu |
 | AC-HT-43 | Lưu trùng một nghĩa đang lưu không báo lỗi | UC-HT-06 |  |  | Thiếu |
 | AC-HT-44 | Lưu nhiều nghĩa khác nhau của cùng một từ | UC-HT-06 |  |  | Thiếu |

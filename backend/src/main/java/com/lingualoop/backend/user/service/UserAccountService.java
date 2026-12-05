@@ -36,7 +36,7 @@ public interface UserAccountService {
      * thiết lập hồ sơ. {@code acceptTerms} bắt buộc khi học viên chưa từng đồng ý điều khoản (BR-TK-14).
      */
     UserAccountView saveLearningProfile(UUID userId, String displayName, int dailyMinutes, String uiLanguage,
-            String timezone, boolean acceptTerms);
+            String timezone, boolean acceptTerms, String cefrLevel);
 
     /**
      * Đặt ảnh đại diện từ tệp học viên vừa tải lên S3 (UC-TK-10): kiểm tệp thuộc học viên, đúng loại, dung lượng và nội dung

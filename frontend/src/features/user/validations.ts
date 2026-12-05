@@ -28,6 +28,7 @@ export function buildPasswordSchema(hasPassword: boolean) {
 export type PasswordFormData = yup.InferType<ReturnType<typeof buildPasswordSchema>>;
 
 const DAILY_MINUTES = [10, 15, 20, 30];
+const LEVEL_CHOICES = ["A1", "A2", "B1", "B2", "C1", "C2", "unsure"] as const;
 
 /**
  * Form hồ sơ học tập (UC-TK-08). `requireTerms` là true khi học viên chưa từng đồng ý điều khoản: khi đó phải tích ô
@@ -42,6 +43,7 @@ export function buildLearningProfileSchema(requireTerms: boolean) {
       .max(50, msg("displayNameMax")),
     dailyMinutes: yup.number().required(msg("dailyMinutesInvalid")).oneOf(DAILY_MINUTES, msg("dailyMinutesInvalid")),
     uiLanguage: yup.string().oneOf(["vi", "en"]).required(),
+    cefrLevel: yup.string().oneOf(LEVEL_CHOICES).required(),
     timezone: yup.string().trim().required(msg("timezoneRequired")),
     acceptTerms: requireTerms
       ? yup.boolean().required().oneOf([true], msg("profileTermsRequired"))

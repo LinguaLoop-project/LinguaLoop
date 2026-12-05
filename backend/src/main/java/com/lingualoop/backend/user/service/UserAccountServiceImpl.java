@@ -34,6 +34,8 @@ class UserAccountServiceImpl implements UserAccountService {
 
     private static final int DISPLAY_NAME_MAX = 50;
     /** BR-TK-13: thời lượng học mỗi ngày chọn một trong các mức này. */
+    private static final Set<String> CEFR_LEVELS = Set.of("A1", "A2", "B1", "B2", "C1", "C2");
+    private static final String UNSURE_LEVEL = "unsure";
     private static final Set<Integer> DAILY_MINUTES = Set.of(10, 15, 20, 30);
     private static final Set<String> UI_LANGUAGES = Set.of("vi", "en");
 
@@ -114,7 +116,7 @@ class UserAccountServiceImpl implements UserAccountService {
     @Override
     @Transactional
     public UserAccountView saveLearningProfile(UUID userId, String displayName, int dailyMinutes, String uiLanguage,
-            String timezone, boolean acceptTerms) {
+            String timezone, boolean acceptTerms, String cefrLevel) {
         User user = load(userId);
         if (user.getRole() != Role.STUDENT) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
@@ -135,11 +137,18 @@ class UserAccountServiceImpl implements UserAccountService {
         if (!isValidZone(timezone)) {
             throw new FieldValidationException("timezone", "Allowed");
         }
+        if (cefrLevel != null && !UNSURE_LEVEL.equals(cefrLevel) && !CEFR_LEVELS.contains(cefrLevel)) {
+            throw new FieldValidationException("cefrLevel", "Allowed");
+        }
         // BR-TK-14: chưa từng đồng ý thì phải đồng ý ở bước này, nếu không thì không lưu gì cả.
         if (user.getTermsAcceptedAt() == null && !acceptTerms) {
             throw new FieldValidationException("acceptTerms", "AssertTrue");
         }
-        user.saveLearningProfile(name, (short) dailyMinutes, uiLanguage, timezone, acceptTerms, Instant.now(clock));
+        Instant now = Instant.now(clock);
+        user.saveLearningProfile(name, (short) dailyMinutes, uiLanguage, timezone, acceptTerms, now);
+        if (cefrLevel != null) {
+            user.chooseCefrLevel(UNSURE_LEVEL.equals(cefrLevel) ? null : cefrLevel, now);
+        }
         return userMapper.toUserAccountView(user);
     }
 
@@ -220,6 +229,6 @@ class UserAccountServiceImpl implements UserAccountService {
         }
         return new MeResponse(me.id(), me.email(), me.displayName(), storage.publicUrl(account.avatarKey()), me.role(),
                 me.emailVerified(), me.onboarded(), me.hasPassword(), me.googleLinked(), me.dailyMinutes(),
-                me.uiLanguage(), me.timezone(), me.termsAccepted(), true);
+                me.uiLanguage(), me.timezone(), me.termsAccepted(), true, me.cefrLevel(), me.levelAsked());
     }
 }

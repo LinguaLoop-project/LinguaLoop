@@ -43,13 +43,13 @@ public interface LessonQueryService {
      * Một bài chưa từng luyện nghe chép để gợi ý khi người học không còn gì để ôn: mức CEFR thấp trước, rồi bài nhiều lượt
      * xem. Rỗng nếu người học đã luyện mọi bài họ xem được.
      */
-    Optional<LessonSuggestionResponse> suggestDictationLesson(UUID userId, boolean userPro);
+    Optional<LessonSuggestionResponse> suggestDictationLesson(UUID userId, boolean userPro, String level);
 
     /**
      * Một bài chưa từng luyện Shadowing để gợi ý: bài đã luyện nghe chép đứng trước, rồi mức CEFR thấp và nhiều lượt xem.
      * Rỗng nếu người học đã luyện Shadowing mọi bài họ xem được.
      */
-    Optional<LessonSuggestionResponse> suggestShadowingLesson(UUID userId, boolean userPro);
+    Optional<LessonSuggestionResponse> suggestShadowingLesson(UUID userId, boolean userPro, String level);
 
     /**
      * Cấp độ hiện tại của người học (BR-HT-32): mức CEFR xuất hiện nhiều nhất trong các bài họ đã luyện Nghe chép hoặc
