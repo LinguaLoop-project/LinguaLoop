@@ -1095,6 +1095,18 @@
 - **Commit:** c237531, 3b06484
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-096
+
+- **Ngày:** 2026-12-05
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** USER
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Không còn bài kiểm tra đầu vào nên mọi người cùng mức B1; thêm mục chọn trình độ CEFR trong Cài đặt và hỏi khi người dùng đăng nhập lần đầu, các phần gợi ý dùng trình độ đã chọn
+- **Vị trí code do AI sinh (`file:hàm`):** `V20261205_1000__user_cefr_level.sql`, `user/entity/User.java:chooseCefrLevel`, `user/service/UserAccountServiceImpl.java:saveLearningProfile`, `level/LearnerLevelServiceImpl.java:currentLevel`, `lesson/repository/LessonRepository.java` (thứ tự gợi ý theo trình độ), `frontend/src/features/user/components/LevelPicker.tsx`, `LevelReminder.tsx`, `LearningProfileForm.tsx`, `LessonLibraryPage.tsx`; BR-TK-26, BR-HT-32, AC-TK-83 đến 85, AC-HT-82
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện vấn đề, chọn phương án chọn trình độ ở hai nơi (đăng ký lần đầu và Cài đặt) và yêu cầu tạo issue trước khi làm. Chưa sửa nội dung AI viết
+- **Commit:** 1b0e93c
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
