@@ -51,7 +51,7 @@ export const LessonCard = ({ lesson, mode = "all" }: LessonCardProps) => {
   const needPro = () =>
     toast(t("pages:student.lessons.lockedToast", "Bài này dành cho gói Pro"), {
       icon: "crown",
-      action: { label: t("pages:student.lessons.tryPro", "Dùng thử Pro"), onClick: () => navigate("/pricing") },
+      action: { label: t("pages:student.lessons.tryPro", "Dùng thử Pro"), onClick: () => navigate("/student/subscription?choose=1") },
     });
 
   const start = (m: PracticeMode) => {

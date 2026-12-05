@@ -258,7 +258,7 @@ export default function AiChatPage() {
             {!reviewId && locked && (
               <div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-surface p-6">
                 <p className="text-sm">{errorText("LESSON_PRO_REQUIRED")}</p>
-                <Button leftIcon={<Icon name="crown" />} onClick={() => navigate("/pricing")}>
+                <Button leftIcon={<Icon name="crown" />} onClick={() => navigate("/student/subscription?choose=1")}>
                   {t("upgrade")}
                 </Button>
               </div>

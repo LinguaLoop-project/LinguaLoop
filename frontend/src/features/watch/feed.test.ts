@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeLineIndex, activeWordIndex, buildEntries, estimateWordEnds } from "./feed";
+import { activeLineIndex, activeWordIndex, autoNextIndex, buildEntries, estimateWordEnds } from "./feed";
 import { DEFAULT_PREFS, parsePrefs } from "./prefs";
 import type { WatchItem, WatchLine } from "./types";
 
@@ -118,5 +118,24 @@ describe("parsePrefs (AC-TC-26, BR-TC-15)", () => {
   it("chuỗi không phải JSON thì dùng mặc định", () => {
     expect(parsePrefs("{oops")).toEqual(DEFAULT_PREFS);
     expect(parsePrefs("123")).toEqual(DEFAULT_PREFS);
+  });
+});
+
+describe("autoNextIndex (AC-TC-45)", () => {
+  it("bật tự chuyển thì lướt sang ô kế tiếp", () => {
+    expect(autoNextIndex(true, 0, 3)).toBe(1);
+  });
+
+  it("tắt tự chuyển hoặc đang ở ô cuối thì không lướt, video lặp lại", () => {
+    expect(autoNextIndex(false, 0, 3)).toBeNull();
+    expect(autoNextIndex(true, 2, 3)).toBeNull();
+  });
+});
+
+describe("lựa chọn tự chuyển (AC-TC-45)", () => {
+  it("mặc định tắt, đã bật thì nhớ cho lần mở sau", () => {
+    expect(parsePrefs(null).autoNext).toBe(false);
+    expect(parsePrefs('{"rate":1}').autoNext).toBe(false);
+    expect(parsePrefs('{"autoNext":true}').autoNext).toBe(true);
   });
 });

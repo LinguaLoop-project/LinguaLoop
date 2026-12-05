@@ -12,9 +12,11 @@ export interface WatchPrefs {
   translation: boolean;
   ipa: boolean;
   size: CaptionSize;
+  /** Hết video thì lướt sang video kế tiếp thay vì phát lại (BR-TC-22). */
+  autoNext: boolean;
 }
 
-export const DEFAULT_PREFS: WatchPrefs = { rate: 1, captions: true, translation: false, ipa: false, size: "md" };
+export const DEFAULT_PREFS: WatchPrefs = { rate: 1, captions: true, translation: false, ipa: false, size: "md", autoNext: false };
 
 const STORAGE_KEY = "ll.watch.prefs";
 
@@ -35,6 +37,7 @@ export function parsePrefs(raw: string | null): WatchPrefs {
     captions: bool("captions"),
     translation: bool("translation"),
     ipa: bool("ipa"),
+    autoNext: bool("autoNext"),
     size: CAPTION_SIZES.includes(v.size as CaptionSize) ? (v.size as CaptionSize) : DEFAULT_PREFS.size,
   };
 }
