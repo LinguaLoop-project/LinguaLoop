@@ -31,7 +31,20 @@
     "topDecks": "Decks with the most students",
     "learnersUnit": "{{value}} students",
     "lessonMeta": "{{attempts}} attempts · Dictation {{dictation}} · Shadowing {{shadowing}}",
-    "deckMeta": "{{reviews}} reviews · {{pct}} correct"
+    "deckMeta": "{{reviews}} reviews · {{pct}} correct",
+    "todo": {
+      "title": "To do",
+      "none": "Nothing is waiting for you.",
+      "reports_one": "{{value}} report to handle",
+      "reports_other": "{{value}} reports to handle",
+      "reportsHint": "Learners reported issues in your content",
+      "draftLessons_one": "{{value}} draft lesson",
+      "draftLessons_other": "{{value}} draft lessons",
+      "draftLessonsHint": "Learners can't see it yet",
+      "draftDecks_one": "{{value}} draft deck",
+      "draftDecks_other": "{{value}} draft decks",
+      "draftDecksHint": "Learners can't see it yet"
+    }
   },
   "lesson": {
     "title": "Lesson stats",

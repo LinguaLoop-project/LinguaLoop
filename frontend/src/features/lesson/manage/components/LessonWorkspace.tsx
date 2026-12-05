@@ -17,6 +17,7 @@ import {
   collectChanges,
   isRowChanged,
   mergeWithNext,
+  undoMerge,
   nextAlive,
   serverErrors,
   splitRow,
@@ -89,6 +90,7 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
   const pendingChanges = editable ? changeCount(rows, lesson.sentences) : 0;
   const dirty = pendingChanges > 0;
   const alive = rows.filter((r) => !r.deleted);
+  const missingIds = alive.filter((r) => r.textVi.trim() === "").map((r) => r.id);
 
   // Câu đang phát theo vị trí video; dừng rồi thì giữ câu vừa phát hoặc vừa bấm tới.
   const activeId = useMemo(() => {
@@ -151,6 +153,10 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
     },
     [t],
   );
+  const undoDelete = useCallback((id: string) => {
+    setRows((current) => undoMerge(current, id) ?? current.map((r) => (r.id === id ? { ...r, deleted: false } : r)));
+  }, []);
+
   const merge = useCallback((id: string) => {
     setRows((current) => mergeWithNext(current, id) ?? current);
   }, []);
@@ -339,7 +345,8 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
                 <Button
                   key={action}
                   size="sm"
-                  variant={action === "delete" ? "danger" : action === "publish" ? "primary" : "secondary"}
+                  variant={action === "publish" ? "primary" : "secondary"}
+                  className={action === "delete" ? "!border-[color-mix(in_srgb,var(--danger)_40%,transparent)] !text-danger hover:!bg-[color-mix(in_srgb,var(--danger)_12%,transparent)]" : ""}
                   disabled={blocked}
                   title={blocked ? t("workspace.saveFirst") : undefined}
                   onClick={() => setPending(action)}
@@ -380,7 +387,7 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
       )}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <aside className="flex flex-col gap-3 lg:sticky lg:top-4 lg:self-start">
+        <aside className="flex flex-col gap-3 lg:sticky lg:top-20 lg:self-start">
           <div
             ref={playerRef}
             className="aspect-video w-full overflow-hidden rounded-2xl bg-bg-elevated [&>div]:h-full [&>div]:w-full [&_iframe]:h-full [&_iframe]:w-full"
@@ -430,27 +437,25 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
             </div>
           </div>
           <p className="text-xs text-text-subtle">{t(editable ? "workspace.hintTeacher" : "workspace.hintAdmin")}</p>
-          {editable && (
-            <Button variant="secondary" onClick={() => setSuggesting(true)} leftIcon={<Icon name="wand-sparkles" />}>
-              {selected.size > 0 ? t("workspace.suggestSelected", { count: selected.size }) : t("suggest.open")}
-            </Button>
-          )}
           <a className="w-fit truncate text-xs text-text-subtle underline" href={lesson.youtubeUrl} target="_blank" rel="noreferrer">
             {lesson.youtubeUrl}
           </a>
         </aside>
 
         <section className="flex min-w-0 flex-col gap-3" aria-labelledby="sentences-heading">
-          <div className="flex items-center justify-between gap-2">
-            <h2 id="sentences-heading" className="text-lg font-bold text-text">
-              {t("workspace.sentences", { count: alive.length })}
-            </h2>
-            {editable && selected.size > 0 && (
-              <Button size="sm" variant="text" onClick={() => setSelected(new Set())}>
-                {t("workspace.clearSelection")}
-              </Button>
-            )}
-          </div>
+          <h2 id="sentences-heading" className="text-lg font-bold text-text">
+            {t("workspace.sentences", { count: alive.length })}
+          </h2>
+          {editable && alive.length > 0 && (
+            <SelectionBar
+              total={alive.length}
+              selectedCount={selected.size}
+              missingCount={missingIds.length}
+              onSelectAll={(all) => setSelected(all ? new Set(alive.map((r) => r.id)) : new Set())}
+              onSelectMissing={() => setSelected(new Set(missingIds))}
+              onSuggest={() => setSuggesting(true)}
+            />
+          )}
           {formError && <FormAlert variant="danger">{formError}</FormAlert>}
           {editable && suggestRetry && (
             <FormAlert variant="warning">
@@ -495,6 +500,7 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
                     onUpdate={update}
                     onToggleEdit={toggleEdit}
                     onToggleSelect={toggleSelect}
+                    onUndoDelete={undoDelete}
                     onPlay={playRow}
                     canSplit={canRestructure}
                     canMerge={canRestructure && !row.deleted && nextAlive(rows, row.id) !== null}
@@ -542,6 +548,67 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
           onApply={applySuggestions}
         />
       )}
+    </div>
+  );
+}
+
+/**
+ * Thanh chọn câu ở đầu danh sách: nói rõ ô tích trên mỗi câu dùng để chọn câu cần AI gợi ý bản dịch (UC-BH-10), chọn
+ * nhanh tất cả hoặc các câu còn thiếu bản dịch, rồi mở hộp gợi ý.
+ */
+function SelectionBar({
+  total,
+  selectedCount,
+  missingCount,
+  onSelectAll,
+  onSelectMissing,
+  onSuggest,
+}: Readonly<{
+  total: number;
+  selectedCount: number;
+  missingCount: number;
+  onSelectAll: (all: boolean) => void;
+  onSelectMissing: () => void;
+  onSuggest: () => void;
+}>) {
+  const { t } = useTranslation("lessonManage");
+  const all = selectedCount === total;
+  const some = selectedCount > 0 && !all;
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-bg-elevated px-3 py-2">
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={some ? "mixed" : all}
+        onClick={() => onSelectAll(!all)}
+        className="group flex cursor-pointer items-center gap-2 rounded-md py-1 text-sm font-semibold text-text focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <span
+          className={`flex size-5 items-center justify-center rounded-[6px] border-2 transition-colors ${
+            all || some ? "border-primary bg-primary text-white" : "border-border-strong bg-bg group-hover:border-primary"
+          }`}
+        >
+          {all && <Icon name="check" className="size-3.5" />}
+          {some && <Icon name="minus" className="size-3.5" />}
+        </span>
+        {selectedCount > 0 ? t("workspace.selectedCount", { count: selectedCount }) : t("workspace.selectAll")}
+      </button>
+      {selectedCount === 0 && <span className="hidden text-xs text-text-subtle md:inline">{t("workspace.selectHint")}</span>}
+      <div className="ml-auto flex flex-wrap items-center gap-2">
+        {missingCount > 0 && selectedCount === 0 && (
+          <Button size="sm" variant="ghost" onClick={onSelectMissing} leftIcon={<Icon name="languages" />}>
+            {t("workspace.selectMissing", { count: missingCount })}
+          </Button>
+        )}
+        {selectedCount > 0 && (
+          <Button size="sm" variant="ghost" onClick={() => onSelectAll(false)} leftIcon={<Icon name="x" />}>
+            {t("workspace.clearSelection")}
+          </Button>
+        )}
+        <Button size="sm" variant="secondary" onClick={onSuggest} leftIcon={<Icon name="wand-sparkles" />}>
+          {selectedCount > 0 ? t("workspace.suggestSelected", { count: selectedCount }) : t("suggest.open")}
+        </Button>
+      </div>
     </div>
   );
 }

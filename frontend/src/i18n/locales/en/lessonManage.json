@@ -202,7 +202,7 @@
     "edited": "Edited",
     "willDelete": "Deleted on save",
     "undo": "Undo",
-    "select": "Select sentence {{n}} for translation suggestions",
+    "select": "Select sentence {{n}} for AI translation suggestions",
     "timing": "Timing",
     "timingHint": "Type times as mm:ss.s, or press − / + to shift by 0.1 s.",
     "minus": "{{label}}: back 0.1 s",
@@ -215,7 +215,7 @@
     "continuous": "Continuous",
     "hintTeacher": "Click a sentence to listen. Press Edit to change the text, translation and timing; IPA is regenerated on save. All changes are saved at once from the bottom bar.",
     "hintAdmin": "Click a sentence to listen to its segment.",
-    "suggestSelected": "Suggest translation for {{count}} selected",
+    "suggestSelected": "Suggest translations for {{count}} sentences",
     "clearSelection": "Clear selection",
     "unsaved_one": "{{count}} unsaved sentence",
     "unsaved_other": "{{count}} unsaved sentences",
@@ -228,6 +228,16 @@
     "splitTime": "set time",
     "structureLocked": "This lesson has been published before, so sentences can no longer be split or merged; you can still edit content, timing or delete sentences.",
     "splitCancel": "Cancel split",
-    "splitHere": "Split between “{{before}}” and “{{after}}”"
+    "splitHere": "Split between “{{before}}” and “{{after}}”",
+    "selectAll": "Select all sentences",
+    "selectedCount_one": "{{count}} sentence selected",
+    "selectedCount_other": "{{count}} sentences selected",
+    "selectHint": "Tick the sentences you want AI translations for, then choose Suggest.",
+    "selectMissing_one": "Select {{count}} untranslated sentence",
+    "selectMissing_other": "Select {{count}} untranslated sentences",
+    "mergeShort": "Merge",
+    "deleteShort": "Delete",
+    "editTitle": "Edit text, translation and timing",
+    "mergedAway": "Merged into the previous sentence, applied on save"
   }
 }

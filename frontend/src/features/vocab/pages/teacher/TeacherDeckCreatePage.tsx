@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import SelectMenu from "@/components/common/SelectMenu";
+import { ToggleChip } from "../../components/manage/DeckBits";
 import { useNavigate } from "react-router-dom";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
@@ -28,6 +30,15 @@ export default function TeacherDeckCreatePage() {
   const mutation = useCreateTeacherDeck();
   const categories = useDeckCategories("teacher").data ?? [];
   const set = (patch: Partial<CreateDeckValues>) => setValues((v) => ({ ...v, ...patch }));
+  const fileInput = useRef<HTMLInputElement>(null);
+  const preview = useMemo(() => (values.image ? URL.createObjectURL(values.image) : null), [values.image]);
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview);
+  }, [preview]);
+  const clearImage = () => {
+    set({ image: null });
+    if (fileInput.current) fileInput.current.value = "";
+  };
 
   const nameError: Record<string, string> = {
     NotBlank: t("manage.form.nameRequired"),
@@ -65,21 +76,57 @@ export default function TeacherDeckCreatePage() {
           onChange={(e) => set({ name: e.target.value })}
           error={errors.name ? nameError[errors.name] : undefined}
         />
-        <label className="flex flex-col gap-1 text-sm text-text">
-          {t("manage.form.image")}
+        <div className="flex flex-col gap-1.5 text-sm text-text">
+          <span id="deck-image-label">{t("manage.form.image")}</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => fileInput.current?.click()}
+              aria-labelledby="deck-image-label"
+              className={`grid h-24 w-32 shrink-0 place-items-center overflow-hidden rounded-xl border bg-[linear-gradient(135deg,var(--fn-vocab-soft),var(--primary-soft))] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary ${
+                errors.image ? "border-danger" : "border-border"
+              }`}
+            >
+              {preview ? (
+                <img src={preview} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <Icon name="image-plus" className="text-3xl text-fn-vocab" />
+              )}
+            </button>
+            <div className="flex flex-col items-start gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                leftIcon={<Icon name="image-plus" />}
+                onClick={() => fileInput.current?.click()}
+              >
+                {values.image ? t("manage.form.changeImage") : t("manage.form.chooseImage")}
+              </Button>
+              {values.image && (
+                <Button type="button" size="sm" variant="ghost" leftIcon={<Icon name="x" />} onClick={clearImage}>
+                  {t("manage.form.removeImage")}
+                </Button>
+              )}
+            </div>
+          </div>
           <input
+            ref={fileInput}
             type="file"
             accept="image/jpeg,image/png"
+            className="hidden"
             onChange={(e) => set({ image: e.target.files?.[0] ?? null })}
           />
           {errors.image && <span className="text-danger">{imageError}</span>}
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-text">
-          {t("manage.category")}
-          <select
-            className="rounded-md border border-border bg-surface px-3 py-2"
+        </div>
+        <div className="flex flex-col gap-1 text-sm text-text">
+          <span id="deck-category-label">{t("manage.category")}</span>
+          <SelectMenu
+            size="md"
+            ariaLabelledBy="deck-category-label"
             value={values.categoryId ?? ""}
-            onChange={(e) => set({ categoryId: e.target.value || null })}
+            onChange={(categoryId) => set({ categoryId: categoryId || null })}
+            invalid={Boolean(errors.categoryId)}
           >
             <option value="">{t("manage.noCategory")}</option>
             {categories.map((c) => (
@@ -87,17 +134,19 @@ export default function TeacherDeckCreatePage() {
                 {c.name}
               </option>
             ))}
-          </select>
+          </SelectMenu>
           {errors.categoryId && (
             <span className="text-danger">{t("manage.form.categoryInvalid")}</span>
           )}
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-text">
-          {t("manage.level")}
-          <select
-            className="rounded-md border border-border bg-surface px-3 py-2"
+        </div>
+        <div className="flex flex-col gap-1 text-sm text-text">
+          <span id="deck-level-label">{t("manage.level")}</span>
+          <SelectMenu
+            size="md"
+            ariaLabelledBy="deck-level-label"
             value={values.cefrLevel ?? ""}
-            onChange={(e) => set({ cefrLevel: (e.target.value || null) as CefrLevel | null })}
+            onChange={(level) => set({ cefrLevel: (level || null) as CefrLevel | null })}
+            invalid={Boolean(errors.cefrLevel)}
           >
             <option value="">{t("manage.noLevel")}</option>
             {CEFR_LEVELS.map((level) => (
@@ -105,13 +154,12 @@ export default function TeacherDeckCreatePage() {
                 {level}
               </option>
             ))}
-          </select>
+          </SelectMenu>
           {errors.cefrLevel && <span className="text-danger">{t("manage.form.levelInvalid")}</span>}
-        </label>
-        <label className="flex items-center gap-2 text-sm text-text">
-          <input type="checkbox" checked={values.pro} onChange={(e) => set({ pro: e.target.checked })} />
-          {t("manage.form.pro")}
-        </label>
+        </div>
+        <div>
+          <ToggleChip icon="crown" label={t("manage.form.pro")} checked={values.pro} onChange={(pro) => set({ pro })} />
+        </div>
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={onCancel} leftIcon={<Icon name="x" />}>
             {t("manage.form.cancel")}

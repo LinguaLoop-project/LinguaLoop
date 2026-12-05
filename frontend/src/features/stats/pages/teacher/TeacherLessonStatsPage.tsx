@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import Badge from "@/components/common/Badge";
+import Icon from "@/components/common/Icon";
 import ProgressBar from "@/components/common/ProgressBar";
 import Skeleton from "@/components/common/Skeleton";
 import LineChart from "../../components/LineChart";
@@ -59,7 +60,12 @@ export default function TeacherLessonStatsPage() {
         period={period}
         onPeriod={setPeriod}
       >
-        {data && <Badge variant={data.status === "published" ? "success" : "default"}>{t(`status.${data.status}`)}</Badge>}
+        {data && (
+          <Badge variant={data.status === "published" ? "success" : "warning"}>
+            <Icon name={data.status === "published" ? "circle-check" : "pencil-line"} />
+            {t(`status.${data.status}`)}
+          </Badge>
+        )}
       </StatsHeader>
 
       {query.isLoading && <Skeleton className="h-96 w-full" />}
@@ -74,18 +80,23 @@ export default function TeacherLessonStatsPage() {
             <p className="rounded-xl border border-border bg-surface px-4 py-3 text-sm text-text-muted">{t("empty")}</p>
           )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <StatTile label={t("lesson.started")} value={int(data.learnersStarted)} />
+            <StatTile icon="users" tone="vocab" label={t("lesson.started")} value={int(data.learnersStarted)} />
             <StatTile
+              icon="circle-check"
               label={t("lesson.completed")}
               value={int(data.learnersCompleted)}
               sub={<CompletionBar pct={data.completionRatePct} label={t("lesson.completionRate", { pct: formatPct(data.completionRatePct, language) })} />}
             />
             <StatTile
+              icon="headphones"
+              tone="dictation"
               label={t("lesson.dictation")}
               value={int(data.dictationAttempts)}
               sub={<Avg>{t("lesson.avg", { score: score(data.dictationAvgScore) })}</Avg>}
             />
             <StatTile
+              icon="mic"
+              tone="shadowing"
               label={t("lesson.shadowing")}
               value={int(data.shadowingAttempts)}
               sub={<Avg>{t("lesson.avg", { score: score(data.shadowingAvgScore) })}</Avg>}
@@ -103,7 +114,9 @@ export default function TeacherLessonStatsPage() {
               }))}
               format={int}
               ariaLabel={t("lesson.dailyChart")}
-              emptyText={isEmptySeries(data.daily) ? t("empty") : undefined}
+              // Thông báo "Chưa có dữ liệu" đã hiện một lần ở đầu trang (UC-TN-02 nhánh 2a) thì biểu đồ chỉ để trống.
+              emptyText={!noData && isEmptySeries(data.daily) ? t("empty") : undefined}
+              variant="stacked"
             />
           </Panel>
 

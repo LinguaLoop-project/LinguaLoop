@@ -77,7 +77,7 @@ export default function ReportListView(props: Readonly<ReportListViewProps>) {
             <button
               type="button"
               onClick={() => onOpen(item)}
-              className="flex w-full flex-col gap-2 rounded-lg border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex w-full flex-col gap-2 rounded-xl border border-border bg-surface p-4 text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] hover:shadow-[0_6px_20px_-12px_var(--primary)] focus-visible:outline-2 focus-visible:outline-primary"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <StatusPill status={item.status} label={t(statusKey(role, item.status))} />
