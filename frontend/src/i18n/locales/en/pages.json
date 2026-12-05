@@ -320,6 +320,10 @@
         "scoreWord": "Score “{{word}}”",
         "scoreCurrent": "Score current word",
         "scoreSentence": "Score the sentence",
+        "mute": "Mute mic",
+        "unmute": "Unmute mic",
+        "muted": "Your mic is off. Turn it on to keep talking.",
+        "spaceHint": "Press Space to mute or unmute",
         "leave": "Back to the lesson",
         "notice": {
           "pickWord": "Click a word in the sentence to choose what to practise.",

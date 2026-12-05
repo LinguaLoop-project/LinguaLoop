@@ -35,6 +35,19 @@ export type TickInput = Clock & {
  * nói quá `idleAskSeconds` thì gia sư hỏi, quá `idleEndSeconds` thì kết thúc (ADR 0003). `timeout` trả sớm, các hành
  * động khác có thể đi cùng nhau.
  */
+export type SpaceAction = "toggleMute" | "startHold" | "swallow";
+
+/**
+ * Phím Space trong Phiên gia sư (BR-AI-24): đang trò chuyện thì tắt/bật micro, Lượt chấm thì giữ để đọc, đang chờ
+ * chấm thì không làm gì. Trả về giá trị khác null nghĩa là phải chặn trang cuộn; null là để trình duyệt xử lý.
+ */
+export function spaceKeyAction(phase: Phase, repeat: boolean): SpaceAction | null {
+  if (phase !== "live" && phase !== "scoring" && phase !== "assessing") return null;
+  // Giữ phím phát sinh sự kiện lặp: không làm lại, nhưng vẫn phải chặn cuộn
+  if (repeat || phase === "assessing") return "swallow";
+  return phase === "live" ? "toggleMute" : "startHold";
+}
+
 export function tick(input: TickInput): Clock & { seconds: number; actions: TickAction[] } {
   const { dtMs, phase, holding, tutorSpeaking, limits } = input;
   const activeMs = phase === "assessing" ? input.activeMs : input.activeMs + dtMs;

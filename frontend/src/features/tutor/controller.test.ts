@@ -8,6 +8,12 @@ const h = vi.hoisted(() => ({
   live: { sendRealtimeInput: vi.fn(), sendToolResponse: vi.fn(), close: vi.fn() },
   callbacks: null as null | { onmessage: (m: unknown) => void; onclose: () => void },
   onChunk: null as null | ((pcm: Int16Array) => void),
+  stt: { start: vi.fn(), stop: vi.fn(), reset: vi.fn() },
+}));
+
+vi.mock("@/lib/browserTranscriber", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/browserTranscriber")>()),
+  BrowserTranscriber: { create: () => h.stt },
 }));
 
 vi.mock("@google/genai", () => ({
@@ -203,6 +209,56 @@ describe("Lượt chấm vượt hạn mức (BR-SH-24)", () => {
 
     expect(controller.getState().phase).toBe("live");
     expect(controller.getState().notice).toEqual({ code: notice });
+  });
+});
+
+describe("tắt micro khi trò chuyện (AC-AI-32)", () => {
+  const sentAudio = () => h.live.sendRealtimeInput.mock.calls.filter(([input]) => "audio" in input).length;
+  /** Lời gọi gần nhất lên bộ chép lời của trình duyệt là chạy hay dừng. */
+  const listening = () =>
+    Math.max(...h.stt.start.mock.invocationCallOrder, 0) > Math.max(...h.stt.stop.mock.invocationCallOrder, 0);
+
+  it("tắt thì không gửi tiếng, dừng chép lời và báo hết luồng; bật lại thì tiếp tục", async () => {
+    const controller = await openLive();
+    h.onChunk!(new Int16Array(160));
+    expect(sentAudio()).toBe(1);
+    expect(listening()).toBe(true);
+
+    controller.setMuted(true);
+    h.onChunk!(new Int16Array(160));
+    expect(sentAudio()).toBe(1);
+    expect(listening()).toBe(false);
+    expect(h.live.sendRealtimeInput).toHaveBeenCalledWith({ audioStreamEnd: true });
+
+    controller.setMuted(false);
+    h.onChunk!(new Int16Array(160));
+    expect(sentAudio()).toBe(2);
+    expect(listening()).toBe(true);
+  });
+
+  it("Lượt chấm vẫn ghi âm khi đang tắt micro, không chép lời, và quay lại vẫn tắt", async () => {
+    vi.mocked(api.uploadAttempt).mockRejectedValue(new api.TutorApiError("lỗi", 500, "ERR"));
+    const controller = await openLive();
+    controller.setMuted(true);
+
+    await holdAndRelease(controller);
+
+    expect(api.uploadAttempt).toHaveBeenCalledTimes(1);
+    expect(controller.getState().phase).toBe("live");
+    expect(controller.getState().muted).toBe(true);
+    expect(listening()).toBe(false);
+  });
+
+  it("trong Lượt chấm không chép lời bằng trình duyệt; huỷ lượt chấm thì chép lại", async () => {
+    const controller = await openLive();
+
+    controller.startScoring("sentence");
+    expect(listening()).toBe(false);
+    controller.setMuted(true); // không đổi được ngoài chế độ trò chuyện
+    expect(controller.getState().muted).toBe(false);
+
+    controller.cancelScoring();
+    expect(listening()).toBe(true);
   });
 });
 
