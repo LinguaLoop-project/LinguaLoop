@@ -116,25 +116,25 @@ _Tránh_: thời lượng học, hạn mức ngày (dùng cho credit AI)
 Số thẻ và số câu mỗi chế độ học viên cần ôn trong một ngày, theo múi giờ của họ. Ngày ít việc đến hạn thì phần thiếu được lấp theo Khung bài ngày. Ôn đủ định mức, hoặc không còn gì để lấp, thì coi như đã ôn xong hôm nay; ôn thêm là tùy chọn. Thẻ học ở trang Học từ mới không được tính.
 _Tránh_: hạn mức ngày (dùng cho credit AI), chỉ tiêu
 
-**Phiên ôn tập hằng ngày**:
-Một lần học viên ôn thẻ rồi ôn câu, lấy phần còn lại của Định mức ôn ngày. Không được lưu ở máy chủ: thoát giữa chừng thì kết quả đã chấm vẫn giữ và được trừ vào định mức.
+**Phiên luyện tập hôm nay**:
+Một lần học viên ôn thẻ rồi ôn câu (nút "Luyện tập hôm nay"), lấy phần còn lại của Định mức ôn ngày. Không được lưu ở máy chủ: thoát giữa chừng thì kết quả đã chấm vẫn giữ và được trừ vào định mức.
 _Tránh_: bài ôn, phiên học (là bản ghi gom nhật ký của Học từ mới)
 
 **Khung bài ngày**:
-Cách lấp đủ Định mức ôn ngày khi ít việc đến hạn: phần thẻ lấy thẻ đến hạn, rồi từ mới (có giới hạn mỗi ngày), rồi Thẻ củng cố; phần câu lấy Câu cần ôn, rồi Câu luyện thêm.
+Cách lấp đủ Định mức ôn ngày khi ít việc đến hạn: phần thẻ lấy thẻ đến hạn, rồi từ mới (có giới hạn mỗi ngày), rồi Thẻ củng cố; phần câu lấy Câu cần ôn, rồi Câu luyện thêm (câu dưới 80 điểm trước, rồi câu từ 80 điểm đã ít nhất 7 ngày chưa luyện).
 _Tránh_: bài ôn cố định
 
 **Thẻ củng cố**:
-Thẻ đã học nhưng còn yếu (hay quên), chưa đến hạn, được đưa vào Phiên ôn tập hằng ngày để luyện thêm. Luyện thẻ củng cố không làm đổi lịch ôn của thẻ.
+Thẻ đã học nhưng còn yếu (hay quên), chưa đến hạn, được đưa vào Phiên luyện tập hôm nay để luyện thêm. Luyện thẻ củng cố không làm đổi lịch ôn của thẻ.
 _Tránh_: thẻ yếu, thẻ ôn sớm
 
 **Câu luyện thêm**:
-Câu học viên đã luyện nhưng điểm còn thấp và không nằm trong Câu cần ôn, được đưa vào Phiên ôn tập hằng ngày khi danh sách Câu cần ôn không đủ định mức. Không tự thêm vào Câu cần ôn.
+Câu học viên đã luyện nhưng không nằm trong Câu cần ôn, được đưa vào Phiên luyện tập hôm nay khi danh sách Câu cần ôn không đủ định mức: câu điểm còn thấp trước, rồi câu điểm cao đã lâu chưa luyện lại. Không tự thêm vào Câu cần ôn.
 _Tránh_: câu gợi ý, câu bù
 
 **Cấp độ hiện tại**:
-Cấp CEFR hệ thống suy ra cho học viên từ các bài họ đã luyện gần đây, dùng để chọn bộ từ khởi đầu. Học viên chưa luyện bài nào được coi là A1.
-_Tránh_: trình độ (không còn bài kiểm tra trình độ)
+Cấp CEFR dùng để gợi ý bộ từ và bài học: mức học viên tự chọn, nếu chưa chọn thì hệ thống suy ra từ các bài họ đã luyện gần đây, chưa luyện bài nào thì là A1.
+_Tránh_: trình độ hệ thống tự đánh giá (không còn bài kiểm tra trình độ)
 
 **Hồ sơ học tập**:
 Phần thiết lập học viên điền ở lần đầu đăng nhập: tên hiển thị, Mục tiêu ngày, ngôn ngữ giao diện, múi giờ và việc đồng ý điều khoản. Chưa điền xong thì học viên chưa dùng được các trang khác. Múi giờ quyết định ranh giới của "hôm nay".

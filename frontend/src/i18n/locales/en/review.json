@@ -23,6 +23,10 @@
     "reviewTitle": "Today's practice",
     "reviewDesc": "Today's session has {{cards}} vocabulary cards, then {{sentences}} sentences, based on your daily goal.",
     "reviewDescRemaining": "You have {{cards}} vocabulary cards and {{sentences}} sentences left to hit today's goal.",
+    "reviewDescCards": "Today's session has {{cards}} vocabulary cards, based on your daily goal.",
+    "reviewDescSentences": "Today's session has {{sentences}} sentences, based on your daily goal.",
+    "reviewDescRemainingCards": "You have {{cards}} vocabulary cards left to hit today's goal.",
+    "reviewDescRemainingSentences": "You have {{sentences}} sentences left to hit today's goal.",
     "doneTitle": "You're done for today",
     "doneDesc": "No cards or sentences left to review.",
     "doneQuota": "You have met today's practice target. {{cards}} cards and {{sentences}} sentences are still due; they can wait until tomorrow.",
@@ -76,7 +80,8 @@
     "reinforceTag": "Reinforce",
     "reinforceHint": "Extra practice only; the card's review schedule does not change.",
     "extraSentence": "Extra practice",
-    "extraSentenceHint": "A sentence you practised with a low score that is not in your review list."
+    "extraSentenceHint": "A sentence you practised with a low score that is not in your review list.",
+    "extraSentenceHintHigh": "A sentence you did well on but have not practised for a while; it is not in your review list."
   },
   "daily": {
     "title": "Today's practice",
@@ -159,6 +164,14 @@
     "nextNone": "No cards are scheduled yet.",
     "learnNew": "Learn new words",
     "practiceLessons": "Practice lessons"
+  },
+  "guide": {
+    "startTitle": "Practise a lesson to get sentences to review",
+    "startDesc": "There are no sentences to review today because you have not practised any yet. Do a Dictation or Shadowing lesson and the sentences you practise will be offered for review here.",
+    "dictationAction": "Dictation: {{title}}",
+    "shadowingAction": "Shadowing: {{title}}",
+    "firstDayTitle": "You just practised your first sentences",
+    "firstDayDesc": "The sentences you just practised will be offered for review here: low-scoring ones from tomorrow, high-scoring ones after 7 days."
   },
   "suggest": {
     "title": "Suggestions for your {{minutes}}-minute goal today",

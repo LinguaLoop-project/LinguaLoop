@@ -119,9 +119,10 @@ public interface SentenceReviewRepository extends JpaRepository<SentenceReview, 
 
     /**
      * Câu luyện thêm của từng chế độ (BR-HT-31), tối đa {@code perMode} câu mỗi chế độ: câu học viên đã luyện, không ở
-     * trong Câu cần ôn, có lượt gần nhất (không tính lượt "Hiện cả câu") dưới 80 điểm và chưa có lượt nào, chưa ôn, chưa bỏ
-     * qua từ {@code dayStart}. Bỏ câu của bài chưa xuất bản và bài Pro khi học viên dùng gói Free. Điểm thấp trước, bằng
-     * điểm thì câu luyện lâu hơn trước.
+     * trong Câu cần ôn, chưa có lượt nào, chưa ôn, chưa bỏ qua từ {@code dayStart}, thuộc một trong hai bậc: (1) lượt gần
+     * nhất (không tính lượt "Hiện cả câu") dưới 80 điểm, điểm thấp trước, bằng điểm thì câu luyện lâu hơn trước; (2) lượt
+     * gần nhất từ 80 điểm và không có lượt nào từ {@code idleBefore} trở đi, câu luyện lâu nhất trước. Bậc (1) đứng trước
+     * bậc (2). Bỏ câu của bài chưa xuất bản và bài Pro khi học viên dùng gói Free.
      */
     @Query(value = """
             SELECT q.sentence_id AS sentenceId, q.mode AS mode, q.lesson_id AS lessonId, q.lesson_title AS lessonTitle,
@@ -130,8 +131,10 @@ public interface SentenceReviewRepository extends JpaRepository<SentenceReview, 
             FROM (
                 SELECT t.sentence_id, t.mode, l.id AS lesson_id, l.title AS lesson_title, l.youtube_id, s.start_ms,
                        s.end_ms, s.text_en, s.text_vi, t.total_score,
-                       row_number() OVER (PARTITION BY t.mode ORDER BY t.total_score ASC, t.created_at ASC,
-                                          t.sentence_id) AS rn
+                       row_number() OVER (PARTITION BY t.mode
+                                          ORDER BY (t.total_score >= 80) ASC,
+                                                   CASE WHEN t.total_score < 80 THEN t.total_score END ASC NULLS LAST,
+                                                   t.created_at ASC, t.sentence_id) AS rn
                 FROM (
                     SELECT DISTINCT ON (a.sentence_id, a.mode) a.sentence_id, a.mode, a.total_score, a.created_at
                     FROM sentence_attempts a
@@ -139,7 +142,12 @@ public interface SentenceReviewRepository extends JpaRepository<SentenceReview, 
                     ORDER BY a.sentence_id, a.mode, a.created_at DESC, a.id DESC) t
                 JOIN sentences s ON s.id = t.sentence_id AND s.deleted_at IS NULL
                 JOIN lessons l ON l.id = s.lesson_id AND l.deleted_at IS NULL AND l.status = 'published'
-                WHERE t.total_score < 80
+                WHERE (t.total_score < 80
+                       OR (t.total_score >= 80 AND NOT EXISTS (SELECT 1 FROM sentence_attempts a3
+                                                               WHERE a3.user_id = :userId
+                                                                 AND a3.sentence_id = t.sentence_id
+                                                                 AND a3.mode = t.mode
+                                                                 AND a3.created_at >= :idleBefore)))
                   AND (NOT l.is_pro OR :userPro)
                   AND NOT EXISTS (SELECT 1 FROM user_sentence_review r
                                   WHERE r.user_id = :userId AND r.sentence_id = t.sentence_id AND r.mode = t.mode)
@@ -152,7 +160,12 @@ public interface SentenceReviewRepository extends JpaRepository<SentenceReview, 
             WHERE q.rn <= :perMode
             ORDER BY q.mode, q.rn""", nativeQuery = true)
     List<PlanEntry> findExtraToday(@Param("userId") UUID userId, @Param("userPro") boolean userPro,
-            @Param("dayStart") Instant dayStart, @Param("perMode") int perMode);
+            @Param("dayStart") Instant dayStart, @Param("idleBefore") Instant idleBefore,
+            @Param("perMode") int perMode);
+
+    /** Thời điểm lượt luyện câu đầu tiên của học viên (ở bất kỳ chế độ nào); trống nếu chưa luyện câu nào. */
+    @Query(value = "SELECT min(created_at) FROM sentence_attempts WHERE user_id = :userId", nativeQuery = true)
+    Instant firstAttemptAt(@Param("userId") UUID userId);
 
     /** Lấy một câu cụ thể trong danh sách Câu cần ôn để mở trực tiếp màn Ôn câu khi bấm "Luyện lại". */
     @Query(value = """
