@@ -1078,10 +1078,10 @@
 - **Công cụ AI / model:** Claude Code (Sonnet 5.5)
 - **Phạm vi (`Scope`):** DEVOPS_CI
 - **Loại công việc (`Task Type`):** CODE_GENERATION
-- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend
-- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven)
+- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend; sau đó job Lint hỏng vì Maven Central trả 429 khi dò plugin SpotBugs
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven; job Lint gọi plugin bằng tên đầy đủ và có cache riêng)
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
-- **Commit:** 1608f7c, efc670c, 248f3f7
+- **Commit:** 1608f7c, efc670c, 248f3f7, 58ea987
 
 ### AI-LAM-094
 
