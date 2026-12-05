@@ -102,12 +102,20 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Không dùng cache: maven của setup-java: khóa của nó dùng chung cho mọi job và chỉ lưu một lần, nên các plugin chỉ
+      # job này dùng (SpotBugs, Sonar) không bao giờ vào bộ nhớ đệm và lần nào cũng tải lại từ Maven Central.
       - name: Cài JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-          cache: maven
+
+      - name: Cache thư viện Maven của job Lint
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-lint-${{ runner.os }}-${{ hashFiles('backend/pom.xml') }}
+          restore-keys: maven-lint-${{ runner.os }}-
 
       # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
       # wrapper từ Maven Central và hỏng khi bị chặn (429).
@@ -123,7 +131,9 @@ jobs:
           cd backend
           # spotbugs:check đọc file .class nên phải compile trước.
           # Plugin cấu hình failOnError=false trong pom -> chỉ báo cáo, không chặn build.
-          ./mvnw -B compile spotbugs:check
+          # Gọi bằng tên đầy đủ (groupId:artifactId:goal, phiên bản lấy từ pom): tên ngắn "spotbugs" khiến Maven tải
+          # maven-metadata.xml của từng nhóm plugin từ Maven Central để dò nhóm, và hỏng khi bị chặn (429).
+          ./mvnw -B compile com.github.spotbugs:spotbugs-maven-plugin:check
 
       - name: Tải báo cáo SpotBugs
         if: always()
@@ -143,7 +153,8 @@ jobs:
           cd backend
           # Chạy verify trước để có báo cáo JaCoCo XML; Sonar đọc file đó
           # (property sonar.coverage.jacoco.xmlReportPaths trong pom) để hiện coverage.
-          ./mvnw -B verify sonar:sonar
+          # Tên đầy đủ vì cùng lý do với SpotBugs ở trên.
+          ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
 
       - name: Cảnh báo khi bỏ qua SonarCloud
         if: env.SONAR_TOKEN == ''
