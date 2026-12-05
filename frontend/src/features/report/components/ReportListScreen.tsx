@@ -1,27 +1,26 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import { useReportList, useReportOwners } from "../hooks";
 import { reportDetailPath } from "../paths";
 import { DEFAULT_REPORT_FILTER } from "../reportForm";
-import type { ReportApiError, ReportFilter, ReviewRole } from "../types";
+import type { ReportApiError, ReviewRole } from "../types";
 import ReportListView from "./ReportListView";
 
 /**
- * Trang "Báo cáo của học viên" (UC-XL-01). Đổi bộ lọc thì quay về trang đầu. Quản trị viên mở từ chi tiết báo cáo với
- * `?reporterId=` để xem báo cáo của một học viên (BR-XL-14).
+ * Trang "Báo cáo của học viên" (UC-XL-01). Bộ lọc và trang nằm trên địa chỉ; đổi bộ lọc thì quay về trang đầu. Quản trị
+ * viên mở từ chi tiết báo cáo với `?reporterId=&status=all` để xem mọi báo cáo của một học viên (BR-XL-14).
  */
 export default function ReportListScreen({ role }: Readonly<{ role: ReviewRole }>) {
   const { t } = useTranslation("report");
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const reporterId = role === "admin" ? params.get("reporterId") : null;
-  const reporterName = params.get("reporterName");
-  const [filter, setFilter] = useState<ReportFilter>(() =>
-    reporterId ? { ...DEFAULT_REPORT_FILTER, status: "all", reporterId } : DEFAULT_REPORT_FILTER,
-  );
-  const [page, setPage] = useState(0);
-  const query = useReportList(role, filter, page);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(DEFAULT_REPORT_FILTER, "q");
+  // Lọc theo học viên chỉ dành cho quản trị viên; tên đi kèm trên địa chỉ để hiện nhãn bộ lọc.
+  const scoped = role === "admin" ? appliedFilter : { ...appliedFilter, reporterId: null };
+  const reporterName = scoped.reporterId ? params.get("reporterName") : null;
+  const query = useReportList(role, scoped, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const owners = useReportOwners(role === "admin").data ?? [];
 
   return (
@@ -32,10 +31,7 @@ export default function ReportListScreen({ role }: Readonly<{ role: ReviewRole }
       <ReportListView
         role={role}
         filter={filter}
-        onFilterChange={(next) => {
-          setFilter(next);
-          setPage(0);
-        }}
+        onFilterChange={setFilter}
         page={page}
         onPageChange={setPage}
         data={query.data}

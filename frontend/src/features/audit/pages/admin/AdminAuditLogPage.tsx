@@ -6,6 +6,7 @@ import Pagination from "@/components/common/Pagination";
 import SearchInput from "@/components/common/SearchInput";
 import SegmentedControl from "@/components/common/SegmentedControl";
 import Skeleton from "@/components/common/Skeleton";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import type { AdminApiError } from "@/features/user";
 import {
   AUDIT_ACTION_GROUPS,
@@ -28,22 +29,16 @@ import type { AuditAction, AuditActorRole, AuditEntityType, AuditFilter, AuditPe
  */
 export default function AdminAuditLogPage() {
   const { t } = useTranslation("auditAdmin");
-  const [filter, setFilter] = useState<AuditFilter>(DEFAULT_AUDIT_FILTER);
-  const [page, setPage] = useState(0);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(DEFAULT_AUDIT_FILTER, "q");
   const [openId, setOpenId] = useState<number | null>(null);
-  const query = useAuditLogs(filter, page);
+  const query = useAuditLogs(appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const data = query.data;
-  const filtered = hasAuditFilters(filter);
-  const wider = widerPeriod(filter.period);
+  const filtered = hasAuditFilters(appliedFilter);
+  const wider = widerPeriod(appliedFilter.period);
 
-  const set = (patch: Partial<AuditFilter>) => {
-    setFilter((current) => ({ ...current, ...patch }));
-    setPage(0);
-  };
-  const clear = () => {
-    setFilter(DEFAULT_AUDIT_FILTER);
-    setPage(0);
-  };
+  const set = (patch: Partial<AuditFilter>) => setFilter({ ...filter, ...patch });
+  const clear = () => setFilter(DEFAULT_AUDIT_FILTER);
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-6">
