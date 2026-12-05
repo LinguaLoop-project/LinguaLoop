@@ -300,7 +300,7 @@ export default function AdminCreditConfigPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-sm">
             <thead>
-              <tr className="border-b border-border text-left text-text-muted">
+              <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-text-subtle">
                 <th className="py-2 pr-3 font-semibold">{t("columns.feature")}</th>
                 {FEATURE_FIELDS.map((f) => (
                   <th key={f} className="px-2 py-2 text-right font-semibold">
