@@ -76,7 +76,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_validCode_returnsIdentityFromUserInfo_AC17() {
+    void exchange_validCode_returnsIdentityFromUserInfo_AC_TK_16() {
         stubToken(200, "{\"access_token\":\"ya29.fake-access\",\"expires_in\":3599,\"token_type\":\"Bearer\",\"scope\":\"openid\"}");
         stubUserInfo(200, USER_INFO);
 
@@ -87,7 +87,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_sendsSecretAndCodeInFormBodyNotInUrl_AC17() {
+    void exchange_sendsSecretAndCodeInFormBodyNotInUrl_AC_TK_16() {
         stubToken(200, "{\"access_token\":\"ya29.fake-access\"}");
         stubUserInfo(200, USER_INFO);
 
@@ -105,7 +105,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_noNameNoPicture_returnsNulls_AC18() {
+    void exchange_noNameNoPicture_returnsNulls_AC_TK_17() {
         stubToken(200, "{\"access_token\":\"t\"}");
         stubUserInfo(200, "{\"sub\":\"s1\",\"email\":\"a@x.com\",\"email_verified\":true}");
 
@@ -116,14 +116,14 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_googleRejectsCodeWith400_isInvalid_AC22() {
+    void exchange_googleRejectsCodeWith400_isInvalid_AC_TK_21() {
         stubToken(400, "{\"error\":\"invalid_grant\",\"error_description\":\"Bad Request\"}");
 
         assertCode(() -> exchanger.exchange("used-code"), ErrorCode.AUTH_GOOGLE_TOKEN_INVALID);
     }
 
     @Test
-    void exchange_emailNotVerified_isInvalid_AC22() {
+    void exchange_emailNotVerified_isInvalid_AC_TK_21() {
         stubToken(200, "{\"access_token\":\"t\"}");
         stubUserInfo(200, "{\"sub\":\"s1\",\"email\":\"a@x.com\",\"email_verified\":false}");
 
@@ -131,7 +131,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_emailVerifiedMissing_isInvalid_AC22() {
+    void exchange_emailVerifiedMissing_isInvalid_AC_TK_21() {
         stubToken(200, "{\"access_token\":\"t\"}");
         stubUserInfo(200, "{\"sub\":\"s1\",\"email\":\"a@x.com\"}");
 
@@ -139,7 +139,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_missingEmailOrSub_isInvalid_AC22() {
+    void exchange_missingEmailOrSub_isInvalid_AC_TK_21() {
         stubToken(200, "{\"access_token\":\"t\"}");
         stubUserInfo(200, "{\"sub\":\"s1\",\"email_verified\":true}");
         assertCode(() -> exchanger.exchange("code"), ErrorCode.AUTH_GOOGLE_TOKEN_INVALID);
@@ -149,28 +149,28 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_tokenResponseWithoutAccessToken_isInvalid_AC22() {
+    void exchange_tokenResponseWithoutAccessToken_isInvalid_AC_TK_21() {
         stubToken(200, "{}");
 
         assertCode(() -> exchanger.exchange("code"), ErrorCode.AUTH_GOOGLE_TOKEN_INVALID);
     }
 
     @Test
-    void exchange_googleReturns500_isUnavailable_AC23() {
+    void exchange_googleReturns500_isUnavailable_AC_TK_22() {
         stubToken(500, "oops");
 
         assertCode(() -> exchanger.exchange("code"), ErrorCode.AUTH_GOOGLE_UNAVAILABLE);
     }
 
     @Test
-    void exchange_wrongClientSecret401_isUnavailableNotUserError_AC23() {
+    void exchange_wrongClientSecret401_isUnavailableNotUserError_AC_TK_22() {
         stubToken(401, "{\"error\":\"invalid_client\"}");
 
         assertCode(() -> exchanger.exchange("code"), ErrorCode.AUTH_GOOGLE_UNAVAILABLE);
     }
 
     @Test
-    void exchange_userInfoFails_isUnavailable_AC23() {
+    void exchange_userInfoFails_isUnavailable_AC_TK_22() {
         stubToken(200, "{\"access_token\":\"t\"}");
         stubUserInfo(503, "down");
 
@@ -178,7 +178,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_googleTooSlow_isUnavailable_AC23() {
+    void exchange_googleTooSlow_isUnavailable_AC_TK_22() {
         google.stubFor(post(urlEqualTo("/token")).willReturn(aResponse()
                 .withFixedDelay(3000).withHeader("Content-Type", "application/json")
                 .withBody("{\"access_token\":\"t\"}")));
@@ -187,7 +187,7 @@ class GoogleCodeExchangerTest {
     }
 
     @Test
-    void exchange_secretNotConfigured_isUnavailableWithoutCallingGoogle_AC23() {
+    void exchange_secretNotConfigured_isUnavailableWithoutCallingGoogle_AC_TK_22() {
         GoogleProperties noSecret = new GoogleProperties("id.apps.googleusercontent.com", "",
                 "http://localhost:5173/authenticate", google.baseUrl(), google.baseUrl());
         GoogleCodeExchanger unconfigured = new GoogleCodeExchanger(noSecret, null, null);

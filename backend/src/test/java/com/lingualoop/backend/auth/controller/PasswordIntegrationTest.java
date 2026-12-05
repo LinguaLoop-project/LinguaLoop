@@ -105,7 +105,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_keepsCurrentSessionAndRevokesTheOthers_AC41() throws Exception {
+    void changePassword_keepsCurrentSessionAndRevokesTheOthers_AC_TK_41() throws Exception {
         UserAccountView user = verifiedUser();
         Login a = login(user);
         Login b = login(user);
@@ -121,7 +121,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_googleOnlyUserCreatesPasswordWithoutCurrentOne_AC42() throws Exception {
+    void changePassword_googleOnlyUserCreatesPasswordWithoutCurrentOne_AC_TK_42() throws Exception {
         UserAccountView google = userAccountService.createFromGoogle("sub-" + UUID.randomUUID(),
                 "pwg-" + UUID.randomUUID() + "@x.com", "Gia", null);
         UUID sid = refreshTokenService.startSession(google.id()).familyId();
@@ -136,7 +136,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_afterCreatingOne_googleUserCanLoginWithEmailAndPassword_AC43() throws Exception {
+    void changePassword_afterCreatingOne_googleUserCanLoginWithEmailAndPassword_AC_TK_43() throws Exception {
         UserAccountView google = userAccountService.createFromGoogle("sub-" + UUID.randomUUID(),
                 "pwl-" + UUID.randomUUID() + "@x.com", "Gia", null);
         UUID sid = refreshTokenService.startSession(google.id()).familyId();
@@ -149,7 +149,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_wrongCurrentPassword_reportsRemainingAttempts_AC44() throws Exception {
+    void changePassword_wrongCurrentPassword_reportsRemainingAttempts_AC_TK_44() throws Exception {
         UserAccountView user = verifiedUser();
         Login a = login(user);
 
@@ -164,7 +164,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_fifthWrongCurrentPassword_locksAccount_AC44() throws Exception {
+    void changePassword_fifthWrongCurrentPassword_locksAccount_AC_TK_44_AC_TK_81() throws Exception {
         UserAccountView user = verifiedUser();
         Login a = login(user);
 
@@ -182,7 +182,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_missingCurrentPasswordWhenAccountHasOne_isValidationError_AC45() throws Exception {
+    void changePassword_missingCurrentPasswordWhenAccountHasOne_isValidationError_AC_TK_45() throws Exception {
         Login a = login(verifiedUser());
 
         changePassword(a.accessToken(), body(null, NEW_PASSWORD))
@@ -193,7 +193,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_newPasswordTooShort_isValidationError_AC45() throws Exception {
+    void changePassword_newPasswordTooShort_isValidationError_AC_TK_45() throws Exception {
         UserAccountView user = verifiedUser();
         Login a = login(user);
 
@@ -207,7 +207,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_newPasswordOver72Bytes_isValidationError_AC45() throws Exception {
+    void changePassword_newPasswordOver72Bytes_isValidationError_AC_TK_45() throws Exception {
         Login a = login(verifiedUser());
 
         // 40 ký tự nhưng 80 byte UTF-8: BCrypt sẽ cắt, nên phải chặn theo byte
@@ -218,7 +218,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_missingNewPassword_isValidationError_AC45() throws Exception {
+    void changePassword_missingNewPassword_isValidationError_AC_TK_45() throws Exception {
         Login a = login(verifiedUser());
 
         changePassword(a.accessToken(), "{\"currentPassword\":\"%s\"}".formatted(PASSWORD))
@@ -235,7 +235,7 @@ class PasswordIntegrationTest {
     }
 
     @Test
-    void changePassword_tokenWithoutSessionClaim_revokesEverySession_AC41() throws Exception {
+    void changePassword_tokenWithoutSessionClaim_revokesEverySession_AC_TK_41() throws Exception {
         UserAccountView user = verifiedUser();
         Login a = login(user);
         String legacyToken = jwtTokenService.issueAccessToken(user.id(), Role.STUDENT, null).token();

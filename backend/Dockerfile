@@ -13,6 +13,14 @@ RUN chmod +x mvnw
 
 RUN ./mvnw -B dependency:go-offline
 
+# go-offline không tải các annotation processor khai trong annotationProcessorPaths (lombok-mapstruct-binding,
+# mapstruct-processor), nên bước build bên dưới lần nào cũng gọi Maven Central và hỏng khi bị chặn (429). Đóng gói
+# thử một lớp rỗng để mọi thứ bước build cần nằm trong tầng được cache này; chỉ tải lại khi pom.xml đổi.
+RUN mkdir -p src/main/java \
+ && echo 'class Warmup { public static void main(String[] args) {} }' > src/main/java/Warmup.java \
+ && ./mvnw -B package -DskipTests \
+ && rm -rf src target
+
 COPY src/ src/
 
 # Bỏ test: đã chạy ở job 3 của CI, và Testcontainers cần Docker-in-Docker.

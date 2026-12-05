@@ -186,6 +186,26 @@ describe("Lượt chấm bị server trả 409", () => {
   });
 });
 
+describe("Lượt chấm vượt hạn mức (BR-SH-24)", () => {
+  it.each([
+    ["SHADOWING_RATE_LIMITED", "day", "scoreLimitDay"],
+    ["SHADOWING_RATE_LIMITED", "minute", "scoreLimitMinute"],
+    ["SHADOWING_SCORING_IN_PROGRESS", undefined, "scoreInProgress"],
+  ])("AC-SH-32 %s %s: hiện lời nhắn dịch theo giao diện, phiên vẫn mở", async (code, limit, notice) => {
+    vi.mocked(api.uploadAttempt).mockRejectedValue(
+      new api.TutorApiError("câu của backend", 429, code, "Chỉ dẫn", undefined, limit),
+    );
+    const controller = await openLive();
+    tutorSpeaks();
+
+    await holdAndRelease(controller);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(controller.getState().phase).toBe("live");
+    expect(controller.getState().notice).toEqual({ code: notice });
+  });
+});
+
 describe("không kết nối được", () => {
   it("gia sư không nói trong thời gian chờ bắt đầu: đóng phiên connect_failed và vào dự phòng với mẹo chữ", async () => {
     const controller = await openLive();
@@ -196,5 +216,24 @@ describe("không kết nối được", () => {
     expect(api.endSession).toHaveBeenCalledWith("s1", "connect_failed");
     expect(state.phase).toBe("fallback");
     expect(state.fallbackWords.map((w) => w.word)).toEqual(["things"]);
+  });
+});
+
+describe("hội thoại trên màn hình", () => {
+  it("chữ người học đến sau khi gia sư đã trả lời được chèn trước, không cắt đôi dòng của gia sư", async () => {
+    const controller = await openLive();
+    const says = (serverContent: Record<string, unknown>) => h.callbacks!.onmessage({ serverContent });
+
+    says({ outputTranscription: { text: "Nice " } });
+    says({ inputTranscription: { text: "I am " } });
+    says({ outputTranscription: { text: "try." } });
+    says({ inputTranscription: { text: "ready" }, turnComplete: true });
+    says({ inputTranscription: { text: "again" } });
+
+    expect(controller.getState().turns.map((t) => [t.role, t.text])).toEqual([
+      ["learner", "I am ready"],
+      ["tutor", "Nice try."],
+      ["learner", "again"],
+    ]);
   });
 });

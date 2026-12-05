@@ -731,3 +731,31 @@ describe("errorCode", () => {
     expect(errorCode(new Error("x"))).toBe("NETWORK_ERROR");
   });
 });
+
+describe("chữ chép lời của người học", () => {
+  it("chữ Gemini đến trễ giữa lượt gia sư: được lưu làm câu trả lời và không cắt phụ đề gia sư", async () => {
+    api.liveFeedback.mockResolvedValue(turn(session([msg(1, "tutor"), msg(2, "student")])));
+    const controller = await openLive();
+    const tutorSays = (text: string) => h.callbacks!.onmessage({ serverContent: { outputTranscription: { text } } });
+
+    learnerSays("He wakes ");
+    tutorSays("Nice, ");
+    learnerSays("up early");
+    tutorSays("he wakes up early.");
+    await flush();
+
+    expect(controller.getState().captions).toEqual({ learner: "He wakes up early", tutor: "Nice, he wakes up early." });
+    toolCall("give_feedback", { answer: "paraphrase", feedback: "Đúng.", better: "" });
+    await flush();
+    expect(api.liveFeedback).toHaveBeenCalledWith("l1", "s1", { answer: "He wakes up early", feedback: "Đúng.", better: "" });
+  });
+
+  it("gia sư xong lượt thì câu trả lời sau không nối vào câu trước", async () => {
+    const controller = await openLive();
+    learnerSays("first answer");
+    h.callbacks!.onmessage({ serverContent: { outputTranscription: { text: "Good." }, turnComplete: true } });
+    learnerSays("second answer");
+
+    expect(controller.getState().captions.learner).toBe("second answer");
+  });
+});

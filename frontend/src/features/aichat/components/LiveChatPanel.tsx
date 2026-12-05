@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
 import TutorStage from "@/features/tutor/components/TutorStage";
+import { useLessonSentences } from "@/features/lesson/hooks/useLessons";
 import { useAiEnergy } from "@/hooks/useAiEnergy";
 import { useLiveChat } from "../hooks/useLiveChat";
 import type { ChatStyle } from "../types";
@@ -38,12 +39,17 @@ export default function LiveChatPanel({ lessonId, style, playClip, videoPlaying,
   const { isPro } = useAiEnergy();
   const { state, controller } = useLiveChat(lessonId, style, playClip);
   const { phase, limits } = state;
+  const sentences = useLessonSentences(lessonId).data;
 
   // Vào phiên sau một nhịp để StrictMode (mount, gỡ, mount lại) không bắt đầu rồi thoát ngay
   useEffect(() => {
     const timer = setTimeout(() => void controller.start(), 0);
     return () => clearTimeout(timer);
   }, [controller]);
+
+  useEffect(() => {
+    if (sentences) controller.setLessonText(sentences.map((s) => s.textEn));
+  }, [controller, sentences]);
 
   useEffect(() => {
     controller.setExternalAudio(videoPlaying);

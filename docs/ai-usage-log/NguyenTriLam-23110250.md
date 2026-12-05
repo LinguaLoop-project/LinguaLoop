@@ -1047,6 +1047,42 @@
 - **Commit:** 1a85cdc, cf42f73, 2baa8ea, 75e750a
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-091
+
+- **Ngày:** 2026-12-02
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** SHADOWING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Sau khi nâng Azure Speech lên S0, rà cơ chế chống spam và giới hạn độ dài lượt đọc; thêm hạn mức lượt chấm theo người dùng, lời nhắn khi hết hạn mức và tài nguyên Azure F0 dự phòng
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/.../shadowing/service/ScoringLimits.java`, `ScoringLimitsImpl.java:acquire, charge`, `shadowing/repository/ScoringUsageRepository.java`, `shadowing/azure/FallbackPronunciationScoringService.java:assess`, `tutor/TutorAttemptService.java:attempt`, migration `V20261202_1000__scoring_daily_usage.sql`; `frontend/src/features/tutor/controller.ts:scoringNotice`, `shadowing/components/ShadowingPractice.tsx:noteFromError`, `review/components/ShadowingReviewStep.tsx:errorKey`; test đi kèm; BR-SH-21, BR-SH-24, AC-SH-30 đến 32
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên quyết định làm hạn mức theo người dùng trước, yêu cầu thêm key F0 dự phòng và sửa lời nhắn ở phiên gia sư. Chưa sửa nội dung AI viết
+- **Commit:** 593ae7e, f6650fa
+- **Lỗi liên quan:** NONE
+
+
+### AI-LAM-092
+
+- **Ngày:** 2026-12-03
+- **Công cụ AI / model:** Claude Code (Opus 5.5, Sonnet 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** BUG_FIXING
+- **Prompt chính / yêu cầu:** Chép lời giọng người học ở trò chuyện với AI bằng Chrome nhận sai nhiều; tìm cách cải thiện miễn phí, rồi làm hai cách: ưu tiên chữ chép lời của Gemini và cho Chrome chọn phương án theo từ của bài
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/src/lib/learnerSpeech.ts:LearnerSpeech`, `lib/browserTranscriber.ts:wordsOf, bestAlternative`, `features/aichat/controller.ts:setLessonText, #showLearner, #pushTutorCaption`, `features/aichat/components/LiveChatPanel.tsx`, `features/tutor/controller.ts:#showLearner, #pushTutorLine`; test đi kèm; BUG-007
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phương án miễn phí thay cho phương án Azure trả phí và quyết định làm cả hai cách. Chưa sửa nội dung AI viết
+- **Commit:** 5202b0b
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-093
+
+- **Ngày:** 2026-12-04
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** DEVOPS_CI
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** CI trên main hỏng ở bước đóng gói Docker sau khi gộp PR; giải quyết lỗi, và cấu hình Docker cho frontend để `docker compose up` chạy cùng backend
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/Dockerfile` (tầng đóng gói thử), `compose.yaml`, `backend/compose.yaml:postgres.healthcheck`, `.github/workflows/backend-ci.yml` (cache bản cài Maven)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu cấu hình chạy chung một lệnh và quyết định giữ `compose.yaml` ở gốc sau khi nghe so sánh. Chưa sửa nội dung AI viết
+- **Commit:** 1608f7c, efc670c, 248f3f7
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

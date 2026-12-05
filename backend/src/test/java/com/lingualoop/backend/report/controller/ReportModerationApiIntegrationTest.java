@@ -408,6 +408,23 @@ class ReportModerationApiIntegrationTest {
     }
 
     @Test
+    @DisplayName("AC-BH-45: bài bị gỡ còn thiếu bản dịch báo thiếu bản dịch trước, không gửi được yêu cầu xuất bản lại")
+    void publishAndRepublish_takenDownLessonMissingTranslation_checksPublishableFirst_AC_BH_45() throws Exception {
+        UUID lesson = publishableLesson();
+        data.sentence(lesson, "No translation.", null, 8);
+        adminUnpublishLesson(lesson, "Tiêu đề chứa quảng cáo").andExpect(status().isNoContent());
+
+        publishLesson(lesson).andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("LESSON_NOT_PUBLISHABLE"))
+                .andExpect(jsonPath("$.details.missingTranslation[0]").value(2));
+        requestLessonRepublish(lesson, "Đã bỏ quảng cáo ở tiêu đề").andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("LESSON_NOT_PUBLISHABLE"));
+
+        assertThat(data.pendingRequestCount("lesson_id", lesson)).isZero();
+        assertThat(data.lessonStatus(lesson)).isEqualTo("draft");
+    }
+
+    @Test
     @DisplayName("BUG-001 #64 · AC-BH-51, AC-BH-80: gỡ tay gắn dấu, báo giáo viên, đóng báo cáo Phản cảm")
     void adminUnpublishLesson_marksNotifiesAndClosesOffensive_AC_BH_51_AC_BH_80() throws Exception {
         UUID lesson = publishableLesson();

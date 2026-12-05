@@ -27,7 +27,7 @@ class SecurityUtilsTest {
     }
 
     @Test
-    void currentSessionId_tokenWithSid_returnsIt_AC41() {
+    void currentSessionId_tokenWithSid_returnsIt_AC_TK_41() {
         UUID sid = UUID.randomUUID();
         authenticateWith(Jwt.withTokenValue("t").subject(UUID.randomUUID().toString()).claim("sid", sid.toString()));
 
@@ -35,14 +35,14 @@ class SecurityUtilsTest {
     }
 
     @Test
-    void currentSessionId_tokenWithoutSid_isEmpty_AC41() {
+    void currentSessionId_tokenWithoutSid_isEmpty_AC_TK_41() {
         authenticateWith(Jwt.withTokenValue("t").subject(UUID.randomUUID().toString()));
 
         assertThat(SecurityUtils.currentSessionId()).isEmpty();
     }
 
     @Test
-    void currentSessionId_malformedSid_isEmpty_AC41() {
+    void currentSessionId_malformedSid_isEmpty_AC_TK_41() {
         authenticateWith(Jwt.withTokenValue("t").subject(UUID.randomUUID().toString()).claim("sid", "not-a-uuid"));
 
         assertThat(SecurityUtils.currentSessionId()).isEmpty();

@@ -62,7 +62,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void startSession_storesOnlyHashWith30DayExpiry_AC08() {
+    void startSession_storesOnlyHashWith30DayExpiry_AC_TK_07() {
         String raw = service.startSession(userId).rawToken();
 
         RefreshToken stored = byRaw(raw);
@@ -74,7 +74,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void rotate_validToken_revokesOldIssuesNewInSameFamily_AC27() {
+    void rotate_validToken_revokesOldIssuesNewInSameFamily_AC_TK_27() {
         String first = service.startSession(userId).rawToken();
 
         Rotation rotation = service.rotate(first);
@@ -101,14 +101,14 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void rotate_unknownToken_throwsRefreshInvalid_AC27() {
+    void rotate_unknownToken_throwsRefreshInvalid_AC_TK_27() {
         assertThatThrownBy(() -> service.rotate("no-such-token"))
                 .isInstanceOf(RefreshInvalidException.class)
                 .extracting("errorCode").isEqualTo(ErrorCode.AUTH_REFRESH_INVALID);
     }
 
     @Test
-    void rotate_afterThirtyDaysUnused_throwsRefreshInvalid_AC27() {
+    void rotate_afterThirtyDaysUnused_throwsRefreshInvalid_AC_TK_27() {
         String raw = service.startSession(userId).rawToken();
 
         clock.advance(Duration.ofDays(30).plusSeconds(1));
@@ -117,7 +117,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void rotate_reusedAfterGraceWindow_revokesWholeFamily_AC27() {
+    void rotate_reusedAfterGraceWindow_revokesWholeFamily_AC_TK_27() {
         String first = service.startSession(userId).rawToken();
         Rotation second = service.rotate(first);
         clock.advance(Duration.ofSeconds(11));
@@ -130,7 +130,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void rotate_reusedWithinGraceWindow_issuesAnotherTokenInSameFamily_AC27() {
+    void rotate_reusedWithinGraceWindow_issuesAnotherTokenInSameFamily_AC_TK_27() {
         String first = service.startSession(userId).rawToken();
         Rotation second = service.rotate(first);
         clock.advance(Duration.ofSeconds(9));
@@ -143,7 +143,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void rotate_afterSessionRevoked_noGraceEvenWithinTenSeconds_AC25() {
+    void rotate_afterSessionRevoked_noGraceEvenWithinTenSeconds_AC_TK_25() {
         String first = service.startSession(userId).rawToken();
         Rotation second = service.rotate(first);
 
@@ -154,7 +154,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void revokeSession_unknownToken_isIgnored_AC25() {
+    void revokeSession_unknownToken_isIgnored_AC_TK_25() {
         assertThatCode(() -> {
             service.revokeSession("no-such-token");
             service.revokeSession(null);
@@ -162,14 +162,14 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void startSession_returnsFamilyIdOfStoredToken_AC41() {
+    void startSession_returnsFamilyIdOfStoredToken_AC_TK_41() {
         Session session = service.startSession(userId);
 
         assertThat(byRaw(session.rawToken()).getFamilyId()).isEqualTo(session.familyId());
     }
 
     @Test
-    void revokeAllForUser_revokesEveryFamilyOfThatUserOnly_AC20() {
+    void revokeAllForUser_revokesEveryFamilyOfThatUserOnly_AC_TK_19() {
         Session a = service.startSession(userId);
         Session b = service.startSession(userId);
         UUID otherUser = userAccountService.createLocal("rt-" + UUID.randomUUID() + "@x.com", "Other", "hash").id();
@@ -184,7 +184,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void revokeAllExcept_keepsGivenFamilyAndRevokesTheRest_AC41() {
+    void revokeAllExcept_keepsGivenFamilyAndRevokesTheRest_AC_TK_41() {
         Session current = service.startSession(userId);
         Session other = service.startSession(userId);
         UUID otherUser = userAccountService.createLocal("rt-" + UUID.randomUUID() + "@x.com", "Other", "hash").id();
@@ -200,7 +200,7 @@ class RefreshTokenServiceTest {
     }
 
     @Test
-    void revokeAllExcept_nullFamily_revokesEverySession_AC41() {
+    void revokeAllExcept_nullFamily_revokesEverySession_AC_TK_41() {
         Session a = service.startSession(userId);
         Session b = service.startSession(userId);
 

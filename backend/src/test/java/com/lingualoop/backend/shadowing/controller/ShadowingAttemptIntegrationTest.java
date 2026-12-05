@@ -294,14 +294,17 @@ class ShadowingAttemptIntegrationTest {
 
     @Test
     void assess_concurrentRequests_areAllScored_AC_SHADOW_11() throws Exception {
-        UUID user = newUser();
         Sentence s = sentence(lesson("race", false), 0, "Hello world");
 
         int threads = 8;
+        List<UUID> users = new ArrayList<>();
+        for (int i = 0; i < threads; i++) {
+            users.add(newUser());
+        }
         ExecutorService pool = Executors.newFixedThreadPool(threads);
         CountDownLatch start = new CountDownLatch(1);
         List<Future<Integer>> results = new ArrayList<>();
-        for (int i = 0; i < threads; i++) {
+        for (UUID user : users) {
             Callable<Integer> call = () -> {
                 start.await();
                 return post(user, s.getId(), WavFixtures.valid(1_000)).andReturn().getResponse().getStatus();
@@ -316,8 +319,58 @@ class ShadowingAttemptIntegrationTest {
         pool.shutdown();
 
         assertThat(statuses).hasSize(threads).containsOnly(200);
-        assertThat(energyUsed(user)).isZero();
-        assertThat(count("sentence_attempts WHERE user_id = ?", user)).isEqualTo(threads);
+        for (UUID user : users) {
+            assertThat(energyUsed(user)).isZero();
+            assertThat(count("sentence_attempts WHERE user_id = ?", user)).isEqualTo(1);
+        }
+    }
+
+    @Test
+    void assess_secondRequestWhileOneIsRunning_isRejected_AC_SH_30() throws Exception {
+        UUID user = newUser();
+        Sentence s = sentence(lesson("in-flight", false), 0, "Hello world");
+        CountDownLatch scoringStarted = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        PronunciationAssessment assessment = new PronunciationAssessment("hello world", 80, 80, 80, 80, null, List.of());
+        when(scoring.assess(any(), any())).thenAnswer(invocation -> {
+            scoringStarted.countDown();
+            release.await();
+            return assessment;
+        });
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        try {
+            Future<Integer> first = pool.submit(
+                    () -> post(user, s.getId(), WavFixtures.valid(1_000)).andReturn().getResponse().getStatus());
+            assertThat(scoringStarted.await(10, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+
+            post(user, s.getId(), WavFixtures.valid(1_000))
+                    .andExpect(status().isTooManyRequests())
+                    .andExpect(jsonPath("$.code").value("SHADOWING_SCORING_IN_PROGRESS"));
+
+            release.countDown();
+            assertThat(first.get()).isEqualTo(200);
+        } finally {
+            release.countDown();
+            pool.shutdown();
+        }
+        verify(scoring, times(1)).assess(any(), any());
+    }
+
+    @Test
+    void assess_dayLimitReached_isRejectedWithoutCallingScoring_AC_SH_32() throws Exception {
+        UUID user = newUser();
+        Sentence s = sentence(lesson("day-limit", false), 0, "Hello world");
+        jdbc.update("""
+                INSERT INTO scoring_daily_usage (user_id, usage_date, attempts)
+                VALUES (?, (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 300)""", user);
+
+        post(user, s.getId(), WavFixtures.valid(1_000))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.code").value("SHADOWING_RATE_LIMITED"))
+                .andExpect(jsonPath("$.details.limit").value("day"));
+
+        verifyNoInteractions(scoring);
+        assertThat(count("sentence_attempts WHERE user_id = ?", user)).isZero();
     }
 
     // ── UC-SHADOW-02 ────────────────────────────────────────────────────────────────

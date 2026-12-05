@@ -112,6 +112,9 @@ export type TutorNotice =
   | { code: "wordOutOfAttempts"; word: string; max: number }
   | { code: "holdTooShort" }
   | { code: "switchFailed" }
+  | { code: "scoreInProgress" }
+  | { code: "scoreLimitMinute" }
+  | { code: "scoreLimitDay" }
   | { code: "server"; message: string };
 
 export type LessonEvent = "start_on" | "start_off" | "toggle_on" | "toggle_off";

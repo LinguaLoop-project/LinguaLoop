@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/BH-quan-ly-bai-hoc/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 104 AC, 70 đã có test, 2 một phần, 28 thiếu, 4 không áp dụng.
+Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp dụng.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -28,16 +28,15 @@ Tổng hợp: 104 AC, 70 đã có test, 2 một phần, 28 thiếu, 4 không áp
 | AC-BH-19 | Video quá dài | UC-BH-03 | A, B | TeacherLessonImportApiIntegrationTest.create_videoLongerThan15Minutes_isRejected_AC_BH_19; TeacherLessonImportApiIntegrationTest.preview_invalidLinkTooLongOrTakenVideo_reportsSameErrorsAsCreate_AC_BH_16_19_93 | Đã có |
 | AC-BH-20 | Tiêu đề bị trùng | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_titleTakenIgnoringCase_isRejected_AC_BH_20 | Đã có |
 | AC-BH-21 | Thông tin bài chưa hợp lệ | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_missingTopicOrLevel_showsFieldError_AC_BH_21 | Đã có |
-| AC-BH-22 | (Bỏ) Tạo bài không cần credit | UC-BH-03 | A | Tạo bài trừ credit mỗi bài (ADR 0013), thay bằng AC-BH-102 | Không áp dụng |
 | AC-BH-23 | Mất kết nối hoặc YouTube không phản hồi | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_youTubeDown_createsNothing_AC_BH_23 | Đã có |
 | AC-BH-83 | Không lấy được lời thoại | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_transcriptServiceFails_createsNothingAndChargesNothing_AC_BH_83; TranscriptApiLessonImportIntegrationTest.create_transcriptApiOutOfCredits_failsWithRetryAndCreatesNothing_AC_BH_83 | Đã có |
-| AC-BH-84 | (Bỏ) Lỗi AI khi gợi ý bản dịch lúc tạo bài | UC-BH-03 | A | Tạo bài không còn gọi AI dịch; TranscriptApiLessonImportIntegrationTest kiểm Gemini không được gọi | Không áp dụng |
-| AC-BH-85 | (Bỏ) Hết credit giữa chừng khi tạo bài | UC-BH-03 | A, B | Tạo bài không gọi AI dịch nên không trừ credit | Không áp dụng |
 | AC-BH-92 | Tiêu đề lấy từ tên video bị trùng | UC-BH-03 |  |  | Thiếu |
 | AC-BH-93 | Video đã có bài của chính giáo viên | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_videoAlreadyUsedByOwnLesson_pointsToThatLesson_AC_BH_93; TeacherLessonImportApiIntegrationTest.preview_invalidLinkTooLongOrTakenVideo_reportsSameErrorsAsCreate_AC_BH_16_19_93 | Đã có |
 | AC-BH-94 | Video đã có bài của giáo viên khác | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_videoAlreadyUsedByAnotherTeacher_hidesThatLesson_AC_BH_94 | Đã có |
 | AC-BH-95 | Hai yêu cầu tạo bài cùng video cùng lúc | UC-BH-03 |  |  | Thiếu |
 | AC-BH-102 | Không đủ credit để tạo bài | UC-BH-03 | A | TeacherLessonImportApiIntegrationTest.create_withoutEnoughCredit_createsNothingAndCallsNoService_AC_BH_102 | Đã có |
+| AC-BH-104 | Hai yêu cầu tạo bài cùng lúc khi chỉ đủ credit cho một bài | UC-BH-03 | A, B | CreditServiceIntegrationTest.hold_takesCreditAtOnceThenSettlesOrReleases_AC_BH_104 | Một phần |
+| AC-BH-105 | Rời trang trong lúc tạo bài | UC-BH-03 |  |  | Thiếu |
 | AC-BH-24 | Sửa thông tin bài Nháp | UC-BH-04 | A | LessonManageApiIntegrationTest.updateInfo_savesWithoutAudit_AC_BH_24 | Đã có |
 | AC-BH-25 | Sửa bài đã xuất bản có hiệu lực ngay | UC-BH-04 |  |  | Thiếu |
 | AC-BH-26 | Bật nhãn Pro cho bài đã xuất bản | UC-BH-04 |  |  | Thiếu |
@@ -67,12 +66,13 @@ Tổng hợp: 104 AC, 70 đã có test, 2 một phần, 28 thiếu, 4 không áp
 | AC-BH-106 | Hoàn tác gộp câu | UC-BH-05 | D, B | sentenceDraft.test.ts "AC_BH_106 undoing a merge restores both sentences and leaves nothing to save"; sentenceDraft.test.ts "AC_BH_106 undoing an earlier merge also undoes the later ones on the same sentence" | Đã có |
 | AC-BH-43 | Xuất bản thành công | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_completeDraft_publishesAndAudits_AC_BH_43 | Đã có |
 | AC-BH-44 | Chủ đề trở thành hiển thị | UC-BH-06 |  |  | Thiếu |
-| AC-BH-45 | Thiếu bản dịch | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_missingTranslationsOrNoSentences_AC_BH_45_46 | Đã có |
+| AC-BH-45 | Thiếu bản dịch | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_missingTranslationsOrNoSentences_AC_BH_45_46; ReportModerationApiIntegrationTest.publishAndRepublish_takenDownLessonMissingTranslation_checksPublishableFirst_AC_BH_45 | Đã có |
 | AC-BH-46 | Bài không có câu | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_missingTranslationsOrNoSentences_AC_BH_45_46 | Đã có |
 | AC-BH-47 | Xuất bản bài của giáo viên khác | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_otherTeacherOrAlreadyPublished_AC_BH_47_89 | Đã có |
 | AC-BH-48 | Hủy xuất bản | UC-BH-06 |  |  | Thiếu |
 | AC-BH-49 | Mất kết nối khi xuất bản | UC-BH-06 |  |  | Thiếu |
 | AC-BH-89 | Bài đã được xuất bản ở cửa sổ khác | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_otherTeacherOrAlreadyPublished_AC_BH_47_89 | Đã có |
+| AC-BH-103 | Bài đã bị xóa ở cửa sổ khác | UC-BH-06 |  |  | Thiếu |
 | AC-BH-76 | Gửi duyệt xuất bản lại bài bị quản trị viên gỡ | UC-BH-06 | A | ReportModerationApiIntegrationTest.publish_lessonTakenDownByReport_requiresReview_AC_BH_76 | Một phần |
 | AC-BH-77 | Đã có yêu cầu đang chờ duyệt | UC-BH-06 |  |  | Thiếu |
 | AC-BH-81 | Gửi duyệt bài bị gỡ tay kèm ghi chú | UC-BH-06 | D, A |  | Thiếu |
@@ -110,3 +110,6 @@ Tổng hợp: 104 AC, 70 đã có test, 2 một phần, 28 thiếu, 4 không áp
 | AC-BH-91 | Mất kết nối khi tạo gợi ý | UC-BH-10 |  |  | Thiếu |
 | AC-BH-97 | (Bỏ) Tạo lại IPA khi hết credit | UC-BH-10 | A | UC-BH-10 chỉ gợi ý bản dịch; IPA tạo tự động không tốn credit | Không áp dụng |
 | AC-BH-107 | Chọn nhanh các câu thiếu bản dịch | UC-BH-10 |  |  | Thiếu |
+| AC-BH-22 | (Bỏ) Tạo bài không cần credit | UC-BH-03 | A | Tạo bài trừ credit mỗi bài (ADR 0013), thay bằng AC-BH-102 | Không áp dụng |
+| AC-BH-84 | (Bỏ) Lỗi AI khi gợi ý bản dịch lúc tạo bài | UC-BH-03 | A | Tạo bài không còn gọi AI dịch; TranscriptApiLessonImportIntegrationTest kiểm Gemini không được gọi | Không áp dụng |
+| AC-BH-85 | (Bỏ) Hết credit giữa chừng khi tạo bài | UC-BH-03 | A, B | Tạo bài không gọi AI dịch nên không trừ credit | Không áp dụng |

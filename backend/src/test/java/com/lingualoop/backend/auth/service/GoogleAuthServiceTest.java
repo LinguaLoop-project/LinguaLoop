@@ -55,7 +55,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_knownSub_opensSessionWithoutTouchingAccount_AC17() {
+    void login_knownSub_opensSessionWithoutTouchingAccount_AC_TK_16() {
         UserAccountView existing = account(true, false, false, true);
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.of(existing));
 
@@ -68,7 +68,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_unknownEmail_createsAccount_AC18() {
+    void login_unknownEmail_createsAccount_AC_TK_17() {
         UserAccountView created = account(true, false, false, true);
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
         when(users.findByEmail("minh@gmail.com")).thenReturn(Optional.empty());
@@ -80,7 +80,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_emailOfVerifiedLocalAccount_linksWithoutRevokingSessions_AC19() {
+    void login_emailOfVerifiedLocalAccount_linksWithoutRevokingSessions_AC_TK_18() {
         UserAccountView local = account(true, false, true, false);
         UserAccountView linked = account(true, false, true, true);
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
@@ -95,7 +95,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_emailOfUnverifiedLocalAccount_linksAndRevokesAllSessions_AC20() {
+    void login_emailOfUnverifiedLocalAccount_linksAndRevokesAllSessions_AC_TK_19() {
         UserAccountView local = account(false, false, true, false);
         UserAccountView linked = account(true, false, false, true);
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
@@ -110,7 +110,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_emailAlreadyLinkedToOtherGoogleAccount_conflict_AC54() {
+    void login_emailAlreadyLinkedToOtherGoogleAccount_conflict_AC_TK_24() {
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
         when(users.findByEmail("minh@gmail.com")).thenReturn(Optional.of(account(true, false, false, true)));
 
@@ -121,7 +121,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_disabledAccountFoundBySub_isRejected_AC24() {
+    void login_disabledAccountFoundBySub_isRejected_AC_TK_23() {
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.of(account(true, true, false, true)));
 
         assertThatThrownBy(() -> service.login("id-token"))
@@ -131,7 +131,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_disabledLocalAccountByEmail_isRejectedBeforeLinking_AC24() {
+    void login_disabledLocalAccountByEmail_isRejectedBeforeLinking_AC_TK_23() {
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
         when(users.findByEmail("minh@gmail.com")).thenReturn(Optional.of(account(false, true, true, false)));
 
@@ -164,7 +164,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_exchangerRejectsCode_propagatesAndTouchesNothing_AC22() {
+    void login_exchangerRejectsCode_propagatesAndTouchesNothing_AC_TK_21() {
         when(exchanger.exchange("bad")).thenThrow(new BusinessException(ErrorCode.AUTH_GOOGLE_TOKEN_INVALID));
 
         assertThatThrownBy(() -> service.login("bad")).isInstanceOf(BusinessException.class);
@@ -172,7 +172,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_googleUnavailable_propagates_AC23() {
+    void login_googleUnavailable_propagates_AC_TK_22() {
         when(exchanger.exchange("id-token")).thenThrow(new GoogleUnavailableException("down"));
 
         assertThatThrownBy(() -> service.login("id-token")).isInstanceOf(GoogleUnavailableException.class);

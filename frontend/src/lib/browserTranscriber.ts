@@ -1,15 +1,14 @@
 /**
- * Chép lời giọng người học bằng Web Speech API của trình duyệt, khóa tiếng Anh.
- * Phần chép lời của Gemini Live tự đoán ngôn ngữ nên giọng Việt hay bị chép thành chữ Hàn, Nhật...; Gemini vẫn nghe đúng
- * (nó hiểu trực tiếp âm thanh), chỉ có chữ hiện lên màn hình là sai. Chỉ chạy ở Chrome/Edge; nơi khác thì `create` trả null
- * và controller giữ chữ của Gemini.
+ * Chép lời giọng người học bằng Web Speech API của trình duyệt, khóa tiếng Anh. Controller gộp chữ này với phần chép
+ * lời của Gemini Live (xem LearnerSpeech): chữ trình duyệt chạy theo lời nói và thay chữ Gemini khi Gemini chép nhầm
+ * sang chữ Hàn, Nhật... Chỉ chạy ở Chrome/Edge; nơi khác thì `create` trả null và chỉ còn chữ của Gemini.
  */
 
 interface RecognitionAlternative {
   transcript: string;
 }
 interface RecognitionResult {
-  0: RecognitionAlternative;
+  [index: number]: RecognitionAlternative;
   length: number;
 }
 interface RecognitionEvent {
@@ -19,6 +18,7 @@ interface RecognitionLike {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  maxAlternatives: number;
   onresult: ((event: RecognitionEvent) => void) | null;
   onend: (() => void) | null;
   onerror: ((event: { error?: string }) => void) | null;
@@ -43,6 +43,29 @@ export interface BrowserTranscriberOptions {
   onText: (text: string) => void;
   /** Chỉ nhận chữ khi trả true (lúc gia sư đang nói, tắt micro... thì bỏ để khỏi chép nhầm tiếng loa). */
   isActive: () => boolean;
+  /** Từ của bài đang học (chữ thường, xem {@link wordsOf}); dùng để chọn trong các phương án Chrome đưa ra. */
+  vocabulary?: () => ReadonlySet<string>;
+}
+
+/** Số phương án xin từ Chrome cho mỗi câu. */
+const MAX_ALTERNATIVES = 5;
+
+export function wordsOf(text: string): string[] {
+  return text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) ?? [];
+}
+
+/** Phương án có nhiều từ của bài và ít từ lạ nhất; ngang nhau thì giữ thứ tự tin cậy của Chrome. */
+function bestAlternative(result: RecognitionResult, vocabulary: ReadonlySet<string> | undefined): string {
+  let best = result[0].transcript;
+  if (!vocabulary?.size) return best;
+  const score = (text: string) => wordsOf(text).reduce((sum, w) => sum + (vocabulary.has(w) ? 1 : -1), 0);
+  let bestScore = score(best);
+  for (let i = 1; i < result.length; i++) {
+    const text = result[i].transcript;
+    const s = score(text);
+    if (s > bestScore) [best, bestScore] = [text, s];
+  }
+  return best;
 }
 
 export class BrowserTranscriber {
@@ -59,6 +82,7 @@ export class BrowserTranscriber {
     recognition.lang = options.lang ?? "en-US";
     recognition.continuous = true;
     recognition.interimResults = true;
+    recognition.maxAlternatives = MAX_ALTERNATIVES;
     recognition.onresult = (event) => this.#onResult(event);
     recognition.onerror = (event) => {
       if (event.error && FATAL_ERRORS.has(event.error)) {
@@ -128,7 +152,8 @@ export class BrowserTranscriber {
       return;
     }
     let text = "";
-    for (let i = this.#offset; i < event.results.length; i++) text += event.results[i][0].transcript;
+    const vocabulary = this.#options.vocabulary?.();
+    for (let i = this.#offset; i < event.results.length; i++) text += bestAlternative(event.results[i], vocabulary);
     text = text.trim();
     if (text) this.#options.onText(text);
   }

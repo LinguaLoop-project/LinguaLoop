@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/SH-shadowing/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 29 AC, 0 đã có test, 1 một phần, 28 thiếu.
+Tổng hợp: 32 AC, 3 đã có test, 1 một phần, 28 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -10,7 +10,7 @@ Tổng hợp: 29 AC, 0 đã có test, 1 một phần, 28 thiếu.
 | AC-SH-02 | Tiếp tục bài đang dở và khôi phục lượt mới nhất của từng câu | UC-SH-01 |  |  | Thiếu |
 | AC-SH-03 | Nghe câu mẫu, xem liền mạch ở mục Xem và ẩn khung hình video | UC-SH-01 |  |  | Thiếu |
 | AC-SH-04 | Hiển thị phiên âm dưới từng từ và lưu cài đặt hiển thị | UC-SH-01 |  |  | Thiếu |
-| AC-SH-05 | Miễn phí, không giới hạn số lượt đọc và cập nhật tiến độ bài học | UC-SH-01 |  |  | Thiếu |
+| AC-SH-05 | Miễn phí, không trừ credit và cập nhật tiến độ bài học | UC-SH-01 |  |  | Thiếu |
 | AC-SH-06 | Nghe lại giọng mình và so sánh với câu mẫu | UC-SH-01 |  |  | Thiếu |
 | AC-SH-07 | Xem lịch sử các lượt đọc và mở lại lượt đọc cũ của câu | UC-SH-01 |  |  | Thiếu |
 | AC-SH-08 | Thêm, sửa, xóa ghi chú tối đa 1000 ký tự độc lập với Nghe chép | UC-SH-01 |  |  | Thiếu |
@@ -20,6 +20,9 @@ Tổng hợp: 29 AC, 0 đã có test, 1 một phần, 28 thiếu.
 | AC-SH-12 | Từ chối bản ghi âm không hợp lệ | UC-SH-01 |  |  | Thiếu |
 | AC-SH-13 | Thông báo khi không nghe thấy tiếng nói | UC-SH-01 |  |  | Thiếu |
 | AC-SH-14 | Xử lý khi dịch vụ chấm phát âm gặp sự cố hoặc quá tải | UC-SH-01 |  |  | Thiếu |
+| AC-SH-30 | Chỉ một lượt chấm đang chạy cho mỗi người | UC-SH-01 | D, B | ScoringLimitsImplTest.acquire_secondSlotOfSameUser; ShadowingAttemptIntegrationTest.assess_secondRequestWhileOneIsRunning | Đã có |
+| AC-SH-31 | Hạn mức theo phút | UC-SH-01 | D, B | ScoringLimitsImplTest.charge_overPerMinuteLimit | Đã có |
+| AC-SH-32 | Hạn mức theo ngày | UC-SH-01 | D, B | ScoringLimitsImplTest.charge_dayLimitReached, charge_serviceBusy; ShadowingAttemptIntegrationTest.assess_dayLimitReached; TutorSessionLifecycleIntegrationTest.attempt_overTheDailyScoringLimit | Đã có |
 | AC-SH-15 | Hiển thị đầy đủ điểm câu, 4 chỉ số thành phần và phân loại đúng 4 trạng thái từ | UC-SH-02 |  |  | Thiếu |
 | AC-SH-16 | Quy đổi toàn bộ âm vị giọng Mỹ sang bảng 44 âm vị chuẩn và xử lý âm lạ | UC-SH-02 |  |  | Thiếu |
 | AC-SH-17 | Đối chiếu âm thực tế với âm đích và đánh dấu âm cần sửa | UC-SH-02 |  |  | Thiếu |

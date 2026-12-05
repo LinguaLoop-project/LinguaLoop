@@ -71,6 +71,14 @@ jobs:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
           cache: maven
 
+      # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
+      # wrapper từ Maven Central và hỏng khi bị chặn (429).
+      - name: Cache bản cài Maven của wrapper
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+
       - name: Biên dịch (mvn clean compile)
         run: |
           chmod +x backend/mvnw
@@ -100,6 +108,14 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
           cache: maven
+
+      # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
+      # wrapper từ Maven Central và hỏng khi bị chặn (429).
+      - name: Cache bản cài Maven của wrapper
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: SpotBugs
         run: |
@@ -153,6 +169,14 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
           cache: maven
+
+      # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
+      # wrapper từ Maven Central và hỏng khi bị chặn (429).
+      - name: Cache bản cài Maven của wrapper
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Chạy test + đo coverage (mvn verify)
         run: |

@@ -96,7 +96,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void login_setsHttpOnlyRefreshCookieScopedToAuthPath_AC08() throws Exception {
+    void login_setsHttpOnlyRefreshCookieScopedToAuthPath_AC_TK_07() throws Exception {
         UserAccountView user = verifiedUser();
 
         String setCookie = loginAndGetSetCookie(user);
@@ -111,7 +111,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void login_storesRefreshTokenHashNotRawToken_AC08() throws Exception {
+    void login_storesRefreshTokenHashNotRawToken_AC_TK_07() throws Exception {
         UserAccountView user = verifiedUser();
 
         String raw = cookieValue(loginAndGetSetCookie(user));
@@ -123,7 +123,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void login_failedAttempt_setsNoCookie_AC12() throws Exception {
+    void login_failedAttempt_setsNoCookie_AC_TK_11() throws Exception {
         UserAccountView user = verifiedUser();
 
         mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
@@ -133,7 +133,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_validCookie_rotatesCookieAndReturnsNewSession_AC27() throws Exception {
+    void refresh_validCookie_rotatesCookieAndReturnsNewSession_AC_TK_27() throws Exception {
         UserAccountView user = verifiedUser();
         String oldCookie = cookieValue(loginAndGetSetCookie(user));
 
@@ -149,7 +149,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_withoutCookie_returns401AndClearsCookie_AC27() throws Exception {
+    void refresh_withoutCookie_returns401AndClearsCookie_AC_TK_27() throws Exception {
         mockMvc.perform(post("/api/v1/auth/refresh"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("AUTH_REFRESH_INVALID"))
@@ -157,7 +157,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_garbageCookie_returns401AndClearsCookie_AC27() throws Exception {
+    void refresh_garbageCookie_returns401AndClearsCookie_AC_TK_27() throws Exception {
         refresh("garbage")
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("AUTH_REFRESH_INVALID"))
@@ -165,7 +165,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_afterThirtyDaysUnused_returns401_AC27() throws Exception {
+    void refresh_afterThirtyDaysUnused_returns401_AC_TK_27() throws Exception {
         String cookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
 
         clock.advance(Duration.ofDays(30).plusMinutes(1));
@@ -175,7 +175,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_oldCookieReusedAfterGrace_returns401AndKillsNewCookieToo_AC27() throws Exception {
+    void refresh_oldCookieReusedAfterGrace_returns401AndKillsNewCookieToo_AC_TK_27() throws Exception {
         String oldCookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
         String newCookie = cookieValue(
                 refresh(oldCookie).andExpect(status().isOk()).andReturn().getResponse().getHeader(HttpHeaders.SET_COOKIE));
@@ -187,7 +187,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_oldCookieReusedWithinGrace_stillSucceedsForConcurrentTabs_AC27() throws Exception {
+    void refresh_oldCookieReusedWithinGrace_stillSucceedsForConcurrentTabs_AC_TK_27() throws Exception {
         String oldCookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
         refresh(oldCookie).andExpect(status().isOk());
 
@@ -195,7 +195,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void refresh_disabledUser_returns403AndKillsSession_AC16() throws Exception {
+    void refresh_disabledUser_returns403AndKillsSession_AC_TK_15() throws Exception {
         UserAccountView user = verifiedUser();
         String cookie = cookieValue(loginAndGetSetCookie(user));
         jdbcTemplate.update("UPDATE users SET locked_at = now(), locked_reason = 'test' WHERE id = ?", user.id());
@@ -207,7 +207,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void logout_revokesSessionClearsCookieAndRefreshFails_AC25() throws Exception {
+    void logout_revokesSessionClearsCookieAndRefreshFails_AC_TK_25() throws Exception {
         String cookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
 
         mockMvc.perform(post("/api/v1/auth/logout")
@@ -220,7 +220,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void afterLogout_sessionCannotBeRestoredAndProtectedDataNeedsLogin_AC26() throws Exception {
+    void afterLogout_sessionCannotBeRestoredAndProtectedDataNeedsLogin_AC_TK_26() throws Exception {
         MvcResult login = loginFull(verifiedUser());
         String cookie = cookieValue(login.getResponse().getHeader(HttpHeaders.SET_COOKIE));
         mockMvc.perform(post("/api/v1/auth/logout")
@@ -240,7 +240,7 @@ class SessionIntegrationTest {
      * tới khi hết hạn (1 giờ). AC-26 chỉ đúng khi frontend xoá access token khỏi bộ nhớ lúc đăng xuất.
      */
     @Test
-    void afterLogout_alreadyIssuedAccessTokenStaysValidUntilItExpires_AC26() throws Exception {
+    void afterLogout_alreadyIssuedAccessTokenStaysValidUntilItExpires_AC_TK_26() throws Exception {
         MvcResult login = loginFull(verifiedUser());
         String cookie = cookieValue(login.getResponse().getHeader(HttpHeaders.SET_COOKIE));
         String accessToken = JsonPath.read(login.getResponse().getContentAsString(), "$.data.accessToken");
@@ -253,13 +253,13 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void logout_withoutCookie_stillReturns204_AC25() throws Exception {
+    void logout_withoutCookie_stillReturns204_AC_TK_25() throws Exception {
         mockMvc.perform(post("/api/v1/auth/logout"))
                 .andExpect(status().isNoContent());
     }
 
     @Test
-    void refresh_fromUnknownOrigin_isRejectedByCors_AC27() throws Exception {
+    void refresh_fromUnknownOrigin_isRejectedByCors_AC_TK_27() throws Exception {
         String cookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
 
         // CSRF: trang lạ gửi form/fetch kèm cookie của nạn nhân; trình duyệt luôn gửi Origin nên CORS chặn (403)
@@ -272,7 +272,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void logout_fromUnknownOrigin_isRejectedByCorsAndSessionSurvives_AC25() throws Exception {
+    void logout_fromUnknownOrigin_isRejectedByCorsAndSessionSurvives_AC_TK_25() throws Exception {
         String cookie = cookieValue(loginAndGetSetCookie(verifiedUser()));
 
         mockMvc.perform(post("/api/v1/auth/logout").header(HttpHeaders.ORIGIN, "https://evil.example")
@@ -283,7 +283,7 @@ class SessionIntegrationTest {
     }
 
     @Test
-    void cors_preflightForRefreshFromFrontendAllowsCredentials_AC27() throws Exception {
+    void cors_preflightForRefreshFromFrontendAllowsCredentials_AC_TK_27() throws Exception {
         mockMvc.perform(options("/api/v1/auth/refresh")
                 .header(HttpHeaders.ORIGIN, "http://localhost:5173")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST"))

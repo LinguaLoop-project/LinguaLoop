@@ -210,6 +210,12 @@ public class ReportTestData {
                 + "WHERE t." + column + " = ? AND r.status = 'pending'", UUID.class, container);
     }
 
+    public int pendingRequestCount(String column, UUID container) {
+        Integer n = jdbc.queryForObject("SELECT count(*) FROM republish_requests r JOIN content_takedowns t "
+                + "ON t.id = r.takedown_id WHERE t." + column + " = ? AND r.status = 'pending'", Integer.class, container);
+        return n == null ? 0 : n;
+    }
+
     public java.util.List<String> notifications(UUID user) {
         return jdbc.queryForList("SELECT message FROM notifications WHERE user_id = ? ORDER BY created_at", String.class,
                 user);

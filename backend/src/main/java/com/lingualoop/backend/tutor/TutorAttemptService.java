@@ -14,6 +14,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
 import com.lingualoop.backend.shadowing.dto.AttemptSnapshot;
 import com.lingualoop.backend.shadowing.service.AssessmentSnapshots;
 import com.lingualoop.backend.shadowing.service.AttemptSnapshots;
+import com.lingualoop.backend.shadowing.service.ScoringLimits;
 import com.lingualoop.backend.shadowing.service.WavAudio;
 import com.lingualoop.backend.tutor.dto.TutorDtos;
 import com.lingualoop.backend.tutor.entity.TutorSession;
@@ -37,11 +38,17 @@ public class TutorAttemptService {
             + "Nhắc người học giữ nút, nói to và rõ hơn rồi gọi lại request_retry với cùng target.";
 
     private final PronunciationScoringService scoring;
+    private final ScoringLimits scoringLimits;
     private final AttemptSnapshots snapshots;
     private final AttemptRule attemptRule;
     private final LockedSessions locked;
     private final TutorViews views;
     private final java.time.Clock clock;
+
+    static final String LIMITED = "Người học đã hết hạn mức chấm phát âm lúc này, lượt này không bị tính. "
+            + "Nói cho người học biết và không gọi request_retry nữa; hỏi họ muốn trò chuyện tiếp hay kết thúc.";
+    static final String IN_PROGRESS = "Lượt chấm trước chưa xong, lượt này không bị tính. "
+            + "Chờ kết quả lượt trước rồi mới mời người học đọc tiếp.";
 
     /** Điều kiện đã kiểm tra trước khi gọi Azure. */
     private record Prepared(AttemptTarget target, String wordKey, String reference, String referenceIpa) {
@@ -60,17 +67,30 @@ public class TutorAttemptService {
             throw new BusinessException(ErrorCode.VALIDATION_FAILED, "target phải là word hoặc sentence");
         }
 
-        Prepared prepared = locked.run(userId, sessionId, session -> prepare(userId, session, target));
-
-        PronunciationAssessment assessment;
-        try {
-            assessment = scoring.assess(wav, prepared.reference());
-        } catch (BusinessException e) {
-            // Lượt không được tính; kèm chỉ dẫn để gia sư nhắc học viên đọc lại
-            throw new BusinessException(e.getErrorCode(), e.getMessage(), Map.of("instruction", NOT_ASSESSED));
+        // Giữ chỗ suốt cả lượt: hai yêu cầu song song không cùng qua được bước kiểm tra rồi cùng tốn tiền Azure
+        try (ScoringLimits.Slot slot = acquire(userId)) {
+            Prepared prepared = locked.run(userId, sessionId, session -> prepare(userId, session, target));
+            PronunciationAssessment assessment = assess(slot, wav, prepared.reference());
+            return locked.run(userId, sessionId, session -> finish(session, prepared, assessment));
         }
+    }
 
-        return locked.run(userId, sessionId, session -> finish(session, prepared, assessment));
+    private ScoringLimits.Slot acquire(UUID userId) {
+        try {
+            return scoringLimits.acquire(userId);
+        } catch (BusinessException e) {
+            throw new BusinessException(e.getErrorCode(), e.getMessage(), Map.of("instruction", IN_PROGRESS));
+        }
+    }
+
+    private PronunciationAssessment assess(ScoringLimits.Slot slot, byte[] wav, String reference) {
+        try {
+            return slot.charge(() -> scoring.assess(wav, reference));
+        } catch (BusinessException e) {
+            // Lượt không được tính; kèm chỉ dẫn để gia sư nói đúng lý do với người học
+            String instruction = e.getErrorCode() == ErrorCode.SHADOWING_RATE_LIMITED ? LIMITED : NOT_ASSESSED;
+            throw new BusinessException(e.getErrorCode(), e.getMessage(), Map.of("instruction", instruction));
+        }
     }
 
     private Prepared prepare(UUID userId, TutorSession session, AttemptTarget target) {

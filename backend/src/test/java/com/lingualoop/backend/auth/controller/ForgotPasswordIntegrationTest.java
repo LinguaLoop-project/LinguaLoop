@@ -118,7 +118,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_existingEmail_sendsMailAndStoresOnlyTokenHash_AC33() throws Exception {
+    void forgot_existingEmail_sendsMailAndStoresOnlyTokenHash_AC_TK_33() throws Exception {
         UserAccountView user = verifiedUser();
 
         forgot(user.email()).andExpect(status().isAccepted());
@@ -133,7 +133,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_emailInDifferentCase_stillMatchesAccount_AC33() throws Exception {
+    void forgot_emailInDifferentCase_stillMatchesAccount_AC_TK_33() throws Exception {
         UserAccountView user = verifiedUser();
 
         forgot(user.email().toUpperCase()).andExpect(status().isAccepted());
@@ -143,7 +143,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_unknownEmail_returns202WithoutMail_AC34() throws Exception {
+    void forgot_unknownEmail_returns202WithoutMail_AC_TK_34() throws Exception {
         String email = uniqueEmail();
 
         forgot(email).andExpect(status().isAccepted());
@@ -152,7 +152,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_responseIsIdenticalForKnownAndUnknownEmail_AC34() throws Exception {
+    void forgot_responseIsIdenticalForKnownAndUnknownEmail_AC_TK_34() throws Exception {
         UserAccountView user = verifiedUser();
 
         MvcResult known = forgot(user.email()).andReturn();
@@ -163,7 +163,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_disabledAccount_returns202WithoutMail_AC34() throws Exception {
+    void forgot_disabledAccount_returns202WithoutMail_AC_TK_79() throws Exception {
         UserAccountView user = verifiedUser();
         jdbcTemplate.update("UPDATE users SET locked_at = now(), locked_reason = 'test' WHERE id = ?", user.id());
 
@@ -174,7 +174,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_googleOnlyAccount_sendsSetPasswordVariant_AC36() throws Exception {
+    void forgot_googleOnlyAccount_sendsSetPasswordVariant_AC_TK_36() throws Exception {
         String email = uniqueEmail();
         userAccountService.createFromGoogle("sub-" + UUID.randomUUID(), email, "Gia", null);
 
@@ -184,7 +184,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_invalidEmailFormat_returns400WithoutMail_AC37() throws Exception {
+    void forgot_invalidEmailFormat_returns400WithoutMail_AC_TK_37() throws Exception {
         forgot("not-an-email")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
@@ -192,7 +192,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_blankEmail_returns400_AC37() throws Exception {
+    void forgot_blankEmail_returns400_AC_TK_37() throws Exception {
         forgot("")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
@@ -200,7 +200,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_withinCooldown_returns202WithoutSecondMail_AC38() throws Exception {
+    void forgot_withinCooldown_returns202WithoutSecondMail_AC_TK_38() throws Exception {
         UserAccountView user = verifiedUser();
         forgot(user.email()).andExpect(status().isAccepted());
         lastMailedToken(user.email(), 1);
@@ -214,7 +214,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_afterCooldown_sendsNewMailAndInvalidatesOldLink_AC38() throws Exception {
+    void forgot_afterCooldown_sendsNewMailAndInvalidatesOldLink_AC_TK_38() throws Exception {
         UserAccountView user = verifiedUser();
         forgot(user.email()).andExpect(status().isAccepted());
         String oldToken = lastMailedToken(user.email(), 1);
@@ -230,7 +230,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_cooldownIsPerPurpose_recentVerificationMailDoesNotBlockReset_AC38() throws Exception {
+    void forgot_cooldownIsPerPurpose_recentVerificationMailDoesNotBlockReset_AC_TK_38() throws Exception {
         String email = uniqueEmail();
         mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(
                 "{\"email\":\"%s\",\"password\":\"password123\",\"displayName\":\"Minh\",\"acceptTerms\":true}"
@@ -243,7 +243,7 @@ class ForgotPasswordIntegrationTest {
     }
 
     @Test
-    void forgot_mailSendFails_stillReturns202_AC33() throws Exception {
+    void forgot_mailSendFails_stillReturns202_AC_TK_33() throws Exception {
         UserAccountView user = verifiedUser();
         doThrow(new IllegalStateException("smtp down")).when(authMailSender).sendResetPassword(any(), any(), any(),
                 anyBoolean());

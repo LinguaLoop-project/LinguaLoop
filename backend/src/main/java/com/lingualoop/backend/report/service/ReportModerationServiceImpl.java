@@ -117,6 +117,10 @@ class ReportModerationServiceImpl implements ReportModerationService {
     public void requestRepublish(UUID teacherId, String targetType, UUID targetId, String note) {
         ReportTargetType type = typeOf(targetType);
         ownedContainer(teacherId, type, targetId, false);
+        // Điều kiện xuất bản BR-BH-11 kiểm trước điều kiện gửi yêu cầu (UC-BH-06 nhánh 2a trước 2b, BR-BH-04)
+        if (type == ReportTargetType.SENTENCE) {
+            lessons.requirePublishable(targetId);
+        }
         TakedownRow takedown = repository.findActiveTakedown(type, targetId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.REPORT_TAKEDOWN_NOT_FOUND));
         if (takedown.pending()) {
