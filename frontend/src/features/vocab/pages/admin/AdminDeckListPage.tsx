@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import DeckActionDialog from "../../components/manage/DeckActionDialog";
 import ManageDeckList from "../../components/manage/ManageDeckList";
 import { DEFAULT_DECK_LIST_FILTER } from "../../deckListState";
 import { useAdminDecks, useDeckCategories, type CategoryOption } from "../../deckManageHooks";
 import { ADMIN_DECKS_PATH } from "../../deckManagePaths";
-import type { AdminDeckItem, DeckApiError, DeckListFilter, ManageDeckItem } from "../../deckManageTypes";
+import type { AdminDeckItem, DeckApiError, ManageDeckItem } from "../../deckManageTypes";
 
 /** Giáo viên chủ bộ có trong các bộ đã tải, để chọn lọc khi chưa có API danh sách giáo viên. */
 function ownerOptions(items: AdminDeckItem[]): CategoryOption[] {
@@ -21,9 +22,9 @@ function ownerOptions(items: AdminDeckItem[]): CategoryOption[] {
 export default function AdminDeckListPage() {
   const { t } = useTranslation("vocab");
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<DeckListFilter>(DEFAULT_DECK_LIST_FILTER);
-  const [page, setPage] = useState(0);
-  const query = useAdminDecks(filter, page);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(DEFAULT_DECK_LIST_FILTER, "q");
+  const query = useAdminDecks(appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const items = query.data?.items ?? [];
   const categories = useDeckCategories("admin");
   const [pending, setPending] = useState<ManageDeckItem | null>(null);
@@ -34,10 +35,7 @@ export default function AdminDeckListPage() {
       <ManageDeckList
         role="admin"
         filter={filter}
-        onFilterChange={(next) => {
-          setFilter(next);
-          setPage(0);
-        }}
+        onFilterChange={setFilter}
         page={page}
         onPageChange={setPage}
         data={query.data}

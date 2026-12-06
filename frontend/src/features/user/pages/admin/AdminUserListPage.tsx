@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import EmptyState from "@/components/common/EmptyState";
@@ -6,6 +5,7 @@ import ErrorState from "@/components/common/ErrorState";
 import Pagination from "@/components/common/Pagination";
 import SearchInput from "@/components/common/SearchInput";
 import Skeleton from "@/components/common/Skeleton";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import { formatDate, formatDateTime } from "../../adminFormat";
 import { adminUserPath, EMPTY_USER_FILTER, hasUserFilters, listState } from "../../adminUsers";
 import { Avatar, FilterSelect, RoleBadge, StatusBadge } from "../../components/admin/AdminBits";
@@ -18,20 +18,17 @@ import type { AccountPlan, AccountRole, AccountStatus, AdminApiError, UserListFi
  */
 export default function AdminUserListPage() {
   const { t, i18n } = useTranslation("userAdmin");
-  const [filter, setFilter] = useState<UserListFilter>(EMPTY_USER_FILTER);
-  const [page, setPage] = useState(0);
-  const query = useAdminUsers(filter, page);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(EMPTY_USER_FILTER, "q");
+  const query = useAdminUsers(appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const items = query.data?.items;
   const state = listState({
     isLoading: query.isLoading,
     isError: query.isError,
     count: items?.length,
-    filtered: hasUserFilters(filter),
+    filtered: hasUserFilters(appliedFilter),
   });
-  const set = (patch: Partial<UserListFilter>) => {
-    setFilter((current) => ({ ...current, ...patch }));
-    setPage(0);
-  };
+  const set = (patch: Partial<UserListFilter>) => setFilter({ ...filter, ...patch });
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-6">
@@ -86,10 +83,7 @@ export default function AdminUserListPage() {
           icon="search"
           title={t("list.noResult")}
           actionText={t("clearFilters")}
-          onAction={() => {
-            setFilter(EMPTY_USER_FILTER);
-            setPage(0);
-          }}
+          onAction={() => setFilter(EMPTY_USER_FILTER)}
         />
       )}
       {state === "list" && items && (
