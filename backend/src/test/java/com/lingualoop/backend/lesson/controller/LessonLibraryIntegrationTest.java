@@ -109,7 +109,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_finishingOnlyOneModeKeepsTheLessonInProgress_AC_LESSON_03() throws Exception {
+    void search_finishingOnlyOneModeKeepsTheLessonInProgress_AC_TC_04() throws Exception {
         UUID topic = topic("t");
         UUID oneMode = lesson(topic, "one-mode", false, "published", "A1", 0);
         UUID bothModes = lesson(topic, "both-modes", false, "published", "A1", 0);
