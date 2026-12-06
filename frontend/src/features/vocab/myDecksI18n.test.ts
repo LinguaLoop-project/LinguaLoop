@@ -24,7 +24,7 @@ function lookup(tree: unknown, path: string): unknown {
 // Mã nguồn của "Bộ của tôi", đọc dạng chữ để dò các lời gọi t("khoá tĩnh")
 const sources = import.meta.glob(["./components/mine/*.tsx", "./components/quickAdd/*.tsx", "./components/manage/DeckDetailView.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
-describe("chuỗi giao diện của Bộ của tôi (UC-HT-08)", () => {
+describe("locales/vocab.json (UC-HT-08)", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en.mine))].sort()).toEqual([...new Set(leafPaths(vi.mine))].sort());
   });
@@ -45,7 +45,7 @@ describe("chuỗi giao diện của Bộ của tôi (UC-HT-08)", () => {
   });
 });
 
-describe("chuỗi giao diện của thêm thẻ nhanh (UC-HT-10)", () => {
+describe("locales/vocab.json (UC-HT-10)", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en.quickAdd))].sort()).toEqual([...new Set(leafPaths(vi.quickAdd))].sort());
   });

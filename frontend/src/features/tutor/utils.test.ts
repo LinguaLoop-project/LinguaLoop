@@ -48,7 +48,7 @@ describe("chipTone", () => {
   });
 });
 
-describe("practiced và outcomeTone", () => {
+describe("practiced, outcomeTone", () => {
   it("chỉ lấy từ đã luyện", () => {
     const words = [view({ word: "a" }), view({ word: "b", attempts: 1 }), view({ word: "c", best: 70 })];
     expect(practiced(words).map((w) => w.word)).toEqual(["b", "c"]);

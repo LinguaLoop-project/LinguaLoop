@@ -26,7 +26,7 @@ const base: TickInput = {
   limits,
 };
 
-describe("phím Space trong phiên gia sư (AC-AI-33)", () => {
+describe("spaceKeyAction (AC-AI-33)", () => {
   it("đang trò chuyện thì tắt/bật micro, ở Lượt chấm thì giữ để đọc, chờ chấm thì chỉ chặn cuộn", () => {
     expect(spaceKeyAction("live", false)).toBe("toggleMute");
     expect(spaceKeyAction("scoring", false)).toBe("startHold");
@@ -89,7 +89,7 @@ describe("tick", () => {
   });
 });
 
-describe("tham số tool từ mô hình", () => {
+describe("parseOutcome, parseTarget, parseTopic", () => {
   it("ép về giá trị hợp lệ", () => {
     expect(parseOutcome("completed")).toBe("completed");
     expect(parseOutcome("off_topic")).toBe("off_topic");

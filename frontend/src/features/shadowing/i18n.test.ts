@@ -8,7 +8,7 @@ function leafPaths(node: unknown, prefix = ""): string[] {
   return Object.entries(node).flatMap(([key, value]) => leafPaths(value, prefix ? `${prefix}.${key}` : key));
 }
 
-describe("chuỗi giao diện Shadowing: công cụ câu, lịch sử, danh sách và phím tắt", () => {
+describe("locales/pages.json (Shadowing)", () => {
   for (const section of ["tools", "history", "list", "shortcuts"] as const) {
     it(`tiếng Việt và tiếng Anh có cùng bộ khoá ở "${section}"`, () => {
       const viKeys = [...new Set(leafPaths(vi.student.shadowingPractice[section]))].sort();

@@ -4,6 +4,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+import com.lingualoop.backend.level.LevelGuidance;
+
 /**
  * Tạo system prompt tiếng Việt cho Phiên gia sư. Prompt được khóa vào ephemeral token
  * nên người dùng không sửa được.
@@ -20,6 +22,11 @@ public class TutorPromptBuilder {
 
             Câu người học đang học: "%s"
             %s
+            """;
+
+    private static final String LEVEL = """
+
+            TRÌNH ĐỘ NGƯỜI HỌC: %s Câu đang học và các từ cần luyện giữ nguyên.
             """;
 
     private static final String RULES = """
@@ -56,8 +63,10 @@ public class TutorPromptBuilder {
             Mỗi lượt nói không quá khoảng %d từ.
             """;
 
-    public String build(String sentence, List<PracticeWord> words) {
-        return HEADER.formatted(sentence, wordBlock(words)) + RULES.formatted(MAX_WORDS_PER_TURN);
+    /** @param learnerLevel mức CEFR của học viên: chỉ chỉnh độ phức tạp lời giải thích, không đổi điểm hay ngưỡng đạt */
+    public String build(String sentence, List<PracticeWord> words, String learnerLevel) {
+        return HEADER.formatted(sentence, wordBlock(words)) + LEVEL.formatted(LevelGuidance.forTutor(learnerLevel))
+                + RULES.formatted(MAX_WORDS_PER_TURN);
     }
 
     private static String wordBlock(List<PracticeWord> words) {

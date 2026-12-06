@@ -39,7 +39,7 @@ class LessonChatRepository {
     }
 
     record MessageRow(long id, boolean tutor, String content, String feedback, String better, String hint,
-            boolean voice, Instant createdAt) {
+            boolean voice, Instant createdAt, Integer sentenceNo) {
     }
 
     record HistoryRow(UUID id, String status, Instant startedAt, Instant endedAt, int answered, boolean hasSummary) {
@@ -71,11 +71,6 @@ class LessonChatRepository {
                 .list();
     }
 
-    /** Lời thoại tiếng Anh của bài, mỗi câu một dòng theo thứ tự thời gian. */
-    String transcript(UUID lessonId) {
-        return String.join("\n", sentences(lessonId).stream().map(SentenceRow::text).toList());
-    }
-
     Optional<ConversationRow> findOwned(UUID userId, UUID lessonId, UUID conversationId) {
         return jdbc.sql(CONVERSATION + " WHERE id = :id AND user_id = :user AND lesson_id = :lesson")
                 .param("id", conversationId).param("user", userId).param("lesson", lessonId)
@@ -100,13 +95,30 @@ class LessonChatRepository {
 
     List<MessageRow> messages(UUID conversationId) {
         return jdbc.sql("""
-                SELECT id, role, content, feedback, better, hint, via_voice, created_at
+                SELECT id, role, content, feedback, better, hint, via_voice, created_at, sentence_no
                 FROM ai_conversation_messages WHERE conversation_id = :id ORDER BY id""")
                 .param("id", conversationId)
                 .query((rs, n) -> new MessageRow(rs.getLong("id"), "tutor".equals(rs.getString("role")),
                         rs.getString("content"), rs.getString("feedback"), rs.getString("better"), rs.getString("hint"),
-                        rs.getBoolean("via_voice"), instant(rs.getTimestamp("created_at"))))
+                        rs.getBoolean("via_voice"), instant(rs.getTimestamp("created_at")),
+                        (Integer) rs.getObject("sentence_no")))
                 .list();
+    }
+
+    /**
+     * Các câu hỏi gần nhất gia sư đã hỏi học viên ở bài này trong những cuộc khác (mới nhất trước), để cuộc mới không hỏi
+     * lại (BR-AI-25). Cuộc lỗi không tính vì học viên chưa thấy câu nào.
+     */
+    List<String> earlierQuestions(UUID userId, UUID lessonId, UUID exceptConversationId, int limit) {
+        return jdbc.sql("""
+                SELECT m.content FROM ai_conversation_messages m
+                JOIN ai_conversations c ON c.id = m.conversation_id
+                WHERE c.user_id = :user AND c.lesson_id = :lesson AND c.id <> :except
+                  AND c.status <> 'error' AND m.role = 'tutor'
+                ORDER BY m.id DESC LIMIT :limit""")
+                .param("user", userId).param("lesson", lessonId).param("except", exceptConversationId)
+                .param("limit", limit)
+                .query(String.class).list();
     }
 
     /**
@@ -169,11 +181,12 @@ class LessonChatRepository {
                 .param("id", conversationId).update();
     }
 
-    long addTutorMessage(UUID conversationId, String question) {
+    long addTutorMessage(UUID conversationId, String question, Integer sentenceNo) {
         return jdbc.sql("""
-                INSERT INTO ai_conversation_messages (conversation_id, role, content)
-                VALUES (:id, 'tutor', :text) RETURNING id""")
-                .param("id", conversationId).param("text", question).query(Long.class).single();
+                INSERT INTO ai_conversation_messages (conversation_id, role, content, sentence_no)
+                VALUES (:id, 'tutor', :text, :sentence) RETURNING id""")
+                .param("id", conversationId).param("text", question).param("sentence", sentenceNo, java.sql.Types.SMALLINT)
+                .query(Long.class).single();
     }
 
     /**
@@ -183,7 +196,7 @@ class LessonChatRepository {
      */
     @Transactional
     void saveTurn(UUID conversationId, long expectedLastId, String answer, String feedback, String better,
-            String nextQuestion) {
+            String nextQuestion, Integer nextSentence) {
         requireOpenAt(conversationId, expectedLastId);
         jdbc.sql("""
                 INSERT INTO ai_conversation_messages (conversation_id, role, content, feedback, better, via_voice)
@@ -191,7 +204,7 @@ class LessonChatRepository {
                 .param("id", conversationId).param("text", answer).param("feedback", feedback)
                 .param("better", better == null || better.isBlank() ? null : better).update();
         if (nextQuestion != null && !nextQuestion.isBlank()) {
-            addTutorMessage(conversationId, nextQuestion);
+            addTutorMessage(conversationId, nextQuestion, nextSentence);
         }
     }
 
@@ -210,7 +223,7 @@ class LessonChatRepository {
      * {@code maxQuestions} câu; gia sư nói hai câu hỏi liên tiếp thì lần sau nhận {@code AI_CHAT_TURN_CONFLICT}.
      */
     @Transactional
-    long addQuestion(UUID conversationId, String question, int maxQuestions) {
+    long addQuestion(UUID conversationId, String question, Integer sentenceNo, int maxQuestions) {
         Tail tail = lockedTail(conversationId);
         if (tail.tutorCount() >= maxQuestions) {
             throw new BusinessException(ErrorCode.AI_CHAT_QUESTION_LIMIT);
@@ -218,7 +231,7 @@ class LessonChatRepository {
         if (tail.lastRole() != null && !"student".equals(tail.lastRole())) {
             throw new BusinessException(ErrorCode.AI_CHAT_TURN_CONFLICT);
         }
-        return addTutorMessage(conversationId, question);
+        return addTutorMessage(conversationId, question, sentenceNo);
     }
 
     /** Phiên giọng nói: lưu câu trả lời và nhận xét của câu hỏi đang chờ. */

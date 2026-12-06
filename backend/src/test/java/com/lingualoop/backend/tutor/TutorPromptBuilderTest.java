@@ -12,7 +12,11 @@ class TutorPromptBuilderTest {
 
     /** Prompt là text block nhiều dòng; gộp khoảng trắng để kiểm tra cụm từ không phụ thuộc chỗ xuống dòng. */
     private String build(String sentence, List<PracticeWord> words) {
-        return String.join(" ", builder.build(sentence, words).split("[ \t\r\n]+"));
+        return build(sentence, words, "B1");
+    }
+
+    private String build(String sentence, List<PracticeWord> words, String level) {
+        return String.join(" ", builder.build(sentence, words, level).split("[ \t\r\n]+"));
     }
 
     private static final List<PracticeWord> WORDS = List.of(
@@ -29,6 +33,15 @@ class TutorPromptBuilderTest {
                 .contains("2. từ \"this\", âm /ð/ (55/100; chưa có mẹo soạn sẵn")
                 .contains("Từ đang luyện bây giờ: \"think\".");
         assertThat(prompt.indexOf("1. từ \"think\"")).isLessThan(prompt.indexOf("2. từ \"this\""));
+    }
+
+    @Test
+    void explainsAtTheLearnerLevelWithoutChangingTheSentenceOrWords_AC_AI_35() {
+        String a1 = build("I think so.", WORDS, "A1");
+        String c2 = build("I think so.", WORDS, "C2");
+
+        assertThat(a1).contains("TRÌNH ĐỘ NGƯỜI HỌC: Người học ở mức A1", "thật đơn giản", "\"I think so.\"", "1. từ \"think\"");
+        assertThat(c2).contains("Người học ở mức C2").doesNotContain("thật đơn giản").contains("1. từ \"think\"");
     }
 
     @Test

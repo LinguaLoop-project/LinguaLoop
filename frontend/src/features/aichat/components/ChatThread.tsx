@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "@/components/common/Icon";
 import { ClickableText } from "@/features/dictionary";
-import type { ChatMessage } from "../types";
+import type { ChatClip, ChatMessage } from "../types";
 
 export interface ChatThreadProps {
   messages: ChatMessage[];
@@ -10,9 +10,11 @@ export interface ChatThreadProps {
   thinking: boolean;
   /** Mở lại bản cũ chỉ đọc: không cuộn xuống cuối. */
   readOnly?: boolean;
+  /** Phát đoạn video của câu hỏi (chat chữ); có thì câu hỏi gắn đoạn hiện nút nghe lại, không giới hạn số lần. */
+  onReplay?: (clip: ChatClip) => void;
 }
 
-function TutorBubble({ message }: Readonly<{ message: ChatMessage }>) {
+function TutorBubble({ message, onReplay }: Readonly<{ message: ChatMessage; onReplay?: (clip: ChatClip) => void }>) {
   const { t } = useTranslation("aichat");
   return (
     <li className="flex items-start gap-3">
@@ -24,6 +26,17 @@ function TutorBubble({ message }: Readonly<{ message: ChatMessage }>) {
         <p className="rounded-lg rounded-tl-sm border border-border bg-surface px-4 py-3 text-[15px] leading-relaxed">
           <ClickableText text={message.text} />
         </p>
+        {onReplay && message.clip && (
+          <button
+            type="button"
+            title={t("thread.replayHint")}
+            onClick={() => message.clip && onReplay(message.clip)}
+            className="mt-1.5 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-semibold text-primary-text hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <Icon name="rotate-ccw" className="size-3.5" />
+            {t("thread.replay")}
+          </button>
+        )}
         {message.hint && (
           <p className="mt-2 flex gap-2 rounded-md bg-[color-mix(in_srgb,var(--warning)_12%,transparent)] px-3 py-2 text-[13px] leading-relaxed">
             <Icon name="lightbulb" className="mt-0.5 size-4 shrink-0 text-warning" />
@@ -77,7 +90,7 @@ function StudentBubble({ message }: Readonly<{ message: ChatMessage }>) {
 }
 
 /** Dòng hội thoại giữa gia sư và học viên; tự cuộn xuống tin mới nhất khi đang trò chuyện. */
-export default function ChatThread({ messages, thinking, readOnly = false }: Readonly<ChatThreadProps>) {
+export default function ChatThread({ messages, thinking, readOnly = false, onReplay }: Readonly<ChatThreadProps>) {
   const { t } = useTranslation("aichat");
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -97,7 +110,7 @@ export default function ChatThread({ messages, thinking, readOnly = false }: Rea
       <ol className="flex flex-col gap-5" aria-live="polite">
         {messages.map((message) =>
           message.role === "tutor" ? (
-            <TutorBubble key={message.id} message={message} />
+            <TutorBubble key={message.id} message={message} onReplay={onReplay} />
           ) : (
             <StudentBubble key={message.id} message={message} />
           ),

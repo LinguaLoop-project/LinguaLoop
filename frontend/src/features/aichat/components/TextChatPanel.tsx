@@ -15,6 +15,8 @@ import SummaryCard from "./SummaryCard";
 
 export interface TextChatPanelProps {
   lessonId: string;
+  /** Phát đoạn video của câu hỏi khi học viên bấm "Nghe lại đoạn này"; trả false nếu không phát được. */
+  playClip: (startMs: number, endMs: number) => Promise<boolean>;
   /** "Trò chuyện lần mới": mount lại khung để tạo cuộc mới. */
   onAgain: () => void;
   onBack: () => void;
@@ -22,9 +24,9 @@ export interface TextChatPanelProps {
 
 /**
  * Chế độ chat chữ của Thực hành với AI theo bài, dùng khi không có micro hoặc không nối được Gemini Live. Mỗi lượt là một
- * lần gọi Gemini và trừ credit theo chi phí thật (BR-AI-04); tối đa 5 câu hỏi và 15 phút như chế độ giọng nói.
+ * lần gọi Gemini và trừ credit theo chi phí thật (BR-AI-04); tối đa 8 câu hỏi và 15 phút như chế độ giọng nói.
  */
-export default function TextChatPanel({ lessonId, onAgain, onBack }: Readonly<TextChatPanelProps>) {
+export default function TextChatPanel({ lessonId, playClip, onAgain, onBack }: Readonly<TextChatPanelProps>) {
   const { t } = useTranslation("aichat");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -152,7 +154,11 @@ export default function TextChatPanel({ lessonId, onAgain, onBack }: Readonly<Te
       {session && (
         <>
           <div className="rounded-xl border border-border bg-surface p-4 md:p-5">
-            <ChatThread messages={session.messages} thinking={answer.isPending} />
+            <ChatThread
+              messages={session.messages}
+              thinking={answer.isPending}
+              onReplay={(clip) => void playClip(clip.startMs, clip.endMs)}
+            />
           </div>
           {showSummary && (
             <SummaryCard
