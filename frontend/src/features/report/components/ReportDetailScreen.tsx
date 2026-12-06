@@ -8,6 +8,7 @@ import { FormAlert } from "@/components/common/FormAlert";
 import Icon from "@/components/common/Icon";
 import Skeleton from "@/components/common/Skeleton";
 import { contentTransferPath } from "@/features/user";
+import { useListReturnPath } from "@/hooks/useListParams";
 import { useReportDetail } from "../hooks";
 import { reportListPath, contentEditPath } from "../paths";
 import { cellText, compareRows, formatDateTime, statusKey } from "../reportFormat";
@@ -33,7 +34,8 @@ export default function ReportDetailScreen({ role }: Readonly<{ role: ReviewRole
   const navigate = useNavigate();
   const query = useReportDetail(role, id);
   const [pending, setPending] = useState<Pending | null>(null);
-  const backToList = () => navigate(reportListPath(role));
+  const listPath = useListReturnPath(reportListPath(role));
+  const backToList = () => navigate(listPath);
 
   let body;
   if (query.isLoading) {
@@ -55,7 +57,7 @@ export default function ReportDetailScreen({ role }: Readonly<{ role: ReviewRole
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-5 p-6">
-      <Link to={reportListPath(role)} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
+      <Link to={listPath} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
         <Icon name="arrow-left" className="size-4" />
         {t("detail.back")}
       </Link>
@@ -321,7 +323,9 @@ function EntryRow({
             variant="text"
             size="sm"
             onClick={() =>
-              navigate(`${reportListPath("admin")}?reporterId=${reporter.id}&reporterName=${encodeURIComponent(reporter.name)}`)
+              navigate(
+                `${reportListPath("admin")}?status=all&reporterId=${reporter.id}&reporterName=${encodeURIComponent(reporter.name)}`,
+              )
             }
           >
             {t("detail.filterReporter")}

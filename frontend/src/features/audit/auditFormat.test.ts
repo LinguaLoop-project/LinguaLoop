@@ -11,7 +11,7 @@ import {
   widerPeriod,
 } from "./auditFormat";
 
-describe("bộ lọc nhật ký", () => {
+describe("DEFAULT_AUDIT_FILTER, hasAuditFilters, widerPeriod", () => {
   it("mặc định 7 ngày và chưa lọc gì (BR-NK-04)", () => {
     expect(DEFAULT_AUDIT_FILTER.period).toBe("D7");
     expect(hasAuditFilters(DEFAULT_AUDIT_FILTER)).toBe(false);
@@ -31,7 +31,7 @@ describe("bộ lọc nhật ký", () => {
   });
 });
 
-describe("mở đối tượng (BR-NK-17)", () => {
+describe("auditObjectPath (BR-NK-17)", () => {
   it("đường dẫn theo loại đối tượng", () => {
     expect(auditObjectPath({ type: "LESSON", id: "l1" })).toBe("/admin/lessons/l1");
     expect(auditObjectPath({ type: "DECK", id: "d1" })).toBe("/admin/decks/d1");
@@ -44,7 +44,7 @@ describe("mở đối tượng (BR-NK-17)", () => {
   });
 });
 
-describe("phần thay đổi (BR-NK-03)", () => {
+describe("changeMode, changeLines (BR-NK-03)", () => {
   it("tạo hiện thông tin lúc tạo, hành động khác hiện trước và sau", () => {
     expect(changeMode("CREATE")).toBe("snapshot");
     expect(changeMode("UPDATE")).toBe("diff");

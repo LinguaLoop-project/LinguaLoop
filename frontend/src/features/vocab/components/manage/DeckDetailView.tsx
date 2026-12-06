@@ -12,6 +12,8 @@ import Pagination from "@/components/common/Pagination";
 import SearchInput from "@/components/common/SearchInput";
 import Skeleton from "@/components/common/Skeleton";
 import { toast } from "@/stores/toastStore";
+import { useListReturnPath } from "@/hooks/useListParams";
+import { useDebounce } from "@/hooks/useDebounce";
 import type { ContentFailure } from "../../deckContentForm";
 import type { LifecycleAction } from "../../deckLifecycle";
 import { useDeckDetail, useGroupCards } from "../../deckManageHooks";
@@ -52,7 +54,9 @@ function formatDate(iso: string, language: string): string {
 export default function DeckDetailView({ role, deckId, hideUnpublishReason = false, back }: DeckDetailViewProps) {
   const { t, i18n } = useTranslation("vocab");
   const navigate = useNavigate();
-  const listPath = role === "learner" ? MY_DECKS_PATH : role === "teacher" ? TEACHER_DECKS_PATH : ADMIN_DECKS_PATH;
+  const listPath = useListReturnPath(
+    role === "learner" ? MY_DECKS_PATH : role === "teacher" ? TEACHER_DECKS_PATH : ADMIN_DECKS_PATH,
+  );
   const detail = useDeckDetail(role, deckId);
   const [groupId, setGroupId] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -66,7 +70,12 @@ export default function DeckDetailView({ role, deckId, hideUnpublishReason = fal
   const [imagesOpen, setImagesOpen] = useState(false);
   const deck = detail.data;
   const activeGroup = groupId ?? deck?.groups[0]?.id ?? null;
-  const cards = useGroupCards(role, deckId, activeGroup, q, page);
+  // Ô tìm thẻ chỉ gọi API khi ngừng gõ, không gọi theo từng phím.
+  const debouncedQ = useDebounce(q, 300);
+  const cards = useGroupCards(role, deckId, activeGroup, debouncedQ, page);
+  // Xóa thẻ cuối của trang cuối: lùi về trang cuối còn thẻ thay vì hiện trang trống.
+  const cardPages = cards.isPlaceholderData ? undefined : cards.data?.totalPages;
+  if (cardPages !== undefined && cardPages > 0 && page >= cardPages) setPage(cardPages - 1);
   const error = detail.isError ? (detail.error as unknown as DeckApiError) : null;
 
   // Bộ đã bị xóa (hoặc vừa bị gỡ với quản trị viên): báo không tìm thấy và về danh sách (UC-BT-04 1b, AC-BT-55).

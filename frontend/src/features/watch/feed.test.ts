@@ -72,7 +72,7 @@ describe("activeLineIndex (AC-TC-25)", () => {
   });
 });
 
-describe("tô sáng từ ước lượng", () => {
+describe("estimateWordEnds, activeWordIndex", () => {
   const words = ["I", "have", "been", "working"];
   const sentence = { startMs: 1000, endMs: 3000 };
 
@@ -132,7 +132,7 @@ describe("autoNextIndex (AC-TC-45)", () => {
   });
 });
 
-describe("lựa chọn tự chuyển (AC-TC-45)", () => {
+describe("parsePrefs.autoNext (AC-TC-45)", () => {
   it("mặc định tắt, đã bật thì nhớ cho lần mở sau", () => {
     expect(parsePrefs(null).autoNext).toBe(false);
     expect(parsePrefs('{"rate":1}').autoNext).toBe(false);

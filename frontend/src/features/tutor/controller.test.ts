@@ -115,7 +115,7 @@ beforeEach(() => {
 
 afterEach(() => vi.useRealTimers());
 
-describe("chi phí phiên (BR-GA-12)", () => {
+describe("TutorSessionController.leave (BR-GA-12)", () => {
   it("hết lượt giữa chừng vẫn báo số token Gemini đã dùng", async () => {
     vi.mocked(api.markStarted).mockRejectedValue(new api.TutorApiError("hết lượt", 429, "QUOTA_EXCEEDED"));
     await openLive();
@@ -129,7 +129,7 @@ describe("chi phí phiên (BR-GA-12)", () => {
   });
 });
 
-describe("server từ chối started", () => {
+describe("TutorSessionController.start (started)", () => {
   it("hết lượt giữa chừng: dừng, vào dự phòng kèm mã lỗi và không nói chuyện tiếp", async () => {
     vi.mocked(api.markStarted).mockRejectedValue(new api.TutorApiError("hết lượt", 429, "QUOTA_EXCEEDED"));
     const controller = await openLive();
@@ -156,7 +156,7 @@ describe("server từ chối started", () => {
   });
 });
 
-describe("Lượt chấm bị server trả 409", () => {
+describe("TutorSessionController.stopHolding (409)", () => {
   const conflict = () => new api.TutorApiError("Phiên đã kết thúc", 409, "TUTOR_SESSION_CONFLICT", "Chỉ dẫn");
 
   it("phiên đã bị server đóng (hết giờ phía backend): kết thúc với kết quả của server", async () => {
@@ -192,7 +192,7 @@ describe("Lượt chấm bị server trả 409", () => {
   });
 });
 
-describe("Lượt chấm vượt hạn mức (BR-SH-24)", () => {
+describe("TutorSessionController.stopHolding (BR-SH-24)", () => {
   it.each([
     ["SHADOWING_RATE_LIMITED", "day", "scoreLimitDay"],
     ["SHADOWING_RATE_LIMITED", "minute", "scoreLimitMinute"],
@@ -212,7 +212,7 @@ describe("Lượt chấm vượt hạn mức (BR-SH-24)", () => {
   });
 });
 
-describe("tắt micro khi trò chuyện (AC-AI-32)", () => {
+describe("TutorSessionController.setMuted (AC-AI-32)", () => {
   const sentAudio = () => h.live.sendRealtimeInput.mock.calls.filter(([input]) => "audio" in input).length;
   /** Lời gọi gần nhất lên bộ chép lời của trình duyệt là chạy hay dừng. */
   const listening = () =>
@@ -262,7 +262,7 @@ describe("tắt micro khi trò chuyện (AC-AI-32)", () => {
   });
 });
 
-describe("không kết nối được", () => {
+describe("TutorSessionController.start (connect_failed)", () => {
   it("gia sư không nói trong thời gian chờ bắt đầu: đóng phiên connect_failed và vào dự phòng với mẹo chữ", async () => {
     const controller = await openLive();
 
@@ -275,7 +275,7 @@ describe("không kết nối được", () => {
   });
 });
 
-describe("hội thoại trên màn hình", () => {
+describe("TutorSessionController.turns", () => {
   it("chữ người học đến sau khi gia sư đã trả lời được chèn trước, không cắt đôi dòng của gia sư", async () => {
     const controller = await openLive();
     const says = (serverContent: Record<string, unknown>) => h.callbacks!.onmessage({ serverContent });

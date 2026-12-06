@@ -48,7 +48,7 @@ export function FeatureProfitTable({ features, featureName }: Readonly<{ feature
       {used.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-border text-xs text-text-subtle">
+            <thead className="border-b border-border text-xs uppercase tracking-wide text-text-subtle">
               <tr>
                 <th className="py-2 pr-3 font-semibold">{t("ai.colFeature")}</th>
                 <th className="px-3 py-2 text-right font-semibold">{t("ai.colUsed")}</th>

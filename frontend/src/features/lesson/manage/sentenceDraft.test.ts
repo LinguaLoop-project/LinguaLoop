@@ -33,7 +33,7 @@ function sentence(i: number, patch: Partial<LessonSentence> = {}): LessonSentenc
 
 const VIDEO_MS = 600_000;
 
-describe("time (mốc câu dạng mm:ss.s)", () => {
+describe("formatMs, parseMs", () => {
   it("định dạng và đọc lại mốc thời gian (AC-BH-36)", () => {
     expect(formatMs(12_000)).toBe("00:12.0");
     expect(formatMs(75_500)).toBe("01:15.5");
@@ -137,7 +137,7 @@ describe("suggestTargets (UC-BH-10)", () => {
   });
 });
 
-describe("thao tác và tham số danh sách (UC-BH-01)", () => {
+describe("lessonActions, listParams (UC-BH-01)", () => {
   it("giáo viên thấy thao tác theo trạng thái, quản trị viên chỉ gỡ xuất bản (BR-BH-01, 02)", () => {
     expect(lessonActions({ status: "draft", deletedAt: null }, "teacher")).toEqual(["publish", "delete"]);
     expect(lessonActions({ status: "published", deletedAt: null }, "teacher")).toEqual(["unpublish", "delete"]);
@@ -160,7 +160,7 @@ describe("changeCount and shiftTime", () => {
     { id: "b", position: 2, startMs: 1000, endMs: 2000, textEn: "Bye.", ipaUs: null, ipaUk: null, textVi: null },
   ];
 
-  it("counts edited and deleted sentences", () => {
+  it("đếm số câu đã sửa và đã xóa", () => {
     const rows = toDraft(original);
     expect(changeCount(rows, original)).toBe(0);
     rows[0] = { ...rows[0], textVi: "Xin chào." };
@@ -168,7 +168,7 @@ describe("changeCount and shiftTime", () => {
     expect(changeCount(rows, original)).toBe(2);
   });
 
-  it("shifts a time by tenths and never below zero", () => {
+  it("dịch mốc thời gian theo từng phần mười giây và không xuống dưới 0", () => {
     expect(shiftTime("00:01.0", 100)).toBe("00:01.1");
     expect(shiftTime("00:00.0", -100)).toBe("00:00.0");
     expect(shiftTime("abc", 100)).toBe("abc");
@@ -181,7 +181,7 @@ describe("splitRow and mergeWithNext", () => {
     { id: "b", position: 2, startMs: 4000, endMs: 6000, textEn: "Bye.", ipaUs: "z", ipaUk: null, textVi: "Tạm biệt." },
   ];
 
-  it("splits at the cursor, leaves the split time empty and sends the new sentence as added", () => {
+  it("tách tại con trỏ, để trống mốc tách và gửi câu mới như câu thêm", () => {
     const rows = splitRow(toDraft(original), "a", "Like and share.".length, "new-1");
     expect(rows).not.toBeNull();
     const [first, second] = rows ?? [];
@@ -198,12 +198,12 @@ describe("splitRow and mergeWithNext", () => {
     expect(sentences[0]).toMatchObject({ id: "a", endMs: 1500, ipaUs: null });
   });
 
-  it("does not split at the very start or end of the text", () => {
+  it("không tách ở đầu hoặc cuối văn bản", () => {
     expect(splitRow(toDraft(original), "a", 0, "n")).toBeNull();
     expect(splitRow(toDraft(original), "a", original[0].textEn.length, "n")).toBeNull();
   });
 
-  it("merges with the next sentence: joins text, keeps outer times, deletes the second", () => {
+  it("gộp với câu kế: nối chữ, giữ mốc ngoài cùng, xóa câu thứ hai", () => {
     const rows = mergeWithNext(toDraft(original), "a") ?? [];
     expect(rows[0]).toMatchObject({
       textEn: "Like and share. Subscribe now. Bye.",
@@ -217,14 +217,14 @@ describe("splitRow and mergeWithNext", () => {
     expect(mergeWithNext(rows, "a")).toBeNull();
   });
 
-  it("merging an unsaved split part does not send it", () => {
+  it("gộp phần vừa tách mà chưa lưu thì không gửi phần đó", () => {
     const split = splitRow(toDraft(original), "a", "Like and share.".length, "new-1") ?? [];
     const merged = mergeWithNext(split, "a") ?? [];
     expect(merged.filter((r) => !r.deleted).map((r) => r.id)).toEqual(["a", "b"]);
     expect(collectChanges(merged, original).added).toEqual([]);
   });
 
-  it("AC_BH_106 undoing a merge restores both sentences and leaves nothing to save", () => {
+  it("AC_BH_106 hoàn tác gộp khôi phục cả hai câu và không còn gì để lưu", () => {
     const merged = mergeWithNext(toDraft(original), "a") ?? [];
     expect(changeCount(merged, original)).toBe(2);
     const undone = undoMerge(merged, "b") ?? [];
@@ -233,7 +233,7 @@ describe("splitRow and mergeWithNext", () => {
     expect(isDirty(undone, original)).toBe(false);
   });
 
-  it("AC_BH_106 undoing an earlier merge also undoes the later ones on the same sentence", () => {
+  it("AC_BH_106 hoàn tác lần gộp trước cũng hoàn tác các lần gộp sau trên cùng câu", () => {
     const three = [...original, { id: "c", position: 3, startMs: 6000, endMs: 8000, textEn: "Now.", ipaUs: null, ipaUk: null, textVi: null }];
     const twice = mergeWithNext(mergeWithNext(toDraft(three), "a") ?? [], "a") ?? [];
     expect(twice.filter((r) => !r.deleted).map((r) => r.id)).toEqual(["a"]);
@@ -241,7 +241,7 @@ describe("splitRow and mergeWithNext", () => {
     expect(undone).toEqual(toDraft(three));
   });
 
-  it("AC_BH_106 undoing a merged unsaved split part brings it back as a new sentence", () => {
+  it("AC_BH_106 hoàn tác phần tách chưa lưu đã gộp thì đưa lại thành câu mới", () => {
     const split = splitRow(toDraft(original), "a", "Like and share.".length, "new-1") ?? [];
     const undone = undoMerge(mergeWithNext(split, "a") ?? [], "new-1") ?? [];
     expect(undone).toEqual(split);
@@ -254,13 +254,13 @@ describe("times with milliseconds", () => {
     { id: "a", position: 1, startMs: 412, endMs: 2669, textEn: "Hi.", ipaUs: null, ipaUk: null, textVi: null },
   ];
 
-  it("opening a lesson whose times are not whole tenths is not a change", () => {
+  it("mở bài có mốc thời gian không tròn phần mười thì không tính là thay đổi", () => {
     const rows = toDraft(original);
     expect(rows[0].start).toBe("00:00.4");
     expect(changeCount(rows, original)).toBe(0);
   });
 
-  it("saving another field keeps the exact original times", () => {
+  it("lưu trường khác vẫn giữ nguyên mốc thời gian gốc", () => {
     const rows = toDraft(original).map((r) => ({ ...r, textVi: "Chào." }));
     expect(collectChanges(rows, original).sentences[0]).toMatchObject({ startMs: 412, endMs: 2669 });
   });

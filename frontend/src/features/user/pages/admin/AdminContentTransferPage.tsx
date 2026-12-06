@@ -3,12 +3,14 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 import Badge from "@/components/common/Badge";
 import Button from "@/components/common/Button";
+import Checkbox from "@/components/common/Checkbox";
 import EmptyState from "@/components/common/EmptyState";
 import ErrorState from "@/components/common/ErrorState";
 import Icon from "@/components/common/Icon";
 import Pagination from "@/components/common/Pagination";
 import SearchInput from "@/components/common/SearchInput";
 import Skeleton from "@/components/common/Skeleton";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import { toast } from "@/stores/toastStore";
 import { formatDate } from "../../adminFormat";
 import {
@@ -24,6 +26,9 @@ import TransferDialog, { type TransferMode } from "../../components/admin/Transf
 import { useTransferItems, useTransferOwners } from "../../hooks";
 import { SYSTEM_OWNER, type AdminApiError, type ContentType, type TransferFilter, type TransferItem } from "../../types";
 
+/** Tham số địa chỉ khi mở từ chi tiết báo cáo để chọn sẵn một mục (UC-QT-06 nhánh 1a). */
+const PRESELECT_KEYS = ["assignType", "assignId", "assignName", "assignOwner", "assignOwnerName"];
+
 /**
  * Nội dung cần giao (UC-QT-05, BR-QT-05): bài học và bộ thẻ đã xuất bản của giáo viên bị khóa, cùng bộ thẻ chưa gán
  * chủ ("Hệ thống"). Chọn nhiều mục để giao (UC-QT-06) hoặc giao toàn bộ nội dung của một giáo viên bị khóa (UC-QT-07).
@@ -32,27 +37,24 @@ import { SYSTEM_OWNER, type AdminApiError, type ContentType, type TransferFilter
 export default function AdminContentTransferPage() {
   const { t, i18n } = useTranslation("userAdmin");
   const [searchParams, setSearchParams] = useSearchParams();
-  const [filter, setFilter] = useState<TransferFilter>(EMPTY_TRANSFER_FILTER);
-  const [page, setPage] = useState(0);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(EMPTY_TRANSFER_FILTER, "q");
   const [selection, setSelection] = useState<Map<string, TransferItem>>(new Map());
   const [mode, setMode] = useState<TransferMode | null>(() => {
     const preselected = parsePreselect(searchParams);
     return preselected ? { kind: "selected", items: [preselected] } : null;
   });
-  const query = useTransferItems(filter, page);
+  const query = useTransferItems(appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const owners = useTransferOwners();
   const items = query.data?.items;
   const state = listState({
     isLoading: query.isLoading,
     isError: query.isError,
     count: items?.length,
-    filtered: hasTransferFilters(filter),
+    filtered: hasTransferFilters(appliedFilter),
   });
 
-  const set = (patch: Partial<TransferFilter>) => {
-    setFilter((current) => ({ ...current, ...patch }));
-    setPage(0);
-  };
+  const set = (patch: Partial<TransferFilter>) => setFilter({ ...filter, ...patch });
 
   const toggle = (item: TransferItem) =>
     setSelection((current) => {
@@ -82,7 +84,17 @@ export default function AdminContentTransferPage() {
 
   const closeDialog = () => {
     setMode(null);
-    if (parsePreselect(searchParams)) setSearchParams({}, { replace: true });
+    // Chỉ bỏ các tham số chọn sẵn, giữ bộ lọc và trang đang xem.
+    if (parsePreselect(searchParams)) {
+      setSearchParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          for (const key of PRESELECT_KEYS) next.delete(key);
+          return next;
+        },
+        { replace: true },
+      );
+    }
   };
 
   const selectedOwner = owners.data?.find((o) => o.id !== null && o.id === filter.owner);
@@ -158,10 +170,7 @@ export default function AdminContentTransferPage() {
           icon="search"
           title={t("transfer.noResult")}
           actionText={t("clearFilters")}
-          onAction={() => {
-            setFilter(EMPTY_TRANSFER_FILTER);
-            setPage(0);
-          }}
+          onAction={() => setFilter(EMPTY_TRANSFER_FILTER)}
         />
       )}
       {state === "list" && items && (
@@ -170,7 +179,7 @@ export default function AdminContentTransferPage() {
             <thead className="border-b border-border text-xs uppercase tracking-wide text-text-subtle">
               <tr>
                 <th className="w-10 px-4 py-3">
-                  <input type="checkbox" aria-label={t("transfer.selectPage")} checked={pageSelected} onChange={togglePage} />
+                  <Checkbox aria-label={t("transfer.selectPage")} checked={pageSelected} onChange={togglePage} />
                 </th>
                 <th className="px-4 py-3 font-semibold">{t("transfer.colName")}</th>
                 <th className="px-4 py-3 font-semibold">{t("transfer.colOwner")}</th>
@@ -183,8 +192,7 @@ export default function AdminContentTransferPage() {
               {items.map((item) => (
                 <tr key={selectionKey(item)} className="border-b border-border last:border-0 hover:bg-surface-hover">
                   <td className="px-4 py-3">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       aria-label={t("transfer.select", { name: item.name })}
                       checked={selection.has(selectionKey(item))}
                       onChange={() => toggle(item)}

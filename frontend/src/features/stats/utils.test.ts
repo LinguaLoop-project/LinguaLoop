@@ -393,17 +393,17 @@ describe("scoreBadgeTone", () => {
 });
 
 describe("dayKeyInZone / previousDayKey", () => {
-  it("uses the learner time zone, not the browser's", () => {
+  it("dùng múi giờ của học viên, không dùng múi giờ của trình duyệt", () => {
     const instant = new Date("2026-11-24T18:30:00Z"); // 01:30 ngày 25 ở Hà Nội, 10:30 ngày 24 ở Los Angeles
     expect(dayKeyInZone(instant, "Asia/Ho_Chi_Minh")).toBe("2026-11-25");
     expect(dayKeyInZone(instant, "America/Los_Angeles")).toBe("2026-11-24");
   });
 
-  it("falls back to the browser zone for an unknown zone name", () => {
+  it("quay về múi giờ trình duyệt khi tên múi giờ không hợp lệ", () => {
     expect(dayKeyInZone(new Date("2026-11-24T12:00:00Z"), "Not/AZone")).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it("steps back one calendar day across month and year ends", () => {
+  it("lùi đúng một ngày lịch khi qua cuối tháng và cuối năm", () => {
     expect(previousDayKey("2026-03-01")).toBe("2026-02-28");
     expect(previousDayKey("2027-01-01")).toBe("2026-12-31");
   });
