@@ -88,13 +88,16 @@ class LessonChatLiveApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.token").value("auth_tokens/test"))
                 .andExpect(jsonPath("$.data.model").value("gemini-live-test"))
-                .andExpect(jsonPath("$.data.limits.maxQuestions").value(5))
+                .andExpect(jsonPath("$.data.limits.maxQuestions").value(8))
                 .andExpect(jsonPath("$.data.limits.maxSeconds").value(900))
                 .andExpect(jsonPath("$.data.cost").value(COST))
                 .andExpect(jsonPath("$.data.balance.balance").value(TRIAL)); // chưa trừ
 
         ArgumentCaptor<LiveSpec> spec = ArgumentCaptor.forClass(LiveSpec.class);
         verify(tokenIssuer).issueWith(spec.capture());
+        // học viên mới chưa chọn mức và chưa luyện bài nào: A1; chưa có câu hỏi cũ; hỏi trải đều theo thứ tự video (AC-AI-34, 35)
+        assertThat(spec.getValue().systemPrompt()).contains("Trình độ của người học: A1", "Mức A1-A2", "TRẢI ĐỀU NỘI DUNG")
+                .contains("tối đa 8 câu hỏi").doesNotContain("CÁC CÂU ĐÃ HỎI Ở NHỮNG CUỘC TRƯỚC");
         // lời thoại được đánh số để gia sư chọn đoạn phát lại
         assertThat(spec.getValue().systemPrompt()).contains("[1] I woke up early today.", "[2] Then I went to work.", "Morning");
         // gia sư ghi câu liên quan của mỗi câu hỏi để nút "Nghe lại đoạn này" biết phát đoạn nào
@@ -143,6 +146,23 @@ class LessonChatLiveApiIntegrationTest {
                 .isEqualTo("interview");
         mockMvc.perform(get(BASE.formatted(lesson) + "/sessions/" + session).headers(auth(user)))
                 .andExpect(jsonPath("$.data.style").value("interview"));
+    }
+
+    @Test
+    void startLive_secondConversationGetsTheEarlierQuestionsAndTheLearnerLevel_AC_AI_34() throws Exception {
+        UUID user = newUser();
+        jdbc.update("UPDATE users SET cefr_level = 'C1' WHERE id = ?", user);
+        UUID lesson = lesson(false);
+        UUID first = runningSession(user, lesson);
+        question(user, lesson, first, "Why was he late?").andExpect(status().isOk());
+
+        startLive(user, lesson).andExpect(status().isOk());
+
+        ArgumentCaptor<LiveSpec> spec = ArgumentCaptor.forClass(LiveSpec.class);
+        verify(tokenIssuer, org.mockito.Mockito.atLeast(2)).issueWith(spec.capture());
+        String prompt = spec.getValue().systemPrompt();
+        assertThat(prompt).contains("CÁC CÂU ĐÃ HỎI Ở NHỮNG CUỘC TRƯỚC", "- Why was he late?")
+                .contains("Trình độ của người học: C1", "Mức C1-C2");
     }
 
     @Test
@@ -196,7 +216,7 @@ class LessonChatLiveApiIntegrationTest {
         UUID lesson = lesson(false);
         UUID session = startLiveSession(user, lesson);
         started(user, lesson, session).andExpect(status().isOk());
-        when(ai.open(any())).thenReturn(generated("Who is talking?"));
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("Who is talking?", null)));
 
         mockMvc.perform(post(BASE.formatted(lesson) + "/sessions").headers(auth(user)))
                 .andExpect(status().isOk())
@@ -377,22 +397,22 @@ class LessonChatLiveApiIntegrationTest {
     }
 
     @Test
-    void sixthQuestion_isRejected_AC_AI_05() throws Exception {
+    void ninthQuestion_isRejected_AC_AI_05() throws Exception {
         UUID user = newUser();
         UUID lesson = lesson(false);
         UUID session = runningSession(user, lesson);
-        for (int i = 1; i <= 5; i++) {
+        for (int i = 1; i <= 8; i++) {
             question(user, lesson, session, "Question " + i + "?").andExpect(status().isOk());
             feedback(user, lesson, session, "Answer " + i, "Tốt.", "").andExpect(status().isOk());
         }
 
-        question(user, lesson, session, "Question 6?").andExpect(status().isConflict())
+        question(user, lesson, session, "Question 9?").andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("AI_CHAT_QUESTION_LIMIT"));
 
         mockMvc.perform(get(BASE.formatted(lesson) + "/sessions/" + session).headers(auth(user)))
-                .andExpect(jsonPath("$.data.answered").value(5))
+                .andExpect(jsonPath("$.data.answered").value(8))
                 .andExpect(jsonPath("$.data.awaitingSummary").value(true))
-                .andExpect(jsonPath("$.data.messages.length()").value(10));
+                .andExpect(jsonPath("$.data.messages.length()").value(16));
     }
 
     @Test
@@ -528,7 +548,7 @@ class LessonChatLiveApiIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT status FROM ai_conversations WHERE user_id = ?", String.class, user))
                 .isEqualTo("error");
         // dự phòng chat chữ vẫn mở được phiên khác
-        when(ai.open(any())).thenReturn(generated("Who is talking?"));
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("Who is talking?", null)));
         mockMvc.perform(post(BASE.formatted(lesson) + "/sessions").headers(auth(user))).andExpect(status().isOk());
     }
 

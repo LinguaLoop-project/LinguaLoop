@@ -36,7 +36,7 @@ public interface LessonChatService {
      */
     void liveUsage(UUID userId, UUID lessonId, UUID conversationId, long inputTokens, long outputTokens);
 
-    /** Ghi câu hỏi mới của gia sư (tool {@code next_question}); tối đa 5 câu (BR-AI-11). */
+    /** Ghi câu hỏi mới của gia sư (tool {@code next_question}); tối đa 8 câu (BR-AI-11). */
     Session liveQuestion(UUID userId, UUID lessonId, UUID conversationId, String question);
 
     /** Ghi câu trả lời và nhận xét của câu hỏi đang chờ (tool {@code give_feedback}). */
@@ -58,7 +58,7 @@ public interface LessonChatService {
     Turn start(UUID userId, UUID lessonId);
 
     /**
-     * Gửi câu trả lời gõ chữ (1 đến 1000 ký tự). Sau câu trả lời thứ 5 hoặc khi phiên quá 15 phút, hệ thống tạo nhận xét
+     * Gửi câu trả lời gõ chữ (1 đến 1000 ký tự). Sau câu trả lời cuối (câu thứ 8) hoặc khi phiên quá 15 phút, hệ thống tạo nhận xét
      * tổng quát và đóng phiên (BR-AI-11).
      */
     Turn answer(UUID userId, UUID lessonId, UUID conversationId, String text);

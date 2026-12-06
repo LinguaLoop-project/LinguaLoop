@@ -183,7 +183,7 @@ export default function LiveChatPanel({ lessonId, style, playClip, videoPlaying,
                 <Button
                   variant="ghost"
                   size="sm"
-                  disabled={!waitingAnswer || state.replayUsed || state.playingClip}
+                  disabled={!waitingAnswer || state.playingClip || (state.questionClipN === null && state.replayCount >= 1)}
                   title={t("live.replayHint")}
                   onClick={() => void controller.replayClip()}
                   leftIcon={<Icon name="rotate-ccw" />}

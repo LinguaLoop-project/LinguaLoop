@@ -27,8 +27,11 @@ export type LiveChatState = {
   playingClip: boolean;
   /** Số câu trong lời thoại mà câu hỏi hiện tại liên quan nhất (gia sư báo qua next_question); null nếu không gắn câu nào. */
   questionClipN: number | null;
-  /** Người học đã bấm nghe lại cho câu hỏi hiện tại: mỗi câu hỏi một lần. */
-  replayUsed: boolean;
+  /**
+   * Số lần người học đã bấm nghe lại cho câu hỏi hiện tại. Câu hỏi gắn một đoạn thì nghe lại không giới hạn (lần đầu gia sư
+   * hỏi lại ngắn gọn, các lần sau chỉ phát đoạn); câu hỏi không gắn đoạn nào thì chỉ một lần, gia sư chọn đoạn (BR-AI-22).
+   */
+  replayCount: number;
   /** Phụ đề trực tiếp của lượt đang nói, mỗi bên một dòng. */
   captions: { tutor: string; learner: string };
   hintLoading: boolean;
@@ -92,7 +95,7 @@ const INITIAL: LiveChatState = {
   tutorSpeaking: false,
   playingClip: false,
   questionClipN: null,
-  replayUsed: false,
+  replayCount: 0,
   captions: { tutor: "", learner: "" },
   hintLoading: false,
   finalSession: null,
@@ -421,7 +424,7 @@ export class LiveChatController {
           this.#expect = null;
           this.#applySession(session);
           const n = Number(args.sentence);
-          this.#set({ questionClipN: this.#clips.some((c) => c.n === n) ? n : null, replayUsed: false });
+          this.#set({ questionClipN: this.#clips.some((c) => c.n === n) ? n : null, replayCount: 0 });
           this.#respond(id, call.name, {
             ok: true,
             question_number: session.messages.filter((m) => m.role === "tutor").length,
@@ -512,7 +515,7 @@ export class LiveChatController {
       const session = await this.#params.api.liveQuestion(lessonId, sessionId, question);
       this.#applySession(session);
       const n = Number(args.sentence);
-      this.#set({ questionClipN: this.#clips.some((c) => c.n === n) ? n : null, replayUsed: false });
+      this.#set({ questionClipN: this.#clips.some((c) => c.n === n) ? n : null, replayCount: 0 });
       return true;
     } catch (err) {
       console.warn("next question in give_feedback failed", errorCode(err));
@@ -561,26 +564,31 @@ export class LiveChatController {
   }
 
   /**
-   * Người học bí và bấm "Nghe lại đoạn này" (miễn phí, một lần cho mỗi câu hỏi). Câu hỏi gắn với một câu của bài thì phát
-   * ngay đoạn đó; không thì nhờ gia sư chọn đoạn rồi gọi play_clip.
+   * Người học bí và bấm "Nghe lại đoạn này" (miễn phí, không tính vào 3 lần của gia sư). Câu hỏi gắn với một câu của bài thì
+   * phát ngay đoạn đó, nghe lại bao nhiêu lần cũng được: lần đầu gia sư hỏi lại ngắn gọn, các lần sau gia sư chờ câu trả lời.
+   * Không gắn câu nào thì chỉ một lần và nhờ gia sư chọn đoạn rồi gọi play_clip.
    */
   async replayClip() {
-    const { phase, replayUsed, playingClip, messages, questionClipN } = this.#state;
+    const { phase, replayCount, playingClip, messages, questionClipN } = this.#state;
     const playClip = this.#playClipFn;
-    if (phase !== "live" || replayUsed || playingClip || messages.at(-1)?.role !== "tutor" || !playClip) return;
-    this.#set({ replayUsed: true });
+    if (phase !== "live" || playingClip || messages.at(-1)?.role !== "tutor" || !playClip) return;
     const clip = this.#clips.find((c) => c.n === questionClipN);
     if (!clip) {
+      if (replayCount >= 1) return;
+      this.#set({ replayCount: 1 });
       this.#learnerActivity();
       this.#live?.sendRealtimeInput({ text: REPLAY_ASK_TEXT });
       return;
     }
+    const first = replayCount === 0;
+    this.#set({ replayCount: replayCount + 1 });
     const played = await this.#runClip(clip, playClip);
     if (this.#finishing) return;
     if (!played) {
-      this.#set({ replayUsed: false }); // video không phát được: cho thử lại
+      this.#set({ replayCount }); // video không phát được: không tính lần này
       return;
     }
+    if (!first) return; // các lần sau chỉ phát đoạn, gia sư chờ câu trả lời
     this.#live?.sendRealtimeInput({
       text:
         `[Hệ thống] Người học vừa bấm nghe lại đoạn video của câu ${clip.n}. Hãy hỏi lại ngắn gọn câu hỏi hiện tại hoặc ` +
@@ -613,7 +621,7 @@ export class LiveChatController {
 
   #onMicChunk(pcm: Int16Array) {
     this.#micLevel = int16Level(pcm);
-    if (this.#state.phase === "live" && this.#live && !this.#finishing && !this.#state.muted && !this.#externalAudio && performance.now() >= this.#micBlockedUntil) {
+    if (this.#state.phase === "live" && this.#live && !this.#finishing && !this.#state.muted && !this.#state.playingClip && !this.#externalAudio && performance.now() >= this.#micBlockedUntil) {
       try {
         this.#live.sendRealtimeInput({ audio: { data: int16ToBase64(pcm), mimeType: `audio/pcm;rate=${MIC_RATE}` } });
       } catch (err) {
@@ -636,7 +644,8 @@ export class LiveChatController {
       idleAsked: this.#idleAsked,
       wrapUpSent: this.#wrapUpSent,
       dtMs: dt,
-      tutorSpeaking: this.#state.tutorSpeaking,
+      // Gia sư nói hoặc đoạn video đang phát (gia sư mời, bấm nghe lại hay tự phát video bên cạnh) thì chưa tính im lặng
+      tutorSpeaking: this.#state.tutorSpeaking || this.#state.playingClip || this.#externalAudio,
       limits,
     });
     this.#activeMs = next.activeMs;
@@ -694,7 +703,7 @@ export class LiveChatController {
       isActive: () =>
         this.#state.phase === "live" &&
         !this.#state.muted &&
-        !this.#state.tutorSpeaking &&
+        !this.#state.tutorSpeaking && !this.#state.playingClip &&
         !this.#externalAudio &&
         performance.now() >= this.#micBlockedUntil,
       onText: (text) => {

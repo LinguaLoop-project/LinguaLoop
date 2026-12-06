@@ -29,6 +29,22 @@ class FeedbackPromptBuilderTest {
     }
 
     @Test
+    void userPrompt_asksForSimplerWordingForA1ButKeepsScoresUntouched_AC_AI_35() {
+        FeedbackRequest base = new FeedbackRequest("Hi", 80, 80.0, 80.0, 100.0, 90.0,
+                List.of(new FeedbackRequest.Word("hi", 80, "correct", List.of())), null, java.util.Map.of(), "A1");
+        FeedbackRequest advanced = new FeedbackRequest("Hi", 80, 80.0, 80.0, 100.0, 90.0,
+                List.of(new FeedbackRequest.Word("hi", 80, "correct", List.of())), null, java.util.Map.of(), "C1");
+
+        String a1 = FeedbackPromptBuilder.userPrompt(base);
+        String c1 = FeedbackPromptBuilder.userPrompt(advanced);
+
+        assertThat(a1).contains("mức A1", "ít thuật ngữ", "Điểm tổng: 80/100");
+        assertThat(c1).contains("mức C1").doesNotContain("ít thuật ngữ").contains("Điểm tổng: 80/100");
+        assertThat(FeedbackPromptBuilder.userPrompt(new FeedbackRequest("Hi", 80, null, null, null, null, List.of())))
+                .doesNotContain("Cách viết nhận xét");
+    }
+
+    @Test
     void userPrompt_forAFlawlessWordHasNoWeakSoundList() {
         String prompt = FeedbackPromptBuilder.userPrompt(new FeedbackRequest("Hi", 95, 95.0, 95.0, 100.0, 90.0,
                 List.of(new FeedbackRequest.Word("hi", 95, "correct", List.of()))));
@@ -62,6 +78,6 @@ class FeedbackPromptBuilderTest {
 
         assertThat(system).contains("tiếng Việt", "không bịa", "TỐI ĐA 3 lỗi", "GOM theo âm", "JSON");
         assertThat(system).contains("từ chức năng", "KHÔNG viết cách đặt lưỡi", "keep_going", "listen_word", "ask_tutor", "retry");
-        assertThat(FeedbackPromptBuilder.VERSION).isEqualTo("shadowing-feedback-v2");
+        assertThat(FeedbackPromptBuilder.VERSION).isEqualTo("shadowing-feedback-v3");
     }
 }

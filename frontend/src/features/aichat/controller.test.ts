@@ -47,7 +47,7 @@ vi.mock("@/features/tutor/audio", () => ({
   int16ToBase64: () => "",
 }));
 
-const limits = { maxQuestions: 5, maxSeconds: 900, wrapUpAtSeconds: 840, startTimeoutSeconds: 15, idleAskSeconds: 60, idleEndSeconds: 90 };
+const limits = { maxQuestions: 8, maxSeconds: 900, wrapUpAtSeconds: 840, startTimeoutSeconds: 15, idleAskSeconds: 60, idleEndSeconds: 90 };
 const balance = { kind: "free", balance: 15 } as unknown as LiveStart["balance"];
 const clips = [
   { n: 1, startMs: 0, endMs: 4000 },
@@ -60,7 +60,7 @@ const msg = (id: number, role: ChatMessage["role"], over: Partial<ChatMessage> =
 });
 const session = (messages: ChatMessage[], over: Partial<ChatSession> = {}): ChatSession => ({
   id: "s1", mode: "live", style: "qa", status: "active", startedAt: "t", endedAt: null, expiresAt: "t", answered: messages.filter((m) => m.role === "student").length,
-  maxQuestions: 5, awaitingSummary: false, summary: null, messages, ...over,
+  maxQuestions: 8, awaitingSummary: false, summary: null, messages, ...over,
 });
 const turn = (s: ChatSession): ChatTurn => ({ session: s, credit: { charged: 0, balance }, expired: false });
 const apiError = (code: string) => Object.assign(new Error(code), { response: { data: { code } } });
@@ -296,12 +296,12 @@ describe("LiveChatController.give_feedback", () => {
   });
 
   it("lượt cuối bỏ qua câu hỏi đi kèm và bảo gia sư chào kết", async () => {
-    const full = Array.from({ length: 5 }, (_, i) => [msg(i * 2 + 1, "tutor"), msg(i * 2 + 2, "student")]).flat();
+    const full = Array.from({ length: 8 }, (_, i) => [msg(i * 2 + 1, "tutor"), msg(i * 2 + 2, "student")]).flat();
     api.liveFeedback.mockResolvedValue(session(full));
     await openLive();
     tutorSpeaks();
 
-    toolCall("give_feedback", { answer: "a", feedback: "Tốt.", better: "", next_question: "Six?" });
+    toolCall("give_feedback", { answer: "a", feedback: "Tốt.", better: "", next_question: "Nine?" });
     await flush();
 
     expect(api.liveQuestion).not.toHaveBeenCalled();
@@ -370,8 +370,8 @@ describe("LiveChatController.next_question, give_feedback, end_session", () => {
     expect(api.liveFeedback.mock.calls[0][2].answer).toBe("from the tutor");
   });
 
-  it("câu trả lời thứ 5 bảo gia sư chào kết và gọi end_session", async () => {
-    const full = Array.from({ length: 5 }, (_, i) => [msg(i * 2 + 1, "tutor"), msg(i * 2 + 2, "student")]).flat();
+  it("câu trả lời thứ 8 bảo gia sư chào kết và gọi end_session", async () => {
+    const full = Array.from({ length: 8 }, (_, i) => [msg(i * 2 + 1, "tutor"), msg(i * 2 + 2, "student")]).flat();
     api.liveFeedback.mockResolvedValue(session(full));
     await openLive();
     tutorSpeaks();
@@ -383,7 +383,7 @@ describe("LiveChatController.next_question, give_feedback, end_session", () => {
     expect(response.instruction).toContain("end_session");
   });
 
-  it("server từ chối câu hỏi thứ 6: gia sư được bảo kết thúc", async () => {
+  it("server từ chối câu hỏi thứ 9: gia sư được bảo kết thúc", async () => {
     api.liveQuestion.mockRejectedValue(apiError("AI_CHAT_QUESTION_LIMIT"));
     await openLive();
     tutorSpeaks();
@@ -540,6 +540,29 @@ describe("LiveChatController.play_clip", () => {
     expect(h.live.sendRealtimeInput).toHaveBeenCalledTimes(1);
   });
 
+  it("video phát lâu hơn thời lượng đoạn (tải chậm): micro vẫn khóa cho đến khi phát xong", async () => {
+    let finish!: (ok: boolean) => void;
+    const play = vi.fn().mockReturnValue(new Promise<boolean>((resolve) => (finish = resolve)));
+    const controller = await openLive();
+    controller.setPlayClip(play);
+    tutorSpeaks();
+    await flush();
+    h.live.sendRealtimeInput.mockClear();
+
+    toolCall("play_clip", { sentence: 2 });
+    await flush();
+    await vi.advanceTimersByTimeAsync(30_000); // lâu hơn nhiều so với đoạn 4 giây
+    expect(controller.getState().playingClip).toBe(true);
+    h.onChunk!(new Int16Array(10));
+    expect(h.live.sendRealtimeInput).not.toHaveBeenCalled();
+
+    finish(true);
+    await flush();
+    await vi.advanceTimersByTimeAsync(2_000);
+    h.onChunk!(new Int16Array(10));
+    expect(h.live.sendRealtimeInput).toHaveBeenCalledTimes(1);
+  });
+
   it("câu không có hoặc video không phát được: báo lỗi để gia sư hỏi tiếp bình thường", async () => {
     const controller = await openLive();
     controller.setPlayClip(vi.fn().mockResolvedValue(false));
@@ -585,7 +608,7 @@ describe("LiveChatController.replayClip", () => {
     return controller;
   };
 
-  it("câu hỏi gắn với một câu của bài: phát ngay đoạn đó rồi báo gia sư, mỗi câu hỏi một lần", async () => {
+  it("câu hỏi gắn với một câu của bài: lần đầu phát đoạn rồi báo gia sư hỏi lại, các lần sau chỉ phát đoạn (AC-AI-37)", async () => {
     const play = vi.fn().mockResolvedValue(true);
     const controller = await askWithSentence(play, 2);
     expect(controller.getState().questionClipN).toBe(2);
@@ -594,9 +617,15 @@ describe("LiveChatController.replayClip", () => {
 
     expect(play).toHaveBeenCalledWith(4000, 8000);
     expect(h.live.sendRealtimeInput).toHaveBeenCalledWith({ text: expect.stringContaining("câu 2") });
-    expect(controller.getState().replayUsed).toBe(true);
-    await controller.replayClip(); // lần hai cho cùng câu hỏi bị bỏ qua
-    expect(play).toHaveBeenCalledTimes(1);
+    expect(controller.getState().replayCount).toBe(1);
+    h.live.sendRealtimeInput.mockClear();
+
+    await controller.replayClip(); // lần hai: vẫn phát nhưng gia sư không bị nhắc nữa
+    await controller.replayClip();
+
+    expect(play).toHaveBeenCalledTimes(3);
+    expect(controller.getState().replayCount).toBe(3);
+    expect(h.live.sendRealtimeInput).not.toHaveBeenCalled();
   });
 
   it("câu hỏi mới mở lại lượt nghe lại và không tính vào 3 lần của gia sư", async () => {
@@ -607,7 +636,7 @@ describe("LiveChatController.replayClip", () => {
     toolCall("next_question", { question: "Q2?", sentence: 2 });
     await flush();
 
-    expect(controller.getState().replayUsed).toBe(false);
+    expect(controller.getState().replayCount).toBe(0);
     expect(controller.getState().questionClipN).toBe(2);
     for (let i = 0; i < 3; i++) {
       toolCall("play_clip", { sentence: 1 });
@@ -626,6 +655,11 @@ describe("LiveChatController.replayClip", () => {
 
     expect(play).not.toHaveBeenCalled();
     expect(h.live.sendRealtimeInput).toHaveBeenCalledWith({ text: expect.stringContaining("play_clip") });
+    h.live.sendRealtimeInput.mockClear();
+
+    await controller.replayClip(); // chỉ một lần khi câu hỏi không gắn đoạn nào
+
+    expect(h.live.sendRealtimeInput).not.toHaveBeenCalled();
   });
 
   it("số câu không có trong bài thì coi như không gắn câu nào", async () => {
@@ -639,7 +673,7 @@ describe("LiveChatController.replayClip", () => {
 
     await controller.replayClip();
 
-    expect(controller.getState().replayUsed).toBe(false);
+    expect(controller.getState().replayCount).toBe(0);
     expect(h.live.sendRealtimeInput).not.toHaveBeenCalled();
   });
 
@@ -684,6 +718,24 @@ describe("LiveChatController.noteActivity", () => {
     expect(asks()).toBe(0); // chưa đủ 60 giây kể từ lần bấm cuối
 
     await vi.advanceTimersByTimeAsync(11_000);
+    expect(asks()).toBe(1);
+  });
+});
+
+describe("LiveChatController.replayClip, setExternalAudio (AC-AI-37)", () => {
+  it("video đang phát thì không đếm im lặng; dừng rồi mới đếm tiếp (AC-AI-37)", async () => {
+    const controller = await openLive();
+    tutorSpeaks();
+    await flush();
+    h.live.sendRealtimeInput.mockClear();
+    const asks = () => h.live.sendRealtimeInput.mock.calls.filter(([arg]) => arg.text?.includes("im lặng")).length;
+
+    controller.setExternalAudio(true);
+    await vi.advanceTimersByTimeAsync(100_000);
+    expect(asks()).toBe(0);
+
+    controller.setExternalAudio(false);
+    await vi.advanceTimersByTimeAsync(61_000);
     expect(asks()).toBe(1);
   });
 });

@@ -66,7 +66,7 @@ class LessonChatApiIntegrationTest {
     @BeforeEach
     void defaults() {
         reset(ai);
-        when(ai.open(any())).thenReturn(generated("Who is talking in the video?"));
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("Who is talking in the video?", null)));
         when(ai.reply(any(), any(), any(), anyBoolean()))
                 .thenReturn(generated(new Reply("Đúng rồi, đó là một người đàn ông.",
                         "A man is speaking at the start.", "Where is he?")));
@@ -87,7 +87,7 @@ class LessonChatApiIntegrationTest {
                 .andExpect(jsonPath("$.data.session.messages.length()").value(1))
                 .andExpect(jsonPath("$.data.session.messages[0].role").value("tutor"))
                 .andExpect(jsonPath("$.data.session.messages[0].text").value("Who is talking in the video?"))
-                .andExpect(jsonPath("$.data.session.maxQuestions").value(5))
+                .andExpect(jsonPath("$.data.session.maxQuestions").value(8))
                 .andExpect(jsonPath("$.data.credit.charged").value(5)) // 5 credit mỗi cuộc trò chuyện (BR-AI-04)
                 .andExpect(jsonPath("$.data.credit.balance.balance").value(95));
 
@@ -95,6 +95,98 @@ class LessonChatApiIntegrationTest {
         verify(ai).open(context.capture());
         assertThat(context.getValue().transcript()).contains("I woke up early today", "Then I went to work");
         assertThat(used(user)).isEqualTo(5);
+    }
+
+    // ── AC-AI-34, AC-AI-35, AC-AI-36 ──────────────────────────────────────────────────
+
+    @Test
+    void secondConversationOnTheSameLesson_getsTheEarlierQuestionsToAvoidRepeating_AC_AI_34() throws Exception {
+        UUID user = newUser();
+        UUID lesson = lesson(false);
+        startSession(user, lesson);
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("What did he eat?", null)));
+
+        startSession(user, lesson);
+
+        ArgumentCaptor<LessonChatAi.Lesson> context = ArgumentCaptor.forClass(LessonChatAi.Lesson.class);
+        verify(ai, times(2)).open(context.capture());
+        assertThat(context.getAllValues().get(0).earlierQuestions()).isEmpty();
+        assertThat(context.getAllValues().get(1).earlierQuestions()).containsExactly("Who is talking in the video?");
+    }
+
+    @Test
+    void earlierQuestionsOfAnotherLearnerOrAnotherLesson_areNotShared_AC_AI_34() throws Exception {
+        UUID lesson = lesson(false);
+        startSession(newUser(), lesson);
+        startSession(newUser(), lesson);
+        UUID user = newUser();
+        startSession(user, lesson(false));
+
+        ArgumentCaptor<LessonChatAi.Lesson> context = ArgumentCaptor.forClass(LessonChatAi.Lesson.class);
+        verify(ai, times(3)).open(context.capture());
+        assertThat(context.getAllValues()).allSatisfy(c -> assertThat(c.earlierQuestions()).isEmpty());
+    }
+
+    @Test
+    void tutorIsGivenTheLearnerLevelNotTheLessonLevel_AC_AI_35() throws Exception {
+        UUID user = newUser();
+        jdbc.update("UPDATE users SET cefr_level = 'A2' WHERE id = ?", user);
+
+        startSession(user, lesson(false)); // bài mức B1
+
+        ArgumentCaptor<LessonChatAi.Lesson> context = ArgumentCaptor.forClass(LessonChatAi.Lesson.class);
+        verify(ai).open(context.capture());
+        assertThat(context.getValue().learnerLevel()).isEqualTo("A2");
+        assertThat(context.getValue().cefrLevel()).isEqualTo("B1");
+    }
+
+    @Test
+    void learnerWithoutChosenLevelOrHistory_getsA1_AC_AI_35() throws Exception {
+        startSession(newUser(), lesson(false));
+
+        ArgumentCaptor<LessonChatAi.Lesson> context = ArgumentCaptor.forClass(LessonChatAi.Lesson.class);
+        verify(ai).open(context.capture());
+        assertThat(context.getValue().learnerLevel()).isEqualTo("A1");
+    }
+
+    @Test
+    void questionTiedToASentence_carriesTheClipForReplay_AC_AI_36() throws Exception {
+        UUID user = newUser();
+        UUID lesson = lesson(false);
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("What did he do next?", 2)));
+
+        start(user, lesson)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.session.messages[0].clip.n").value(2))
+                .andExpect(jsonPath("$.data.session.messages[0].clip.startMs").isNumber())
+                .andExpect(jsonPath("$.data.session.messages[0].clip.endMs").isNumber());
+    }
+
+    @Test
+    void nextQuestionOfAReply_keepsItsSentenceAndSavesItForTheHistory_AC_AI_36() throws Exception {
+        UUID user = newUser();
+        UUID lesson = lesson(false);
+        UUID session = startSession(user, lesson); // câu mở đầu không gắn câu nào
+        when(ai.reply(any(), any(), any(), anyBoolean()))
+                .thenReturn(generated(new Reply("Tốt.", "", "Where did he go?", 1)));
+
+        answerText(user, lesson, session, "A man.").andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.session.messages[0].clip").doesNotExist())
+                .andExpect(jsonPath("$.data.session.messages[2].clip.n").value(1));
+
+        mockMvc.perform(get(BASE.formatted(lesson) + "/sessions/" + session).headers(auth(user)))
+                .andExpect(jsonPath("$.data.messages[2].clip.n").value(1));
+    }
+
+    @Test
+    void sentenceNumberOutsideTheLesson_isTreatedAsNoClip_AC_AI_36() throws Exception {
+        UUID user = newUser();
+        UUID lesson = lesson(false); // 2 câu
+        when(ai.open(any())).thenReturn(generated(new LessonChatAi.Question("What did he do next?", 99)));
+
+        start(user, lesson)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.session.messages[0].clip").doesNotExist());
     }
 
     // ── AC-AI-02 ───────────────────────────────────────────────────────────────────
@@ -207,25 +299,25 @@ class LessonChatApiIntegrationTest {
     }
 
     @Test
-    void fifthAnswer_endsTheSessionWithSummaryAndNoSixthQuestion_AC_AI_05() throws Exception {
+    void eighthAnswer_endsTheSessionWithSummaryAndNoNinthQuestion_AC_AI_05() throws Exception {
         UUID user = newUser();
         UUID lesson = lesson(false);
         UUID session = startSession(user, lesson);
-        for (int i = 1; i <= 4; i++) {
+        for (int i = 1; i <= 7; i++) {
             answerText(user, lesson, session, "Answer " + i).andExpect(status().isOk())
                     .andExpect(jsonPath("$.data.session.status").value("active"));
         }
 
-        answerText(user, lesson, session, "Answer 5")
+        answerText(user, lesson, session, "Answer 8")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.session.status").value("completed"))
-                .andExpect(jsonPath("$.data.session.answered").value(5))
+                .andExpect(jsonPath("$.data.session.answered").value(8))
                 .andExpect(jsonPath("$.data.session.summary").value("Bạn hiểu bài khá tốt."))
-                .andExpect(jsonPath("$.data.session.messages.length()").value(10)); // 5 câu hỏi + 5 câu trả lời
+                .andExpect(jsonPath("$.data.session.messages.length()").value(16)); // 8 câu hỏi + 8 câu trả lời
 
         ArgumentCaptor<Boolean> finalTurn = ArgumentCaptor.forClass(Boolean.class);
-        verify(ai, times(5)).reply(any(), any(), any(), finalTurn.capture());
-        assertThat(finalTurn.getAllValues()).containsExactly(false, false, false, false, true);
+        verify(ai, times(8)).reply(any(), any(), any(), finalTurn.capture());
+        assertThat(finalTurn.getAllValues()).containsExactly(false, false, false, false, false, false, false, true);
     }
 
     @Test
@@ -380,7 +472,7 @@ class LessonChatApiIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT status FROM ai_conversations WHERE user_id = ?", String.class, user))
                 .isEqualTo("error");
         // thử lại tạo phiên mới được
-        doReturn(generated("Who is talking?")).when(ai).open(any());
+        doReturn(generated(new LessonChatAi.Question("Who is talking?", null))).when(ai).open(any());
         start(user, lesson).andExpect(status().isOk());
         // phiên lỗi chưa có dòng hội thoại nào nên không hiện trong lịch sử
         mockMvc.perform(get(BASE.formatted(lesson) + "/sessions").headers(auth(user)))
@@ -414,15 +506,15 @@ class LessonChatApiIntegrationTest {
         UUID user = newUser();
         UUID lesson = lesson(false);
         UUID session = startSession(user, lesson);
-        for (int i = 1; i <= 4; i++) {
+        for (int i = 1; i <= 7; i++) {
             answerText(user, lesson, session, "Answer " + i).andExpect(status().isOk());
         }
         when(ai.summarize(any(), any())).thenThrow(new BusinessException(ErrorCode.AI_FEEDBACK_UNAVAILABLE))
                 .thenReturn(generated("Tổng kết."));
 
-        answerText(user, lesson, session, "Answer 5").andExpect(status().isOk())
+        answerText(user, lesson, session, "Answer 8").andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.session.status").value("active"))
-                .andExpect(jsonPath("$.data.session.answered").value(5))
+                .andExpect(jsonPath("$.data.session.answered").value(8))
                 .andExpect(jsonPath("$.data.session.awaitingSummary").value(true));
 
         finish(user, lesson, session).andExpect(status().isOk())

@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.lingualoop.backend.ai.FeedbackRequest;
 import com.lingualoop.backend.common.exception.NotFoundException;
 import com.lingualoop.backend.lesson.dto.SentenceView;
+import com.lingualoop.backend.level.LearnerLevelService;
 import com.lingualoop.backend.lesson.enums.PracticeMode;
 import com.lingualoop.backend.lesson.service.SentenceQueryService;
 import com.lingualoop.backend.shadowing.azure.ExpectedPhonemes;
@@ -38,6 +39,7 @@ class FeedbackRequestLoader {
     private final SentenceQueryService sentenceQueryService;
     private final AttemptSnapshots snapshots;
     private final PhonemeTips phonemeTips;
+    private final LearnerLevelService levels;
 
     /** @throws NotFoundException lượt không tồn tại, không phải của người gọi, hoặc không phải lượt shadowing */
     @Transactional(readOnly = true)
@@ -58,7 +60,8 @@ class FeedbackRequestLoader {
                 .toList();
         return new FeedbackRequest(sentence.text(), value(attempt.getTotalScore()), nullable(attempt.getAccuracyScore()),
                 nullable(attempt.getFluencyScore()), nullable(attempt.getCompletenessScore()),
-                nullable(attempt.getProsodyScore()), words, previousOf(userId, attempt), tipsFor(words));
+                nullable(attempt.getProsodyScore()), words, previousOf(userId, attempt), tipsFor(words),
+                levels.currentLevel(userId).level());
     }
 
     /** Lượt gần nhất trước đó của CÙNG câu (không phải cùng bài), để nhận xét nói rõ tiến bộ hay tụt lùi. */
