@@ -24,6 +24,7 @@ Các quy tắc dùng cho nhiều phân hệ. Mỗi quy tắc chỉ định nghĩ
 |---|---|---|
 | BR-CM-05 | Mỗi yêu cầu nộp câu trả lời hoặc bài làm mang một mã định danh duy nhất theo từng học viên; yêu cầu được gửi lại do mất kết nối mạng không tạo bản ghi thứ hai. | BR-DI-21, BR-HT-16 |
 | BR-CM-06 | Ngày của học viên (ngày đã học, ngày ôn, khung giờ nhắc học) tính theo ngày lịch trên múi giờ cá nhân, mặc định là `Asia/Ho_Chi_Minh`. Thống kê hệ thống tính theo giờ Việt Nam (BR-NK-07). | BR-HT-21, BR-HT-34, BR-TH-02, BR-TK-23 |
+| BR-CM-12 | Ở các danh sách quản lý có phân trang của giáo viên và quản trị viên, bộ lọc, từ khóa và trang đang xem được giữ khi tác nhân mở một mục rồi quay về danh sách (nút "Về danh sách" hoặc nút Lùi của trình duyệt) và khi tải lại trang. Đổi bộ lọc hoặc từ khóa thì về trang đầu; từ khóa chỉ được áp dụng khi tác nhân ngừng gõ khoảng 300 ms. Đổi trang thì đưa tác nhân về đầu danh sách. Trang đang xem vượt số trang hiện có (mục cuối của trang cuối vừa bị gỡ, đường dẫn cũ) thì lùi về trang cuối còn dữ liệu. | UC-BH-01, UC-BT-01, UC-QT-01, UC-QT-05, UC-XL-01, UC-XL-05, UC-NK-01 |
 
 ## Học tập
 

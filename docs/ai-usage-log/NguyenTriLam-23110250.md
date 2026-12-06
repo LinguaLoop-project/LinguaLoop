@@ -1119,6 +1119,18 @@
 - **Commit:** 1b0e93c
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-097
+
+- **Ngày:** 2026-12-05
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Ở Luyện tập hôm nay, người mới không có câu nào để ôn mà không được giải thích, người học giỏi (mọi câu từ 80 điểm) không có câu để ôn; đổi tên use case "Ôn tập kiến thức" thành "Luyện tập hôm nay"
+- **Vị trí code do AI sinh (`file:hàm`):** `practice/repository/SentenceReviewRepository.java:findExtraToday` (bậc câu từ 80 điểm), `review/DailyReviewServiceImpl.java:sentenceGuide`, `review/DailyPlanView.java:SentenceGuide`, `frontend/src/features/review/components/SentenceGuideNotice.tsx`, `flow.ts:planDescriptionKey`; BR-HT-37, BR-HT-31, AC-HT-83 đến 85
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện vấn đề, chọn mốc 7 ngày và yêu cầu đổi tên use case. Chưa sửa nội dung AI viết
+- **Commit:** 32e269a
+- **Lỗi liên quan:** NONE
+
 ### AI-LAM-098
 
 - **Ngày:** 2026-12-06

@@ -1,6 +1,6 @@
 import type { CardSources, SentenceOutcome, TodaySuggestions } from "./types";
 
-/** Các chặng của phiên Luyện tập hằng ngày: thẻ, đoạn chuyển ngắn, câu, tổng kết (UC-HT-05). */
+/** Các chặng của phiên Luyện tập hôm nay: thẻ, đoạn chuyển ngắn, câu, tổng kết (UC-HT-05). */
 export type DailyPhase = "cards" | "bridge" | "sentences" | "summary";
 
 export interface PlanLike {
@@ -31,6 +31,17 @@ export function startPhase(plan: PlanLike, extraRound: boolean): DailyPhase | "e
 /** Sau chặng thẻ: có câu thì qua đoạn chuyển rồi tới phần câu, không có (luồng 2b hoặc "Ôn tiếp") thì tổng kết. */
 export function phaseAfterCards(plan: PlanLike, extraRound: boolean): "bridge" | "summary" {
   return sentenceCount(plan, extraRound) > 0 ? "bridge" : "summary";
+}
+
+/**
+ * Khóa chữ mô tả phiên: ghi cả thẻ lẫn câu khi có cả hai, chỉ ghi phần có việc để không hiện "… rồi 0 câu". `remaining` là
+ * khi học viên đã ôn một phần trong ngày.
+ */
+export function planDescriptionKey(cards: number, sentences: number, remaining: boolean): string {
+  const prefix = remaining ? "today.reviewDescRemaining" : "today.reviewDesc";
+  if (cards > 0 && sentences === 0) return `${prefix}Cards`;
+  if (cards === 0 && sentences > 0) return `${prefix}Sentences`;
+  return prefix;
 }
 
 export type CardSourceKey = keyof CardSources;

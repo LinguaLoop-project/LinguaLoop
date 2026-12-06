@@ -81,11 +81,19 @@ class SentenceReviewServiceImpl implements SentenceReviewService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ReviewPlanSentence> findExtraToday(UUID userId, boolean userPro, Instant dayStart, int perMode) {
+    public List<ReviewPlanSentence> findExtraToday(UUID userId, boolean userPro, Instant dayStart, Instant idleBefore,
+            int perMode) {
         if (perMode <= 0) {
             return List.of();
         }
-        return reviews.findExtraToday(userId, userPro, dayStart, perMode).stream().map(e -> planSentence(e, true)).toList();
+        return reviews.findExtraToday(userId, userPro, dayStart, idleBefore, perMode).stream()
+                .map(e -> planSentence(e, true)).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.Optional<Instant> firstAttemptAt(UUID userId) {
+        return java.util.Optional.ofNullable(reviews.firstAttemptAt(userId));
     }
 
     private static ReviewPlanSentence planSentence(SentenceReviewRepository.PlanEntry e, boolean extra) {

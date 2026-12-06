@@ -22,6 +22,10 @@
     "reviewTitle": "Luyện tập hôm nay",
     "reviewDesc": "Phiên hôm nay gồm {{cards}} thẻ từ vựng rồi {{sentences}} câu, theo mục tiêu mỗi ngày của bạn.",
     "reviewDescRemaining": "Hôm nay bạn còn {{cards}} thẻ từ vựng và {{sentences}} câu để hoàn thành mục tiêu.",
+    "reviewDescCards": "Phiên hôm nay gồm {{cards}} thẻ từ vựng, theo mục tiêu mỗi ngày của bạn.",
+    "reviewDescSentences": "Phiên hôm nay gồm {{sentences}} câu, theo mục tiêu mỗi ngày của bạn.",
+    "reviewDescRemainingCards": "Hôm nay bạn còn {{cards}} thẻ từ vựng để hoàn thành mục tiêu.",
+    "reviewDescRemainingSentences": "Hôm nay bạn còn {{sentences}} câu để hoàn thành mục tiêu.",
     "doneTitle": "Hôm nay bạn đã ôn xong",
     "doneDesc": "Không còn thẻ hay câu nào cần ôn.",
     "doneQuota": "Bạn đã ôn đủ định mức hôm nay. Còn {{cards}} thẻ và {{sentences}} câu đến hạn, có thể để ngày mai.",
@@ -70,7 +74,8 @@
     "reinforceTag": "Củng cố",
     "reinforceHint": "Chỉ luyện thêm, không đổi lịch ôn của thẻ.",
     "extraSentence": "Luyện thêm",
-    "extraSentenceHint": "Câu bạn đã luyện nhưng điểm còn thấp, không nằm trong Câu cần ôn."
+    "extraSentenceHint": "Câu bạn đã luyện nhưng điểm còn thấp, không nằm trong Câu cần ôn.",
+    "extraSentenceHintHigh": "Câu bạn từng làm tốt nhưng đã lâu chưa luyện lại, không nằm trong Câu cần ôn."
   },
   "daily": {
     "title": "Luyện tập hôm nay",
@@ -147,6 +152,14 @@
     "nextNone": "Chưa có thẻ nào được hẹn ôn.",
     "learnNew": "Học từ mới",
     "practiceLessons": "Luyện bài học"
+  },
+  "guide": {
+    "startTitle": "Luyện một bài để có câu ôn",
+    "startDesc": "Hôm nay chưa có câu nào để ôn vì bạn chưa luyện câu nào. Làm một bài Nghe chép hoặc Shadowing, những câu bạn luyện sẽ được gợi ý ôn lại ở đây.",
+    "dictationAction": "Nghe chép: {{title}}",
+    "shadowingAction": "Shadowing: {{title}}",
+    "firstDayTitle": "Bạn vừa luyện những câu đầu tiên",
+    "firstDayDesc": "Câu bạn vừa luyện sẽ được gợi ý ôn lại ở đây: câu điểm thấp từ ngày mai, câu điểm cao sau 7 ngày."
   },
   "suggest": {
     "title": "Gợi ý cho mục tiêu {{minutes}} phút hôm nay",

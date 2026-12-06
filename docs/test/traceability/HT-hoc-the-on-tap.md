@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/HT-hoc-the-on-tap/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 82 AC, 16 đã có test, 23 một phần, 43 thiếu.
+Tổng hợp: 85 AC, 19 đã có test, 23 một phần, 43 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -41,7 +41,7 @@ Tổng hợp: 82 AC, 16 đã có test, 23 một phần, 43 thiếu.
 | AC-HT-33 | Lỗi chấm phát âm Shadowing không đánh dấu đã ôn hôm nay | UC-HT-04 | A | DailyReviewApiIntegrationTest.markReviewed_withoutARecentAttempt_isRefusedAndNothingIsMarked_BR_HT_21_AC_HT_33 | Một phần (chỉ kiểm tra không có lượt thật thì không đánh dấu; chưa test nhánh lỗi chấm của Azure ở giao diện) |
 | AC-HT-34 | Thông báo khi không còn câu cần ôn trong ngày | UC-HT-04 | D | DailyReviewApiIntegrationTest.plan_nothingToReview_returnsEmptyPlanAndNextDueTime_AC_HT_40; `frontend/src/features/review/flow.test.ts` | Một phần (chưa test thông báo "không còn câu nào cần ôn" ở trang Ôn câu riêng) |
 | AC-HT-35 | Giữ kết quả khi dừng giữa chừng hoặc mất kết nối | UC-HT-04 |  |  | Thiếu |
-| AC-HT-36 | Cấu trúc, thứ tự và định mức của phiên Ôn tập kiến thức theo thời lượng mục tiêu ngày | UC-HT-05 | D, B | DailyReviewApiIntegrationTest.plan_quotaFollowsTheDailyGoal_AC_HT_36; DailyReviewApiIntegrationTest.plan_defaultGoalWith35Cards_takesTwentyCardsAndTwoPlusTwoSentences_AC_HT_36; `frontend/src/features/review/flow.test.ts` | Đã có |
+| AC-HT-36 | Cấu trúc, thứ tự và định mức của phiên Luyện tập hôm nay theo thời lượng mục tiêu ngày | UC-HT-05 | D, B | DailyReviewApiIntegrationTest.plan_quotaFollowsTheDailyGoal_AC_HT_36; DailyReviewApiIntegrationTest.plan_defaultGoalWith35Cards_takesTwentyCardsAndTwoPlusTwoSentences_AC_HT_36; `frontend/src/features/review/flow.test.ts` | Đã có |
 | AC-HT-37 | Chọn Ôn thêm ở cuối phiên chỉ lấy thêm thẻ từ vựng | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_quotaReachedWithMoreCardsDue_showsDoneAndSuggestionsButKeepsAMoreRound_AC_HT_58_AC_HT_60; `frontend/src/features/review/flow.test.ts` | Đã có |
 | AC-HT-38 | Không chọn lại câu đã ôn khi mở phiên lần hai trong ngày | UC-HT-05 | D | DailyReviewApiIntegrationTest.markReviewed_afterARealAttempt_removesTheSentenceFromTheNextPlan_AC_HT_38; DailyReviewApiIntegrationTest.plan_hidesSentencesReviewedTodayInTheLearnersTimezone_BR_HT_21 | Đã có |
 | AC-HT-39 | Bảo toàn tiến độ khi thoát phiên giữa chừng | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_cardsReviewedTodayAreDeductedFromTheDailyQuota_BR_HT_24_AC_HT_59; DailyReviewApiIntegrationTest.plan_sentencesReviewedTodayAreDeductedPerMode_BR_HT_24_AC_HT_59 | Một phần (chỉ kiểm tra dữ liệu và kế hoạch phiên sau; chưa test nút Thoát ở giao diện) |
@@ -58,6 +58,9 @@ Tổng hợp: 82 AC, 16 đã có test, 23 một phần, 43 thiếu.
 | AC-HT-80 | Gói Free không lấp bằng nội dung Pro | UC-HT-05 | D, A | DailyFrameApiIntegrationTest.freeLearnerNeverGetsProCards_whileProLearnerDoes_AC_HT_80; DailyReviewApiIntegrationTest.plan_extraSentences_skipProLessonsForFreeLearners_AC_HT_80 | Đã có |
 | AC-HT-81 | Học viên chưa học bộ nào được chọn bộ khởi đầu theo cấp độ | UC-HT-05 | D, B | VocabSuggestionServiceTest.starterDeck_prefersTheDeckAtTheLearnersLevel_AC_HT_81; VocabSuggestionServiceTest.starterDeck_learnerWithoutPracticeIsTreatedAsA1_AC_HT_81; VocabSuggestionServiceTest.starterDeck_unleveledDeckIsTheLastResort_AC_HT_81; DailyReviewApiIntegrationTest.plan_neverStudied_startsWithTheDeckAtTheLearnersLevel_BR_HT_32_AC_HT_81; DailyFrameApiIntegrationTest.neverStudied_newWordsComeFromTheStarterDeckAtTheLearnersLevel_AC_HT_81 | Đã có |
 | AC-HT-82 | Trình độ đã chọn được ưu tiên hơn lịch sử luyện | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_chosenLevelWinsOverHistory_forNewWordsAndLessonSuggestions_AC_HT_82 | Đã có |
+| AC-HT-83 | Câu điểm cao đã lâu chưa luyện lấp sau câu điểm thấp, câu luyện lâu nhất trước | UC-HT-05 | D, A, B | DailyReviewApiIntegrationTest.plan_highScoreSentencesNotPractisedForSevenDays_fillAfterLowScoreOnes_oldestFirst_AC_HT_83; DailyReviewApiIntegrationTest.plan_highScoreSentences_skipProLessonsForFreeLearners_AC_HT_83 | Đã có |
+| AC-HT-84 | Học viên chưa luyện câu nào được mời luyện một bài cụ thể | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_learnerWhoNeverPractisedASentence_isInvitedToStartWithSpecificLessons_AC_HT_84; `frontend/src/features/review/flow.test.ts` (mô tả phiên không ghi "0 câu") | Đã có |
+| AC-HT-85 | Báo câu vừa luyện sẽ được ôn lại; không hướng dẫn khi đã luyện từ trước | UC-HT-05 | D, A | DailyReviewApiIntegrationTest.plan_firstPracticeToday_isToldTheSentenceWillBeReviewedLater_AC_HT_85; DailyReviewApiIntegrationTest.plan_learnerWhoPractisedBefore_hasNoGuideEvenWhenNothingIsDue_AC_HT_85 | Đã có |
 | AC-HT-42 | Lưu một nghĩa mới từ từ điển | UC-HT-06 |  |  | Thiếu |
 | AC-HT-43 | Lưu trùng một nghĩa đang lưu không báo lỗi | UC-HT-06 |  |  | Thiếu |
 | AC-HT-44 | Lưu nhiều nghĩa khác nhau của cùng một từ | UC-HT-06 |  |  | Thiếu |

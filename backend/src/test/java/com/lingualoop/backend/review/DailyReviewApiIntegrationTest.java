@@ -29,7 +29,7 @@ import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.vocab.VocabTestData;
 
 /**
- * Phiên Luyện tập hằng ngày (UC-HT-05) trên Postgres thật: định mức theo mục tiêu ngày (BR-HT-33), cách chọn câu
+ * Phiên Luyện tập hôm nay (UC-HT-05) trên Postgres thật: định mức theo mục tiêu ngày (BR-HT-33), cách chọn câu
  * (BR-HT-20) và đánh dấu "đã ôn hôm nay" (BR-HT-21). Mỗi test dùng học viên và bài riêng nên không đụng nhau.
  */
 @SpringBootTest
@@ -739,7 +739,7 @@ class DailyReviewApiIntegrationTest {
         list(user, inList, "dictation", "50", "1 hour");
         practised(user, x, "dictation", "45", 3);
         practised(user, y, "dictation", "70", 3);
-        practised(user, z, "dictation", "90", 3);                  // từ 80 điểm: không bao giờ là câu luyện thêm
+        practised(user, z, "dictation", "90", 3);                  // từ 80 điểm và mới luyện 3 ngày: chưa là câu luyện thêm
         learnedEverything(user);
 
         as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(2))
@@ -761,6 +761,88 @@ class DailyReviewApiIntegrationTest {
         org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
                 "SELECT count(*) FROM user_sentence_review WHERE user_id = ? AND sentence_id = ?", Long.class, user, x))
                 .isZero();
+    }
+
+    @Test
+    void plan_highScoreSentencesNotPractisedForSevenDays_fillAfterLowScoreOnes_oldestFirst_AC_HT_83() throws Exception {
+        UUID user = student(30);                                   // 3 câu mỗi chế độ
+        UUID lesson = lesson(false, "published", false);
+        UUID low = sentenceIn(lesson, 0);
+        UUID oldest = sentenceIn(lesson, 1);
+        UUID older = sentenceIn(lesson, 2);
+        UUID sixDays = sentenceIn(lesson, 3);
+        UUID spare = sentenceIn(lesson, 4);
+        practised(user, low, "dictation", "60", 2);                // dưới 80 điểm: đứng trước mọi câu điểm cao
+        practised(user, oldest, "dictation", "95", 20);
+        practised(user, older, "dictation", "85", 8);
+        practised(user, sixDays, "dictation", "99", 6);            // mới 6 ngày: chưa đủ lâu
+        practised(user, spare, "dictation", "90", 7);              // 7 ngày nhưng định mức đã đủ 3 câu
+        learnedEverything(user);
+
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(3))
+                .andExpect(jsonPath("$.data.sentences[0].sentenceId").value(low.toString()))
+                .andExpect(jsonPath("$.data.sentences[1].sentenceId").value(oldest.toString()))
+                .andExpect(jsonPath("$.data.sentences[1].extra").value(true))
+                .andExpect(jsonPath("$.data.sentences[2].sentenceId").value(older.toString()))
+                .andExpect(jsonPath("$.data.sentencesPending").value(0))
+                .andExpect(jsonPath("$.data.sentenceGuide").doesNotExist());
+        // Câu từ 80 điểm không tự vào danh sách Câu cần ôn
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT count(*) FROM user_sentence_review WHERE user_id = ?", Long.class, user)).isZero();
+
+        // Vừa luyện lại câu oldest hôm nay thì nó không được chọn lại, câu sixDays vẫn chưa đủ 7 ngày
+        attempts.insertAttempt(user, oldest, "dictation", "normal", true, false, Instant.now());
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences[?(@.sentenceId=='" + oldest + "')]").isEmpty())
+                .andExpect(jsonPath("$.data.sentences[?(@.sentenceId=='" + sixDays + "')]").isEmpty())
+                .andExpect(jsonPath("$.data.sentences[2].sentenceId").value(spare.toString()));
+    }
+
+    @Test
+    void plan_highScoreSentences_skipProLessonsForFreeLearners_AC_HT_83() throws Exception {
+        UUID free = student(15);
+        UUID lesson = lesson(true, "published", false);
+        UUID sentence = sentenceIn(lesson, 0);
+        practised(free, sentence, "shadowing", "90", 30);
+        learnedEverything(free);
+
+        as(free, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(0));
+    }
+
+    @Test
+    void plan_learnerWhoNeverPractisedASentence_isInvitedToStartWithSpecificLessons_AC_HT_84() throws Exception {
+        UUID user = student(15);
+        UUID topic = lessonFixtures.topic("Start " + base);
+        UUID dictation = lessonFixtures.lesson(topic, "Mời đầu tiên " + base, false, "published", "A1", nextViews(), false);
+        lessonFixtures.sentence(dictation, 0, "Good morning, everyone.");
+
+        // Còn thẻ để ôn nên phiên vẫn có việc, nhưng phần câu trống và được giải thích
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(0))
+                .andExpect(jsonPath("$.data.sentenceGuide.kind").value("START"))
+                .andExpect(jsonPath("$.data.sentenceGuide.dictationLesson.id").value(dictation.toString()))
+                .andExpect(jsonPath("$.data.sentenceGuide.shadowingLesson.id").value(dictation.toString()));
+    }
+
+    @Test
+    void plan_firstPracticeToday_isToldTheSentenceWillBeReviewedLater_AC_HT_85() throws Exception {
+        UUID user = student(15);
+        UUID sentence = sentenceIn(lesson(false, "published", false), 0);
+        long attempt = attempts.insertAttempt(user, sentence, "dictation", "normal", false, false, Instant.now());
+        attempts.setScore(attempt, "50");
+        learnedEverything(user);
+
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.sentenceGuide.kind").value("FIRST_DAY"))
+                .andExpect(jsonPath("$.data.sentenceGuide.dictationLesson").doesNotExist());
+    }
+
+    @Test
+    void plan_learnerWhoPractisedBefore_hasNoGuideEvenWhenNothingIsDue_AC_HT_85() throws Exception {
+        UUID user = student(15);
+        UUID sentence = sentenceIn(lesson(false, "published", false), 0);
+        practised(user, sentence, "dictation", "90", 3);
+        learnedEverything(user);
+
+        as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(0))
+                .andExpect(jsonPath("$.data.sentenceGuide").doesNotExist());
     }
 
     @Test

@@ -6,6 +6,7 @@ import ErrorState from "@/components/common/ErrorState";
 import Icon from "@/components/common/Icon";
 import Skeleton from "@/components/common/Skeleton";
 import { useAuthStore } from "@/features/auth";
+import { useListReturnPath } from "@/hooks/useListParams";
 import { formatDate, formatDateTime, formatNumber, formatVnd } from "../../adminFormat";
 import { ADMIN_USERS_PATH } from "../../adminUsers";
 import { Avatar, RoleBadge, StatusBadge } from "../../components/admin/AdminBits";
@@ -29,6 +30,7 @@ export default function AdminUserDetailPage() {
   const { id } = useParams<{ id: string }>();
   const query = useAdminUserDetail(id);
   const [dialog, setDialog] = useState<DialogKind | null>(null);
+  const usersPath = useListReturnPath(ADMIN_USERS_PATH);
 
   let body;
   if (query.isLoading) {
@@ -48,7 +50,7 @@ export default function AdminUserDetailPage() {
   const user = query.data;
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-5 p-6">
-      <Link to={ADMIN_USERS_PATH} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
+      <Link to={usersPath} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
         <Icon name="arrow-left" className="size-4" />
         {t("back")}
       </Link>

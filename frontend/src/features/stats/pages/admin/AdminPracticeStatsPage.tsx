@@ -55,26 +55,32 @@ export default function AdminPracticeStatsPage() {
       {data && (
         <div className={`flex flex-col gap-5 transition-opacity ${query.isPlaceholderData ? "opacity-60" : ""}`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <StatTile label={t("practice.learners")} value={count(data.learners)} sub={<Delta metric={data.learners} />} />
-            <StatTile label={t("practice.dictation")} value={count(data.dictationAttempts)} sub={<Delta metric={data.dictationAttempts} />} />
-            <StatTile label={t("practice.shadowing")} value={count(data.shadowingAttempts)} sub={<Delta metric={data.shadowingAttempts} />} />
-            <StatTile label={t("practice.reviews")} value={count(data.reviews)} sub={<Delta metric={data.reviews} />} />
+            <StatTile icon="users" tone="vocab" label={t("practice.learners")} value={count(data.learners)} sub={<Delta metric={data.learners} />} />
+            <StatTile icon="headphones" tone="dictation" label={t("practice.dictation")} value={count(data.dictationAttempts)} sub={<Delta metric={data.dictationAttempts} />} />
+            <StatTile icon="mic" tone="shadowing" label={t("practice.shadowing")} value={count(data.shadowingAttempts)} sub={<Delta metric={data.shadowingAttempts} />} />
+            <StatTile icon="gallery-vertical-end" tone="vocab" label={t("practice.reviews")} value={count(data.reviews)} sub={<Delta metric={data.reviews} />} />
             <StatTile
+              icon="circle-check"
               label={t("practice.lessonsCompleted")}
               value={count(data.lessonsCompleted)}
               sub={<Delta metric={data.lessonsCompleted} />}
             />
             <StatTile
+              icon="headphones"
+              tone="dictation"
               label={t("practice.dictationAvg")}
               value={formatDecimal(data.dictationAvgScore.current, language)}
               sub={<Delta metric={data.dictationAvgScore} />}
             />
             <StatTile
+              icon="mic"
+              tone="shadowing"
               label={t("practice.shadowingAvg")}
               value={formatDecimal(data.shadowingAvgScore.current, language)}
               sub={<Delta metric={data.shadowingAvgScore} />}
             />
             <StatTile
+              icon="target"
               label={t("practice.correctRate")}
               value={formatPct(data.correctRatePct.current, language)}
               sub={<Delta metric={data.correctRatePct} />}
@@ -93,6 +99,7 @@ export default function AdminPracticeStatsPage() {
               format={int}
               ariaLabel={t("practice.dailyChart")}
               emptyText={isEmptySeries(data.daily) ? t("empty") : undefined}
+              variant="stacked"
             />
           </Panel>
 

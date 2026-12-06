@@ -50,10 +50,15 @@ public interface SentenceReviewService {
 
     /**
      * Câu luyện thêm của từng chế độ, tối đa {@code perMode} câu mỗi chế độ (BR-HT-31): câu đã luyện, không ở trong danh
-     * Câu cần ôn, lượt gần nhất dưới 80 điểm, chưa luyện, chưa ôn và chưa bỏ qua từ {@code dayStart}. Dùng để lấp phần thiếu
-     * của phiên Luyện tập hằng ngày; hệ thống không thêm các câu này vào danh sách.
+     * Câu cần ôn, chưa luyện, chưa ôn và chưa bỏ qua từ {@code dayStart}; trước hết là câu có lượt gần nhất dưới 80 điểm,
+     * rồi tới câu từ 80 điểm đã không luyện từ {@code idleBefore} trở đi (câu luyện lâu nhất trước). Dùng để lấp phần thiếu
+     * của phiên Luyện tập hôm nay; hệ thống không thêm các câu này vào danh sách.
      */
-    List<ReviewPlanSentence> findExtraToday(UUID userId, boolean userPro, Instant dayStart, int perMode);
+    List<ReviewPlanSentence> findExtraToday(UUID userId, boolean userPro, Instant dayStart, Instant idleBefore,
+            int perMode);
+
+    /** Thời điểm lượt luyện câu đầu tiên của học viên ở bất kỳ chế độ nào; trống nếu học viên chưa luyện câu nào. */
+    java.util.Optional<Instant> firstAttemptAt(UUID userId);
 
     /** Lấy một câu cần ôn cụ thể của học viên để mở trực tiếp màn Ôn câu. */
     List<ReviewPlanSentence> findSingleReviewSentence(UUID userId, UUID sentenceId, PracticeMode mode, boolean userPro);
