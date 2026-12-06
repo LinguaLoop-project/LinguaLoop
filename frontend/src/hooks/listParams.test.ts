@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildListParams, listReturnPath, parseListFilter, parseListPage, rememberListSearch } from "./listParams";
 
 interface Filter {
@@ -57,7 +57,16 @@ describe("buildListParams", () => {
 });
 
 describe("listReturnPath", () => {
-  beforeEach(() => sessionStorage.clear());
+  // Vitest chạy môi trường node, không có sessionStorage: giả lập bằng Map.
+  beforeEach(() => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("sessionStorage", {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    });
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it("chưa nhớ gì thì về danh sách mặc định", () => {
     expect(listReturnPath("/admin/lessons")).toBe("/admin/lessons");
