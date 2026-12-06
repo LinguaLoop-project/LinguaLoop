@@ -4,7 +4,7 @@ import { fetchShowcase, formatDuration } from "./api";
 
 vi.mock("@/api/axiosClient", () => ({ publicAxios: { get: vi.fn() }, axiosClient: { get: vi.fn() } }));
 
-describe("bài học giới thiệu trên trang chủ (AC-TC-44)", () => {
+describe("fetchShowcase (AC-TC-44)", () => {
   it("gọi API công khai không kèm token và trả phần data", async () => {
     const showcase = { lessons: [], topics: ["Travel"] };
     vi.mocked(publicAxios.get).mockResolvedValueOnce({ data: { data: showcase } });

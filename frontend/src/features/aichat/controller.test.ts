@@ -104,7 +104,7 @@ beforeEach(() => {
 
 afterEach(() => vi.useRealTimers());
 
-describe("chi phí phiên (BR-GA-12)", () => {
+describe("LiveChatController.leave (BR-GA-12)", () => {
   it("đóng phiên đã bắt đầu: cộng số token Gemini báo trong từng tin nhắn và báo về server một lần", async () => {
     const controller = await openLive();
     tutorSpeaks();
@@ -130,7 +130,7 @@ describe("chi phí phiên (BR-GA-12)", () => {
   });
 });
 
-describe("bắt đầu", () => {
+describe("LiveChatController.start", () => {
   it("xin token, nối Gemini, mời gia sư bắt đầu và chưa báo started cho tới khi gia sư nói", async () => {
     await openLive();
 
@@ -201,7 +201,7 @@ describe("bắt đầu", () => {
   });
 });
 
-describe("tool đến cùng lúc với started", () => {
+describe("LiveChatController.next_question", () => {
   it("next_question chờ lời báo started xong rồi mới gửi lên server", async () => {
     let release!: () => void;
     api.liveStarted.mockReturnValue(new Promise((resolve) => (release = () => resolve({ charged: 5, balance }))));
@@ -219,7 +219,7 @@ describe("tool đến cùng lúc với started", () => {
   });
 });
 
-describe("lời gọi tool đến trước mọi âm thanh", () => {
+describe("LiveChatController.start, next_question", () => {
   it("lượt đầu bắt đầu bằng next_question: báo started trước rồi mới gửi câu hỏi", async () => {
     const order: string[] = [];
     api.liveStarted.mockImplementation(async () => {
@@ -239,7 +239,7 @@ describe("lời gọi tool đến trước mọi âm thanh", () => {
   });
 });
 
-describe("một lượt gia sư chỉ nói một lần", () => {
+describe("LiveChatController.give_feedback", () => {
   const lastResponse = () => h.live.sendToolResponse.mock.calls.at(-1)![0].functionResponses[0].response;
 
   it("give_feedback mang theo câu hỏi tiếp theo: ghi nhận xét rồi câu hỏi và bảo gia sư nói MỘT lần", async () => {
@@ -321,7 +321,7 @@ describe("một lượt gia sư chỉ nói một lần", () => {
   });
 });
 
-describe("tool của gia sư", () => {
+describe("LiveChatController.next_question, give_feedback, end_session", () => {
   it("next_question ghi câu hỏi lên server rồi trả số câu cho gia sư", async () => {
     api.liveQuestion.mockResolvedValue(session([msg(1, "tutor")]));
     const controller = await openLive();
@@ -411,7 +411,7 @@ describe("tool của gia sư", () => {
   });
 });
 
-describe("kết thúc", () => {
+describe("LiveChatController.leave", () => {
   it("người học bấm Kết thúc sau khi gia sư đã nói: đóng phiên trên server", async () => {
     const controller = await openLive();
     tutorSpeaks();
@@ -479,7 +479,7 @@ describe("kết thúc", () => {
   });
 });
 
-describe("gia sư quên gọi tool", () => {
+describe("LiveChatController.nudge", () => {
   it("nói xong câu chào mà không gọi next_question: được nhắc sau 7 giây, tối đa 3 lần", async () => {
     await openLive();
     tutorSpeaks();
@@ -511,7 +511,7 @@ describe("gia sư quên gọi tool", () => {
   });
 });
 
-describe("kiểu trò chuyện và phát lại video", () => {
+describe("LiveChatController.play_clip", () => {
   it("gửi kiểu đã chọn khi mở phiên", async () => {
     const controller = new LiveChatController({ lessonId: "l1", style: "interview", api: api as unknown as LiveChatParams["api"] });
     await controller.start();
@@ -573,7 +573,7 @@ describe("kiểu trò chuyện và phát lại video", () => {
   });
 });
 
-describe("người học bấm nghe lại video", () => {
+describe("LiveChatController.replayClip", () => {
   const askWithSentence = async (play: PlayClip, sentence?: number) => {
     api.liveQuestion.mockResolvedValue(session([msg(1, "tutor")]));
     const controller = await openLive();
@@ -670,7 +670,7 @@ describe("người học bấm nghe lại video", () => {
   });
 });
 
-describe("tra từ trong lúc trò chuyện", () => {
+describe("LiveChatController.noteActivity", () => {
   it("bấm trong khung chat đặt lại bộ đếm im lặng, gia sư chưa hỏi \"bạn còn đó không\"", async () => {
     const controller = await openLive();
     tutorSpeaks();
@@ -688,7 +688,7 @@ describe("tra từ trong lúc trò chuyện", () => {
   });
 });
 
-describe("micro và gợi ý", () => {
+describe("LiveChatController.setMuted, askHint", () => {
   it("tắt micro thì không gửi âm thanh cho gia sư", async () => {
     const controller = await openLive();
     h.live.sendRealtimeInput.mockClear();
@@ -732,7 +732,7 @@ describe("errorCode", () => {
   });
 });
 
-describe("chữ chép lời của người học", () => {
+describe("LiveChatController.transcript", () => {
   it("chữ Gemini đến trễ giữa lượt gia sư: được lưu làm câu trả lời và không cắt phụ đề gia sư", async () => {
     api.liveFeedback.mockResolvedValue(turn(session([msg(1, "tutor"), msg(2, "student")])));
     const controller = await openLive();

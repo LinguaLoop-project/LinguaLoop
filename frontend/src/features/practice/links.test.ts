@@ -72,7 +72,7 @@ describe("deepLinkTarget", () => {
   });
 });
 
-describe("chuỗi giao diện Từ & câu đã lưu", () => {
+describe("locales/mywords.json", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en))].sort()).toEqual([...new Set(leafPaths(vi))].sort());
   });

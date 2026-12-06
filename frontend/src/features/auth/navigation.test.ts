@@ -2,17 +2,17 @@ import { describe, expect, it } from "vitest";
 import { homePathFor, onboardingRedirectFor } from "./navigation";
 
 describe("onboardingRedirectFor (BR-TK-12, AC-TK-46)", () => {
-  it("sends a student who has not set up a profile to /onboarding from any other page", () => {
+  it("đưa học viên chưa lập hồ sơ về /onboarding từ mọi trang khác", () => {
     const student = { role: "student", onboarded: false } as const;
     expect(onboardingRedirectFor(student, "/student")).toBe("/onboarding");
     expect(onboardingRedirectFor(student, "/student/vocab")).toBe("/onboarding");
   });
 
-  it("does not loop on the onboarding page itself", () => {
+  it("không chuyển hướng lặp ngay trên trang onboarding", () => {
     expect(onboardingRedirectFor({ role: "student", onboarded: false }, "/onboarding")).toBeNull();
   });
 
-  it("leaves onboarded students, teachers and admins alone", () => {
+  it("để yên học viên đã lập hồ sơ, giáo viên và quản trị viên", () => {
     expect(onboardingRedirectFor({ role: "student", onboarded: true }, "/student")).toBeNull();
     expect(onboardingRedirectFor({ role: "teacher", onboarded: false }, "/instructor")).toBeNull();
     expect(onboardingRedirectFor({ role: "admin", onboarded: false }, "/admin")).toBeNull();
@@ -20,7 +20,7 @@ describe("onboardingRedirectFor (BR-TK-12, AC-TK-46)", () => {
 });
 
 describe("homePathFor", () => {
-  it("opens onboarding first for a new student and the student home afterwards", () => {
+  it("học viên mới vào onboarding trước, sau đó mới vào trang chủ học viên", () => {
     expect(homePathFor({ role: "student", onboarded: false })).toBe("/onboarding");
     expect(homePathFor({ role: "student", onboarded: true })).toBe("/student");
   });
