@@ -1119,6 +1119,18 @@
 - **Commit:** 1b0e93c
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-098
+
+- **Ngày:** 2026-12-06
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Giải quyết issue #109 (AI hỏi và nhận xét theo trình độ học viên, trò chuyện theo bài 8 câu, trải đều video, không lặp câu đã hỏi) và #99 (nghe lại đoạn video khi Thực hành với AI, ở cả giọng nói và chat chữ); sau đó khóa micro trong lúc phát đoạn video
+- **Vị trí code do AI sinh (`file:hàm`):** `level/LevelGuidance.java`, `aichat/LessonChatPrompts.java:system, live, open, reply`, `aichat/LessonChatServiceImpl.java:numbered, context, clipOf`, `aichat/LessonChatRepository.java:earlierQuestions`, `V20261206_1000__ai_message_sentence.sql`, `ai/FeedbackPromptBuilder.java`, `tutor/TutorPromptBuilder.java`, `frontend/src/features/aichat/controller.ts:replayClip, #runClip`, `components/ChatThread.tsx`; BR-AI-25, BR-AI-26, AC-AI-34 đến 37
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn hai issue, đặt yêu cầu về nhận dạng giọng nói và quyết định tắt micro khi phát đoạn video. Chưa sửa nội dung AI viết. Chưa thử với Gemini thật và chưa kiểm tra trên trình duyệt
+- **Commit:** d16bf38
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
