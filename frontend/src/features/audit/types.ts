@@ -88,3 +88,9 @@ export interface AuditFilter {
   period: AuditPeriod;
   q: string;
 }
+
+/** Một ngày sự cố đã được đánh dấu; `day` có dạng `yyyy-mm-dd`. */
+export interface StreakIncident {
+  day: string;
+  note: string | null;
+}

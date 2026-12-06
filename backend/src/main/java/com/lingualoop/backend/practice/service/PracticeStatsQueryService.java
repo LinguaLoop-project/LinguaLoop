@@ -25,6 +25,9 @@ public interface PracticeStatsQueryService {
     /** Ngày lịch có ít nhất một lượt làm Nghe chép hoặc Shadowing (BR-TH-02). */
     Set<LocalDate> activeDays(UUID userId);
 
+    /** Thời điểm lượt hợp lệ đầu tiên của mỗi câu khác nhau trong {@code [from, until)}, tăng dần (BR-TH-22). */
+    List<Instant> firstValidAttemptTimes(UUID userId, Instant from, Instant until);
+
     SentenceCountsView sentenceCounts(UUID userId, Instant since);
 
     /** Số lượt làm Nghe chép và Shadowing mỗi ngày lịch từ {@code since}, chỉ các ngày có lượt (BR-TH-15). */

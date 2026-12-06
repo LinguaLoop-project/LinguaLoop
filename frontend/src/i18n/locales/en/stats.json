@@ -65,6 +65,21 @@
       "fri": "Fri",
       "sat": "Sat",
       "sun": "Sun"
+    },
+    "keepItShielded": "Study today to keep your {{count}}-day streak. If you don't, 1 of your {{shields}} streak shields is used",
+    "lost": "Your {{count}}-day streak ended. Study today to start a new one",
+    "shields": "{{count}}/{{max}} streak shields",
+    "shieldsHint": "Every 7 studied days earns 1 shield, up to {{max}}. A missed day uses 1 shield automatically",
+    "lastLost": "Streak just lost",
+    "totalDays": "Total days studied",
+    "nextMilestone": "Next milestone",
+    "milestone": "{{remaining}} more days to reach {{target}} days",
+    "marks": {
+      "studied": "studied",
+      "protected": "kept by a streak shield",
+      "recovered": "kept by a make-up",
+      "incident": "system incident day, streak kept",
+      "none": "not studied"
     }
   },
   "summary": {
@@ -283,5 +298,14 @@
       "practice": "Practice now",
       "practiceLibrary": "Pick a lesson to practice"
     }
+  },
+  "recovery": {
+    "aria": "Win back your streak",
+    "title": "Win back your {{count}}-day streak",
+    "hint": "Practise {{required}} different sentences in Dictation or Shadowing",
+    "timeLeft": "{{hours}} hours left",
+    "progress": "{{done}}/{{required}} sentences",
+    "progressAria": "{{done}} of {{required}} sentences practised to win back the streak",
+    "cta": "Practise now"
   }
 }

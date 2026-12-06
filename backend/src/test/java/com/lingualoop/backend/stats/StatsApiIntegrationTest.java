@@ -52,6 +52,7 @@ class StatsApiIntegrationTest {
     @Autowired private DictationTestData users;
     @Autowired private AttemptTestData attempts;
     @Autowired private VocabTestData vocab;
+    @Autowired private StreakIncidentService incidents;
     @Autowired private LessonFixtures fixtures;
     @Autowired private JwtTokenService jwtTokenService;
 
@@ -148,6 +149,29 @@ class StatsApiIntegrationTest {
         }
         as(lapsed, get(OVERVIEW)).andExpect(jsonPath("$.data.streak.current").value(0))
                 .andExpect(jsonPath("$.data.streak.longest").value(4));
+    }
+
+    @Test
+    void streak_keepsTheRunOverIncidentDaysTheAdminMarked_AC_TH_39() throws Exception {
+        UUID user = users.newUser();
+        UUID s = sentence(lesson(false, "published"), 0);
+        dictation(user, s, at(4), 80);
+        dictation(user, s, at(3), 80);
+        LocalDate yesterday = LocalDate.now(ZONE).minusDays(1);
+        LocalDate twoDaysAgo = LocalDate.now(ZONE).minusDays(2);
+
+        as(user, get("/api/v1/stats/streak")).andExpect(jsonPath("$.data.current").value(0))
+                .andExpect(jsonPath("$.data.lostStreak").value(2));
+
+        try {
+            incidents.add(user, twoDaysAgo, "Mất kết nối máy chủ");
+            incidents.add(user, yesterday, null);
+            as(user, get("/api/v1/stats/streak")).andExpect(jsonPath("$.data.current").value(2))
+                    .andExpect(jsonPath("$.data.shields").value(0));
+        } finally {
+            incidents.remove(twoDaysAgo);
+            incidents.remove(yesterday);
+        }
     }
 
     @Test

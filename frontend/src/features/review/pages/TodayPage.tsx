@@ -11,7 +11,7 @@ import { buttonClasses } from "@/components/common/buttonStyles";
 import { useAuthStore } from "@/features/auth";
 import { useLessonSearch } from "@/features/lesson";
 import { LevelReminder } from "@/features/user/level";
-import { StatsDashboard, useStreak, type Streak } from "@/features/stats";
+import { StatsDashboard, StreakRecoveryCard, useStreak, type Streak } from "@/features/stats";
 import CardSourceChips from "../components/CardSourceChips";
 import SuggestionCards from "../components/SuggestionCards";
 import SentenceGuideNotice from "../components/SentenceGuideNotice";
@@ -466,6 +466,8 @@ export default function TodayPage() {
       </header>
 
       <LevelReminder />
+
+      {streakQuery.data?.recovery && <StreakRecoveryCard recovery={streakQuery.data.recovery} />}
 
       {query.isPending && (
         <div role="status" aria-label={t("loading")}>
