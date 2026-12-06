@@ -67,7 +67,7 @@ export default function AppFooter({ config }: { config: ShellConfig }) {
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col items-start gap-3">
-            <Link to={config.homePath} className="flex items-center gap-2.5 font-display text-xl font-bold leading-none text-text no-underline" aria-label={t("student.sidebar.homeLabel")}>
+            <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-bold leading-none text-text no-underline" aria-label={t("student.sidebar.homeLabel")}>
               <LogoMark size={32} />
               <LogoWordmark size={26} />
             </Link>

@@ -197,7 +197,7 @@ export default function Sidebar({ config, collapsed, drawerOpen, onToggleCollaps
           type="button"
           className="flex cursor-pointer items-center gap-2.5 border-0 bg-transparent px-1.5 py-1 text-left text-text"
           onClick={() => {
-            navigate(config.homePath);
+            navigate("/");
             onNavigate();
           }}
           aria-label={t(`${config.ns}.sidebar.homeLabel`)}
