@@ -22,7 +22,7 @@ const session = (over: Partial<ChatSession> = {}): ChatSession => ({
   endedAt: null,
   expiresAt: "2026-11-20T00:15:00Z",
   answered: 0,
-  maxQuestions: 5,
+  maxQuestions: 8,
   awaitingSummary: false,
   summary: null,
   messages: [message("tutor", 1)],
@@ -52,8 +52,8 @@ describe("aichat utils", () => {
 
   it("questionNumber counts tutor lines and is capped at the maximum", () => {
     expect(questionNumber(session())).toBe(1);
-    const many = Array.from({ length: 12 }, (_, i) => message(i % 2 === 0 ? "tutor" : "student", i));
-    expect(questionNumber(session({ messages: many }))).toBe(5);
+    const many = Array.from({ length: 20 }, (_, i) => message(i % 2 === 0 ? "tutor" : "student", i));
+    expect(questionNumber(session({ messages: many }))).toBe(8);
   });
 
   it("canFinish needs an open session and at least one answer (BR-AI-09)", () => {
