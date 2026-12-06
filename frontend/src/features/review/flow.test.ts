@@ -4,6 +4,7 @@ import {
   cardSourceParts,
   hasFilledCards,
   hasSuggestions,
+  planDescriptionKey,
   phaseAfterCards,
   startPhase,
   stepStates,
@@ -85,6 +86,20 @@ describe("hasSuggestions", () => {
   it("is false when there is nothing to suggest or no suggestions at all", () => {
     expect(hasSuggestions({ newWords: null, dictationLesson: null, shadowingLesson: null })).toBe(false);
     expect(hasSuggestions(null)).toBe(false);
+  });
+});
+
+describe("planDescriptionKey", () => {
+  it("names both parts when the session has cards and sentences", () => {
+    expect(planDescriptionKey(10, 4, false)).toBe("today.reviewDesc");
+    expect(planDescriptionKey(10, 4, true)).toBe("today.reviewDescRemaining");
+  });
+
+  it("names only the part that has work, never a zero part (AC-HT-84)", () => {
+    expect(planDescriptionKey(20, 0, false)).toBe("today.reviewDescCards");
+    expect(planDescriptionKey(0, 4, false)).toBe("today.reviewDescSentences");
+    expect(planDescriptionKey(8, 0, true)).toBe("today.reviewDescRemainingCards");
+    expect(planDescriptionKey(0, 3, true)).toBe("today.reviewDescRemainingSentences");
   });
 });
 

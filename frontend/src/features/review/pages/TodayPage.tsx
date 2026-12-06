@@ -14,7 +14,8 @@ import { LevelReminder } from "@/features/user/level";
 import { StatsDashboard, useStreak, type Streak } from "@/features/stats";
 import CardSourceChips from "../components/CardSourceChips";
 import SuggestionCards from "../components/SuggestionCards";
-import { hasSuggestions } from "../flow";
+import SentenceGuideNotice from "../components/SentenceGuideNotice";
+import { hasSuggestions, planDescriptionKey } from "../flow";
 import { useDailyPlan } from "../hooks";
 import type { DailyPlan } from "../types";
 
@@ -317,7 +318,7 @@ function ReviewCard({ plan, streak }: { plan: DailyPlan; streak?: Streak }) {
           </div>
           <p className="mt-1 text-text-muted">
             {hasWork
-              ? t(plan.cardsDoneToday + plan.sentencesDoneToday > 0 ? "today.reviewDescRemaining" : "today.reviewDesc", {
+              ? t(planDescriptionKey(plan.cardsInPlan, plan.sentences.length, plan.cardsDoneToday + plan.sentencesDoneToday > 0), {
                   cards: plan.cardsInPlan,
                   sentences: plan.sentences.length,
                 })
@@ -368,6 +369,8 @@ function ReviewCard({ plan, streak }: { plan: DailyPlan; streak?: Streak }) {
           <Stat icon="target" value={t("today.minutes", { count: plan.dailyMinutes })} label={t("today.goal")} tone="assessment" />
         )}
       </div>
+
+      {plan.sentenceGuide && <SentenceGuideNotice guide={plan.sentenceGuide} showLessons={!suggestions} />}
 
       {hasWork ? (
         <div className="flex flex-col gap-4">

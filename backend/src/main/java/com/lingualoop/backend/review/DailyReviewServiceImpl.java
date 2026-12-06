@@ -39,6 +39,9 @@ class DailyReviewServiceImpl implements DailyReviewService {
     /** Số câu tối đa mỗi chế độ cho phiên Ôn câu riêng. */
     private static final int MAX_PER_MODE = 10;
 
+    /** Câu từ 80 điểm chỉ được lấp lại khi đã ít nhất ngần này ngày không luyện (BR-HT-31). */
+    private static final int IDLE_DAYS = 7;
+
     private static final List<PracticeMode> SENTENCE_MODES = List.of(PracticeMode.dictation, PracticeMode.shadowing);
 
     private final UserAccountService users;
@@ -67,7 +70,7 @@ class DailyReviewServiceImpl implements DailyReviewService {
         int cardsInPlan = frame.total();
         // Câu: Câu cần ôn trước, chế độ nào thiếu thì lấp bằng câu luyện thêm của chính chế độ đó (BR-HT-31).
         List<ReviewPlanSentence> extras = sentenceReview.findExtraToday(userId, subscriptions.isPro(userId), dayStart,
-                quota.sentencesPerMode());
+                idleBefore(user), quota.sentencesPerMode());
         List<ReviewPlanSentence> chosen = choose(reviewable, extras, mode ->
                 Math.max(0, quota.sentencesPerMode() - sentencesDone.getOrDefault(mode, 0)));
 
@@ -86,11 +89,28 @@ class DailyReviewServiceImpl implements DailyReviewService {
 
         // Đã đủ định mức hoặc hết việc thì đề xuất việc khác thay vì để học viên đứng trước một màn trống.
         TodaySuggestions suggestions = cardsInPlan == 0 && chosen.isEmpty() ? suggestionsFor(userId) : null;
+        DailyPlanView.SentenceGuide guide = chosen.isEmpty() ? sentenceGuide(userId, dayStart, suggestions) : null;
 
         return new DailyPlanView(user.dailyMinutes(), quota.cards(), due.dueTotal(), cardsInPlan,
                 new DailyPlanView.CardSources(frame.due(), frame.newWords(), frame.reinforce()),
                 Math.min(cardsDone, cardsTarget), cardsTarget, Math.min(quota.cards(), due.dueTotal()), due.nextDueAt(),
-                quota.sentencesPerMode(), reviewable.size(), sentencesDoneCapped, sentencesTarget, chosen, suggestions);
+                quota.sentencesPerMode(), reviewable.size(), sentencesDoneCapped, sentencesTarget, chosen, suggestions,
+                guide);
+    }
+
+    /**
+     * Hướng dẫn ở phần câu cho học viên mới (BR-HT-37): chưa luyện câu nào thì mời luyện một bài kèm bài cụ thể; lượt luyện
+     * câu đầu tiên là hôm nay thì báo câu vừa luyện sẽ được ôn lại sau. Bài gợi ý dùng lại của {@code suggestions} khi đã tính.
+     */
+    private DailyPlanView.SentenceGuide sentenceGuide(UUID userId, Instant dayStart, TodaySuggestions suggestions) {
+        Instant first = sentenceReview.firstAttemptAt(userId).orElse(null);
+        if (first != null) {
+            return first.isBefore(dayStart) ? null : new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.FIRST_DAY,
+                    null, null);
+        }
+        TodaySuggestions lessonsToStart = suggestions != null ? suggestions : suggestionsFor(userId);
+        return new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.START, lessonsToStart.dictationLesson(),
+                lessonsToStart.shadowingLesson());
     }
 
     @Override
@@ -189,6 +209,15 @@ class DailyReviewServiceImpl implements DailyReviewService {
             return sentenceReview.findSingleReviewSentence(userId, sentenceId, mode, subscriptions.isPro(userId));
         }
         return sentencePlan(userId, perMode);
+    }
+
+    /**
+     * Mốc để một câu điểm cao được coi là đã lâu chưa luyện (BR-HT-31): đầu ngày cách hôm nay 6 ngày, tức câu có lượt luyện
+     * cuối từ 7 ngày lịch trước trở về trước.
+     */
+    private Instant idleBefore(UserAccountView user) {
+        ZoneId zone = ZoneId.of(user.timezone());
+        return clock.instant().atZone(zone).toLocalDate().minusDays(IDLE_DAYS - 1L).atStartOfDay(zone).toInstant();
     }
 
     /** "Hôm nay" tính theo múi giờ của học viên (BR-HT-21). */

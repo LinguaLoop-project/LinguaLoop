@@ -20,7 +20,7 @@ export interface SentenceReviewFlowProps {
 }
 
 /**
- * Ôn một câu một lúc (UC-HT-04), dùng chung cho "Ôn câu" riêng và chặng câu của phiên Luyện tập hằng ngày. Cả phiên chỉ có
+ * Ôn một câu một lúc (UC-HT-04), dùng chung cho "Ôn câu" riêng và chặng câu của phiên Luyện tập hôm nay. Cả phiên chỉ có
  * một trình phát YouTube: video chỉ dựng lại khi sang câu của bài khác. Danh sách câu và thứ tự do server chọn (BR-HT-20).
  */
 export default function SentenceReviewFlow({ sentences, index, onFinished }: SentenceReviewFlowProps) {
@@ -53,7 +53,7 @@ export default function SentenceReviewFlow({ sentences, index, onFinished }: Sen
             {t(`mode.${sentence.mode}`)}
           </Badge>
           {sentence.extra && (
-            <span title={t("source.extraSentenceHint")}>
+            <span title={t(sentence.lastScore !== null && sentence.lastScore >= 80 ? "source.extraSentenceHintHigh" : "source.extraSentenceHint")}>
               <Badge variant="warning">{t("source.extraSentence")}</Badge>
             </span>
           )}
