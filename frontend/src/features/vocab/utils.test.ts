@@ -135,7 +135,7 @@ describe("partState", () => {
   });
 });
 
-describe("tiến độ bộ", () => {
+describe("isStarted, learnedCount", () => {
   const deck: DeckSummary = {
     id: "d",
     name: "Oxford A1",

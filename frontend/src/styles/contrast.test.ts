@@ -51,7 +51,7 @@ function palettes(): Palette[] {
   return found;
 }
 
-describe("bảng màu nhấn đạt tương phản chữ 4,5 (AC-TK-70)", () => {
+describe("palettes (AC-TK-70, contrast)", () => {
   const all = palettes();
 
   it("đọc được đủ 6 bảng màu ở cả hai chế độ", () => {
@@ -76,7 +76,7 @@ describe("bảng màu nhấn đạt tương phản chữ 4,5 (AC-TK-70)", () => 
   });
 });
 
-describe("nền giao diện không tô quá mức cho phép (AC-TK-70)", () => {
+describe("palettes (AC-TK-70, background)", () => {
   const blocks = [...css.matchAll(/:root\[data-learn-bg="(gradient|aurora)"\]\[data-theme="(dark|light)"\] body \{([^}]*)\}/g)];
 
   it("có đủ khối chuyển sắc và cực quang cho cả hai chế độ", () => {

@@ -8,7 +8,7 @@ function leafPaths(node: unknown, prefix = ""): string[] {
   return Object.entries(node).flatMap(([key, value]) => leafPaths(value, prefix ? `${prefix}.${key}` : key));
 }
 
-describe("chuỗi giao diện dùng chung (Câu cần ôn, ghi chú)", () => {
+describe("locales/practice.json", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en))].sort()).toEqual([...new Set(leafPaths(vi))].sort());
   });

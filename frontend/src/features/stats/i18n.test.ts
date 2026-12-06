@@ -27,7 +27,7 @@ const sources = Object.values(allSources).filter(
   (code) => !code.includes('useTranslation("statsAdmin")') && !code.includes('useTranslation("statsTeacher")'),
 );
 
-describe("chuỗi giao diện của thống kê học tập", () => {
+describe("locales/stats.json", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en))].sort()).toEqual([...new Set(leafPaths(vi))].sort());
   });

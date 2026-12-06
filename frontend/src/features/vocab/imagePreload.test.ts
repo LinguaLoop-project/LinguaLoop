@@ -22,7 +22,7 @@ describe("preloadImage", () => {
     vi.unstubAllGlobals();
   });
 
-  it("starts loading an image once, however often it is asked for", () => {
+  it("chỉ bắt đầu tải một ảnh một lần, dù được yêu cầu nhiều lần", () => {
     preloadImage("https://cdn.example.com/a.png");
     preloadImage("https://cdn.example.com/a.png");
     preloadImage("https://cdn.example.com/b.png");
@@ -30,7 +30,7 @@ describe("preloadImage", () => {
     expect(created.map((image) => image.src)).toEqual(["https://cdn.example.com/a.png", "https://cdn.example.com/b.png"]);
   });
 
-  it("ignores cards without an image", () => {
+  it("bỏ qua thẻ không có ảnh", () => {
     preloadImage(null);
     preloadImage(undefined);
     preloadImage("");
@@ -38,7 +38,7 @@ describe("preloadImage", () => {
     expect(created).toHaveLength(0);
   });
 
-  it("does nothing where there is no Image (server, tests)", () => {
+  it("không làm gì khi môi trường không có Image (server, test)", () => {
     vi.unstubAllGlobals();
     expect(() => preloadImage("https://cdn.example.com/a.png")).not.toThrow();
   });
