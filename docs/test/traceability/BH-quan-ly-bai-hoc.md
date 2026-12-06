@@ -60,9 +60,9 @@ Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp
 | AC-BH-87 | Rời màn hình khi chưa lưu | UC-BH-05 |  |  | Thiếu |
 | AC-BH-88 | Mất kết nối khi lưu câu | UC-BH-05 |  |  | Thiếu |
 | AC-BH-98 | Tách câu của bài chưa từng xuất bản | UC-BH-05 | D | LessonManageApiIntegrationTest.split_neverPublishedDraft_addsSentenceAndFillsIpa_AC_BH_98; sentenceDraft.test.ts "splitRow and mergeWithNext" | Đã có |
-| AC-BH-99 | Gộp hai câu | UC-BH-05 | D | LessonManageApiIntegrationTest.merge_twoSentences_keepsFirstIdAndDeletesSecond_AC_BH_99; sentenceDraft.test.ts "merges with the next sentence" | Đã có |
+| AC-BH-99 | Gộp hai câu | UC-BH-05 | D | LessonManageApiIntegrationTest.merge_twoSentences_keepsFirstIdAndDeletesSecond_AC_BH_99; sentenceDraft.test.ts "gộp với câu kế: nối chữ, giữ mốc ngoài cùng, xóa câu thứ hai" | Đã có |
 | AC-BH-100 | Bài đã từng xuất bản không tách, gộp được | UC-BH-05 | A | LessonManageApiIntegrationTest.split_lessonPublishedBefore_isLockedEvenAfterUnpublish_AC_BH_100 | Đã có |
-| AC-BH-101 | Chưa nhập mốc tách | UC-BH-05 | B | LessonManageApiIntegrationTest.split_newSentenceWithoutSplitTime_reportsErrorOnItsKey_AC_BH_101; sentenceDraft.test.ts "splits at the cursor" | Đã có |
+| AC-BH-101 | Chưa nhập mốc tách | UC-BH-05 | B | LessonManageApiIntegrationTest.split_newSentenceWithoutSplitTime_reportsErrorOnItsKey_AC_BH_101; sentenceDraft.test.ts "tách tại con trỏ, để trống mốc tách và gửi câu mới như câu thêm" | Đã có |
 | AC-BH-106 | Hoàn tác gộp câu | UC-BH-05 | D, B | sentenceDraft.test.ts "AC_BH_106 hoàn tác gộp khôi phục cả hai câu và không còn gì để lưu"; sentenceDraft.test.ts "AC_BH_106 hoàn tác lần gộp trước cũng hoàn tác các lần gộp sau trên cùng câu" | Đã có |
 | AC-BH-43 | Xuất bản thành công | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_completeDraft_publishesAndAudits_AC_BH_43 | Đã có |
 | AC-BH-44 | Chủ đề trở thành hiển thị | UC-BH-06 |  |  | Thiếu |
