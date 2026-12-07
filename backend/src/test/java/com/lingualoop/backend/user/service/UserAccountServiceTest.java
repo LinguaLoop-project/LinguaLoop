@@ -50,7 +50,7 @@ class UserAccountServiceTest {
     }
 
     @Test
-    void createFromGoogle_thenFindByGoogleSub() {
+    void createFromGoogle_thenFindByGoogleSub_AC_TK_17() {
         String sub = uniqueSub();
 
         UserAccountView created = service.createFromGoogle(sub, "g-" + UUID.randomUUID() + "@x.com", "Gia", "https://img/g.png");
@@ -80,7 +80,7 @@ class UserAccountServiceTest {
     }
 
     @Test
-    void linkGoogle_unverifiedLocalAccount_clearsPasswordAndReportsIt() {
+    void linkGoogle_unverifiedLocalAccount_clearsPasswordAndReportsIt_AC_TK_19() {
         UserAccountView local = service.createLocal("lk-" + UUID.randomUUID() + "@x.com", "Lan", "hash");
         String sub = uniqueSub();
 
@@ -95,7 +95,7 @@ class UserAccountServiceTest {
     }
 
     @Test
-    void linkGoogle_verifiedLocalAccount_keepsPassword() {
+    void linkGoogle_verifiedLocalAccount_keepsPassword_AC_TK_18() {
         UserAccountView local = service.createLocal("lv-" + UUID.randomUUID() + "@x.com", "Van", "hash");
         service.markEmailVerified(local.id());
 
@@ -112,7 +112,7 @@ class UserAccountServiceTest {
     }
 
     @Test
-    void updatePasswordHash_setsHashForGoogleOnlyUser() {
+    void updatePasswordHash_setsHashForGoogleOnlyUser_AC_TK_42() {
         UserAccountView google = service.createFromGoogle(uniqueSub(), "up-" + UUID.randomUUID() + "@x.com", "Uyen", null);
 
         service.updatePasswordHash(google.id(), "bcrypt-hash");
@@ -135,7 +135,7 @@ class UserAccountServiceTest {
     }
 
     @Test
-    void saveLearningProfile_firstTime_marksOnboardedAndStoresEverything() {
+    void saveLearningProfile_firstTime_marksOnboardedAndStoresEverything_AC_TK_47() {
         UserAccountView google = newGoogleStudent();
         assertThat(google.onboarded()).isFalse();
         assertThat(google.termsAccepted()).isFalse();
