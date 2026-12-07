@@ -17,7 +17,7 @@ import com.lingualoop.backend.user.dto.UserAccountView;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
-class UserAccountServiceTest {
+class UserAccountServiceIntegrationTest {
 
     @Autowired
     private UserAccountService service;

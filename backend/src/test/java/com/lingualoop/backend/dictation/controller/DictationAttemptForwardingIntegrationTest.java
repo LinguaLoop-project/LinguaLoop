@@ -39,7 +39,7 @@ import com.lingualoop.backend.practice.service.PracticeAttemptService;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import({TestcontainersConfiguration.class, DictationTestData.class})
-class DictationAttemptForwardingTest {
+class DictationAttemptForwardingIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private DictationTestData data;

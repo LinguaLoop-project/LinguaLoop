@@ -33,6 +33,8 @@ perf/                                                        # test hiệu năng
 
 Package của lớp test **trùng package** của lớp được test.
 
+Lớp nào khởi động Spring hoặc dùng Testcontainers thì tên phải kết thúc bằng `IntegrationTest` (hoặc `ExternalTest`), kể cả khi chỉ kiểm tra một service hay repository. Ngoại lệ duy nhất là `BackendApplicationTests` do Spring Initializr sinh. CI chạy `generate.py lint` để kiểm tra.
+
 Tên phương thức theo dạng `hànhĐộng_điềuKiện_kếtQuả_AC_<MODULE>_<số>`. Java không cho dấu `-` trong tên phương thức, nên mã AC viết bằng dấu gạch dưới: `AC-TK-13` thành `AC_TK_13`.
 
 Ví dụ: `login_fifthWrongPassword_locksAccountFor15Minutes_AC_TK_13`

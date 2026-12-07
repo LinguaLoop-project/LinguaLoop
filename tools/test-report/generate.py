@@ -238,6 +238,7 @@ VI_CHARS = re.compile("[àáảãạăắằẳẵặâấầẩẫậèéẻẽ
 # Lớp hạ tầng của test backend (không phải test, không phải dữ liệu mẫu); xem TESTING-CONVENTION.md mục 2.1.
 BACKEND_TEST_INFRA = {"TestBackendApplication", "TestcontainersConfiguration", "MutableClock", "TestClockConfiguration", "TestData"}
 BACKEND_METHOD_NAME_EXEMPT = {"BackendApplicationTests"}  # contextLoads do Spring Initializr sinh
+BOOTS_SPRING = re.compile(r"@(?:SpringBootTest|DataJpaTest|JdbcTest|WebMvcTest)|TestcontainersConfiguration")
 BACKEND_TEST_SUFFIXES =("IntegrationTest", "ExternalTest", "Tests", "Test", "TestData")
 
 
@@ -252,6 +253,9 @@ def cmd_lint(root: str) -> int:
                 core = re.sub(r"(_AC_[A-Z]+_\d+)+$", "", m.group(1))
                 if len([p for p in core.split("_") if p]) < 2:
                     problems.append(f"{os.path.relpath(f, root)}: tên phương thức {m.group(1)} phải có dạng hànhĐộng_điềuKiện_kếtQuả (ít nhất hànhĐộng_mô tả)")
+        if (name.endswith("Test") and not name.endswith(("IntegrationTest", "ExternalTest"))
+                and BOOTS_SPRING.search(read(f))):
+            problems.append(f"{os.path.relpath(f, root)}: unit test không được khởi động Spring hay CSDL; đổi tên lớp thành IntegrationTest")
         if name not in BACKEND_TEST_INFRA and not name.endswith(BACKEND_TEST_SUFFIXES):
             problems.append(f"{os.path.relpath(f, root)}: tên lớp phải kết thúc bằng Test, IntegrationTest, ExternalTest hoặc TestData")
     src_root = os.path.join(root, "frontend", "src")
