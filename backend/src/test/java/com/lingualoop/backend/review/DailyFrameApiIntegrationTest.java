@@ -29,7 +29,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import com.jayway.jsonpath.JsonPath;
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.dictation.DictationTestData;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.vocab.VocabTestData;
 
@@ -51,7 +51,7 @@ class DailyFrameApiIntegrationTest {
     @Autowired private DictationTestData users;
     @Autowired private VocabTestData vocab;
     @Autowired private AttemptTestData attempts;
-    @Autowired private LessonFixtures lessonFixtures;
+    @Autowired private LessonTestData lessonTestData;
 
     private final String base = "zf" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
     private int deckSeq;
@@ -343,9 +343,9 @@ class DailyFrameApiIntegrationTest {
         vocab.fill(deck, 1, 20, prefix);
         jdbc.update("UPDATE vocab_decks SET cefr_level = 'C2' WHERE id = ?", deck);   // không test nào khác dùng C2
         // Cấp độ hiện tại là C2 vì học viên chỉ luyện bài C2 trong 30 ngày gần nhất
-        UUID topic = lessonFixtures.topic("Level " + base);
-        UUID lesson = lessonFixtures.lesson(topic, "C2 " + base, false, "published", "C2", 1, false);
-        attempts.insertAttempt(user, lessonFixtures.sentence(lesson, 0, "Hello there."), "dictation", "normal", false,
+        UUID topic = lessonTestData.topic("Level " + base);
+        UUID lesson = lessonTestData.lesson(topic, "C2 " + base, false, "published", "C2", 1, false);
+        attempts.insertAttempt(user, lessonTestData.sentence(lesson, 0, "Hello there."), "dictation", "normal", false,
                 false, java.time.Instant.now().minusSeconds(86_400));
 
         assertThat(sources(user).get("newWords")).isEqualTo(7);

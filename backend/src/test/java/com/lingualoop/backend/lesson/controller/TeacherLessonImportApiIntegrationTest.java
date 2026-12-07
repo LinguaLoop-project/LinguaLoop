@@ -40,7 +40,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.ai.GeminiJsonClient;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.ipa.IpaGenerator;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.support.TestData;
@@ -54,7 +54,7 @@ import com.lingualoop.backend.vocab.DeckManageTestData;
         "app.lesson-import.youtube-api-key=test-youtube-key-not-real",
         "app.lesson-import.transcript-api-key=test-transcript-key-not-real" })
 @AutoConfigureMockMvc
-@Import({TestcontainersConfiguration.class, DeckManageTestData.class, LessonFixtures.class})
+@Import({TestcontainersConfiguration.class, DeckManageTestData.class, LessonTestData.class})
 class TeacherLessonImportApiIntegrationTest {
 
     private static final String URL = "/api/v1/teacher/lessons/youtube";
@@ -73,7 +73,7 @@ class TeacherLessonImportApiIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private DeckManageTestData users;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JdbcTemplate jdbc;
     @MockitoBean private GeminiJsonClient gemini;
     @MockitoBean private IpaGenerator ipa;

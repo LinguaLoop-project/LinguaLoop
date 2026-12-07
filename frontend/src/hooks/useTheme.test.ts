@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Giao diện của khách và của học viên (AC-TK-70): đăng xuất không được xoá lựa chọn đã lưu trên trình duyệt. */
-describe("guestLook (AC-TK-70)", () => {
+describe("showDefaultTheme, showDefaultAppearance (AC-TK-70)", () => {
   let store: Map<string, string>;
   let dataset: Record<string, string>;
 

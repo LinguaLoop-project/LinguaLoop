@@ -29,6 +29,7 @@ perf/                                                        # test hiệu năng
 | Integration, API | `<Chức năng>IntegrationTest.java` | Testcontainers PostgreSQL; controller test dùng MockMvc |
 | Gọi dịch vụ thật | `<Tên>ExternalTest.java` | Chạy tay, không nằm trong CI |
 | Dữ liệu dùng chung | `<Module>TestData.java` | Đặt trong package test của module |
+| Hạ tầng test | `TestBackendApplication`, `TestcontainersConfiguration`, `MutableClock`, `TestClockConfiguration` | Cấu hình chạy test, không phải test hay dữ liệu mẫu; thêm lớp mới vào danh sách ở `tools/test-report/generate.py` (`BACKEND_TEST_INFRA`) |
 
 Package của lớp test **trùng package** của lớp được test.
 
@@ -51,6 +52,8 @@ Một test kiểm tra nhiều AC thì nối thêm: `..._AC_TK_11_AC_TK_12`. Nế
   - `features/auth/passwordStrength.ts` → `features/auth/passwordStrength.test.ts`
   - `features/tutor/hooks/useTutorMode.ts` → `features/tutor/hooks/useTutorMode.test.ts`
 - Một file test cho một file nguồn. Không gom test của nhiều file vào một file.
+  - Ngoại lệ: test khai báo `i18n` (`i18n.test.ts`, `<tên>I18n.test.ts`) kiểm tra bộ khóa dịch của một namespace; test kiểm tra tĩnh toàn bộ mã nguồn (ví dụ `internalLinks.test.ts`) đặt ở `frontend/src/test/`; test của file không phải `.ts` đặt tên theo cả phần mở rộng (`index.css.test.ts`).
+  - Chạy `python tools/test-report/generate.py lint` để kiểm tra tên và vị trí test theo mục này.
 - Mỗi feature có file `i18n.test.ts` kiểm tra khóa dịch `vi` và `en` khớp nhau (đã có ở dictation, practice, shadowing, tutor; làm tương tự cho feature mới).
 - Tiện ích dùng chung (mock axios, tạo dữ liệu mẫu, cấu hình môi trường test) đặt trong `frontend/src/test/`, không đặt rải trong từng feature.
 - Test E2E đặt ở `e2e/`, mỗi luồng một file `<luồng>.spec.ts`, đặt tên theo use case (`e2e/tk-dang-nhap.spec.ts`).

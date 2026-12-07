@@ -1,6 +1,6 @@
 # frontend/src/test
 
-Tiện ích dùng chung cho test frontend. **Không** đặt test của một file nguồn ở đây; test đi cạnh file nguồn (`<tênFile>.test.ts(x)`), xem `docs/convention/TESTING-CONVENTION.md`.
+Tiện ích dùng chung cho test frontend. **Không** đặt test của một file nguồn ở đây; test đi cạnh file nguồn (`<tênFile>.test.ts(x)`), xem `docs/convention/TESTING-CONVENTION.md`. Ngoại lệ: test kiểm tra tĩnh toàn bộ mã nguồn, không thuộc một file nguồn nào (ví dụ `internalLinks.test.ts`).
 
 ## Nội dung nên có
 

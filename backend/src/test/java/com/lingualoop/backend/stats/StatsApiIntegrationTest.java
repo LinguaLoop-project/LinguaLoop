@@ -29,7 +29,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.dictation.DictationTestData;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.security.JwtTokenService;
 import com.lingualoop.backend.security.Role;
@@ -53,7 +53,7 @@ class StatsApiIntegrationTest {
     @Autowired private AttemptTestData attempts;
     @Autowired private VocabTestData vocab;
     @Autowired private StreakIncidentService incidents;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JwtTokenService jwtTokenService;
 
     private final String base = "st" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);

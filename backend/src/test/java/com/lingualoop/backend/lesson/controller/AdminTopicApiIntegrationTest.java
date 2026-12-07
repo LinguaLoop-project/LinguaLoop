@@ -30,7 +30,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import com.jayway.jsonpath.JsonPath;
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.service.AdminTopicService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.user.AdminUserTestData;
@@ -44,14 +44,14 @@ import jakarta.persistence.EntityManagerFactory;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({TestcontainersConfiguration.class, AdminUserTestData.class, LessonFixtures.class})
+@Import({TestcontainersConfiguration.class, AdminUserTestData.class, LessonTestData.class})
 class AdminTopicApiIntegrationTest {
 
     private static final String TOPICS = "/api/v1/admin/topics";
 
     @Autowired private MockMvc mockMvc;
     @Autowired private AdminUserTestData data;
-    @Autowired private LessonFixtures lessons;
+    @Autowired private LessonTestData lessons;
     @Autowired private JdbcTemplate jdbc;
     @Autowired private AdminTopicService service;
     @Autowired private EntityManagerFactory entityManagerFactory;

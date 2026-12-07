@@ -7,7 +7,7 @@ import java.util.OptionalInt;
 
 import org.junit.jupiter.api.Test;
 
-import com.lingualoop.backend.dictation.service.token.GradingTestSupport;
+import com.lingualoop.backend.dictation.service.token.GradingTestData;
 import com.lingualoop.backend.dictation.service.token.SentenceToken;
 import com.lingualoop.backend.dictation.service.grading.EquivalenceTable;
 import com.lingualoop.backend.dictation.service.grading.HomophoneTable;
@@ -19,7 +19,7 @@ class NextWordFinderTest {
     private final NextWordFinder finder = new NextWordFinder(new OutcomeResolver(equivalences, new HomophoneTable()));
 
     private static List<SentenceToken> words(String sentence) {
-        return GradingTestSupport.tokenService().tokenize(sentence).stream()
+        return GradingTestData.tokenService().tokenize(sentence).stream()
                 .filter(t -> !t.normalized().isEmpty()).toList();
     }
 

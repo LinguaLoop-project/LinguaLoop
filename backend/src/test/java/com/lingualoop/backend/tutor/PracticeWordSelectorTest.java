@@ -1,11 +1,11 @@
 package com.lingualoop.backend.tutor;
 
-import static com.lingualoop.backend.tutor.Results.clean;
-import static com.lingualoop.backend.tutor.Results.mismatch;
-import static com.lingualoop.backend.tutor.Results.ph;
-import static com.lingualoop.backend.tutor.Results.sentence;
-import static com.lingualoop.backend.tutor.Results.withPhonemeError;
-import static com.lingualoop.backend.tutor.Results.word;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.clean;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.mismatch;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.ph;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.sentence;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.withPhonemeError;
+import static com.lingualoop.backend.tutor.TutorResultsTestData.word;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;

@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.jayway.jsonpath.JsonPath;
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.dto.ShowcaseView;
 import com.lingualoop.backend.lesson.repository.ShowcaseRepository;
 import com.lingualoop.backend.lesson.service.LessonShowcaseService;
@@ -37,7 +37,7 @@ class PublicLessonShowcaseIntegrationTest {
     private static final String URL = "/api/v1/public/lessons/showcase";
 
     @Autowired private MockMvc mockMvc;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private ShowcaseRepository repository;
     @Autowired private CacheManager cacheManager;
     @Autowired private JdbcTemplate jdbc;

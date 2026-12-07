@@ -13,14 +13,14 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
-import com.lingualoop.backend.dictation.service.token.GradingTestSupport;
+import com.lingualoop.backend.dictation.service.token.GradingTestData;
 import com.lingualoop.backend.dictation.service.token.WordClass;
 
 class DictationGraderTest {
 
     private final EquivalenceTable equivalences = new EquivalenceTable();
     private final HomophoneTable homophones = new HomophoneTable();
-    private final DictationGrader grader = new DictationGrader(GradingTestSupport.tokenService(),
+    private final DictationGrader grader = new DictationGrader(GradingTestData.tokenService(),
             new WordAligner(equivalences), new OutcomeResolver(equivalences, homophones), homophones);
 
     private static BigDecimal score(String value) {

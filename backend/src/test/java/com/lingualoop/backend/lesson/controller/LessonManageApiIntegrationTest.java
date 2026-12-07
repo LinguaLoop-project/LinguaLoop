@@ -38,7 +38,7 @@ import com.lingualoop.backend.ai.GeminiJsonClient;
 import com.lingualoop.backend.ai.GeminiJsonClient.Result;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.ipa.IpaGenerator;
 import com.lingualoop.backend.lesson.ipa.IpaGenerator.SentenceIpa;
 import com.lingualoop.backend.security.Role;
@@ -51,7 +51,7 @@ import com.lingualoop.backend.vocab.DeckManageTestData;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({TestcontainersConfiguration.class, DeckManageTestData.class, LessonFixtures.class})
+@Import({TestcontainersConfiguration.class, DeckManageTestData.class, LessonTestData.class})
 class LessonManageApiIntegrationTest {
 
     private static final String TEACHER_URL = "/api/v1/teacher/lessons";
@@ -59,7 +59,7 @@ class LessonManageApiIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private DeckManageTestData users;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JdbcTemplate jdbc;
     @MockitoBean private GeminiJsonClient gemini;
     @MockitoBean private IpaGenerator ipa;

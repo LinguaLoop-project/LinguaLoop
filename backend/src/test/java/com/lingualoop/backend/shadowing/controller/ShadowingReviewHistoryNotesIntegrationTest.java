@@ -34,7 +34,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.ErrorType;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.PhonemeResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.WordResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
-import com.lingualoop.backend.support.WavFixtures;
+import com.lingualoop.backend.support.WavTestData;
 
 /**
  * UC-SHADOW-10..12: lịch sử lượt đọc, ghi chú dùng chung với nghe chép và Câu cần ôn của Shadowing. Azure được giả
@@ -72,7 +72,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     private ResultActions read(UUID user, UUID sentence, double score) throws Exception {
         when(scoring.assess(any(), any())).thenReturn(scored(score));
         return mockMvc.perform(multipart("/api/v1/sentences/{id}/shadowing-attempts", sentence)
-                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_500)))
+                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_500)))
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + data.tokenFor(user)))
                 .andExpect(status().isOk());
     }

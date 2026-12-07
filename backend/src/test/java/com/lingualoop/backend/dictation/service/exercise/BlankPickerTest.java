@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import com.lingualoop.backend.dictation.service.token.GradingTestSupport;
+import com.lingualoop.backend.dictation.service.token.GradingTestData;
 import com.lingualoop.backend.dictation.service.token.SentenceToken;
 import com.lingualoop.backend.dictation.service.token.WordClass;
 import com.lingualoop.backend.practice.dto.ClassCountsView;
@@ -26,7 +26,7 @@ class BlankPickerTest {
     private final BlankPicker picker = new BlankPicker();
 
     private static List<SentenceToken> tokens(String sentence) {
-        return GradingTestSupport.tokenService().tokenize(sentence);
+        return GradingTestData.tokenService().tokenize(sentence);
     }
 
     private static String contentSentence(int words) {
