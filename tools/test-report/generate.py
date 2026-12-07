@@ -283,6 +283,14 @@ def cmd_lint(root: str) -> int:
                 for n, line in enumerate(read(f).splitlines(), 1):
                     if old_ac.search(line):
                         problems.append(f"{os.path.relpath(f, root)}:{n}: còn mã AC cũ, dùng mã AC mới theo SRS")
+    # Dòng AC trong bảng truy vết phải đủ 6 cột; thừa cột thì sync không đếm được trạng thái.
+    for f in glob.glob(os.path.join(root, "docs", "test", "traceability", "*.md")):
+        for n, line in enumerate(read(f).splitlines(), 1):
+            if not re.match(r"\| AC-[A-Z]+-\d+ \|", line):
+                continue
+            cells = [c.strip() for c in line.strip()[1:-1].split("|")]
+            if len(cells) != 6 or not cells[5].startswith(("Đã có", "Một phần", "Thiếu", "Thủ công", "Không áp dụng")):
+                problems.append(f"{os.path.relpath(f, root)}:{n}: dòng AC phải có 6 cột và trạng thái hợp lệ")
     for p in problems:
         print(f"[LỆCH] {p}")
     print(f"Đã kiểm tra quy ước đặt tên và vị trí test, {len(problems)} chỗ lệch.")
