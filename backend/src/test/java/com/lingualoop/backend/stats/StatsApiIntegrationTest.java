@@ -106,7 +106,7 @@ class StatsApiIntegrationTest {
     }
 
     @Test
-    void overview_countsALessonAsDoneOnceEverySentenceIsAttemptedInOneMode_AC_TH_01() throws Exception {
+    void overview_countsALessonAsDoneOnlyOnceEverySentenceIsAttemptedInBothModes_AC_TH_01() throws Exception {
         UUID user = users.newUser();
         UUID lesson = lesson(false, "published");
         UUID s1 = sentence(lesson, 0);
@@ -114,7 +114,11 @@ class StatsApiIntegrationTest {
         dictation(user, s1, at(1), 80);
         as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(1))
                 .andExpect(jsonPath("$.data.lessons.done").value(0));
-        dictation(user, s2, at(1), 80);
+        dictation(user, s2, at(1), 80);                 // xong Nghe chép nhưng chưa đọc Shadowing: vẫn đang học
+        as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(1))
+                .andExpect(jsonPath("$.data.lessons.done").value(0));
+        shadowing(user, s1, at(1), 80);
+        shadowing(user, s2, at(1), 80);
         as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(0))
                 .andExpect(jsonPath("$.data.lessons.done").value(1));
     }

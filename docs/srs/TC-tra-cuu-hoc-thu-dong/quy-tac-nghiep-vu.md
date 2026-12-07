@@ -42,7 +42,7 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-TC-10 | Trên trang tổng quan Thư viện bài học, mục "Tiếp tục học" hiển thị tối đa 3 bài học mà học viên đang học gần nhất; phần danh sách theo chủ đề hiển thị tối đa 4 bài học có nhiều lượt xem nhất cho mỗi chủ đề đang hiển thị. | UC-TC-01, AC-TC-02 |
+| BR-TC-10 | Trên trang tổng quan Thư viện bài học, mục "Tiếp tục học" hiển thị tối đa 2 bài học (chia đều hai bên) mà học viên đang học gần nhất; phần danh sách theo chủ đề hiển thị tối đa 4 bài học có nhiều lượt xem nhất cho mỗi chủ đề đang hiển thị. | UC-TC-01, AC-TC-02 |
 | BR-TC-11 | Kết quả tìm kiếm và lọc bài học luôn được chia theo trang, mỗi bài trong trang hiển thị kèm tổng số câu của bài và thông tin phân trang (danh sách bài, trang hiện tại, kích thước trang, tổng số bài, tổng số trang). | UC-TC-01, AC-TC-05 |
 | BR-TC-12 | Trang chi tiết một bài học hiển thị tối đa 3 bài học liên quan cùng chủ đề với bài đang xem (chỉ lấy các bài học hiển thị hợp lệ và ưu tiên bài có nhiều lượt xem hơn đứng trước). | UC-TC-02, AC-TC-11 |
 | BR-TC-20 | Trang chủ công khai hiển thị cho cả khách chưa đăng nhập một danh sách bài học giới thiệu: tối đa 3 bài mỗi trình độ từ A1 đến C2 và tối đa 12 chủ đề, chỉ gồm bài học và chủ đề đang hiển thị theo BR-TC-03 (bài có video và có lời thoại). Mỗi bài chỉ trả về tiêu đề, mã video, thời lượng, trình độ, tên chủ đề, số câu và nhãn Pro; không trả lời thoại hay dữ liệu của học viên. Bài được chọn đổi theo ngày và có thể chậm cập nhật tối đa một giờ so với thư viện. Bấm một bài thì khách được mời đăng ký, học viên đã đăng nhập mở chi tiết bài học (UC-TC-02). | UC-TC-01, AC-TC-44 |

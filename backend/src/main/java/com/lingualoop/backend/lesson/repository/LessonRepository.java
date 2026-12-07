@@ -147,22 +147,22 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
     List<UUID> findAttemptedLessonIds(@Param("userId") UUID userId);
 
     /**
-     * Bài đã hoàn thành: ở ít nhất một chế độ, mọi câu chưa xoá của bài đều có ít nhất một lượt. Bài không có câu
-     * không bao giờ hoàn thành.
+     * Bài đã hoàn thành: ở CẢ HAI chế độ (Nghe chép và Shadowing), mọi câu chưa xoá của bài đều có ít nhất một
+     * lượt. Xong một chế độ thì bài vẫn là "Đang học". Bài không có câu không bao giờ hoàn thành.
      */
     @Query(nativeQuery = true, value = """
             SELECT DISTINCT s0.lesson_id
             FROM sentences s0
             JOIN sentence_attempts a0 ON a0.sentence_id = s0.id AND a0.user_id = :userId
-            WHERE EXISTS (
+            WHERE NOT EXISTS (
                 SELECT 1 FROM (VALUES ('dictation'), ('shadowing')) AS m(mode)
-                WHERE NOT EXISTS (
+                WHERE EXISTS (
                     SELECT 1 FROM sentences s
                     WHERE s.lesson_id = s0.lesson_id AND s.deleted_at IS NULL
                       AND NOT EXISTS (
                           SELECT 1 FROM sentence_attempts a
-                          WHERE a.user_id = :userId AND a.sentence_id = s.id AND a.mode = m.mode))
-                  AND EXISTS (SELECT 1 FROM sentences s2 WHERE s2.lesson_id = s0.lesson_id AND s2.deleted_at IS NULL))""")
+                          WHERE a.user_id = :userId AND a.sentence_id = s.id AND a.mode = m.mode)))
+              AND EXISTS (SELECT 1 FROM sentences s2 WHERE s2.lesson_id = s0.lesson_id AND s2.deleted_at IS NULL)""")
     List<UUID> findCompletedLessonIds(@Param("userId") UUID userId);
 
     /** Một bài gợi ý cho người học: id, tên, mức CEFR và số câu. */

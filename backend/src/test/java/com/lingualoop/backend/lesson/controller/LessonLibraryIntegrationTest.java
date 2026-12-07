@@ -109,6 +109,27 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
+    void search_finishingOnlyOneModeKeepsTheLessonInProgress_AC_TC_04() throws Exception {
+        UUID topic = topic("t");
+        UUID oneMode = lesson(topic, "one-mode", false, "published", "A1", 0);
+        UUID bothModes = lesson(topic, "both-modes", false, "published", "A1", 0);
+        fixtures.sentence(oneMode, 0, "a");
+        fixtures.sentence(oneMode, 90, "b");
+        UUID user = newUser();
+        for (UUID s : jdbc.queryForList("SELECT id FROM sentences WHERE lesson_id = ?", UUID.class, oneMode)) {
+            dictationAttempt(user, s, "normal", false, false, "70");
+        }
+        startLesson(user, bothModes, true);
+
+        as(user, get("/api/v1/lessons").param("q", tag).param("state", "doing"))
+                .andExpect(jsonPath("$.data.totalElements").value(1))
+                .andExpect(jsonPath("$.data.items[0].id").value(oneMode.toString()));
+        as(user, get("/api/v1/lessons").param("q", tag).param("state", "done"))
+                .andExpect(jsonPath("$.data.totalElements").value(1))
+                .andExpect(jsonPath("$.data.items[0].id").value(bothModes.toString()));
+    }
+
+    @Test
     void search_unknownState_returns400_AC_LESSON_03() throws Exception {
         as(newUser(), get("/api/v1/lessons").param("state", "finished"))
                 .andExpect(status().isBadRequest())
@@ -604,6 +625,9 @@ class LessonLibraryIntegrationTest {
         }
         for (UUID sentenceId : completed ? ids : ids.subList(0, 1)) {
             dictationAttempt(userId, sentenceId, "normal", false, false, "70");
+            if (completed) {
+                shadowingAttempt(userId, sentenceId);
+            }
         }
     }
 }
