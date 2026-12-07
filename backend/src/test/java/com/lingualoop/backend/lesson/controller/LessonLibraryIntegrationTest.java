@@ -46,7 +46,7 @@ class LessonLibraryIntegrationTest {
     /** Mỗi test một tag riêng để lọc đúng dữ liệu của mình trên DB dùng chung. */
     private final String tag = UUID.randomUUID().toString().substring(0, 8);
 
-    // ---------------------------------------------------------------- AC-LESSON-01..02
+    // ---------------------------------------------------------------- AC-TC-01, AC-TC-03
 
     @Test
     void search_returnsOnlyPublishedAndNotDeletedLessons_AC_TC_01() throws Exception {
@@ -82,7 +82,7 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data.items[0].cefrLevel").value("A1"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-03
+    // ---------------------------------------------------------------- AC-TC-04
 
     @Test
     void search_filtersByLearningState_AC_TC_04() throws Exception {
@@ -136,7 +136,7 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-04
+    // ---------------------------------------------------------------- AC-TC-05
 
     @Test
     void search_usesPageResponseShapeAndSentenceCounts_AC_TC_05() throws Exception {
@@ -171,7 +171,7 @@ class LessonLibraryIntegrationTest {
                         .value("https://img.youtube.com/vi/" + youtubeId + "/hqdefault.jpg"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-05
+    // ---------------------------------------------------------------- AC-TC-06, AC-TC-07
 
     @Test
     void topics_areOrderedByNameWithCounts_AC_TC_06() throws Exception {
@@ -200,7 +200,7 @@ class LessonLibraryIntegrationTest {
         as(newUser(), get("/api/v1/topics/" + UUID.randomUUID())).andExpect(status().isNotFound());
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-06..07
+    // ---------------------------------------------------------------- AC-TC-11, AC-TC-12, AC-TC-13, AC-TC-16
 
     @Test
     void detail_returnsTopicSentenceCountAndRelatedLessons_AC_TC_11() throws Exception {
@@ -289,7 +289,7 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data[2].textEn").value("third"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-08
+    // ---------------------------------------------------------------- AC-TC-14, AC-TC-15
 
     @Test
     void proLesson_isLockedForFreeUser_AC_TC_14() throws Exception {
@@ -326,7 +326,7 @@ class LessonLibraryIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-09
+    // ---------------------------------------------------------------- AC-TC-10
 
     @Test
     void everyEndpoint_withoutToken_returns401_AC_TC_10() throws Exception {
@@ -337,7 +337,7 @@ class LessonLibraryIntegrationTest {
         }
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-10
+    // ---------------------------------------------------------------- AC-TC-02 và các ca biên của AC-TC-03 đến AC-TC-06, AC-TC-11
 
     @Test
     void overview_returnsContinueLessonsAndTopRows_withBoundedQueryCount_AC_TC_02() throws Exception {
@@ -516,7 +516,7 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data.continueLessons.length()").value(0));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-13..14
+    // ---------------------------------------------------------------- AC-TC-16, AC-TC-17
 
     @Test
     void detail_reportsDictationPercentAsSentencesWithAResultOverAllSentences_AC_TC_16() throws Exception {

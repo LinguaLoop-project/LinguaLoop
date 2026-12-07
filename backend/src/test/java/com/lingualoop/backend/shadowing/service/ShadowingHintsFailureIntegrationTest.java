@@ -40,7 +40,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
 import com.lingualoop.backend.support.WavTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
-/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SHADOW-23). */
+/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SH-20). */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)

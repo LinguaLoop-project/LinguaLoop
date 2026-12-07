@@ -5,7 +5,7 @@ import i18n from "@/i18n";
 const msg = (key: string) => () => i18n.t(`auth:validation.${key}`);
 
 /**
- * Form tạo/đổi mật khẩu. `hasPassword` quyết định có bắt buộc mật khẩu hiện tại hay không (AC-AUTH-42, 45).
+ * Form tạo/đổi mật khẩu. `hasPassword` quyết định có bắt buộc mật khẩu hiện tại hay không (AC-TK-42, 45).
  * Ô nhập lại chỉ kiểm tra ở frontend; backend không nhận.
  */
 export function buildPasswordSchema(hasPassword: boolean) {

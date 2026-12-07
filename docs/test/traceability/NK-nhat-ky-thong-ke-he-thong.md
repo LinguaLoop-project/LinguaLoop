@@ -33,6 +33,6 @@ Tổng hợp: 30 AC, 0 đã có test, 22 một phần, 8 thiếu.
 | AC-NK-25 | Không tải được số liệu | UC-NK-04 |  |  | Thiếu |
 | AC-NK-26 | Lượt phát sinh thêm | UC-NK-04 | D | SystemStatsAdminServiceIntegrationTest.aiUsage_profitAndTrialCostWithExtraCost_AC_NK_21_AC_NK_26 (chưa test giao diện) | Một phần |
 | AC-NK-27 | Tính năng lỗ và chi phí dùng thử | UC-NK-04 | D, B | AiEconomicsCalculatorTest.pricePerUnit_dividesByUnitsNotCalls_AC_NK_27, AiEconomicsCalculatorTest.isLoss_whenAverageCostIsHigher_AC_NK_27, SystemStatsAdminServiceIntegrationTest.aiUsage_flagsLossWhoeverUsedIt_AC_NK_27 (chưa test giao diện) | Một phần |
-| AC-NK-28 | Đánh dấu, xem và bỏ đánh dấu ngày sự cố | UC-NK-05 | D | StreakIncidentApiIntegrationTest.admin_marksListsAndRemovesAnIncidentDay_AC_NK_28 (chưa test giao diện) | Một phần |
+| AC-NK-28 | Đánh dấu, xem và bỏ đánh dấu ngày sự cố | UC-NK-05 | D | StreakIncidentApiIntegrationTest.admin_marksListsAndRemovesAnIncidentDay_AC_NK_28, `frontend/src/features/audit/incidents.test.ts` (chưa test giao diện) | Một phần |
 | AC-NK-29 | Từ chối ngày không hợp lệ | UC-NK-05 | D | StreakIncidentApiIntegrationTest.markIncident_sameDayTwice_isRejected_AC_NK_29, StreakIncidentApiIntegrationTest.markIncident_futureDayOrLongNote_isRejected_AC_NK_29, StreakIncidentApiIntegrationTest.removeIncident_unmarkedDay_isNotFound_AC_NK_29 (chưa test giao diện) | Một phần |
 | AC-NK-30 | Chỉ quản trị viên được dùng | UC-NK-05 | D | StreakIncidentApiIntegrationTest.incidents_nonAdmin_isForbidden_AC_NK_30 (chưa test giao diện) | Một phần |

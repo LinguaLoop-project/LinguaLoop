@@ -271,6 +271,14 @@ def cmd_lint(root: str) -> int:
         for m in re.finditer(r"\bit\(\s*([\"'`])(.+?)\1", code):
             if not VI_CHARS.search(m.group(2)):
                 problems.append(f"{rel}: it phải nêu hành vi bằng tiếng Việt: {m.group(2)!r}")
+    # Mã AC cũ (AC-AUTH-*, AC_TUTOR_*, _AC08) không còn trong SRS; không để trong test lẫn mã nguồn.
+    old_ac = re.compile(r"AC[-_](?:AUTH|TUTOR|SHADOW|LESSON|DICT)[-_]\d+|_AC\d{2}\b|AC[-_][A-Z]{2}[-_][A-Z]+[-_]\d+")
+    for base in (java_root, src_root, os.path.join(root, "backend", "src", "main")):
+        for f in glob.glob(os.path.join(base, "**", "*.*"), recursive=True):
+            if f.endswith((".java", ".ts", ".tsx")):
+                for n, line in enumerate(read(f).splitlines(), 1):
+                    if old_ac.search(line):
+                        problems.append(f"{os.path.relpath(f, root)}:{n}: còn mã AC cũ, dùng mã AC mới theo SRS")
     for p in problems:
         print(f"[LỆCH] {p}")
     print(f"Đã kiểm tra quy ước đặt tên và vị trí test, {len(problems)} chỗ lệch.")

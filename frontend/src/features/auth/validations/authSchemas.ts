@@ -58,7 +58,7 @@ export const forgotPasswordSchema = yup.object().shape({
 export type ForgotPasswordFormData = yup.InferType<typeof forgotPasswordSchema>;
 
 // ─── Reset Password Schema ────────────────────────────────────────────────────
-// Ô nhập lại chỉ kiểm tra ở frontend; backend chỉ nhận mật khẩu mới (AC-AUTH-40)
+// Ô nhập lại chỉ kiểm tra ở frontend; backend chỉ nhận mật khẩu mới (AC-TK-40)
 export const resetPasswordSchema = yup.object().shape({
   newPassword: yup
     .string()

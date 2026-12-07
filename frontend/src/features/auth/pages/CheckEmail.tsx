@@ -18,7 +18,7 @@ const CheckEmail = () => {
   const location = useLocation();
   const state = location.state as Partial<CheckEmailState> | null;
 
-  // Vừa gửi thư thì phải chờ 60 giây mới cho gửi lại (AC-AUTH-31); thư chưa gửi được thì cho gửi ngay
+  // Vừa gửi thư thì phải chờ 60 giây mới cho gửi lại (AC-TK-31); thư chưa gửi được thì cho gửi ngay
   const [cooldownEnd, setCooldownEnd] = useState(() =>
     state?.mailSent === true ? Date.now() + RESEND_COOLDOWN_MS : 0,
   );

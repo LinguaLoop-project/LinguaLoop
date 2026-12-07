@@ -18,7 +18,7 @@ import { SettingsCard } from "./SettingsCard";
 import { profilePayload } from "../profilePayload";
 import { buildDisplayNameSchema, type DisplayNameFormData } from "../validations";
 
-/** Sau mỗi lần gửi lại email xác thực phải chờ 60 giây mới gửi tiếp (AC-AUTH-31). */
+/** Sau mỗi lần gửi lại email xác thực phải chờ 60 giây mới gửi tiếp (AC-TK-31). */
 const RESEND_COOLDOWN_MS = 60_000;
 
 /** Nhắc xác thực email và cho gửi lại thư xác thực (UC-TK-05); chỉ hiện khi email chưa xác thực. */

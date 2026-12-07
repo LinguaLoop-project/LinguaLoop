@@ -427,7 +427,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void get_returnsProgressAndBeforeAfterScoresAndHidesTheSessionFromOthers_AC_TUTOR_28() throws Exception {
+    void get_returnsProgressAndBeforeAfterScoresAndHidesTheSessionFromOthers_AC_AI_16_AC_AI_21() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         assessWord("think", "θ", 90);
         attempt(s, "word").andExpect(status().isOk());
