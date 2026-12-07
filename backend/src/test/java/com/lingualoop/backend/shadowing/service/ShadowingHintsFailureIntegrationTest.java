@@ -58,7 +58,7 @@ class ShadowingHintsFailureIntegrationTest {
     @MockitoBean private PronunciationHints hints;
 
     @Test
-    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SHADOW_23() throws Exception {
+    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SH_20() throws Exception {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("think", 70, 70, 70, 100, null,
                 List.of(new WordResult("think", 70, ErrorType.MISPRONUNCIATION, List.of(new PhonemeResult("θ", 40))))));
         when(hints.hintsFor(any(), any())).thenThrow(new IllegalStateException("bảng mẹo lỗi"));

@@ -17,7 +17,7 @@ class FeedbackPromptBuilderTest {
     }
 
     @Test
-    void userPrompt_listsSentenceScoresAndEachWordWithItsWeakSounds() {
+    void userPrompt_listsSentenceScoresAndEachWordWithItsWeakSounds_AC_AI_23() {
         String prompt = FeedbackPromptBuilder.userPrompt(request());
 
         assertThat(prompt).contains("Câu mẫu: Think about it");
@@ -73,7 +73,7 @@ class FeedbackPromptBuilderTest {
     }
 
     @Test
-    void systemInstruction_asksForGroupedPrioritizedJsonAndForbidsInventedMouthTips() {
+    void systemInstruction_asksForGroupedPrioritizedJsonAndForbidsInventedMouthTips_AC_AI_23() {
         String system = FeedbackPromptBuilder.systemInstruction();
 
         assertThat(system).contains("tiếng Việt", "không bịa", "TỐI ĐA 3 lỗi", "GOM theo âm", "JSON");

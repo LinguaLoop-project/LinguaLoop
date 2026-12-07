@@ -23,12 +23,12 @@ class AttemptRuleTest {
     }
 
     @Test
-    void afterWordAttempt_passingLastWord_asksForWholeSentence() {
+    void afterWordAttempt_passingLastWord_asksForWholeSentence_AC_AI_17() {
         assertThat(rule.afterWordAttempt(1, 90, false).nextStep()).isEqualTo(NextStep.SENTENCE);
     }
 
     @Test
-    void afterWordAttempt_scoreOfExactly80_passes() {
+    void afterWordAttempt_scoreOfExactly80_passes_AC_AI_16() {
         assertThat(rule.afterWordAttempt(1, 80, true).passed()).isTrue();
         assertThat(rule.afterWordAttempt(1, 79.9, true).passed()).isFalse();
     }
@@ -44,7 +44,7 @@ class AttemptRuleTest {
     }
 
     @Test
-    void afterWordAttempt_thirdFailure_marksExhaustedAndMovesOn() {
+    void afterWordAttempt_thirdFailure_marksExhaustedAndMovesOn_AC_AI_16() {
         var withMore = rule.afterWordAttempt(3, 50, true);
         var last = rule.afterWordAttempt(3, 50, false);
 
@@ -55,7 +55,7 @@ class AttemptRuleTest {
     }
 
     @Test
-    void afterSentenceAttempt_wordStillPending_doesNotEnd() {
+    void afterSentenceAttempt_wordStillPending_doesNotEnd_AC_AI_17() {
         assertThat(rule.afterSentenceAttempt(false)).isEqualTo(NextStep.END);
         assertThat(rule.afterSentenceAttempt(true)).isEqualTo(NextStep.NEXT_WORD);
     }

@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/DI-dictation-cau-da-luu/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 45 AC, 2 đã có test, 15 một phần, 28 thiếu.
+Tổng hợp: 45 AC, 2 đã có test, 15 một phần, 24 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -45,9 +45,9 @@ Tổng hợp: 45 AC, 2 đã có test, 15 một phần, 28 thiếu.
 | AC-DI-37 | Bảo mật ghi chú riêng tư | UC-DI-01 |  |  | Thiếu |
 | AC-DI-38 | Ghi chú độc lập giữa Nghe chép và Shadowing | UC-DI-01 |  |  | Thiếu |
 | AC-DI-39 | Giữ dữ liệu và chống trùng lượt khi mất kết nối lúc nộp câu, lấy đề Easy, xin gợi ý, lưu ghi chú hoặc tải lịch sử | UC-DI-01 |  |  | Thiếu |
-| AC-DI-40 | Hỏi lưu khi dưới 60 điểm, không hỏi từ 60–79 điểm và hỏi bỏ khi từ 80 điểm | UC-DI-02 |  |  | Thiếu |
-| AC-DI-41 | Ghim và bỏ ghim thủ công, chặn ghim câu chưa làm | UC-DI-02 |  |  | Thiếu |
-| AC-DI-42 | Thứ tự sắp xếp danh sách, nút Đã ổn và nút Luyện lại | UC-DI-02 |  |  | Thiếu |
-| AC-DI-43 | Bảo mật danh sách Câu cần ôn riêng tư | UC-DI-02 |  |  | Thiếu |
+| AC-DI-40 | Hỏi lưu khi dưới 60 điểm, không hỏi từ 60–79 điểm và hỏi bỏ khi từ 80 điểm | UC-DI-02 | D | SentenceReviewApiIntegrationTest.save_afterALowScore_listsTheSentenceWithTheLowScoreReason_AC_DI_40, SentenceReviewApiIntegrationTest.scores_neverChangeTheList_onTheirOwn_AC_DI_40 (chưa test giao diện)| Một phần |  |
+| AC-DI-41 | Ghim và bỏ ghim thủ công, chặn ghim câu chưa làm | UC-DI-02 | D | SentenceReviewApiIntegrationTest.pin_requiresAnAttempt_defaultsToManual_andRejectsOtherReasons_AC_DI_41 (chưa test giao diện)| Một phần |  |
+| AC-DI-42 | Thứ tự sắp xếp danh sách, nút Đã ổn và nút Luyện lại | UC-DI-02 | D | SentenceReviewApiIntegrationTest.list_putsTheLowestLatestScoreFirst_AC_DI_42 (chưa test giao diện)| Một phần |  |
+| AC-DI-43 | Bảo mật danh sách Câu cần ôn riêng tư | UC-DI-02 | D | SentenceReviewApiIntegrationTest.list_isPrivateToEachUser_AC_DI_43 (chưa test giao diện)| Một phần |  |
 | AC-DI-44 | Không ghi nhớ lựa chọn "Không" và xử lý phím Esc trên hộp hỏi | UC-DI-02 |  |  | Thiếu |
 | AC-DI-45 | Tạm ngưng phím tắt của trang khi hộp hỏi đang mở | UC-DI-02 |  |  | Thiếu |

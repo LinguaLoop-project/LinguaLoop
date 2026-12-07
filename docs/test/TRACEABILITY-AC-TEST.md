@@ -24,22 +24,22 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 
 | Module | Số AC | Đã có test | Một phần | Thiếu | Thủ công | Không áp dụng | % phủ đủ AC | % tự động |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [AI-thuc-hanh-voi-ai](traceability/AI-thuc-hanh-voi-ai.md) | 37 | 15 | 5 | 17 | 0 | 0 | 41% | 100% |
+| [AI-thuc-hanh-voi-ai](traceability/AI-thuc-hanh-voi-ai.md) | 37 | 15 | 5 | 1 | 0 | 0 | 41% | 100% |
 | [BC-bao-cao-noi-dung](traceability/BC-bao-cao-noi-dung.md) | 8 | 3 | 3 | 2 | 0 | 0 | 38% | 100% |
 | [BH-quan-ly-bai-hoc](traceability/BH-quan-ly-bai-hoc.md) | 107 | 70 | 3 | 30 | 0 | 4 | 65% | 100% |
 | [BT-quan-ly-bo-the](traceability/BT-quan-ly-bo-the.md) | 81 | 54 | 20 | 7 | 0 | 0 | 67% | 100% |
 | [CD-quan-ly-chu-de-danh-muc](traceability/CD-quan-ly-chu-de-danh-muc.md) | 28 | 16 | 8 | 0 | 4 | 0 | 57% | 85.7% |
-| [DI-dictation-cau-da-luu](traceability/DI-dictation-cau-da-luu.md) | 45 | 2 | 15 | 28 | 0 | 0 | 4% | 100% |
-| [GA-quan-ly-goi-han-muc-ai](traceability/GA-quan-ly-goi-han-muc-ai.md) | 44 | 25 | 4 | 0 | 15 | 0 | 57% | 65.9% |
-| [HT-hoc-the-on-tap](traceability/HT-hoc-the-on-tap.md) | 85 | 19 | 23 | 43 | 0 | 0 | 22% | 100% |
+| [DI-dictation-cau-da-luu](traceability/DI-dictation-cau-da-luu.md) | 45 | 2 | 15 | 24 | 0 | 0 | 4% | 100% |
+| [GA-quan-ly-goi-han-muc-ai](traceability/GA-quan-ly-goi-han-muc-ai.md) | 44 | 22 | 4 | 0 | 15 | 0 | 50% | 63.4% |
+| [HT-hoc-the-on-tap](traceability/HT-hoc-the-on-tap.md) | 85 | 16 | 21 | 43 | 0 | 0 | 19% | 100% |
 | [NK-nhat-ky-thong-ke-he-thong](traceability/NK-nhat-ky-thong-ke-he-thong.md) | 30 | 0 | 19 | 11 | 0 | 0 | 0% | 100% |
 | [NT-quan-ly-nhom-the-the](traceability/NT-quan-ly-nhom-the-the.md) | 76 | 52 | 8 | 16 | 0 | 0 | 68% | 100% |
 | [PR-goi-pro](traceability/PR-goi-pro.md) | 24 | 15 | 4 | 5 | 0 | 0 | 62% | 100% |
 | [QT-quan-tri-tai-khoan](traceability/QT-quan-tri-tai-khoan.md) | 55 | 36 | 5 | 14 | 0 | 0 | 65% | 100% |
-| [SH-shadowing](traceability/SH-shadowing.md) | 32 | 3 | 1 | 28 | 0 | 0 | 9% | 100% |
+| [SH-shadowing](traceability/SH-shadowing.md) | 32 | 2 | 1 | 8 | 0 | 0 | 6% | 100% |
 | [TC-tra-cuu-hoc-thu-dong](traceability/TC-tra-cuu-hoc-thu-dong.md) | 45 | 9 | 4 | 27 | 5 | 0 | 20% | 72.2% |
 | [TH-xem-thong-ke-hoc-tap](traceability/TH-xem-thong-ke-hoc-tap.md) | 45 | 26 | 5 | 10 | 4 | 0 | 58% | 88.6% |
 | [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 85 | 46 | 25 | 12 | 2 | 0 | 54% | 97.3% |
 | [TN-xem-thong-ke-noi-dung](traceability/TN-xem-thong-ke-noi-dung.md) | 24 | 0 | 19 | 5 | 0 | 0 | 0% | 100% |
 | [XL-xu-ly-bao-cao](traceability/XL-xu-ly-bao-cao.md) | 62 | 14 | 27 | 21 | 0 | 0 | 23% | 100% |
-| **Tổng** | **913** | **405** | **198** | **276** | **30** | **4** | **44%** | **95.3%** |
+| **Tổng** | **913** | **398** | **196** | **236** | **30** | **4** | **44%** | **95.2%** |

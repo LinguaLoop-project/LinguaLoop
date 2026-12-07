@@ -77,7 +77,7 @@ class TutorPersistenceIntegrationTest {
     }
 
     @Test
-    void find_anotherUsersSession_isInvisible_AC_TUTOR_09() {
+    void find_anotherUsersSession_isInvisible_AC_AI_21() {
         Fixture f = fixture();
         UUID id = tx.execute(status -> sessions.save(TutorSession.open(f.user, f.attempt, Instant.now(), List.of())).getId());
 

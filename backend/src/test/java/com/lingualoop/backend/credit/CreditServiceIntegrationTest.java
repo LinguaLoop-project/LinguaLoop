@@ -157,7 +157,7 @@ class CreditServiceIntegrationTest {
 
     /** AC-GA-05: mức credit mới áp dụng cho lần dùng sau, lần đã ghi giữ nguyên. */
     @Test
-    void charge_priceChanged_appliesOnlyToLaterUses() {
+    void charge_priceChanged_appliesOnlyToLaterUses_AC_GA_44() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 20);
         creditService.charge(user, AiFeature.SHADOWING_FEEDBACK, AiUsage.tokens(1, 1, "m"));

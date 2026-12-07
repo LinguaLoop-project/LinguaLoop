@@ -17,13 +17,13 @@ class WavAudioTest {
     }
 
     @Test
-    void boundaries_areInclusive_AC_SHADOW_07() {
+    void boundaries_areInclusive_AC_SH_12() {
         assertThat(WavAudio.parse(WavTestData.valid(500)).durationMs()).isEqualTo(500);
         assertThat(WavAudio.parse(WavTestData.valid(30_000)).durationMs()).isEqualTo(30_000);
     }
 
     @Test
-    void tooShortTooLongAndEmpty_areRejected_AC_SHADOW_07() {
+    void tooShortTooLongAndEmpty_areRejected_AC_SH_12() {
         assertInvalid(WavTestData.valid(499), "too_short");
         assertInvalid(WavTestData.valid(30_001), "too_long");
         assertInvalid(new byte[0], "empty");
@@ -31,20 +31,20 @@ class WavAudioTest {
     }
 
     @Test
-    void notWav_isRejected_AC_SHADOW_07() {
+    void notWav_isRejected_AC_SH_12() {
         assertInvalid("this is not a wav file at all".getBytes(), "not_wav");
         assertInvalid(new byte[8], "not_wav");
     }
 
     @Test
-    void wrongFormat_isRejected_AC_SHADOW_07() {
+    void wrongFormat_isRejected_AC_SH_12() {
         assertInvalid(WavTestData.wav(2, 16_000, 16, 64_000), "bad_format");
         assertInvalid(WavTestData.wav(1, 44_100, 16, 64_000), "bad_format");
         assertInvalid(WavTestData.wav(1, 16_000, 8, 32_000), "bad_format");
     }
 
     @Test
-    void oversizedFile_isRejectedBeforeParsing_AC_SHADOW_07() {
+    void oversizedFile_isRejectedBeforeParsing_AC_SH_12() {
         assertInvalid(new byte[WavAudio.MAX_BYTES + 1], "too_large");
     }
 

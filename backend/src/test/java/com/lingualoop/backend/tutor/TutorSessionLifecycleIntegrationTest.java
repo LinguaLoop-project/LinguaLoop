@@ -84,7 +84,7 @@ class TutorSessionLifecycleIntegrationTest {
     // ── UC-TUTOR-04 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void started_chargesOnceEvenWhenCalledAgain_AC_TUTOR_12() throws Exception {
+    void started_chargesOnceEvenWhenCalledAgain_AC_AI_14() throws Exception {
         S s = open("Think about it", word("think", 45, "θ", 20));
 
         started(s).andExpect(status().isOk());
@@ -111,7 +111,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void lifecycle_neverStartedSession_endsAsConnectFailedWithoutCharge_AC_TUTOR_13() throws Exception {
+    void lifecycle_neverStartedSession_endsAsConnectFailedWithoutCharge_AC_AI_14() throws Exception {
         S s = open("Think about it", word("think", 45, "θ", 20));
         jdbc.update("UPDATE tutor_sessions SET created_at = now() - interval '20 seconds' WHERE id = ?", s.id);
 
@@ -125,7 +125,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void cleanup_staleUnstartedSessions_areClosedOnly() throws Exception {
+    void cleanup_staleUnstartedSessions_areClosedOnly_AC_AI_14() throws Exception {
         S stale = open("Think about it", word("think", 45, "θ", 20));
         S fresh = open("Think again", word("think", 45, "θ", 20));
         S started = open("Think once", word("think", 45, "θ", 20));
@@ -142,7 +142,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void cleanup_startedSessionPastMaxPlusGrace_isClosed() throws Exception {
+    void cleanup_startedSessionPastMaxPlusGrace_isClosed_AC_AI_20() throws Exception {
         S overdue = startedSession("Think about it", word("think", 45, "θ", 20));
         S withinGrace = startedSession("Think again", word("think", 45, "θ", 20));
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '631 seconds' WHERE id = ?", overdue.id);
@@ -157,7 +157,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void lifecycle_afterMaxPlusGrace_refusesBeforeAzureCallWithSameOutcome() throws Exception {
+    void lifecycle_afterMaxPlusGrace_refusesBeforeAzureCallWithSameOutcome_AC_AI_20() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20), word("about", 90, "ə", 90));
         assessWord("think", "θ", 90);
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '631 seconds' WHERE id = ?", s.id);
@@ -176,7 +176,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void lifecycle_insideGrace_keepsWorking() throws Exception {
+    void lifecycle_insideGrace_keepsWorking_AC_AI_20() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         assessWord("think", "θ", 90);
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '620 seconds' WHERE id = ?", s.id);
@@ -185,7 +185,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void quotaUsedUpBetweenCreateAndStart_endsTheSessionAndAnswersQuotaExceeded_AC_TUTOR_14() throws Exception {
+    void quotaUsedUpBetweenCreateAndStart_endsTheSessionAndAnswersQuotaExceeded_AC_AI_14() throws Exception {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 5); // đúng ngưỡng bắt đầu: tạo được hai phiên, nhưng chỉ đủ trừ một phiên (3 credit)
         S first = open(user, "Think about it", word("think", 45, "θ", 20));
@@ -204,7 +204,7 @@ class TutorSessionLifecycleIntegrationTest {
     // ── UC-TUTOR-05 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void switchWord_addsAWordFromTheSentenceAndIgnoresCaseAndPunctuation_AC_TUTOR_15() throws Exception {
+    void switchWord_addsAWordFromTheSentenceAndIgnoresCaseAndPunctuation_AC_AI_15() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20), word("about", 90, "ə", 90));
 
         switchWord(s, "About,").andExpect(status().isOk())
@@ -219,7 +219,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void switchWord_toAWordOutsideTheSentenceChangesNothing_AC_TUTOR_16() throws Exception {
+    void switchWord_toAWordOutsideTheSentenceChangesNothing_AC_AI_15() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         switchWord(s, "banana").andExpect(status().isBadRequest())
@@ -231,7 +231,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void switchWord_onAnEndedSessionIsAConflict_AC_TUTOR_17() throws Exception {
+    void switchWord_onAnEndedSessionIsAConflict_AC_AI_20() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         event(s, "{\"type\":\"end\",\"outcome\":\"learner_exit\"}").andExpect(status().isOk());
 
@@ -242,7 +242,7 @@ class TutorSessionLifecycleIntegrationTest {
     // ── UC-TUTOR-06 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void attempt_passingMovesToTheNextWordAndStoresTheScoreAfter_AC_TUTOR_18() throws Exception {
+    void attempt_passingMovesToTheNextWordAndStoresTheScoreAfter_AC_AI_16() throws Exception {
         S s = startedSession("Think this", word("think", 45, "θ", 20), word("this", 50, "ð", 30));
         assessWord("think", "θ", 90);
 
@@ -277,7 +277,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void attempt_afterThreeFailuresTheWordNeedsPracticeAndComingBackGivesNewAttempts_AC_TUTOR_19() throws Exception {
+    void attempt_afterThreeFailuresTheWordNeedsPracticeAndComingBackGivesNewAttempts_AC_AI_16() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20), word("about", 90, "ə", 90));
         assessWord("think", "θ", 50);
 
@@ -296,7 +296,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void attempt_theWholeSentenceEndsTheSessionAndLeavesTheOriginalScoreAlone_AC_TUTOR_20_21() throws Exception {
+    void attempt_theWholeSentenceEndsTheSessionAndLeavesTheOriginalScoreAlone_AC_AI_17() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         assessWord("think", "θ", 90);
         attempt(s, "word").andExpect(jsonPath("$.data.nextStep").value("sentence"));
@@ -316,7 +316,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void attempt_whenAzureCannotScore_isNotCountedAndTheTutorGetsAnInstruction_AC_TUTOR_22() throws Exception {
+    void attempt_whenAzureCannotScore_isNotCountedAndTheTutorGetsAnInstruction_AC_AI_18() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_NO_SPEECH));
 
@@ -329,7 +329,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void attempt_whenTheWordChangesWhileAzureIsScoring_isNotCounted_AC_TUTOR_23() throws Exception {
+    void attempt_whenTheWordChangesWhileAzureIsScoring_isNotCounted_AC_AI_18() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20), word("about", 90, "ə", 90));
         when(scoring.assess(any(), eq("think"))).thenAnswer(invocation -> {
             sessionService.switchWord(s.user, s.id, "about"); // học viên đổi từ trong lúc Azure chấm
@@ -362,7 +362,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void attempt_withoutStartingOrValidAudio_isRefused() throws Exception {
+    void attempt_withoutStartingOrValidAudio_isRefused_AC_AI_18() throws Exception {
         S s = open("Think about it", word("think", 45, "θ", 20));
         assessWord("think", "θ", 90);
 
@@ -383,7 +383,7 @@ class TutorSessionLifecycleIntegrationTest {
     // ── UC-TUTOR-07 / 08 ────────────────────────────────────────────────────────────
 
     @Test
-    void logTurn_offTopicThreeTimes_endsSession_AC_TUTOR_24() throws Exception {
+    void logTurn_offTopicThreeTimes_endsSession_AC_AI_19() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         event(s, topic("off_topic")).andExpect(jsonPath("$.data.offTopicStreak").value(1))
@@ -398,7 +398,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void logTurn_onTopicTurn_resetsStreak_AC_TUTOR_25() throws Exception {
+    void logTurn_onTopicTurn_resetsStreak_AC_AI_19() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         event(s, topic("off_topic"));
@@ -413,7 +413,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void end_keepsTheFirstOutcomeAndNeverTrustsACompletedClaim_AC_TUTOR_26_27() throws Exception {
+    void end_keepsTheFirstOutcomeAndNeverTrustsACompletedClaim_AC_AI_20() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         event(s, "{\"type\":\"end\",\"outcome\":\"completed\"}").andExpect(status().isOk())

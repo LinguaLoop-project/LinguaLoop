@@ -251,7 +251,7 @@ class AdminCreditConfigApiIntegrationTest {
     }
 
     @Test
-    void update_twiceWithTheReturnedVersion_succeeds() throws Exception {
+    void update_twiceWithTheReturnedVersion_succeeds_AC_GA_04() throws Exception {
         Map<String, Object> request = current();
         request.put("trialCredits", 130);
         String json = save(request).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
@@ -275,7 +275,7 @@ class AdminCreditConfigApiIntegrationTest {
     }
 
     @Test
-    void update_unknownOrDuplicateFeature_isBadRequest() throws Exception {
+    void update_unknownOrDuplicateFeature_isBadRequest_AC_GA_08() throws Exception {
         Map<String, Object> request = current();
         feature(request, "lesson_import").put("feature", "lesson_chat");
         save(request).andExpect(status().isBadRequest())

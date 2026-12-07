@@ -30,7 +30,7 @@ class AzurePhonemeMapperTest {
     }
 
     @Test
-    void everyAzureEnUsPhoneme_mapsToTableSymbol_AC_SHADOW_12() {
+    void everyAzureEnUsPhoneme_mapsToTableSymbol_AC_SH_16() {
         for (String symbol : AZURE_EN_US) {
             List<String> mapped = map(symbol);
             assertThat(mapped).as("Azure '%s'", symbol).hasSize(1);
@@ -49,14 +49,14 @@ class AzurePhonemeMapperTest {
     }
 
     @Test
-    void vowelBeforeR_becomesRColouredVowelAndKeepsR_AC_SHADOW_13() {
+    void vowelBeforeR_becomesRColouredVowelAndKeepsR_AC_SH_16() {
         assertThat(map("n", "ɪ", "ɹ")).containsExactly("n", "ɪɹ", "ɹ");      // near
         assertThat(map("s", "k", "w", "ɛ", "ɹ")).containsExactly("s", "k", "w", "ɛɹ", "ɹ"); // square
         assertThat(map("k", "j", "ʊ", "ɹ")).containsExactly("k", "j", "ʊɹ", "ɹ");           // cure
     }
 
     @Test
-    void rColouredVowelAsOneSymbol_keepsItsRowOrFallsBackToTheVowel_AC_SHADOW_13() {
+    void rColouredVowelAsOneSymbol_keepsItsRowOrFallsBackToTheVowel_AC_SH_16() {
         assertThat(map("n", "ɪɹ")).containsExactly("n", "ɪɹ");                // near (đo từ Azure thật)
         assertThat(map("w", "ɛɹ")).containsExactly("w", "ɛɹ");                // where
         assertThat(map("p", "ʊɹ")).containsExactly("p", "ʊɹ");                // pure
@@ -66,14 +66,14 @@ class AzurePhonemeMapperTest {
     }
 
     @Test
-    void vowelNotBeforeR_keepsPlainForm_AC_SHADOW_13() {
+    void vowelNotBeforeR_keepsPlainForm_AC_SH_16() {
         assertThat(map("ɪ", "t")).containsExactly("ɪ", "t");
         assertThat(map("ɹ", "ɪ")).containsExactly("ɹ", "ɪ");
         assertThat(map("ɛ", "d")).containsExactly("ɛ", "d");
     }
 
     @Test
-    void unknownSymbol_isNullAndKeepsPositions_AC_SHADOW_14() {
+    void unknownSymbol_isNullAndKeepsPositions_AC_SH_16() {
         assertThat(map("h", "zzz", "l")).containsExactly("h", null, "l");
         assertThat(map("")).containsExactly((String) null);
     }

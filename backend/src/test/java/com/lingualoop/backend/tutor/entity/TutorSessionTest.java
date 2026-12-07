@@ -49,7 +49,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void expireIfOverdue_notStartedWithin15Seconds_isConnectFailed_AC_TUTOR_13() {
+    void expireIfOverdue_notStartedWithin15Seconds_isConnectFailed_AC_AI_14() {
         TutorSession s = session(seed("think", 40));
 
         s.expireIfOverdue(T0.plusSeconds(14));
@@ -61,7 +61,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void markStarted_startedSession_notClosedByStartTimeoutAndReportedOnce_AC_TUTOR_12() {
+    void markStarted_startedSession_notClosedByStartTimeoutAndReportedOnce_AC_AI_14() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.markStarted(T0.plusSeconds(3))).isTrue();
@@ -73,7 +73,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void expireIfOverdue_atMaxPlusGrace_timesOutAndStaysEnded() {
+    void expireIfOverdue_atMaxPlusGrace_timesOutAndStaysEnded_AC_AI_20() {
         TutorSession s = session(seed("think", 40));
         s.markStarted(T0.plusSeconds(3));
         Instant deadline = T0.plusSeconds(3 + TutorThresholds.SESSION_MAX_SECONDS + TutorThresholds.SESSION_GRACE_SECONDS);
@@ -92,7 +92,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void markStarted_unstartedSession_becomesCharged() {
+    void markStarted_unstartedSession_becomesCharged_AC_AI_14() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.charged()).isFalse();
@@ -101,7 +101,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void change_finishedSession_isRejected_AC_TUTOR_17() {
+    void change_finishedSession_isRejected_AC_AI_20() {
         TutorSession s = session(seed("think", 40));
         s.end(SessionOutcome.LEARNER_EXIT, T0);
 
@@ -114,7 +114,7 @@ class TutorSessionTest {
     // --- đổi từ ---
 
     @Test
-    void switchTo_wordNotInList_addsItAtTheEnd_AC_TUTOR_15() {
+    void switchTo_wordNotInList_addsItAtTheEnd_AC_AI_15() {
         TutorSession s = session(seed("think", 40));
 
         TutorSessionWord word = s.switchTo("sing", () -> seed("sing", 90));
@@ -125,7 +125,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void switchTo_backAndForthOnUnfinishedWord_keepsAttempts() {
+    void switchTo_backAndForthOnUnfinishedWord_keepsAttempts_AC_AI_15() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
         s.recordWordAttempt(50); // think: 1 lượt, chưa đạt
 
@@ -136,7 +136,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void switchTo_exhaustedWord_givesNewAttemptsAndPassedWordStaysPassed_AC_TUTOR_19() {
+    void switchTo_exhaustedWord_givesNewAttemptsAndPassedWordStaysPassed_AC_AI_16() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
         for (int i = 0; i < 3; i++) {
             s.recordWordAttempt(50);
@@ -157,7 +157,7 @@ class TutorSessionTest {
     // --- Lượt chấm ---
 
     @Test
-    void recordWordAttempt_pass_marksWordAndPointsToNextPending_AC_TUTOR_18() {
+    void recordWordAttempt_pass_marksWordAndPointsToNextPending_AC_AI_16() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
 
         TutorSession.WordAttempt attempt = s.recordWordAttempt(TutorThresholds.PASS_SCORE);
@@ -169,7 +169,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void recordWordAttempt_thirdFailure_exhaustsWordAndFourthIsRejected_AC_TUTOR_19() {
+    void recordWordAttempt_thirdFailure_exhaustsWordAndFourthIsRejected_AC_AI_16() {
         TutorSession s = session(seed("think", 40));
 
         s.recordWordAttempt(50);
@@ -183,7 +183,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void recordWordAttempt_manyAttempts_keepsBestScoreAndCountsEvery() {
+    void recordWordAttempt_manyAttempts_keepsBestScoreAndCountsEvery_AC_AI_16() {
         TutorSession s = session(seed("think", 40));
 
         s.recordWordAttempt(70);
@@ -195,7 +195,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void recordSentenceAttempt_manyAttempts_areCappedWithoutTouchingWordResults_AC_TUTOR_20() {
+    void recordSentenceAttempt_manyAttempts_areCappedWithoutTouchingWordResults_AC_AI_17() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.recordSentenceAttempt()).isEqualTo(1);
@@ -209,7 +209,7 @@ class TutorSessionTest {
     // --- lạc đề ---
 
     @Test
-    void recordTurn_offTopicStreak_countsInARowAndOnTopicResetsIt_AC_TUTOR_25() {
+    void recordTurn_offTopicStreak_countsInARowAndOnTopicResetsIt_AC_AI_19() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.logTopic(false)).isEqualTo(1);
