@@ -16,7 +16,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.dto.LessonView;
 import com.lingualoop.backend.lesson.dto.SentenceView;
 import com.lingualoop.backend.user.service.UserAccountService;
@@ -28,7 +28,7 @@ class SentenceQueryServiceIntegrationTest {
 
     @Autowired private SentenceQueryService sentenceQueryService;
     @Autowired private UserAccountService userAccountService;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JdbcTemplate jdbc;
 
     private final String tag = UUID.randomUUID().toString().substring(0, 8);

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { preloadImage, resetPreloadedImages } from "./components/learn/imagePreload";
+import { preloadImage, resetPreloadedImages } from "./imagePreload";
 
 const created: { src: string }[] = [];
 

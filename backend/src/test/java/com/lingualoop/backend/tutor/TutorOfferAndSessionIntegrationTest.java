@@ -319,7 +319,7 @@ class TutorOfferAndSessionIntegrationTest {
         Lesson l = new Lesson();
         l.setTopic(topic);
         l.setTitle("tutor " + tag);
-        l.setOwnerId(com.lingualoop.backend.lesson.LessonFixtures.SYSTEM_TEACHER);
+        l.setOwnerId(com.lingualoop.backend.lesson.LessonTestData.SYSTEM_TEACHER);
         l.setYoutubeId(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 11));
         l.setDurationSec(600);
         l.setCefrLevel(CefrLevel.B1);

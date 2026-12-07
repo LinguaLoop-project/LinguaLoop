@@ -51,7 +51,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.PhonemeRes
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.WordResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
 import com.lingualoop.backend.support.TestData;
-import com.lingualoop.backend.support.WavFixtures;
+import com.lingualoop.backend.support.WavTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
 /** UC-TUTOR-04 đến 08: bắt đầu và trừ lượt, đổi từ, Lượt chấm, lạc đề, kết thúc, xem phiên, dọn phiên treo. */
@@ -374,7 +374,7 @@ class TutorSessionLifecycleIntegrationTest {
                         .param("target", "word").headers(auth(s.user)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("SHADOWING_AUDIO_INVALID"));
         mockMvc.perform(multipart("/api/v1/tutor/sessions/{id}/attempts", s.id)
-                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_000)))
+                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_000)))
                         .param("target", "paragraph").headers(auth(s.user)))
                 .andExpect(status().isBadRequest());
 
@@ -492,7 +492,7 @@ class TutorSessionLifecycleIntegrationTest {
         Lesson lesson = new Lesson();
         lesson.setTopic(topic);
         lesson.setTitle("tutor lifecycle " + UUID.randomUUID());
-        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonFixtures.SYSTEM_TEACHER);
+        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonTestData.SYSTEM_TEACHER);
         lesson.setYoutubeId(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 11));
         lesson.setDurationSec(600);
         lesson.setCefrLevel(CefrLevel.B1);
@@ -544,7 +544,7 @@ class TutorSessionLifecycleIntegrationTest {
 
     private ResultActions attempt(S s, String target) throws Exception {
         return mockMvc.perform(multipart("/api/v1/tutor/sessions/{id}/attempts", s.id)
-                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_000)))
+                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_000)))
                 .param("target", target).headers(auth(s.user)));
     }
 

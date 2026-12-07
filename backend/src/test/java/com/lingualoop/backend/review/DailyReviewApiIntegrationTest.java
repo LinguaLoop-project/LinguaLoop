@@ -24,7 +24,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.dictation.DictationTestData;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.vocab.VocabTestData;
 
@@ -44,7 +44,7 @@ class DailyReviewApiIntegrationTest {
     @Autowired private DictationTestData users;
     @Autowired private AttemptTestData attempts;
     @Autowired private VocabTestData vocab;
-    @Autowired private LessonFixtures lessonFixtures;
+    @Autowired private LessonTestData lessonTestData;
 
     private final String base = "zz" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
     private int deckSeq;
@@ -417,8 +417,8 @@ class DailyReviewApiIntegrationTest {
 
     /** Một bài thư viện ở mức {@code level} mà {@code user} đã luyện nghe chép một câu (tính vào cấp độ hiện tại). */
     private void practiceLessonAt(UUID user, UUID topic, String level, String title) {
-        UUID lesson = lessonFixtures.lesson(topic, title + " " + base, false, "published", level, nextViews(), false);
-        UUID sentence = lessonFixtures.sentence(lesson, 0, "Hello there.");
+        UUID lesson = lessonTestData.lesson(topic, title + " " + base, false, "published", level, nextViews(), false);
+        UUID sentence = lessonTestData.sentence(lesson, 0, "Hello there.");
         attempts.insertAttempt(user, sentence, "dictation", "normal", false, false, Instant.now());
     }
 
@@ -438,7 +438,7 @@ class DailyReviewApiIntegrationTest {
                 .andExpect(jsonPath("$.data.suggestions.newWords.continuing").value(false));
 
         // Luyện 3 bài B1 và 1 bài A2 trong 30 ngày gần nhất: cấp độ hiện tại là B1.
-        UUID topic = lessonFixtures.topic("Level " + base);
+        UUID topic = lessonTestData.topic("Level " + base);
         practiceLessonAt(user, topic, "B1", "B1 một");
         practiceLessonAt(user, topic, "B1", "B1 hai");
         practiceLessonAt(user, topic, "B1", "B1 ba");
@@ -462,10 +462,10 @@ class DailyReviewApiIntegrationTest {
         vocab.fill(c1Deck, 1, 3, base + "cc");
         jdbc.update("UPDATE vocab_decks SET cefr_level = 'A2' WHERE id = ?", a2Deck);
         jdbc.update("UPDATE vocab_decks SET cefr_level = 'C1' WHERE id = ?", c1Deck);
-        UUID topic = lessonFixtures.topic("Chosen " + base);
+        UUID topic = lessonTestData.topic("Chosen " + base);
         practiceLessonAt(user, topic, "A2", "Đã luyện");
-        UUID c1Lesson = lessonFixtures.lesson(topic, "C1 mới " + base, false, "published", "C1", nextViews(), false);
-        lessonFixtures.sentence(c1Lesson, 0, "Nevertheless, we carried on.");
+        UUID c1Lesson = lessonTestData.lesson(topic, "C1 mới " + base, false, "published", "C1", nextViews(), false);
+        lessonTestData.sentence(c1Lesson, 0, "Nevertheless, we carried on.");
         jdbc.update("UPDATE users SET cefr_level = 'C1' WHERE id = ?", user);
 
         as(user, get(PLAN)).andExpect(jsonPath("$.data.suggestions.newWords.deckId").value(c1Deck.toString()))
@@ -476,10 +476,10 @@ class DailyReviewApiIntegrationTest {
     void plan_nothingToReview_suggestsAnUnpracticedDictationLessonOfTheLowestLevel() throws Exception {
         UUID user = student(15);
         quotaReached(user);
-        UUID topic = lessonFixtures.topic("Suggest " + base);
-        UUID easy = lessonFixtures.lesson(topic, "Easy " + base, false, "published", "A1", nextViews(), false);
-        lessonFixtures.sentence(easy, 0, "Hello there.");
-        lessonFixtures.sentence(easy, 1, "How are you.");
+        UUID topic = lessonTestData.topic("Suggest " + base);
+        UUID easy = lessonTestData.lesson(topic, "Easy " + base, false, "published", "A1", nextViews(), false);
+        lessonTestData.sentence(easy, 0, "Hello there.");
+        lessonTestData.sentence(easy, 1, "How are you.");
 
         as(user, get(PLAN)).andExpect(jsonPath("$.data.suggestions.dictationLesson.id").value(easy.toString()))
                 .andExpect(jsonPath("$.data.suggestions.dictationLesson.cefrLevel").value("A1"))
@@ -497,13 +497,13 @@ class DailyReviewApiIntegrationTest {
     void plan_nothingToReview_suggestsShadowingOnALessonAlreadyDictated_beforeLowerLevelOnes() throws Exception {
         UUID user = student(15);
         quotaReached(user);
-        UUID topic = lessonFixtures.topic("Shadow suggest " + base);
+        UUID topic = lessonTestData.topic("Shadow suggest " + base);
         // bài mức thấp, rất nhiều lượt xem nhưng chưa nghe chép
-        UUID untouched = lessonFixtures.lesson(topic, "Untouched " + base, false, "published", "A1", nextViews(), false);
-        lessonFixtures.sentence(untouched, 0, "Plain sentence.");
+        UUID untouched = lessonTestData.lesson(topic, "Untouched " + base, false, "published", "A1", nextViews(), false);
+        lessonTestData.sentence(untouched, 0, "Plain sentence.");
         // bài mức cao hơn nhưng học viên đã nghe chép xong
-        UUID dictated = lessonFixtures.lesson(topic, "Dictated " + base, false, "published", "B2", 10, false);
-        UUID sentence = lessonFixtures.sentence(dictated, 0, "Heard before.");
+        UUID dictated = lessonTestData.lesson(topic, "Dictated " + base, false, "published", "B2", 10, false);
+        UUID sentence = lessonTestData.sentence(dictated, 0, "Heard before.");
         // điểm cao nên không phải câu luyện thêm (BR-HT-31): phiên vẫn trống và trang gợi ý việc khác
         long heard = attempts.insertAttempt(user, sentence, "dictation", "normal", false, false,
                 Instant.now().minusSeconds(86_400));
@@ -524,9 +524,9 @@ class DailyReviewApiIntegrationTest {
         UUID pro = users.newProUser();
         quotaReached(free);
         quotaReached(pro);
-        UUID topic = lessonFixtures.topic("Pro shadow " + base);
-        UUID proLesson = lessonFixtures.lesson(topic, "ProShadow " + base, true, "published", "A1", nextViews(), false);
-        lessonFixtures.sentence(proLesson, 0, "Pro shadow sentence.");
+        UUID topic = lessonTestData.topic("Pro shadow " + base);
+        UUID proLesson = lessonTestData.lesson(topic, "ProShadow " + base, true, "published", "A1", nextViews(), false);
+        lessonTestData.sentence(proLesson, 0, "Pro shadow sentence.");
 
         as(free, get(PLAN)).andExpect(jsonPath("$.data.suggestions.shadowingLesson.id").value(
                 org.hamcrest.Matchers.not(proLesson.toString())));
@@ -539,9 +539,9 @@ class DailyReviewApiIntegrationTest {
         UUID pro = users.newProUser();
         quotaReached(free);
         quotaReached(pro);
-        UUID topic = lessonFixtures.topic("Pro suggest " + base);
-        UUID proLesson = lessonFixtures.lesson(topic, "Pro " + base, true, "published", "A1", nextViews(), false);
-        lessonFixtures.sentence(proLesson, 0, "Pro sentence one.");
+        UUID topic = lessonTestData.topic("Pro suggest " + base);
+        UUID proLesson = lessonTestData.lesson(topic, "Pro " + base, true, "published", "A1", nextViews(), false);
+        lessonTestData.sentence(proLesson, 0, "Pro sentence one.");
 
         as(free, get(PLAN)).andExpect(jsonPath("$.data.suggestions.dictationLesson.id").value(
                 org.hamcrest.Matchers.not(proLesson.toString())));
@@ -811,9 +811,9 @@ class DailyReviewApiIntegrationTest {
     @Test
     void plan_learnerWhoNeverPractisedASentence_isInvitedToStartWithSpecificLessons_AC_HT_84() throws Exception {
         UUID user = student(15);
-        UUID topic = lessonFixtures.topic("Start " + base);
-        UUID dictation = lessonFixtures.lesson(topic, "Mời đầu tiên " + base, false, "published", "A1", nextViews(), false);
-        lessonFixtures.sentence(dictation, 0, "Good morning, everyone.");
+        UUID topic = lessonTestData.topic("Start " + base);
+        UUID dictation = lessonTestData.lesson(topic, "Mời đầu tiên " + base, false, "published", "A1", nextViews(), false);
+        lessonTestData.sentence(dictation, 0, "Good morning, everyone.");
 
         // Còn thẻ để ôn nên phiên vẫn có việc, nhưng phần câu trống và được giải thích
         as(user, get(PLAN)).andExpect(jsonPath("$.data.sentences.length()").value(0))

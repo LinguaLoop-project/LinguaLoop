@@ -51,7 +51,7 @@ function palettes(): Palette[] {
   return found;
 }
 
-describe("palettes (AC-TK-70, contrast)", () => {
+describe("index.css palettes (AC-TK-70, contrast)", () => {
   const all = palettes();
 
   it("đọc được đủ 6 bảng màu ở cả hai chế độ", () => {
@@ -76,7 +76,7 @@ describe("palettes (AC-TK-70, contrast)", () => {
   });
 });
 
-describe("palettes (AC-TK-70, background)", () => {
+describe("index.css palettes (AC-TK-70, background)", () => {
   const blocks = [...css.matchAll(/:root\[data-learn-bg="(gradient|aurora)"\]\[data-theme="(dark|light)"\] body \{([^}]*)\}/g)];
 
   it("có đủ khối chuyển sắc và cực quang cho cả hai chế độ", () => {

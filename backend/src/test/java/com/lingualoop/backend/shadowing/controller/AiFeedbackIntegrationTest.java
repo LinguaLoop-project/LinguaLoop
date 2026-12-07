@@ -415,7 +415,7 @@ class AiFeedbackIntegrationTest {
         Lesson lesson = new Lesson();
         lesson.setTopic(topic);
         lesson.setTitle(name + " " + tag);
-        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonFixtures.SYSTEM_TEACHER);
+        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonTestData.SYSTEM_TEACHER);
         lesson.setYoutubeId(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 11));
         lesson.setDurationSec(600);
         lesson.setCefrLevel(CefrLevel.B1);

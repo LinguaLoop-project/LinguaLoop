@@ -3,9 +3,9 @@ package com.lingualoop.backend.tutor;
 import java.util.List;
 
 /** Dựng kết quả chấm giả cho test của Phiên gia sư. */
-final class Results {
+final class TutorResultsTestData {
 
-    private Results() {
+    private TutorResultsTestData() {
     }
 
     static SentenceResult sentence(SentenceResult.Word... words) {

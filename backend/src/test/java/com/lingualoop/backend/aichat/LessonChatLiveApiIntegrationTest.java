@@ -34,7 +34,7 @@ import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.aichat.LessonChatAi.Generated;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.security.JwtTokenService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.support.TestData;
@@ -60,7 +60,7 @@ class LessonChatLiveApiIntegrationTest {
     @Autowired private MockMvc mockMvc;
     @Autowired private JwtTokenService jwtTokenService;
     @Autowired private UserAccountService userAccountService;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JdbcTemplate jdbc;
 
     @MockitoBean private LessonChatAi ai;
