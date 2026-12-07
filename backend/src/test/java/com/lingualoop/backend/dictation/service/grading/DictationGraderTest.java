@@ -34,7 +34,7 @@ class DictationGraderTest {
     // ── bảng test §12 của README_Dictation_Plan.md (Normal/Hard) ───────────
 
     @Test
-    void gradeFull_ignoresCaseAndExtraWhitespace() {
+    void gradeFull_ignoresCaseAndExtraWhitespace_AC_DI_13() {
         GradedAttempt a = grader.gradeFull("Hello World", "hello world", Set.of());
         GradedAttempt b = grader.gradeFull("hello world", "hello  world", Set.of());
 
@@ -44,7 +44,7 @@ class DictationGraderTest {
     }
 
     @Test
-    void gradeFull_reportsMissingWords() {
+    void gradeFull_reportsMissingWords_AC_DI_13() {
         GradedAttempt result = grader.gradeFull("meet me at the station", "meet at station", Set.of());
 
         assertThat(outcomes(result)).containsExactly(WordOutcome.correct, WordOutcome.omitted,
@@ -77,7 +77,7 @@ class DictationGraderTest {
     }
 
     @Test
-    void gradeFull_punctuationIsIgnored() {
+    void gradeFull_punctuationIsIgnored_AC_DI_13() {
         assertThat(outcomes(grader.gradeFull("Hello.", "Hello", Set.of()))).containsExactly(WordOutcome.correct);
         assertThat(grader.gradeFull("Hello", "Hello!!!", Set.of()).score()).isEqualTo(score("100.00"));
     }
@@ -106,7 +106,7 @@ class DictationGraderTest {
     }
 
     @Test
-    void gradeFull_homophoneIsMisspelledAndFlagged() {
+    void gradeFull_homophoneIsMisspelledAndFlagged_AC_DI_15() {
         GradedAttempt result = grader.gradeFull("over there", "over their", Set.of());
 
         assertThat(result.words().get(1).outcome()).isEqualTo(WordOutcome.misspelled);
@@ -133,7 +133,7 @@ class DictationGraderTest {
     // ── điểm, revealed, từ thừa ─────────────────────────────────────────────
 
     @Test
-    void gradeFull_revealedWordCountsAsWrong() {
+    void gradeFull_revealedWordCountsAsWrong_AC_DI_22() {
         GradedAttempt result = grader.gradeFull("a b c", "a b c", Set.of(1));
 
         assertThat(outcomes(result)).containsExactly(WordOutcome.correct, WordOutcome.revealed, WordOutcome.correct);
@@ -208,7 +208,7 @@ class DictationGraderTest {
     // ── Easy: chấm các ô trống ──────────────────────────────────────────────
 
     @Test
-    void gradeBlanks_gradesOnlyBlankPositionsInOrder() {
+    void gradeBlanks_gradesOnlyBlankPositionsInOrder_AC_DI_18() {
         GradedAttempt result = grader.gradeBlanks("I'd like a large iced latte", Map.of(4, "ice", 1, "like"), Set.of());
 
         assertThat(result.words()).extracting(GradedWord::position).containsExactly(1, 4);
@@ -218,7 +218,7 @@ class DictationGraderTest {
     }
 
     @Test
-    void gradeBlanks_emptyValueIsOmittedAndRevealedOverrides() {
+    void gradeBlanks_emptyValueIsOmittedAndRevealedOverrides_AC_DI_19() {
         assertThat(outcomes(grader.gradeBlanks("I'd like a large", Map.of(1, ""), Set.of())))
                 .containsExactly(WordOutcome.omitted);
 

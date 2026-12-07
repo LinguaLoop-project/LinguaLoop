@@ -50,7 +50,7 @@ class DictationAttemptHistoryIntegrationTest {
     }
 
     @Test
-    void history_listsEveryAttemptNewestFirst_withRetryAndGaveUpFlags() throws Exception {
+    void history_listsEveryAttemptNewestFirst_withRetryAndGaveUpFlags_AC_DI_32() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("h1");
         submit(user, sentence, "{\"level\":\"hard\",\"typedText\":\"their cat\"}");
@@ -69,7 +69,7 @@ class DictationAttemptHistoryIntegrationTest {
     }
 
     @Test
-    void history_isEmptyForASentenceTheUserNeverDid() throws Exception {
+    void history_isEmptyForASentenceTheUserNeverDid_AC_DI_32() throws Exception {
         as(data.newUser(), get("/api/v1/dictation/sentences/" + sentence("h2") + "/attempts"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.length()").value(0));
     }
@@ -93,7 +93,7 @@ class DictationAttemptHistoryIntegrationTest {
     }
 
     @Test
-    void attempt_returnsTheSameResultAsTheSubmitResponse_notOnlyTheLatest() throws Exception {
+    void attempt_returnsTheSameResultAsTheSubmitResponse_notOnlyTheLatest_AC_DI_32() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("h3");
         String first = submit(user, sentence, "{\"level\":\"hard\",\"typedText\":\"there cat sleep over their\"}");
@@ -107,7 +107,7 @@ class DictationAttemptHistoryIntegrationTest {
     }
 
     @Test
-    void attempt_isNotFoundForAnotherUsersAttemptOrAnotherSentence() throws Exception {
+    void attempt_isNotFoundForAnotherUsersAttemptOrAnotherSentence_AC_DI_33() throws Exception {
         UUID owner = data.newUser();
         UUID other = data.newUser();
         UUID sentence = sentence("h4");

@@ -44,14 +44,14 @@ class BlankPickerTest {
     }
 
     @Test
-    void blankCount_isLimitedByBlankableWords() {
+    void blankCount_isLimitedByBlankableWords_AC_DI_18() {
         assertThat(picker.blankCount(tokens("Oh wow"))).isZero();
         assertThat(picker.blankCount(tokens("We saw Anna"))).isEqualTo(1);
         assertThat(picker.blankCount(List.of())).isZero();
     }
 
     @Test
-    void isBlankable_excludesOtherProperAndPunctuationOnlyTokens() {
+    void isBlankable_excludesOtherProperAndPunctuationOnlyTokens_AC_DI_18() {
         List<SentenceToken> oh = tokens("Oh");
         List<SentenceToken> anna = tokens("We saw Anna");
         List<SentenceToken> dash = tokens("Wait - what");
@@ -64,7 +64,7 @@ class BlankPickerTest {
     }
 
     @Test
-    void pick_returnsSortedPositionsWithinKAndOnlyBlankableWords() {
+    void pick_returnsSortedPositionsWithinKAndOnlyBlankableWords_AC_DI_18() {
         List<SentenceToken> sentence = tokens(contentSentence(20));
 
         List<Integer> blanks = picker.pick(sentence, Map.of(), List.of(), new Random(3));
@@ -80,7 +80,7 @@ class BlankPickerTest {
     }
 
     @Test
-    void pick_returnsEmptyWhenNothingIsBlankable() {
+    void pick_returnsEmptyWhenNothingIsBlankable_AC_DI_21() {
         assertThat(pick("Oh wow", 1)).isEmpty();
         assertThat(picker.pick(List.of(), Map.of(), List.of(), new Random(1))).isEmpty();
     }
@@ -99,7 +99,7 @@ class BlankPickerTest {
     }
 
     @Test
-    void pick_neverReturnsAdjacentBlanks() {
+    void pick_neverReturnsAdjacentBlanks_AC_DI_18() {
         for (String sentence : List.of("I'd like a large iced latte with oat milk, please.",
                 "Could I get that to go?", "Please bring fresh bread to the table", "Wait - what is that sound")) {
             List<SentenceToken> parsed = tokens(sentence);
@@ -197,7 +197,7 @@ class BlankPickerTest {
     }
 
     @Test
-    void pick_avoidsRecentlyBlankedWordsWhenAlternativesExist() {
+    void pick_avoidsRecentlyBlankedWordsWhenAlternativesExist_AC_DI_27() {
         List<SentenceToken> sentence = tokens("Please bring fresh bread to");
 
         for (long seed = 0; seed < 300; seed++) {
@@ -207,12 +207,12 @@ class BlankPickerTest {
     }
 
     @Test
-    void pick_fallsBackToRecentWordsWhenNothingElse() {
+    void pick_fallsBackToRecentWordsWhenNothingElse_AC_DI_27() {
         assertThat(picker.pick(tokens("cat dog"), Map.of(), List.of(List.of(0, 1)), new Random(1))).hasSize(1);
     }
 
     @Test
-    void pick_ignoresInvalidRecentPositions() {
+    void pick_ignoresInvalidRecentPositions_AC_DI_27() {
         List<SentenceToken> sentence = tokens("Please bring fresh bread to");
 
         assertThat(picker.pick(sentence, Map.of(), List.of(List.of()), new Random(1))).hasSize(2);
