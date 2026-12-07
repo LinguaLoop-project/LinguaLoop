@@ -13,7 +13,7 @@ import com.lingualoop.backend.vocab.enums.CardStatus;
 class Sm2Test {
 
     @Test
-    void firstRepetition_isOneDay_forHardAndGood_BR_HT_11() {
+    void firstRepetition_isOneDay_forHardAndGood_BR_HT_11_AC_HT_11() {
         for (int quality : new int[] {3, 4}) {
             Sm2.Result result = Sm2.grade(Sm2.State.FRESH, quality);
             assertThat(result.state().repetitions()).isEqualTo(1);
@@ -24,7 +24,7 @@ class Sm2Test {
     }
 
     @Test
-    void easy_isScheduledFurtherOutFromTheVeryFirstRepetitions_BR_HT_11() {
+    void easy_isScheduledFurtherOutFromTheVeryFirstRepetitions_BR_HT_11_AC_HT_11() {
         Sm2.Result first = Sm2.grade(Sm2.State.FRESH, 5);
         assertThat(first.state().repetitions()).isEqualTo(1);
         assertThat(first.state().intervalDays()).isEqualTo(4);
@@ -41,14 +41,14 @@ class Sm2Test {
     }
 
     @Test
-    void easyThenGood_stillGetsTheNormalSecondInterval_BR_HT_11() {
+    void easyThenGood_stillGetsTheNormalSecondInterval_BR_HT_11_AC_HT_11() {
         Sm2.State afterEasy = Sm2.grade(Sm2.State.FRESH, 5).state();
         assertThat(Sm2.grade(afterEasy, 4).state().intervalDays()).isEqualTo(6);
         assertThat(Sm2.grade(afterEasy, 3).state().intervalDays()).isEqualTo(6);
     }
 
     @Test
-    void secondRepetition_isSixDays_thenIntervalTimesEasiness() {
+    void secondRepetition_isSixDays_thenIntervalTimesEasiness_AC_HT_11() {
         Sm2.State first = Sm2.grade(Sm2.State.FRESH, 4).state();
         Sm2.Result second = Sm2.grade(first, 4);
         assertThat(second.state().intervalDays()).isEqualTo(6);
@@ -61,7 +61,7 @@ class Sm2Test {
     }
 
     @Test
-    void easiness_followsTheFormula_andNeverDropsBelowOnePointThree() {
+    void easiness_followsTheFormula_andNeverDropsBelowOnePointThree_AC_HT_11() {
         assertThat(Sm2.grade(Sm2.State.FRESH, 5).state().easiness()).isEqualTo(2.6);
         assertThat(Sm2.grade(Sm2.State.FRESH, 4).state().easiness()).isEqualTo(2.5);
         assertThat(Sm2.grade(Sm2.State.FRESH, 3).state().easiness()).isEqualTo(2.36);
@@ -70,7 +70,7 @@ class Sm2Test {
     }
 
     @Test
-    void forgetting_resetsRepetitions_andRetriesInTenMinutes_BR_HT_11() {
+    void forgetting_resetsRepetitions_andRetriesInTenMinutes_BR_HT_11_AC_HT_11() {
         Sm2.Result result = Sm2.grade(new Sm2.State(5, 40, 2.5), 1);
         assertThat(result.state().repetitions()).isZero();
         assertThat(result.state().intervalDays()).isZero();
@@ -87,7 +87,7 @@ class Sm2Test {
     }
 
     @Test
-    void resultOfNonFlashcardModes_isConvertedToQuality_BR_HT_12() {
+    void resultOfNonFlashcardModes_isConvertedToQuality_BR_HT_12_AC_HT_09_AC_HT_10() {
         assertThat(Sm2.qualityOf(true, false)).isEqualTo(4);
         assertThat(Sm2.qualityOf(true, true)).isEqualTo(3);
         assertThat(Sm2.qualityOf(false, false)).isEqualTo(1);
@@ -95,7 +95,7 @@ class Sm2Test {
     }
 
     @Test
-    void goodOnANewCard_isLearningOneDay_BR_HT_12() {
+    void goodOnANewCard_isLearningOneDay_BR_HT_12_AC_HT_11() {
         Sm2.Result result = Sm2.grade(Sm2.State.FRESH, Sm2.qualityOf(true, false));
         assertThat(result.status()).isEqualTo(CardStatus.LEARNING);
         assertThat(result.delay()).isEqualTo(Duration.ofDays(1));

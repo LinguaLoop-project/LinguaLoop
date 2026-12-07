@@ -151,14 +151,14 @@ class AdminTopicApiIntegrationTest {
     }
 
     @Test
-    void list_wildcardCharactersAreLiteral() throws Exception {
+    void list_wildcardCharactersAreLiteral_AC_CD_02() throws Exception {
         lessons.topic(base + "Du lịch");
 
         list(base + "%", null).andExpect(status().isOk()).andExpect(jsonPath("$.data.length()").value(0));
     }
 
     @Test
-    void list_countsInOneQuery_noNPlusOne() {
+    void list_countsInOneQuery_noNPlusOne_AC_CD_01() {
         for (int i = 0; i < 5; i++) {
             publishedLessons(lessons.topic(base + "Chủ đề " + i), 2);
         }
@@ -277,7 +277,7 @@ class AdminTopicApiIntegrationTest {
     }
 
     @Test
-    void rename_changeOnlyCaseOfOwnName_allowed() throws Exception {
+    void rename_changeOnlyCaseOfOwnName_allowed_AC_CD_13() throws Exception {
         UUID travel = lessons.topic(base + "du lịch");
 
         rename(travel, base + "Du Lịch").andExpect(status().isOk())
