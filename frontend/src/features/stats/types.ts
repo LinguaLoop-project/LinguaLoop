@@ -5,6 +5,22 @@ export type HistoryMode = "all" | "dictation" | "shadowing" | "vocab" | "ai";
 
 export type PracticeKind = "dictation" | "shadowing";
 
+/** Trạng thái một ngày trong dải 7 ngày của tuần (BR-TH-21). */
+export type DayMark = "studied" | "protected" | "recovered" | "incident" | "none";
+
+export interface StreakMilestone {
+  target: number;
+  remaining: number;
+}
+
+/** Thẻ "Lấy lại chuỗi" đang mở (BR-TH-22). `deadline` là thời điểm hết hạn, dạng ISO. */
+export interface StreakRecovery {
+  lostStreak: number;
+  done: number;
+  required: number;
+  deadline: string;
+}
+
 export interface Streak {
   current: number;
   longest: number;
@@ -13,6 +29,16 @@ export interface Streak {
   week: boolean[];
   /** Vị trí của hôm nay trong `week` (0 là thứ Hai). */
   todayIndex: number;
+  /** Số ngày bảo vệ chuỗi đang có (BR-TH-20). */
+  shields: number;
+  /** Trạng thái từng ngày của `week`, kể cả ngày được giữ chuỗi. */
+  weekMarks: DayMark[];
+  /** Tổng số ngày đã học, không bao giờ giảm (BR-TH-25). */
+  totalDays: number;
+  /** Chuỗi gần nhất vừa đứt khi chuỗi hiện tại bằng 0; null nếu chưa từng đứt. */
+  lostStreak: number | null;
+  nextMilestone: StreakMilestone | null;
+  recovery: StreakRecovery | null;
 }
 
 export interface StatsOverview {

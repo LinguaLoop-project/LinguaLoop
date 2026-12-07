@@ -80,6 +80,7 @@ class StatsServiceImpl implements StatsService {
     private final VocabStatsQueryService vocab;
     private final LessonChatStatsQueryService aiChat;
     private final LessonStatsQueryService lessons;
+    private final StreakIncidentService incidents;
     private final Clock clock;
 
     /** Múi giờ và "hôm nay" của học viên; mọi ngày lịch trong thống kê tính theo đây (BR-TH-02). */
@@ -102,7 +103,7 @@ class StatsServiceImpl implements StatsService {
         VocabStatsView.AnswerStats answers = vocab.answerStats(userId, w.since());
         Integer accuracy = answers.total() == 0 ? null : (int) Math.round(answers.correct() * 100.0 / answers.total());
         SentenceCountsView sentences = practice.sentenceCounts(userId, w.since());
-        return new StatsOverviewView(range.code(), streakOf(userId, w.today()), sentences, lessons.stateCounts(userId),
+        return new StatsOverviewView(range.code(), streakOf(userId, w), sentences, lessons.stateCounts(userId),
                 new StatsOverviewView.Vocab(vocab.cardCounts(userId), answers.total(), answers.correct(), accuracy),
                 compareSentences(userId, w, sentences.total()));
     }
@@ -118,15 +119,16 @@ class StatsServiceImpl implements StatsService {
 
     @Override
     public StatsOverviewView.Streak streak(UUID userId) {
-        return streakOf(userId, window(userId, StatsRange.DAYS_30).today());
+        return streakOf(userId, window(userId, StatsRange.DAYS_30));
     }
 
-    /** Ngày đã học gộp từ luyện câu, thẻ từ vựng và phiên AI đã hoàn thành (BR-TH-02). */
-    private StatsOverviewView.Streak streakOf(UUID userId, LocalDate today) {
+    /** Ngày đã học gộp từ luyện câu, thẻ từ vựng và phiên AI đã hoàn thành (BR-TH-02), cộng ngày sự cố và học bù. */
+    private StatsOverviewView.Streak streakOf(UUID userId, Window w) {
         Set<LocalDate> days = new HashSet<>(practice.activeDays(userId));
         days.addAll(vocab.activeDays(userId));
         days.addAll(aiChat.activeDays(userId));
-        return StreakCalculator.compute(days, today);
+        return StreakCalculator.compute(days, incidents.days(), w.today(), w.zone(), clock.instant(),
+                (from, until) -> practice.firstValidAttemptTimes(userId, from, until));
     }
 
     @Override

@@ -77,6 +77,7 @@ const adminGroups: NavGroup[] = [
     items: [
       { id: "credit", icon: "sliders-horizontal", labelKey: k("admin", "sidebar.items", "credit"), to: "/admin/credit" },
       { id: "plans", icon: "crown", labelKey: k("admin", "sidebar.items", "plans"), to: "/admin/plans" },
+      { id: "streakIncidents", icon: "wrench", labelKey: k("admin", "sidebar.items", "streakIncidents"), to: "/admin/streak-incidents" },
     ],
   },
   {

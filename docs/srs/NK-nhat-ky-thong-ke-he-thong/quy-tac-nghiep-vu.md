@@ -4,7 +4,7 @@
 
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
-| BR-NK-01 | Chỉ quản trị viên được xem nhật ký và thống kê hệ thống. Giáo viên chỉ xem thống kê nội dung của mình (module TN). | UC-NK-01 đến 04 |
+| BR-NK-01 | Chỉ quản trị viên được xem nhật ký và thống kê hệ thống. Giáo viên chỉ xem thống kê nội dung của mình (module TN). | UC-NK-01 đến 05 |
 
 ## Điều kiện
 
@@ -30,6 +30,7 @@
 | BR-NK-04 | Danh sách nhật ký mặc định lọc 7 ngày gần nhất; khoảng thời gian chọn được là 7, 30, 90 ngày hoặc Tất cả; thao tác mới nhất ở đầu, 50 mục mỗi trang. Lọc được theo vai trò người thực hiện (Học viên, Giáo viên, Quản trị viên, Hệ thống). Các điều kiện lọc kết hợp được với nhau (tất cả cùng đúng). | UC-NK-01, AC-NK-01, 02, 05, 08 |
 | BR-NK-07 | Khoảng thời gian xem thống kê là 7, 30 hoặc 90 ngày gần nhất, mặc định 30 ngày; mức tăng giảm so với khoảng liền trước có cùng độ dài. Ngày trong thống kê và biểu đồ tính theo giờ Việt Nam (00:00 đến 23:59); "N ngày gần nhất" gồm hôm nay và N − 1 ngày trước đó. Biểu đồ theo ngày luôn có đủ N ngày; ngày không có dữ liệu hiển thị 0, không bỏ qua. | UC-NK-02, UC-NK-03, UC-NK-04, AC-NK-09, 10, 15, 17, 22 |
 | BR-NK-10 | Số liệu thống kê được cập nhật mỗi giờ và luôn hiển thị thời điểm cập nhật gần nhất. Nhật ký cập nhật ngay khi thao tác xảy ra. | UC-NK-02 (Bước 2), UC-NK-03 (Bước 2), UC-NK-04 (Bước 2), AC-NK-09 |
+| BR-NK-19 | Ngày sự cố: ngày không được ở tương lai quá một ngày so với hôm nay (giờ UTC), mỗi ngày chỉ đánh dấu một lần, ghi chú tối đa 200 ký tự; chỉ quản trị viên được đánh dấu và bỏ đánh dấu. Tác động lên chuỗi theo BR-TH-24. | UC-NK-05 |
 
 ## Ma trận ghi nhật ký (BR-NK-18)
 

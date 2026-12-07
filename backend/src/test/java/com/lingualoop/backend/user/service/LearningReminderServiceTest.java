@@ -81,7 +81,19 @@ class LearningReminderServiceTest {
         assertThat(service.run(LATE_EVENING_VN)).isEqualTo(2);
 
         verify(notifications).send(eq(user), eq(NotificationType.STREAK_AT_RISK), anyString(), eq("/student"),
-                eq(java.util.Map.of("days", "5")), eq("streak-at-risk:2026-11-26"));
+                eq(java.util.Map.of("days", "5", "shields", "0")), eq("streak-at-risk:2026-11-26"));
+    }
+
+    @Test
+    void streakReminder_saysHowManyShieldsAreLeft_AC_TH_45() {
+        when(stats.streak(user)).thenReturn(new Streak(9, 9, false, List.of(false, false, false, false, false, false, false),
+                3, 2, List.of("none", "none", "none", "none", "none", "none", "none"), 12, null, null, null));
+
+        assertThat(service.run(LATE_EVENING_VN)).isEqualTo(2);
+
+        verify(notifications).send(eq(user), eq(NotificationType.STREAK_AT_RISK),
+                org.mockito.ArgumentMatchers.contains("2 ngày bảo vệ"), eq("/student"),
+                eq(java.util.Map.of("days", "9", "shields", "2")), eq("streak-at-risk:2026-11-26"));
     }
 
     @Test

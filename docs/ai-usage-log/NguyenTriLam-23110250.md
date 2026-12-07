@@ -1143,6 +1143,18 @@
 - **Commit:** d16bf38
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-099
+
+- **Ngày:** 2026-12-06
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Triển khai issue #114: ngày bảo vệ chuỗi, học bù 48 giờ, ngày sự cố do quản trị viên đánh dấu, hiển thị kỷ lục, chuỗi vừa mất, tổng ngày học và mốc kế tiếp, nhắc học nêu số ngày bảo vệ
+- **Vị trí code do AI sinh (`file:hàm`):** `stats/StreakCalculator.java:compute`, `stats/StreakIncidentService.java`, `stats/AdminStreakIncidentController.java`, `practice/repository/PracticeStatsRepository.java:firstValidAttemptTimes`, `V20261207_1000__streak_incident_days.sql`, `user/service/LearningReminderService.java`, `frontend/src/features/stats/components/StreakCard.tsx`, `StreakRecoveryCard.tsx`, `features/audit/pages/admin/AdminStreakIncidentsPage.tsx`; BR-TH-20 đến 25, BR-NK-19, AC-TH-36 đến 45, AC-NK-28 đến 30
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên viết issue, chọn các kịch bản thử và phát hiện thẻ chuỗi bị xuống dòng. Chưa sửa nội dung AI viết. Chưa tích hợp nhật ký kiểm toán cho thao tác đánh dấu ngày sự cố
+- **Commit:** 29a8aa07
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
