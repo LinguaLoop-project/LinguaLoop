@@ -1155,6 +1155,42 @@
 - **Commit:** 29a8aa07
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-100
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Đưa tên và vị trí file test về đúng TESTING-CONVENTION.md, giai đoạn 1: lớp dữ liệu mẫu theo dạng `<Module>TestData`, test frontend đặt cạnh file nguồn, thêm lệnh kiểm tra `lint` (PR #126)
+- **Vị trí code do AI sinh (`file:hàm`):** `LessonTestData`, `WavTestData`, `TutorResultsTestData`, `GradingTestData`, `frontend/src/test/internalLinks.test.ts`, `tools/test-report/generate.py:cmd_lint`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn làm giai đoạn 1 trước và quyết định giữ các ngoại lệ của quy ước. Chưa sửa nội dung AI viết. Chưa chạy CI trên PR
+- **Commit:** d69ad5aa
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-101
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Giai đoạn 2: đổi 173 phương thức test backend tên một cụm sang dạng `hànhĐộng_điềuKiện_kếtQuả` và cập nhật tham chiếu trong bảng truy vết (PR #127)
+- **Vị trí code do AI sinh (`file:hàm`):** các lớp test ở credit, tutor, stats, subscription, security, ai, shadowing; `tools/test-report/generate.py:cmd_lint` (kiểm tra tên phương thức)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu làm giai đoạn 2. Phần hành động trong tên mới do AI suy ra từ nội dung test, chưa đối chiếu hết với tên phương thức thật. Chưa sửa nội dung AI viết
+- **Commit:** aac78a4f
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-102
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Giai đoạn 3 (phần 1): gắn mã AC vào tên test, đổi mã AC không có trong SRS (AC_SHADOW, AC_TUTOR, AC_LESSON, AC_DICT) sang mã thật và điền cột Test của bảng truy vết (PR #128)
+- **Vị trí code do AI sinh (`file:hàm`):** các lớp test của dictation, shadowing, tutor, ai, credit, review, vocab, lesson; `docs/test/traceability/*.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên duyệt cách làm ở module mẫu (DI) rồi yêu cầu làm tiếp các module còn lại. Việc ánh xạ test sang AC do AI suy ra từ nội dung test và Given/When/Then, chưa có người đối chiếu từng cái. Chưa sửa nội dung AI viết
+- **Commit:** b11553b8, ee66a10b, 1a862fb3
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
