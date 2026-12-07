@@ -79,7 +79,7 @@ class AzurePhonemeMapperTest {
     }
 
     @Test
-    void stressMarksAreIgnored() {
+    void toTableSymbols_stressMarks_areIgnored() {
         assertThat(map("ˈɪ", "ɹ")).containsExactly("ɪɹ", "ɹ");
     }
 }

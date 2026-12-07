@@ -16,7 +16,7 @@ class ExpectedPhonemesTest {
     }
 
     @Test
-    void ignoresStressMarksAndNormalisesVariants() {
+    void ofSentence_stressMarksAndVariants_areIgnoredAndNormalised() {
         assertThat(ExpectedPhonemes.tokenize("ˈɡɹeɪt")).containsExactly("g", "ɹ", "eɪ", "t");
     }
 

@@ -12,7 +12,7 @@ import com.lingualoop.backend.config.GeminiProperties;
 class GeminiLiveTokenIssuerTest {
 
     @Test
-    void theGeminiHttpTimeoutFollowsTheConfiguredValueAndKeepsTheV1alphaVersion() {
+    void httpOptions_configuredTimeout_isUsedAndKeepsV1alpha() {
         GeminiProperties props = new GeminiProperties("key", "text-model", null, Duration.ofSeconds(7));
 
         var options = GeminiLiveTokenIssuer.httpOptions(props);
@@ -22,7 +22,7 @@ class GeminiLiveTokenIssuerTest {
     }
 
     @Test
-    void speechRecognitionIsHintedToEnglishAndVietnameseSoItDoesNotGuessOtherLanguages() {
+    void liveConfig_speechRecognition_isHintedToEnglishAndVietnamese() {
         var issuer = new GeminiLiveTokenIssuer(new GeminiProperties("key", "text-model", null, Duration.ofSeconds(7)),
                 new GeminiLiveProperties("live-model", ""), java.time.Clock.systemUTC());
 

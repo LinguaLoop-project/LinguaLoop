@@ -27,7 +27,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void listsEveryWordWithAnErrorNotJustOne() {
+    void select_severalErrorWords_listsEveryOne() {
         var current = sentence(
                 word("think", 45, ph("θ", 45)),
                 word("she", 40, ph("ʃ", 30)),
@@ -40,7 +40,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void aConsonantAzureReportedAsAnotherOneComesFirstEvenWithAHighScore() {
+    void select_consonantHeardAsAnother_comesFirstEvenWithHighScore() {
         // "if" đọc thành "iv": Azure chấm 100 cho /v/ nhưng âm đích /f/ vẫn cần sửa
         var current = sentence(
                 word("think", 45, ph("θ", 20)),
@@ -55,7 +55,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void repeatedErrorOutranksLowerScore() {
+    void select_repeatedError_outranksLowerScore() {
         var current = sentence(
                 word("think", 50, ph("θ", 50)),
                 word("she", 50, ph("ʃ", 30)));
@@ -65,7 +65,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void sameWordTwiceAppearsOnceWithItsWorstPhoneme() {
+    void select_sameWordTwice_appearsOnceWithWorstPhoneme() {
         var current = sentence(
                 word("Think", 50, ph("θ", 50)),
                 word("think,", 40, ph("θ", 30)));
@@ -77,7 +77,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void includesLowScoringWordWhenNoPhonemeNeedsFixing() {
+    void select_lowScoringWordWithoutFixablePhoneme_isIncluded() {
         var current = sentence(
                 word("good", 90, ph("g", 90)),
                 word("very", 55, ph("v", 65), ph("ɛ", 80), ph("ɹ", 70)));
@@ -89,12 +89,12 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void returnsEmptyForACleanSentence() {
+    void select_cleanSentence_returnsEmpty() {
         assertThat(selector.select(clean(), List.of())).isEmpty();
     }
 
     @Test
-    void tipIsNullForAPhonemeWithoutAnEntry() {
+    void select_phonemeWithoutTipEntry_hasNullTip() {
         var list = selector.select(sentence(word("sing", 40, ph("ŋ", 20))), null);
 
         assertThat(list.get(0).phoneme()).isEqualTo("ŋ");
@@ -102,7 +102,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void anOmittedWordIsListedWithoutAPhonemeAndScoredByTheWholeWord() {
+    void select_omittedWord_isListedWithoutPhonemeAndScoredByWholeWord() {
         var list = selector.select(sentence(word("the", 0, "omitted")), List.of());
 
         assertThat(list).hasSize(1);
@@ -112,19 +112,19 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void anInsertedWordIsNeverListedBecauseItIsNotInTheSentence() {
+    void select_insertedWord_isNeverListed() {
         var current = sentence(word("uh", 0, "inserted"), word("think", 45, ph("θ", 45)));
 
         assertThat(words(selector.select(current, List.of()))).containsExactly("think");
     }
 
     @Test
-    void aWordWithoutPhonemesButGoodScoreIsNotListed() {
+    void select_wordWithoutPhonemesButGoodScore_isNotListed() {
         assertThat(selector.select(sentence(word("the", 90, "correct")), List.of())).isEmpty();
     }
 
     @Test
-    void capsTheListAtEightWords() {
+    void select_manyWords_capsListAtEight() {
         List<SentenceResult.Word> many = new ArrayList<>();
         for (int i = 0; i < 12; i++) {
             many.add(word("w" + (char) ('a' + i), 30, ph("θ", 10 + i)));
@@ -136,7 +136,7 @@ class PracticeWordSelectorTest {
     // --- forWord: từ người học tự chọn ---
 
     @Test
-    void forWordPrefersThePhonemeThatNeedsFixingOverOneWithALowerScoreThatIsFine() {
+    void forWord_twoPhonemes_prefersTheOneThatNeedsFixing() {
         var sentence = sentence(word("if", 100, ph("ɪ", 85), mismatch("f", 100)));
 
         var pick = selector.forWord(sentence, "if");
@@ -146,7 +146,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void forWordUsesLowestPhonemeEvenForAGoodWord() {
+    void forWord_goodWord_usesLowestPhoneme() {
         var sentence = sentence(word("brother", 88, ph("b", 95), ph("ð", 82), ph("ə", 90)));
 
         var pick = selector.forWord(sentence, "brother");
@@ -157,12 +157,12 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void forWordMatchesIgnoringCaseAndPunctuation() {
+    void forWord_caseAndPunctuationDiffer_stillMatches() {
         assertThat(selector.forWord(sentence(word("Think", 45, ph("θ", 20))), "think").phoneme()).isEqualTo("θ");
     }
 
     @Test
-    void forWordWithoutPhonemesFallsBackToWordScore() {
+    void forWord_withoutPhonemes_fallsBackToWordScore() {
         var pick = selector.forWord(sentence(word("the", 35, "omitted")), "the");
 
         assertThat(pick.phoneme()).isNull();
@@ -170,7 +170,7 @@ class PracticeWordSelectorTest {
     }
 
     @Test
-    void forWordMissingFromTheSentenceIsZeroWithNoPhoneme() {
+    void forWord_missingFromSentence_isZeroWithNoPhoneme() {
         var pick = selector.forWord(clean(), "missing");
 
         assertThat(pick.word()).isEqualTo("missing");

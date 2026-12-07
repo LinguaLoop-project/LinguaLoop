@@ -103,7 +103,7 @@ Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp
 | AC-BH-69 | Tạo lại gợi ý cho một câu | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75; sentenceDraft.test.ts "ghi đè lấy mọi câu trong phạm vi; phạm vi câu đang chọn" | Đã có |
 | AC-BH-70 | Điền cho toàn bài, chỉ ô còn trống | UC-BH-10 | D | sentenceDraft.test.ts "chỉ điền ô còn trống: chỉ lấy câu chưa có bản dịch, thiếu IPA không tính"; chưa test phần điền gợi ý vào ô | Một phần |
 | AC-BH-71 | Ghi đè cần xác nhận | UC-BH-10 |  |  | Thiếu |
-| AC-BH-72 | Không đủ credit cho các câu đã chọn | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72; CreditServiceIntegrationTest.requireCanStartChecksEveryUnit | Đã có |
+| AC-BH-72 | Không đủ credit cho các câu đã chọn | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72; CreditServiceIntegrationTest.requireCanStart_everyUnit_isChecked | Đã có |
 | AC-BH-73 | AI không trả gợi ý cho một số câu | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiAnswersOnlySomeSentences_chargesOnlyThose_AC_BH_73 | Đã có |
 | AC-BH-74 | Lỗi hệ thống không trừ credit | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiFailure_keepsCellsEmpty_AC_BH_74 | Đã có |
 | AC-BH-75 | Gợi ý chưa lưu thì không đổi nội dung bài | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75 | Đã có |

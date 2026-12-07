@@ -122,7 +122,7 @@ class PublicLessonShowcaseIntegrationTest {
     }
 
     @Test
-    void onlyReadingIsPublic_AC_TC_44() throws Exception {
+    void showcase_anonymousUser_canOnlyRead_AC_TC_44() throws Exception {
         mockMvc.perform(post(URL)).andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/v1/lessons")).andExpect(status().isUnauthorized());
     }

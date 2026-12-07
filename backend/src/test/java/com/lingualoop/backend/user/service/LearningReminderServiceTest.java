@@ -132,7 +132,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void aBrokenLearnerDoesNotBlockTheOthers() {
+    void remind_oneLearnerFails_doesNotBlockTheOthers() {
         UUID broken = UUID.randomUUID();
         UUID badZone = UUID.randomUUID();
         when(repository.studentsInLocalHours(any(), anyInt(), anyInt())).thenReturn(List.of(

@@ -229,7 +229,7 @@ class MyDeckQuickAddApiIntegrationTest {
     }
 
     @Test
-    void teachersAreRefusedAndAnonymousIs401_AC_HT_74() throws Exception {
+    void quickAdd_teacherOrAnonymous_isRefused_AC_HT_74() throws Exception {
         UUID owner = users.newUser();
         UUID deck = deck(owner, "Bộ F");
         UUID group = group(owner, deck, "Văn phòng");

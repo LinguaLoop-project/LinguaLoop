@@ -82,7 +82,7 @@ class GuardedAiFeedbackGeneratorTest {
     }
 
     @Test
-    void streamingCallsAreGuardedToo() {
+    void generate_streamingCall_isGuardedAndReportsOnce() {
         var guard = guard(request -> OK);
         var pieces = new java.util.ArrayList<String>();
 

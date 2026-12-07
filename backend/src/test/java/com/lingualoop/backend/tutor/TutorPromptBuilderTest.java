@@ -24,7 +24,7 @@ class TutorPromptBuilderTest {
             new PracticeWord("this", "ð", 55, null));
 
     @Test
-    void listsEveryWordInOrderWithTipsAndNamesTheCurrentOne() {
+    void build_wordList_listsEveryWordInOrderAndNamesCurrentOne() {
         String prompt = build("I think this is it.", WORDS);
 
         assertThat(prompt)
@@ -36,7 +36,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void explainsAtTheLearnerLevelWithoutChangingTheSentenceOrWords_AC_AI_35() {
+    void build_learnerLevel_explainsAtThatLevelKeepingSentenceAndWords_AC_AI_35() {
         String a1 = build("I think so.", WORDS, "A1");
         String c2 = build("I think so.", WORDS, "C2");
 
@@ -45,7 +45,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void mentionsAllFourTools() {
+    void build_prompt_mentionsAllFourTools() {
         String prompt = build("I think so.", WORDS);
 
         assertThat(prompt)
@@ -58,7 +58,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void separatesChatModeFromScoringMode() {
+    void build_prompt_separatesChatModeFromScoringMode() {
         String prompt = build("I think so.", WORDS);
 
         assertThat(prompt)
@@ -70,7 +70,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void neverForcesTheLearnerBackToAWordTheyDroppedAndAllowsAnyWordInTheSentence() {
+    void build_prompt_neverForcesDroppedWordAndAllowsAnyWordInSentence() {
         String prompt = build("I think so.", WORDS);
 
         assertThat(prompt)
@@ -81,7 +81,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void keepsConversationOnTheSentenceAndLogsEveryChatTurn() {
+    void build_prompt_keepsConversationOnSentenceAndLogsEveryTurn() {
         String prompt = build("I think so.", WORDS);
 
         assertThat(prompt)
@@ -92,7 +92,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void forbidsSpeakingToolNamesAndRequiresRealToolCall() {
+    void build_prompt_forbidsSpeakingToolNamesAndRequiresRealToolCall() {
         String prompt = build("I think so.", WORDS);
 
         assertThat(prompt)
@@ -104,7 +104,7 @@ class TutorPromptBuilderTest {
     }
 
     @Test
-    void emptyListAsksTheLearnerWhichWordTheyWant() {
+    void build_emptyWordList_asksWhichWordTheyWant() {
         String prompt = build("Good morning.", List.of());
 
         assertThat(prompt)

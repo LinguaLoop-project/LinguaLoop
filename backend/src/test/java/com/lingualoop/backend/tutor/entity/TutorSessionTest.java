@@ -31,7 +31,7 @@ class TutorSessionTest {
     // --- tạo và vòng đời ---
 
     @Test
-    void openStartsOnTheFirstWordInOrder() {
+    void open_wordList_startsOnFirstWord() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
 
         assertThat(s.getWords()).extracting(TutorSessionWord::getWord).containsExactly("think", "this");
@@ -41,7 +41,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void anEmptyListIsAllowedAndHasNoCurrentWord() {
+    void open_emptyList_isAllowedWithNoCurrentWord() {
         TutorSession s = session();
 
         assertThat(s.currentWord()).isEmpty();
@@ -49,7 +49,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void notStartedWithin15SecondsMeansConnectFailed_AC_TUTOR_13() {
+    void expireIfOverdue_notStartedWithin15Seconds_isConnectFailed_AC_TUTOR_13() {
         TutorSession s = session(seed("think", 40));
 
         s.expireIfOverdue(T0.plusSeconds(14));
@@ -61,7 +61,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void aStartedSessionIsNotClosedByTheStartTimeoutAndStartIsReportedOnlyOnce_AC_TUTOR_12() {
+    void markStarted_startedSession_notClosedByStartTimeoutAndReportedOnce_AC_TUTOR_12() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.markStarted(T0.plusSeconds(3))).isTrue();
@@ -73,7 +73,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void aStartedSessionTimesOutExactlyAtMaxPlusGraceAndStaysEnded() {
+    void expireIfOverdue_atMaxPlusGrace_timesOutAndStaysEnded() {
         TutorSession s = session(seed("think", 40));
         s.markStarted(T0.plusSeconds(3));
         Instant deadline = T0.plusSeconds(3 + TutorThresholds.SESSION_MAX_SECONDS + TutorThresholds.SESSION_GRACE_SECONDS);
@@ -92,7 +92,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void aSessionIsChargedOnlyOnceStarted() {
+    void markStarted_unstartedSession_becomesCharged() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.charged()).isFalse();
@@ -101,7 +101,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void aFinishedSessionRejectsEveryChange_AC_TUTOR_17() {
+    void change_finishedSession_isRejected_AC_TUTOR_17() {
         TutorSession s = session(seed("think", 40));
         s.end(SessionOutcome.LEARNER_EXIT, T0);
 
@@ -114,7 +114,7 @@ class TutorSessionTest {
     // --- đổi từ ---
 
     @Test
-    void switchingToAWordNotInTheListAddsItAtTheEnd_AC_TUTOR_15() {
+    void switchTo_wordNotInList_addsItAtTheEnd_AC_TUTOR_15() {
         TutorSession s = session(seed("think", 40));
 
         TutorSessionWord word = s.switchTo("sing", () -> seed("sing", 90));
@@ -125,7 +125,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void switchingBackAndForthOnAnUnfinishedWordKeepsItsAttempts() {
+    void switchTo_backAndForthOnUnfinishedWord_keepsAttempts() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
         s.recordWordAttempt(50); // think: 1 lượt, chưa đạt
 
@@ -136,7 +136,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void comingBackToAnExhaustedWordGivesNewAttemptsAndAPassedWordStaysPassed_AC_TUTOR_19() {
+    void switchTo_exhaustedWord_givesNewAttemptsAndPassedWordStaysPassed_AC_TUTOR_19() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
         for (int i = 0; i < 3; i++) {
             s.recordWordAttempt(50);
@@ -157,7 +157,7 @@ class TutorSessionTest {
     // --- Lượt chấm ---
 
     @Test
-    void passingMarksTheWordAndPointsToTheNextPendingOne_AC_TUTOR_18() {
+    void recordWordAttempt_pass_marksWordAndPointsToNextPending_AC_TUTOR_18() {
         TutorSession s = session(seed("think", 40), seed("this", 30));
 
         TutorSession.WordAttempt attempt = s.recordWordAttempt(TutorThresholds.PASS_SCORE);
@@ -169,7 +169,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void thirdFailedAttemptExhaustsTheWordAndTheFourthIsRejected_AC_TUTOR_19() {
+    void recordWordAttempt_thirdFailure_exhaustsWordAndFourthIsRejected_AC_TUTOR_19() {
         TutorSession s = session(seed("think", 40));
 
         s.recordWordAttempt(50);
@@ -183,7 +183,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void theBestScoreIsKeptAsScoreAfterAndTotalsCountEveryAttempt() {
+    void recordWordAttempt_manyAttempts_keepsBestScoreAndCountsEvery() {
         TutorSession s = session(seed("think", 40));
 
         s.recordWordAttempt(70);
@@ -195,7 +195,7 @@ class TutorSessionTest {
     }
 
     @Test
-    void sentenceAttemptsAreCappedAndDoNotTouchWordResults_AC_TUTOR_20() {
+    void recordSentenceAttempt_manyAttempts_areCappedWithoutTouchingWordResults_AC_TUTOR_20() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.recordSentenceAttempt()).isEqualTo(1);
@@ -209,7 +209,7 @@ class TutorSessionTest {
     // --- lạc đề ---
 
     @Test
-    void offTopicStreakCountsInARowAndAnOnTopicTurnResetsIt_AC_TUTOR_25() {
+    void recordTurn_offTopicStreak_countsInARowAndOnTopicResetsIt_AC_TUTOR_25() {
         TutorSession s = session(seed("think", 40));
 
         assertThat(s.logTopic(false)).isEqualTo(1);

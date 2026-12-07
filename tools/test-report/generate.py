@@ -237,7 +237,8 @@ def cmd_sync(root: str, srs_dir: str | None = None) -> int:
 VI_CHARS = re.compile("[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]", re.I)
 # Lớp hạ tầng của test backend (không phải test, không phải dữ liệu mẫu); xem TESTING-CONVENTION.md mục 2.1.
 BACKEND_TEST_INFRA = {"TestBackendApplication", "TestcontainersConfiguration", "MutableClock", "TestClockConfiguration", "TestData"}
-BACKEND_TEST_SUFFIXES = ("IntegrationTest", "ExternalTest", "Tests", "Test", "TestData")
+BACKEND_METHOD_NAME_EXEMPT = {"BackendApplicationTests"}  # contextLoads do Spring Initializr sinh
+BACKEND_TEST_SUFFIXES =("IntegrationTest", "ExternalTest", "Tests", "Test", "TestData")
 
 
 def cmd_lint(root: str) -> int:
@@ -246,6 +247,11 @@ def cmd_lint(root: str) -> int:
     java_root = os.path.join(root, "backend", "src", "test", "java")
     for f in glob.glob(os.path.join(java_root, "**", "*.java"), recursive=True):
         name = os.path.basename(f)[:-5]
+        if name.endswith(("Test", "IntegrationTest", "ExternalTest")) and name not in BACKEND_METHOD_NAME_EXEMPT:
+            for m in re.finditer(r"@Test[^\n]*\n(?:\s*@\w+[^\n]*\n)*\s*(?:public )?void (\w+)\(", read(f)):
+                core = re.sub(r"(_AC_[A-Z]+_\d+)+$", "", m.group(1))
+                if len([p for p in core.split("_") if p]) < 2:
+                    problems.append(f"{os.path.relpath(f, root)}: tên phương thức {m.group(1)} phải có dạng hànhĐộng_điềuKiện_kếtQuả (ít nhất hànhĐộng_mô tả)")
         if name not in BACKEND_TEST_INFRA and not name.endswith(BACKEND_TEST_SUFFIXES):
             problems.append(f"{os.path.relpath(f, root)}: tên lớp phải kết thúc bằng Test, IntegrationTest, ExternalTest hoặc TestData")
     src_root = os.path.join(root, "frontend", "src")

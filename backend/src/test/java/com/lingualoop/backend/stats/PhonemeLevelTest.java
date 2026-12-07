@@ -37,7 +37,7 @@ class PhonemeLevelTest {
     }
 
     @Test
-    void percentRoundsAndIsNullWhenNeverEncountered_AC_TH_15() {
+    void percent_neverEncountered_isNullOtherwiseRounded_AC_TH_15() {
         assertThat(PhonemeLevel.percent(10, 4)).isEqualTo(40);
         assertThat(PhonemeLevel.percent(3, 1)).isEqualTo(33);
         assertThat(PhonemeLevel.percent(0, 0)).isNull();

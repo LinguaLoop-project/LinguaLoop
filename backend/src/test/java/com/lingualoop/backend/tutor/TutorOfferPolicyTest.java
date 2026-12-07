@@ -25,7 +25,7 @@ class TutorOfferPolicyTest {
     }
 
     @Test
-    void offersWhenAWordScoresBelow60_AC_TUTOR_01() {
+    void decide_wordBelow60_offers_AC_TUTOR_01() {
         var d = decide(lowWord(), List.of(), null);
 
         assertThat(d.offer()).isTrue();
@@ -33,12 +33,12 @@ class TutorOfferPolicyTest {
     }
 
     @Test
-    void wordAtExactly60DoesNotTriggerALowWordOffer() {
+    void decide_wordAtExactly60_doesNotOffer() {
         assertThat(decide(sentence(word("good", 60, ph("g", 90))), List.of(), null).offer()).isFalse();
     }
 
     @Test
-    void offersWhenTheSameTargetPhonemeNeedsFixingInTwoOfTheLastThreeSentences_AC_TUTOR_02() {
+    void decide_samePhonemeInTwoOfLastThree_offers_AC_TUTOR_02() {
         var d = decide(withPhonemeError("θ"), List.of(clean(), withPhonemeError("θ")), null);
 
         assertThat(d.offer()).isTrue();
@@ -46,7 +46,7 @@ class TutorOfferPolicyTest {
     }
 
     @Test
-    void aConsonantAzureKeepsReportingAsAnotherOneCountsAsARepeat() {
+    void decide_consonantHeardAsAnother_countsAsRepeat() {
         // Điểm cao nên không từ nào dưới 60, nhưng /f/ cần sửa hai câu liền
         var current = sentence(word("if", 100, ph("ɪ", 100), mismatch("f", 100)));
         var previous = List.of(sentence(word("life", 100, mismatch("f", 100))));
@@ -55,43 +55,43 @@ class TutorOfferPolicyTest {
     }
 
     @Test
-    void ignoresRepeatsOlderThanTheWindow() {
+    void decide_repeatsOlderThanWindow_areIgnored() {
         var previous = List.of(clean(), clean(), withPhonemeError("θ"));
 
         assertThat(decide(withPhonemeError("θ"), previous, null).offer()).isFalse();
     }
 
     @Test
-    void doesNotOfferWhenTheRepeatedPhonemeIsAbsentFromTheCurrentSentence_AC_TUTOR_03() {
+    void decide_repeatedPhonemeAbsentFromSentence_doesNotOffer_AC_TUTOR_03() {
         var previous = List.of(withPhonemeError("θ"), withPhonemeError("θ"));
 
         assertThat(decide(clean(), previous, null).reason()).isEqualTo(TutorOfferPolicy.Reason.NO_SIGNIFICANT_ERROR);
     }
 
     @Test
-    void differentPhonemeErrorsAreNotARepeat() {
+    void decide_differentPhonemeErrors_areNotARepeat() {
         assertThat(decide(withPhonemeError("θ"), List.of(withPhonemeError("ʃ")), null).offer()).isFalse();
     }
 
     @Test
-    void waitsThreeSentencesBetweenOffers_AC_TUTOR_04() {
+    void decide_recentOffer_waitsThreeSentences_AC_TUTOR_04() {
         assertThat(decide(lowWord(), List.of(), 1).reason()).isEqualTo(TutorOfferPolicy.Reason.COOLDOWN);
         assertThat(decide(lowWord(), List.of(), 2).reason()).isEqualTo(TutorOfferPolicy.Reason.COOLDOWN);
         assertThat(decide(lowWord(), List.of(), 3).offer()).isTrue();
     }
 
     @Test
-    void hasNoPerLessonCap() {
+    void decide_manyOffersInLesson_hasNoCap() {
         assertThat(decide(lowWord(), List.of(), 30).offer()).isTrue();
     }
 
     @Test
-    void anInsertedWordNeverTriggersAnOffer() {
+    void decide_insertedWord_neverOffers() {
         assertThat(decide(sentence(word("uh", 0, "inserted")), List.of(), null).offer()).isFalse();
     }
 
     @Test
-    void handlesAnEmptyResult() {
+    void decide_emptyResult_doesNotOffer() {
         assertThat(decide(new SentenceResult(0, List.of()), null, null).offer()).isFalse();
     }
 }

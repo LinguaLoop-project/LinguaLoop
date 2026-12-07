@@ -30,7 +30,7 @@ class JsonTipCatalogIntegrationTest {
     }
 
     @Test
-    void theTipIsTheOneStoredInTheFile() {
+    void tipFor_storedPhoneme_returnsTheFileEntry() {
         assertThat(tips.tipFor("θ")).contains(phonemeTips.all().get("θ"));
     }
 }
