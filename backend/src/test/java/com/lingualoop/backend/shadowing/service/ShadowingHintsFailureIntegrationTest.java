@@ -40,7 +40,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
 import com.lingualoop.backend.support.WavTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
-/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SHADOW-23). */
+/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SH-20). */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -58,7 +58,7 @@ class ShadowingHintsFailureIntegrationTest {
     @MockitoBean private PronunciationHints hints;
 
     @Test
-    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SHADOW_23() throws Exception {
+    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SH_20() throws Exception {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("think", 70, 70, 70, 100, null,
                 List.of(new WordResult("think", 70, ErrorType.MISPRONUNCIATION, List.of(new PhonemeResult("θ", 40))))));
         when(hints.hintsFor(any(), any())).thenThrow(new IllegalStateException("bảng mẹo lỗi"));

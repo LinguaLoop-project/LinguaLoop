@@ -67,7 +67,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void evening_remindsDueCardsOnceWithCountAndLink_butNotTheStreakBefore20h() {
+    void evening_remindsDueCardsOnceWithCountAndLink_butNotTheStreakBefore20h_AC_TK_77() {
         assertThat(service.run(EVENING_VN)).isEqualTo(1);
 
         verify(notifications).send(eq(user), eq(NotificationType.REVIEW_DUE), anyString(), eq("/student/review/daily"),
@@ -97,7 +97,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void nothingDue_orStreakShortOrAlreadyStudiedToday_sendsNothing() {
+    void nothingDue_orStreakShortOrAlreadyStudiedToday_sendsNothing_AC_TK_77() {
         when(vocabReview.dueSummary(user)).thenReturn(new DueSummary(0, null));
         when(stats.streak(user)).thenReturn(streak(2, false));
         assertThat(service.run(LATE_EVENING_VN)).isZero();
@@ -107,7 +107,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void alreadyRemindedToday_orTurnedOff_skipsEvenTheExpensiveChecks() {
+    void alreadyRemindedToday_orTurnedOff_skipsEvenTheExpensiveChecks_AC_TK_77() {
         when(repository.hasKey(user, "review-due:2026-11-26")).thenReturn(true);
         when(repository.isEnabled(user, "STREAK_AT_RISK")).thenReturn(false);
 
@@ -118,7 +118,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void outsideTheEveningWindowOfTheLearnersOwnZone_doesNothing() {
+    void outsideTheEveningWindowOfTheLearnersOwnZone_doesNothing_AC_TK_77() {
         // 02:00 UTC = 09:00 giờ Việt Nam
         assertThat(service.run(Instant.parse("2026-11-26T02:00:00Z"))).isZero();
         // Học viên ở New York: 11:30 UTC là 06:30 sáng ở đó
@@ -132,7 +132,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void remind_oneLearnerFails_doesNotBlockTheOthers() {
+    void remind_oneLearnerFails_doesNotBlockTheOthers_AC_TK_77() {
         UUID broken = UUID.randomUUID();
         UUID badZone = UUID.randomUUID();
         when(repository.studentsInLocalHours(any(), anyInt(), anyInt())).thenReturn(List.of(

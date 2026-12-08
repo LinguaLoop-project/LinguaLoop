@@ -56,7 +56,7 @@ class DictationApiIntegrationTest {
     // ---------------------------------------------------------------- GET lessons/{id}
 
     @Test
-    void getLesson_returnsLessonInfoAndSentencesWithWordCountsAndHidesUntouchedText() throws Exception {
+    void getLesson_returnsLessonInfoAndSentencesWithWordCountsAndHidesUntouchedText_AC_DI_01() throws Exception {
         UUID lesson = lesson("info", false);
         UUID first = data.newSentence(lesson, 0, "I'd like a large iced latte.", "Cho tôi một ly latte.");
         data.newSentence(lesson, 1, "Oh wow", "Ồ");
@@ -83,7 +83,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void getLesson_showsLatestResultAndTextOnlyForDoneSentences() throws Exception {
+    void getLesson_showsLatestResultAndTextOnlyForDoneSentences_AC_DI_03() throws Exception {
         UUID lesson = lesson("done", false);
         UUID done = data.newSentence(lesson, 0, "Could I get that to go?", "Mang đi được không?");
         data.newSentence(lesson, 1, "Oh wow", "Ồ");
@@ -103,7 +103,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void getLesson_blocksProLessonForFreeUserButNotForProUser() throws Exception {
+    void getLesson_blocksProLessonForFreeUserButNotForProUser_AC_DI_08() throws Exception {
         UUID paid = lesson("paid", true);
 
         as(data.newUser(), get("/api/v1/dictation/lessons/" + paid))
@@ -115,7 +115,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void getLesson_unknownDraftOrDeletedLesson_returns404() throws Exception {
+    void getLesson_unknownDraftOrDeletedLesson_returns404_AC_DI_09() throws Exception {
         UUID draft = data.newLesson("draft-" + tag, false, "DRAFT", false);
         UUID deleted = data.newLesson("deleted-" + tag, false, "APPROVED", true);
         UUID user = data.newUser();
@@ -148,7 +148,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void prompt_hard_returnsOnlyWordCount() throws Exception {
+    void prompt_hard_returnsOnlyWordCount_AC_DI_13() throws Exception {
         UUID sentence = sentence("hard", "Could I get that to go?");
 
         as(data.newUser(), get("/api/v1/dictation/sentences/" + sentence + "/prompt").param("level", "hard"))
@@ -159,7 +159,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void prompt_normal_returnsWordLengthsWithoutText() throws Exception {
+    void prompt_normal_returnsWordLengthsWithoutText_AC_DI_13() throws Exception {
         UUID sentence = sentence("normal", "I'd like a large iced latte.");
 
         String body = promptBody(data.newUser(), sentence, "normal");
@@ -173,7 +173,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void prompt_easy_hidesBlankWordsAndShowsTheRest() throws Exception {
+    void prompt_easy_hidesBlankWordsAndShowsTheRest_AC_DI_18() throws Exception {
         String text = "Please bring fresh bread to the table";
         String[] words = text.split(" ");
         UUID sentence = sentence("easy", text);
@@ -205,7 +205,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void prompt_easy_sentenceWithoutBlankableWords_returns422ButNormalStillWorks() throws Exception {
+    void prompt_easy_sentenceWithoutBlankableWords_returns422ButNormalStillWorks_AC_DI_21() throws Exception {
         UUID sentence = sentence("noblank", "Oh wow");
         UUID user = data.newUser();
 
@@ -261,7 +261,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_normal_gradesStoresAndReturnsTheResult() throws Exception {
+    void submit_normal_gradesStoresAndReturnsTheResult_AC_DI_13() throws Exception {
         UUID lesson = lesson("sn", false);
         UUID sentence = data.newSentence(lesson, 0, "Could I get that to go?", "Mang đi được không?");
         UUID user = data.newUser();
@@ -300,7 +300,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_hard_withErrors_reportsOutcomesClassesAndHomophone() throws Exception {
+    void submit_hard_withErrors_reportsOutcomesClassesAndHomophone_AC_DI_13_AC_DI_15() throws Exception {
         UUID lesson = lesson("sh", false);
         UUID homophone = data.newSentence(lesson, 0, "over there", "ở đằng kia");
         UUID stem = data.newSentence(lesson, 1, "iced tea", "trà đá");
@@ -324,7 +324,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_easy_gradesOnlyBlankPositions() throws Exception {
+    void submit_easy_gradesOnlyBlankPositions_AC_DI_18() throws Exception {
         UUID sentence = data.newSentence(lesson("se", false), 0, "I'd like a large iced latte.", "x");
         UUID user = data.newUser();
 
@@ -347,7 +347,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_easy_emptyValueIsOmittedAndRevealedIsMarked() throws Exception {
+    void submit_easy_emptyValueIsOmittedAndRevealedIsMarked_AC_DI_19() throws Exception {
         UUID sentence = data.newSentence(lesson("sr", false), 0, "I'd like a large iced latte.", "x");
 
         submit(data.newUser(), sentence, """
@@ -359,7 +359,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_gaveUp_ignoresTypedTextAndScoresZero() throws Exception {
+    void submit_gaveUp_ignoresTypedTextAndScoresZero_AC_DI_24() throws Exception {
         UUID sentence = data.newSentence(lesson("sg", false), 0, "Could I get that to go?", "x");
         UUID user = data.newUser();
 
@@ -378,7 +378,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_retry_isStored() throws Exception {
+    void submit_retry_isStored_AC_DI_26() throws Exception {
         UUID sentence = data.newSentence(lesson("rt", false), 0, "Could I get that to go?", "x");
         UUID user = data.newUser();
 
@@ -442,7 +442,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void submit_blocksProUnknownDeletedDraftAndAnonymous() throws Exception {
+    void submit_blocksProUnknownDeletedDraftAndAnonymous_AC_DI_08() throws Exception {
         UUID free = data.newUser();
         UUID paid = data.newSentence(lesson("sp", true), 0, "Could I get that to go?", "x");
         UUID draft = data.newSentence(data.newLesson("sd-" + tag, false, "DRAFT", false), 0, "Hello there", "x");
@@ -461,7 +461,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void easyFlow_submittingTheBlanksOfAPromptIsAlwaysAccepted() throws Exception {
+    void easyFlow_submittingTheBlanksOfAPromptIsAlwaysAccepted_AC_DI_18() throws Exception {
         UUID lesson = lesson("flow", false);
         List<String> texts = List.of("I'd like a large iced latte with oat milk, please.", "Could I get that to go?",
                 "Please bring fresh bread to the table", "Wait - what is that sound", "Hello", "Thank you");
@@ -488,7 +488,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void reveal_byPosition_returnsThatWordWithoutPunctuationAndKeepsCase() throws Exception {
+    void reveal_byPosition_returnsThatWordWithoutPunctuationAndKeepsCase_AC_DI_22() throws Exception {
         UUID sentence = sentence("rv1", "Could I get that to go?");
         UUID user = data.newUser();
 
@@ -504,7 +504,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void reveal_byTypedText_returnsTheWordAfterTheCorrectPrefix() throws Exception {
+    void reveal_byTypedText_returnsTheWordAfterTheCorrectPrefix_AC_DI_22() throws Exception {
         UUID sentence = sentence("rv2", "Could I get that to go?");
         UUID user = data.newUser();
 
@@ -520,7 +520,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void reveal_whenEverythingIsAlreadyCorrect_returnsNoWord() throws Exception {
+    void reveal_whenEverythingIsAlreadyCorrect_returnsNoWord_AC_DI_23() throws Exception {
         UUID sentence = sentence("rv3", "Oh wow");
 
         reveal(data.newUser(), sentence, "{\"typedText\":\"oh wow\"}")
@@ -551,7 +551,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void reveal_blocksProUnknownDeletedDraftAndAnonymous() throws Exception {
+    void reveal_blocksProUnknownDeletedDraftAndAnonymous_AC_DI_08() throws Exception {
         UUID free = data.newUser();
         UUID paid = data.newSentence(lesson("rp", true), 0, "Could I get that to go?", "x");
         UUID draft = data.newSentence(data.newLesson("rd-" + tag, false, "DRAFT", false), 0, "Hello there", "x");
@@ -565,7 +565,7 @@ class DictationApiIntegrationTest {
     }
 
     @Test
-    void reveal_doesNotStoreAnAttempt() throws Exception {
+    void reveal_doesNotStoreAnAttempt_AC_DI_22() throws Exception {
         UUID sentence = sentence("rv6", "Could I get that to go?");
         UUID user = data.newUser();
 

@@ -71,7 +71,7 @@ class TutorOfferAndSessionIntegrationTest {
     // ── UC-TUTOR-01 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void offer_whenAWordScoresBelow60_offersWithTheWordList_AC_TUTOR_01() throws Exception {
+    void offer_whenAWordScoresBelow60_offersWithTheWordList_AC_AI_12() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20, "ɪ", 80));
 
@@ -88,7 +88,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void offer_whenTheSameTargetPhonemeFailsAgain_offersEvenWithoutALowWord_AC_TUTOR_02() throws Exception {
+    void offer_whenTheSameTargetPhonemeFailsAgain_offersEvenWithoutALowWord_AC_AI_12() throws Exception {
         Fx f = fx();
         attempt(f, "Think about it", word("think", 70, "θ", 40, "ɪ", 90));
         long current = attempt(f, "Thanks a lot", word("thanks", 72, "θ", 45, "æ", 90));
@@ -100,7 +100,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void offer_whenTheSentenceIsGood_doesNotOfferAndStoresNothing_AC_TUTOR_03() throws Exception {
+    void offer_whenTheSentenceIsGood_doesNotOfferAndStoresNothing_AC_AI_12() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Good job", word("good", 95, "g", 95, "ʊ", 94));
 
@@ -113,7 +113,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void offer_waitsThreeAttemptsBetweenOffers_AC_TUTOR_04() throws Exception {
+    void offer_waitsThreeAttemptsBetweenOffers_AC_AI_12() throws Exception {
         Fx f = fx();
         long first = attempt(f, "Think about it", word("think", 45, "θ", 20));
         offer(f.user, first).andExpect(jsonPath("$.data.offer").value(true));
@@ -128,7 +128,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void offer_ofSomeoneElsesOrADictationAttempt_returns404_AC_TUTOR_05() throws Exception {
+    void offer_ofSomeoneElsesOrADictationAttempt_returns404_AC_AI_21() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
         UUID stranger = newUser();
@@ -144,7 +144,7 @@ class TutorOfferAndSessionIntegrationTest {
     // ── UC-TUTOR-02 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void decline_marksTheOfferOnceAndRejectsOtherPeople_AC_TUTOR_06() throws Exception {
+    void decline_marksTheOfferOnceAndRejectsOtherPeople_AC_AI_12() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
         long offerId = jdbcOfferId(f.user, attempt);
@@ -162,7 +162,7 @@ class TutorOfferAndSessionIntegrationTest {
     // ── UC-TUTOR-03 ─────────────────────────────────────────────────────────────────
 
     @Test
-    void createSession_returnsTokenWordsAndLimits_AC_TUTOR_07() throws Exception {
+    void createSession_returnsTokenWordsAndLimits_AC_AI_13() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20, "ɪ", 80), word("about", 90, "ə", 90));
         long offerId = jdbcOfferId(f.user, attempt);
@@ -189,7 +189,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_forAGoodSentence_hasAnEmptyWordList_AC_TUTOR_08() throws Exception {
+    void createSession_forAGoodSentence_hasAnEmptyWordList_AC_AI_13() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Good job", word("good", 95, "g", 95, "ʊ", 94));
 
@@ -201,7 +201,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_ofSomeoneElsesAttempt_returns404AndNeverIssuesAToken_AC_TUTOR_09() throws Exception {
+    void createSession_ofSomeoneElsesAttempt_returns404AndNeverIssuesAToken_AC_AI_21() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
 
@@ -212,7 +212,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_withoutQuota_isRefusedBeforeAnyToken_AC_TUTOR_10() throws Exception {
+    void createSession_withoutQuota_isRefusedBeforeAnyToken_AC_AI_21() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
 
@@ -229,7 +229,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void lessonEvent_isStoredAndAnUnknownOneIsRejected_AC_TUTOR_29() throws Exception {
+    void lessonEvent_isStoredAndAnUnknownOneIsRejected_AC_AI_22() throws Exception {
         Fx f = fx();
         String body = "{\"lessonId\":\"%s\",\"event\":\"%s\"}";
 
@@ -249,7 +249,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_withAnOfferOfAnotherAttempt_returns404AndLeavesTheOfferPending() throws Exception {
+    void createSession_withAnOfferOfAnotherAttempt_returns404AndLeavesTheOfferPending_AC_AI_21() throws Exception {
         Fx f = fx();
         long attemptA = attempt(f, "Think about it", word("think", 45, "θ", 20));
         long attemptB = attempt(f, "Think again", word("think", 45, "θ", 20));
@@ -263,7 +263,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_afterFiveUnstartedSessionsToday_isRefusedBeforeAnyToken() throws Exception {
+    void createSession_afterFiveUnstartedSessionsToday_isRefusedBeforeAnyToken_AC_AI_21() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
         for (int i = 0; i < TutorThresholds.MAX_UNSTARTED_SESSIONS_PER_DAY; i++) {
@@ -282,7 +282,7 @@ class TutorOfferAndSessionIntegrationTest {
     }
 
     @Test
-    void createSession_whenGeminiFails_answers503WithTheWordsForATextFallback_AC_TUTOR_11() throws Exception {
+    void createSession_whenGeminiFails_answers503WithTheWordsForATextFallback_AC_AI_13() throws Exception {
         Fx f = fx();
         long attempt = attempt(f, "Think about it", word("think", 45, "θ", 20));
         long offerId = jdbcOfferId(f.user, attempt);

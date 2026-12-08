@@ -215,7 +215,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_hidesSentencesReviewedTodayInTheLearnersTimezone_BR_HT_21() throws Exception {
+    void plan_hidesSentencesReviewedTodayInTheLearnersTimezone_BR_HT_21_AC_HT_38() throws Exception {
         UUID user = student(15);
         jdbc.update("UPDATE users SET timezone = 'Pacific/Auckland' WHERE id = ?", user);
         UUID lesson = lesson(false, "published", false);
@@ -473,7 +473,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_nothingToReview_suggestsAnUnpracticedDictationLessonOfTheLowestLevel() throws Exception {
+    void plan_nothingToReview_suggestsAnUnpracticedDictationLessonOfTheLowestLevel_AC_HT_84() throws Exception {
         UUID user = student(15);
         quotaReached(user);
         UUID topic = lessonTestData.topic("Suggest " + base);
@@ -519,7 +519,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_nothingToReview_shadowingSuggestionSkipsProLessonsForFreeLearners() throws Exception {
+    void plan_nothingToReview_shadowingSuggestionSkipsProLessonsForFreeLearners_AC_HT_26() throws Exception {
         UUID free = student(15);
         UUID pro = users.newProUser();
         quotaReached(free);
@@ -534,7 +534,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_nothingToReview_skipsProLessonsForFreeLearners() throws Exception {
+    void plan_nothingToReview_skipsProLessonsForFreeLearners_AC_HT_26() throws Exception {
         UUID free = student(15);
         UUID pro = users.newProUser();
         quotaReached(free);
@@ -846,7 +846,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_extraSentences_neverTopUpTheOtherMode_andOnlyFillWhatTheListLacks_BR_HT_31() throws Exception {
+    void plan_extraSentences_neverTopUpTheOtherMode_andOnlyFillWhatTheListLacks_BR_HT_31_AC_HT_79() throws Exception {
         UUID user = student(20);                                   // 2 câu mỗi chế độ
         UUID lesson = lesson(false, "published", false);
         for (int i = 0; i < 2; i++) {
@@ -866,7 +866,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void plan_extraSentence_isSkippedForTheDay_andNotCountedAsReviewed_BR_HT_31_BR_HT_21() throws Exception {
+    void plan_extraSentence_isSkippedForTheDay_andNotCountedAsReviewed_BR_HT_31_BR_HT_21_AC_HT_79() throws Exception {
         UUID user = student(15);
         UUID lesson = lesson(false, "published", false);
         UUID first = sentenceIn(lesson, 0);
@@ -885,7 +885,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void markReviewed_extraSentenceWithoutARecentAttempt_isRefused_BR_HT_31() throws Exception {
+    void markReviewed_extraSentenceWithoutARecentAttempt_isRefused_BR_HT_31_AC_HT_79() throws Exception {
         UUID user = student(15);
         UUID sentence = sentenceIn(lesson(false, "published", false), 0);
         practised(user, sentence, "dictation", "30", 2);           // lượt đã cũ hơn 1 giờ
@@ -911,7 +911,7 @@ class DailyReviewApiIntegrationTest {
     }
 
     @Test
-    void sentencePlan_separateReviewSession_neverUsesExtraSentences_BR_HT_31() throws Exception {
+    void sentencePlan_separateReviewSession_neverUsesExtraSentences_BR_HT_31_AC_HT_79() throws Exception {
         UUID user = student(15);
         UUID sentence = sentenceIn(lesson(false, "published", false), 0);
         practised(user, sentence, "dictation", "30", 2);

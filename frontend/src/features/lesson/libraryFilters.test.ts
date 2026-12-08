@@ -5,7 +5,7 @@ import { DEFAULT_FILTERS } from "./utils";
 const params = (query: string) => new URLSearchParams(query);
 
 describe("parseLibraryFilters", () => {
-  it("AC_TC_LIB_01 đọc đủ các bộ lọc từ địa chỉ", () => {
+  it("đọc đủ các bộ lọc từ địa chỉ (AC-TC-03)", () => {
     const f = parseLibraryFilters(params("q=cat&level=mid&state=doing&topic=travel&sort=new&free=1&short=1"), true);
     expect(f).toEqual({
       search: "cat",
@@ -18,21 +18,21 @@ describe("parseLibraryFilters", () => {
     });
   });
 
-  it("AC_TC_LIB_02 giá trị lạ về mặc định", () => {
+  it("giá trị lạ về mặc định (AC-TC-03)", () => {
     expect(parseLibraryFilters(params("level=zzz&state=zzz&sort=zzz&free=0"), true)).toEqual(DEFAULT_FILTERS);
   });
 
-  it("AC_TC_LIB_03 trang chủ đề bỏ qua tham số topic", () => {
+  it("trang chủ đề bỏ qua tham số topic (AC-TC-03)", () => {
     expect(parseLibraryFilters(params("topic=travel"), false).topic).toBe("all");
   });
 });
 
 describe("parsePaging", () => {
-  it("AC_TC_LIB_04 trang đánh số từ 1 trên địa chỉ, từ 0 trong code", () => {
+  it("trang đánh số từ 1 trên địa chỉ, từ 0 trong code (AC-TC-05)", () => {
     expect(parsePaging(params("page=3&size=24"))).toEqual({ page: 2, pageSize: 24 });
   });
 
-  it("AC_TC_LIB_05 trang hoặc cỡ trang sai về trang đầu và 12 bài", () => {
+  it("trang hoặc cỡ trang sai về trang đầu và 12 bài (AC-TC-05)", () => {
     expect(parsePaging(params("page=abc&size=7"))).toEqual({ page: 0, pageSize: DEFAULT_PAGE_SIZE });
     expect(parsePaging(params("page=-2"))).toEqual({ page: 0, pageSize: DEFAULT_PAGE_SIZE });
     expect(parsePaging(params(""))).toEqual({ page: 0, pageSize: DEFAULT_PAGE_SIZE });
@@ -40,11 +40,11 @@ describe("parsePaging", () => {
 });
 
 describe("buildLibraryParams", () => {
-  it("AC_TC_LIB_06 bộ lọc mặc định cho địa chỉ trống", () => {
+  it("bộ lọc mặc định cho địa chỉ trống", () => {
     expect(buildLibraryParams(DEFAULT_FILTERS, 0, DEFAULT_PAGE_SIZE, true).toString()).toBe("");
   });
 
-  it("AC_TC_LIB_07 chỉ ghi giá trị khác mặc định và cắt khoảng trắng ô tìm", () => {
+  it("chỉ ghi giá trị khác mặc định và cắt khoảng trắng ô tìm (AC-TC-03)", () => {
     const p = buildLibraryParams(
       { ...DEFAULT_FILTERS, search: "  cat ", level: "adv", topic: "travel", freeOnly: true },
       1,
@@ -60,11 +60,11 @@ describe("buildLibraryParams", () => {
     expect(p.has("state")).toBe(false);
   });
 
-  it("AC_TC_LIB_08 trang chủ đề không ghi topic", () => {
+  it("trang chủ đề không ghi topic", () => {
     expect(buildLibraryParams({ ...DEFAULT_FILTERS, topic: "travel" }, 0, DEFAULT_PAGE_SIZE, false).has("topic")).toBe(false);
   });
 
-  it("AC_TC_LIB_09 ghi rồi đọc lại ra đúng bộ lọc", () => {
+  it("ghi rồi đọc lại ra đúng bộ lọc (AC-TC-03)", () => {
     const filters = { ...DEFAULT_FILTERS, search: "dog", state: "done", sort: "short", shortOnly: true };
     const back = parseLibraryFilters(buildLibraryParams(filters, 4, 36, true), true);
     expect(back).toEqual(filters);

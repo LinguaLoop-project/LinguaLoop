@@ -292,7 +292,7 @@ class VocabDeckApiIntegrationTest {
     }
 
     @Test
-    void detail_aFreeDeckIsNeverLocked() throws Exception {
+    void detail_aFreeDeckIsNeverLocked_AC_HT_03() throws Exception {
         fillDeck(insertDeck("fr", false, insertCategory("c")), 5, 3);
 
         as(data.newUser(), get(deckPath("fr"))).andExpect(status().isOk())
@@ -324,7 +324,7 @@ class VocabDeckApiIntegrationTest {
     }
 
     @Test
-    void detail_unknownOrHiddenDeck_is404() throws Exception {
+    void detail_unknownOrHiddenDeck_is404_AC_HT_08() throws Exception {
         UUID deck = insertDeck("hid", false, insertCategory("c"));
         fillDeck(deck, 1, 1);
         UUID user = data.newUser();

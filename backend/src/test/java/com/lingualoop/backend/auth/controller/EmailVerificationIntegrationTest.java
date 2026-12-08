@@ -155,7 +155,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void verify_blankToken_returnsValidationFailed() throws Exception {
+    void verify_blankToken_returnsValidationFailed_AC_TK_32() throws Exception {
         verifyEmail("")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
@@ -222,7 +222,7 @@ class EmailVerificationIntegrationTest {
     }
 
     @Test
-    void resend_alreadyVerifiedEmail_returns202WithoutSendingMail() throws Exception {
+    void resend_alreadyVerifiedEmail_returns202WithoutSendingMail_AC_TK_30() throws Exception {
         String email = uniqueEmail();
         verifyEmail(registerAndCaptureToken(email)).andExpect(status().isOk());
         clock.advance(Duration.ofSeconds(61));

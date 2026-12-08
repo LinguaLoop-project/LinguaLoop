@@ -77,7 +77,7 @@ export default function PasswordForm() {
       icon: "shield-check",
     });
     reset(EMPTY);
-    // Cập nhật hasPassword để form chuyển sang chế độ đổi mật khẩu (AC-AUTH-43)
+    // Cập nhật hasPassword để form chuyển sang chế độ đổi mật khẩu (AC-TK-43)
     try {
       const me = await authService.getMe();
       setUser(me.data.data);

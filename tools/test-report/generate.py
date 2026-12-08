@@ -238,6 +238,7 @@ VI_CHARS = re.compile("[àáảãạăắằẳẵặâấầẩẫậèéẻẽ
 # Lớp hạ tầng của test backend (không phải test, không phải dữ liệu mẫu); xem TESTING-CONVENTION.md mục 2.1.
 BACKEND_TEST_INFRA = {"TestBackendApplication", "TestcontainersConfiguration", "MutableClock", "TestClockConfiguration", "TestData"}
 BACKEND_METHOD_NAME_EXEMPT = {"BackendApplicationTests"}  # contextLoads do Spring Initializr sinh
+BOOTS_SPRING = re.compile(r"@(?:SpringBootTest|DataJpaTest|JdbcTest|WebMvcTest)|TestcontainersConfiguration")
 BACKEND_TEST_SUFFIXES =("IntegrationTest", "ExternalTest", "Tests", "Test", "TestData")
 
 
@@ -252,6 +253,9 @@ def cmd_lint(root: str) -> int:
                 core = re.sub(r"(_AC_[A-Z]+_\d+)+$", "", m.group(1))
                 if len([p for p in core.split("_") if p]) < 2:
                     problems.append(f"{os.path.relpath(f, root)}: tên phương thức {m.group(1)} phải có dạng hànhĐộng_điềuKiện_kếtQuả (ít nhất hànhĐộng_mô tả)")
+        if (name.endswith("Test") and not name.endswith(("IntegrationTest", "ExternalTest"))
+                and BOOTS_SPRING.search(read(f))):
+            problems.append(f"{os.path.relpath(f, root)}: unit test không được khởi động Spring hay CSDL; đổi tên lớp thành IntegrationTest")
         if name not in BACKEND_TEST_INFRA and not name.endswith(BACKEND_TEST_SUFFIXES):
             problems.append(f"{os.path.relpath(f, root)}: tên lớp phải kết thúc bằng Test, IntegrationTest, ExternalTest hoặc TestData")
     src_root = os.path.join(root, "frontend", "src")
@@ -271,6 +275,22 @@ def cmd_lint(root: str) -> int:
         for m in re.finditer(r"\bit\(\s*([\"'`])(.+?)\1", code):
             if not VI_CHARS.search(m.group(2)):
                 problems.append(f"{rel}: it phải nêu hành vi bằng tiếng Việt: {m.group(2)!r}")
+    # Mã AC cũ (AC-AUTH-*, AC_TUTOR_*, _AC08) không còn trong SRS; không để trong test lẫn mã nguồn.
+    old_ac = re.compile(r"AC[-_](?:AUTH|TUTOR|SHADOW|LESSON|DICT)[-_]\d+|_AC\d{2}\b|AC[-_][A-Z]{2}[-_][A-Z]+[-_]\d+")
+    for base in (java_root, src_root, os.path.join(root, "backend", "src", "main")):
+        for f in glob.glob(os.path.join(base, "**", "*.*"), recursive=True):
+            if f.endswith((".java", ".ts", ".tsx")):
+                for n, line in enumerate(read(f).splitlines(), 1):
+                    if old_ac.search(line):
+                        problems.append(f"{os.path.relpath(f, root)}:{n}: còn mã AC cũ, dùng mã AC mới theo SRS")
+    # Dòng AC trong bảng truy vết phải đủ 6 cột; thừa cột thì sync không đếm được trạng thái.
+    for f in glob.glob(os.path.join(root, "docs", "test", "traceability", "*.md")):
+        for n, line in enumerate(read(f).splitlines(), 1):
+            if not re.match(r"\| AC-[A-Z]+-\d+ \|", line):
+                continue
+            cells = [c.strip() for c in line.strip()[1:-1].split("|")]
+            if len(cells) != 6 or not cells[5].startswith(("Đã có", "Một phần", "Thiếu", "Thủ công", "Không áp dụng")):
+                problems.append(f"{os.path.relpath(f, root)}:{n}: dòng AC phải có 6 cột và trạng thái hợp lệ")
     for p in problems:
         print(f"[LỆCH] {p}")
     print(f"Đã kiểm tra quy ước đặt tên và vị trí test, {len(problems)} chỗ lệch.")

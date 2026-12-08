@@ -29,7 +29,7 @@ import com.lingualoop.backend.support.TestClockConfiguration;
 
 @SpringBootTest
 @Import({ TestcontainersConfiguration.class, TestClockConfiguration.class })
-class LoginAttemptServiceTest {
+class LoginAttemptServiceIntegrationTest {
 
     @Autowired
     private LoginAttemptService service;

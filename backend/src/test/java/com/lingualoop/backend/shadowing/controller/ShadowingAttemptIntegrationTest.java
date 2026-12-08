@@ -84,7 +84,7 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-01 ────────────────────────────────────────────────────────────────
 
     @Test
-    void assess_scoresAndStoresAttempt_AC_SHADOW_01() throws Exception {
+    void assess_scoresAndStoresAttempt_AC_SH_15() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("ok", false), 0, "Hello world");
 
@@ -146,7 +146,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_storesEachErrorTypeWithinConstraints_AC_SHADOW_02() throws Exception {
+    void assess_storesEachErrorTypeWithinConstraints_AC_SH_15() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("types", false), 0, "Hello the world");
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("hello world", 60, 60, 60, 60, null,
@@ -168,7 +168,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_freePlanIsNotLimited_AC_SHADOW_03() throws Exception {
+    void assess_freePlanIsNotLimited_AC_SH_05() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("quota", false), 0, "Hello world");
 
@@ -182,7 +182,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_proPlanIsNotLimited_AC_SHADOW_04() throws Exception {
+    void assess_proPlanIsNotLimited_AC_SH_05() throws Exception {
         UUID user = newUser();
         makePro(user);
         Sentence s = sentence(lesson("pro-ok", false), 0, "Hello world");
@@ -194,7 +194,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_azureFailure_savesNothing_AC_SHADOW_05() throws Exception {
+    void assess_azureFailure_savesNothing_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("azure-down", false), 0, "Hello world");
         post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
@@ -209,7 +209,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_azureBusy_returns503SavesNothingAndKeepsLaterCallsWorking_AC_SHADOW_38() throws Exception {
+    void assess_azureBusy_returns503SavesNothingAndKeepsLaterCallsWorking_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("azure-busy", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_SCORING_BUSY));
@@ -228,7 +228,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_unexpectedFailure_savesNothing_AC_SHADOW_05() throws Exception {
+    void assess_unexpectedFailure_savesNothing_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("boom", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new IllegalStateException("boom"));
@@ -239,7 +239,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_noSpeech_savesNothing_AC_SHADOW_06() throws Exception {
+    void assess_noSpeech_savesNothing_AC_SH_13() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("silent", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_NO_SPEECH));
@@ -253,7 +253,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_invalidAudio_isRejectedBeforeScoring_AC_SHADOW_07() throws Exception {
+    void assess_invalidAudio_isRejectedBeforeScoring_AC_SH_12() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("bad-audio", false), 0, "Hello world");
 
@@ -269,7 +269,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_unknownSentenceAndProLesson_AC_SHADOW_09() throws Exception {
+    void assess_unknownSentenceAndProLesson_AC_SH_10() throws Exception {
         UUID user = newUser();
         Sentence paid = sentence(lesson("paid", true), 0, "Hello world");
 
@@ -283,7 +283,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void endpoints_requireAuthentication_AC_SHADOW_10() throws Exception {
+    void endpoints_requireAuthentication_AC_SH_10() throws Exception {
         UUID id = UUID.randomUUID();
         mockMvc.perform(multipart("/api/v1/sentences/{id}/shadowing-attempts", id)
                         .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_000))))
@@ -293,7 +293,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_concurrentRequests_areAllScored_AC_SHADOW_11() throws Exception {
+    void assess_concurrentRequests_areAllScored_AC_SH_30() throws Exception {
         Sentence s = sentence(lesson("race", false), 0, "Hello world");
 
         int threads = 8;
@@ -376,7 +376,7 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-02 ────────────────────────────────────────────────────────────────
 
     @Test
-    void assess_unknownPhoneme_isReturnedAndStoredWithItsRawSymbol_AC_SHADOW_14() throws Exception {
+    void assess_unknownPhoneme_isReturnedAndStoredWithItsRawSymbol_AC_SH_16() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("unknown-ph", false), 0, "Hello");
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("hello", 80, 80, 80, 80, null,
@@ -419,7 +419,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_weakPhoneme_getsTipAndLockedMouthVideoForFree_AC_SHADOW_21() throws Exception {
+    void assess_weakPhoneme_getsTipAndLockedMouthVideoForFree_AC_SH_18_AC_SH_19() throws Exception {
         UUID free = newUser();
         Sentence s = sentence(lesson("tips-free", false), 0, "Think");
         givenWeakAndStrongPhonemes();
@@ -438,7 +438,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_weakPhoneme_getsMouthVideoLinkForPro_AC_SHADOW_22() throws Exception {
+    void assess_weakPhoneme_getsMouthVideoLinkForPro_AC_SH_19() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("tips-pro", false), 0, "Think");
@@ -452,7 +452,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SHADOW_34() throws Exception {
+    void assess_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("expected-live", false), 0, "if");
@@ -473,7 +473,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_consonantDiffersFromModelButScoresHigh_isStillFlaggedNeedsFix_AC_SHADOW_35() throws Exception {
+    void assess_consonantDiffersFromModelButScoresHigh_isStillFlaggedNeedsFix_AC_SH_17() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("needs-fix", false), 0, "if");
         s.setIpaUs("/ɪf/");
@@ -491,7 +491,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SHADOW_34() throws Exception {
+    void latest_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Lesson lesson = lesson("expected-restore", false);
@@ -513,7 +513,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_storesAzureSymbolTargetAndTopAlternative_AC_SHADOW_36() throws Exception {
+    void assess_storesAzureSymbolTargetAndTopAlternative_AC_SH_17() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("target-model", false), 0, "if");
         s.setIpaUs("/ɪf/");
@@ -547,7 +547,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_usesTheTargetStoredAtScoringTime_evenIfTheSentenceIpaChangesLater_AC_SHADOW_36() throws Exception {
+    void latest_usesTheTargetStoredAtScoringTime_evenIfTheSentenceIpaChangesLater_AC_SH_17() throws Exception {
         UUID user = newUser();
         Lesson lesson = lesson("target-stored", false);
         Sentence s = sentence(lesson, 0, "if");
@@ -568,7 +568,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_noModelIpa_expectedIsEmptyAndHintFollowsHeardSound_AC_SHADOW_34() throws Exception {
+    void assess_noModelIpa_expectedIsEmptyAndHintFollowsHeardSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("expected-none", false), 0, "Think");
@@ -581,7 +581,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void tipFile_coversAll44Phonemes_AC_SHADOW_21() {
+    void tipFile_coversAll44Phonemes_AC_SH_18() {
         List<String> symbols = jdbc.queryForList("SELECT symbol FROM phonemes", String.class);
         assertThat(phonemeTips.all().keySet()).contains("θ", "ð", "ʃ", "ʒ", "z", "v", "ɹ", "s", "t", "d", "l", "ɪ", "i", "æ", "ɚ");
         // Mọi âm của bảng phonemes đều có mẹo, và không mẹo nào nói riêng về giọng Anh
@@ -616,7 +616,7 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-03 ────────────────────────────────────────────────────────────────
 
     @Test
-    void latest_returnsLatestPerSentenceOnlyForCaller_AC_SHADOW_15() throws Exception {
+    void latest_returnsLatestPerSentenceOnlyForCaller_AC_SH_02() throws Exception {
         UUID me = newUser();
         UUID other = newUser();
         Lesson lesson = lesson("latest", false);
@@ -647,7 +647,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_restoresEverythingTheAttemptResponseHad_AC_SHADOW_33() throws Exception {
+    void latest_restoresEverythingTheAttemptResponseHad_AC_SH_02() throws Exception {
         UUID free = newUser();
         UUID pro = newUser();
         makePro(pro);
@@ -687,7 +687,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_unknownOrProLesson_AC_SHADOW_16() throws Exception {
+    void latest_unknownOrProLesson_AC_SH_10() throws Exception {
         UUID user = newUser();
         Lesson paid = lesson("latest-paid", true);
 
@@ -701,7 +701,7 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-05 ────────────────────────────────────────────────────────────────
 
     @Test
-    void progress_isDerivedFromAttempts_AC_SHADOW_19_20() throws Exception {
+    void progress_isDerivedFromAttempts_AC_SH_05() throws Exception {
         UUID user = newUser();
         Lesson lesson = lesson("progress", false);
         Sentence a = sentence(lesson, 0, "One");

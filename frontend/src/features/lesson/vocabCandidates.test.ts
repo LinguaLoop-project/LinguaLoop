@@ -8,7 +8,7 @@ vi.mock("@/features/dictionary", () => import("@/features/dictionary/utils"));
 const sentence = (id: string, textEn: string) => ({ id, textEn }) as SentenceResponse;
 
 describe("stemKey", () => {
-  it("AC_TC_LIB_16 gom các biến thể chia về cùng gốc", () => {
+  it("gom các biến thể chia về cùng gốc", () => {
     expect(stemKey("studies")).toBe("study");
     expect(stemKey("running")).toBe("run");
     expect(stemKey("practiced")).toBe("practic");
@@ -18,16 +18,16 @@ describe("stemKey", () => {
 });
 
 describe("extractCandidateWords", () => {
-  it("AC_TC_LIB_17 đang tải thì chưa gợi ý gì", () => {
+  it("đang tải thì chưa gợi ý gì", () => {
     expect(extractCandidateWords([sentence("a", "Beautiful mountains")], "", true)).toEqual([]);
   });
 
-  it("AC_TC_LIB_18 bài chưa có câu thì dùng từ dự phòng", () => {
+  it("bài chưa có câu thì dùng từ dự phòng", () => {
     const words = extractCandidateWords([]);
     expect(words.map((w) => w.word)).toEqual(["spelling", "improve", "practice"]);
   });
 
-  it("AC_TC_LIB_19 bỏ tên riêng và từ quá phổ biến, gắn câu xuất hiện đầu tiên", () => {
+  it("bỏ tên riêng và từ quá phổ biến, gắn câu xuất hiện đầu tiên", () => {
     const words = extractCandidateWords([
       sentence("s1", "We met Emily near the beautiful harbour."),
       sentence("s2", "Because the harbour was quiet, we walked."),
@@ -40,7 +40,7 @@ describe("extractCandidateWords", () => {
     expect(words.find((w) => w.word === "harbour")?.sentenceId).toBe("s1");
   });
 
-  it("AC_TC_LIB_20 từ trong tiêu đề và từ lặp nhiều được xếp trước, tối đa 5 từ", () => {
+  it("từ trong tiêu đề và từ lặp nhiều được xếp trước, tối đa 5 từ", () => {
     const words = extractCandidateWords(
       [
         sentence("s1", "Wonderful gardens grow tomatoes carrots potatoes cabbages."),
@@ -52,14 +52,14 @@ describe("extractCandidateWords", () => {
     expect(words[0].word).toBe("cabbages");
   });
 
-  it("AC_TC_LIB_21 không lấy hai biến thể của cùng một từ", () => {
+  it("không lấy hai biến thể của cùng một từ", () => {
     const words = extractCandidateWords([sentence("s1", "Studies about studied history continue studying history.")]);
     expect(words.filter((w) => w.word.startsWith("studi")).length).toBeLessThanOrEqual(1);
   });
 });
 
 describe("compactIpa", () => {
-  it("AC_TC_LIB_22 lấy cách đọc đầu tiên và bọc lại bằng dấu gạch", () => {
+  it("lấy cách đọc đầu tiên và bọc lại bằng dấu gạch", () => {
     expect(compactIpa("/həˈləʊ/, /hɛˈləʊ/")).toBe("/həˈləʊ/");
     expect(compactIpa("wɜːd")).toBe("/wɜːd/");
     expect(compactIpa("")).toBeNull();

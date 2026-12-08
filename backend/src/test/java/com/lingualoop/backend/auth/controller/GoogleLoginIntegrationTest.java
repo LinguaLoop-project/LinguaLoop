@@ -214,7 +214,7 @@ class GoogleLoginIntegrationTest {
     }
 
     @Test
-    void google_blankIdToken_returns400() throws Exception {
+    void google_blankIdToken_returns400_AC_TK_21() throws Exception {
         mockMvc.perform(post("/api/v1/auth/google").contentType(MediaType.APPLICATION_JSON).content("{\"code\":\"\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));

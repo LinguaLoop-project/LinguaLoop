@@ -56,7 +56,7 @@ class SentenceReviewApiIntegrationTest {
     }
 
     @Test
-    void scores_neverChangeTheList_onTheirOwn_AC_DICT_54_55_56() throws Exception {
+    void scores_neverChangeTheList_onTheirOwn_AC_DI_40() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("hands-off");
 
@@ -71,7 +71,7 @@ class SentenceReviewApiIntegrationTest {
     }
 
     @Test
-    void save_afterALowScore_listsTheSentenceWithTheLowScoreReason_AC_DICT_54() throws Exception {
+    void save_afterALowScore_listsTheSentenceWithTheLowScoreReason_AC_DI_40() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("low");
         submit(user, sentence, "one");
@@ -103,7 +103,7 @@ class SentenceReviewApiIntegrationTest {
     }
 
     @Test
-    void list_putsTheLowestLatestScoreFirst_AC_DICT_58() throws Exception {
+    void list_putsTheLowestLatestScoreFirst_AC_DI_42() throws Exception {
         UUID user = data.newUser();
         UUID twenty = sentence("order-a");
         UUID zero = sentence("order-b");
@@ -118,7 +118,7 @@ class SentenceReviewApiIntegrationTest {
     }
 
     @Test
-    void pin_requiresAnAttempt_defaultsToManual_andRejectsOtherReasons_AC_DICT_57() throws Exception {
+    void pin_requiresAnAttempt_defaultsToManual_andRejectsOtherReasons_AC_DI_41() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("pin");
 
@@ -166,7 +166,7 @@ class SentenceReviewApiIntegrationTest {
     }
 
     @Test
-    void list_isPrivateToEachUser_AC_DICT_61() throws Exception {
+    void list_isPrivateToEachUser_AC_DI_43() throws Exception {
         UUID owner = data.newUser();
         UUID other = data.newUser();
         UUID sentence = sentence("private");

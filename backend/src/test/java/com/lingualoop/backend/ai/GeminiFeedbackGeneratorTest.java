@@ -43,7 +43,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void overloaded_thenRetriesOnceWithTheFallbackModel() {
+    void overloaded_thenRetriesOnceWithTheFallbackModel_AC_AI_27() {
         int[] calls = {0};
         var generator = generator("fallback-model", (model, request, onText) -> {
             if (calls[0]++ == 0) {
@@ -59,7 +59,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void overloaded_withoutFallback_retriesWithTheMainModel() {
+    void overloaded_withoutFallback_retriesWithTheMainModel_AC_AI_27() {
         int[] calls = {0};
         var generator = generator("", (model, request, onText) -> {
             if (calls[0]++ == 0) {
@@ -73,7 +73,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void overloadedTwice_reportsBusyAfterExactlyTwoAttempts() {
+    void overloadedTwice_reportsBusyAfterExactlyTwoAttempts_AC_AI_27() {
         var generator = generator("fallback-model", (model, request, onText) -> {
             throw overloaded();
         });
@@ -85,7 +85,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void overloadedAfterSomeTextWasSent_isNotRetriedBecauseTheTextWouldRepeat() {
+    void overloadedAfterSomeTextWasSent_isNotRetriedBecauseTheTextWouldRepeat_AC_AI_27() {
         var generator = generator("fallback-model", (model, request, onText) -> {
             onText.accept("Bạn đọc ");
             throw overloaded();
@@ -100,7 +100,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void otherErrors_areNotRetriedAndBecomeUnavailable() {
+    void otherErrors_areNotRetriedAndBecomeUnavailable_AC_AI_28() {
         var generator = generator("fallback-model", (model, request, onText) -> {
             throw new IllegalStateException("không phải lỗi quá tải");
         });
@@ -112,7 +112,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void learnerClosingThePage_isRethrownAsIsAndNotRetried() {
+    void learnerClosingThePage_isRethrownAsIsAndNotRetried_AC_AI_28() {
         var generator = generator("fallback-model", (model, request, onText) -> {
             throw new UncheckedIOException(new java.io.IOException("client closed"));
         });
@@ -122,7 +122,7 @@ class GeminiFeedbackGeneratorTest {
     }
 
     @Test
-    void withoutApiKey_isUnavailableWithoutCallingGemini() {
+    void withoutApiKey_isUnavailableWithoutCallingGemini_AC_AI_28() {
         var generator = new GeminiFeedbackGenerator(new GeminiProperties("", "m", "", Duration.ofSeconds(1)),
                 (model, request, onText) -> {
                     throw new AssertionError("không được gọi");

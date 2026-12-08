@@ -34,7 +34,7 @@ class SentenceQueryServiceIntegrationTest {
     private final String tag = UUID.randomUUID().toString().substring(0, 8);
 
     @Test
-    void findLesson_returnsPublishedLessonAndHidesOthers_AC_LESSON_11() {
+    void findLesson_returnsPublishedLessonAndHidesOthers_AC_TC_18() {
         UUID published = lesson("published", false, "published");
         UUID draft = lesson("draft", false, "draft");
 
@@ -48,7 +48,7 @@ class SentenceQueryServiceIntegrationTest {
     }
 
     @Test
-    void findLesson_hidesSoftDeletedLesson_AC_LESSON_11() {
+    void findLesson_hidesSoftDeletedLesson_AC_TC_18() {
         UUID deleted = lesson("deleted", false, "published");
         assertThat(sentenceQueryService.findLesson(deleted)).isPresent();
 
@@ -58,7 +58,7 @@ class SentenceQueryServiceIntegrationTest {
     }
 
     @Test
-    void findSentences_returnsSentencesInTimeOrderAndFindSentenceMapsPosition_AC_LESSON_11() {
+    void findSentences_returnsSentencesInTimeOrderAndFindSentenceMapsPosition_AC_TC_18() {
         UUID lesson = lesson("sentences", false, "published");
         UUID second = fixtures.sentence(lesson, 1, "second");
         fixtures.sentence(lesson, 0, "first");
@@ -80,7 +80,7 @@ class SentenceQueryServiceIntegrationTest {
     }
 
     @Test
-    void findSentence_ofDraftLesson_isHidden_AC_LESSON_11() {
+    void findSentence_ofDraftLesson_isHidden_AC_TC_18() {
         UUID draft = lesson("hidden", false, "draft");
         UUID sentence = fixtures.sentence(draft, 0, "x");
 
@@ -88,7 +88,7 @@ class SentenceQueryServiceIntegrationTest {
     }
 
     @Test
-    void assertCanPractice_checksVisibilityAndProPlan_AC_LESSON_12() {
+    void assertCanPractice_checksVisibilityAndProPlan_AC_TC_14_AC_TC_18() {
         UUID free = userAccountService.createLocal("p-" + UUID.randomUUID() + "@x.com", "A", "h").id();
         UUID pro = userAccountService.createLocal("p-" + UUID.randomUUID() + "@x.com", "B", "h").id();
         fixtures.grantPro(pro);

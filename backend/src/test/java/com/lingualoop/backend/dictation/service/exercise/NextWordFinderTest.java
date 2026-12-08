@@ -24,13 +24,13 @@ class NextWordFinderTest {
     }
 
     @Test
-    void firstUnmatchedIndex_isTheWordAfterTheCorrectPrefix() {
+    void firstUnmatchedIndex_isTheWordAfterTheCorrectPrefix_AC_DI_22() {
         assertThat(finder.firstUnmatchedIndex(words("So how are you getting along?"), "so how are you"))
                 .isEqualTo(OptionalInt.of(4));
     }
 
     @Test
-    void firstUnmatchedIndex_withNothingTypedIsTheFirstWord() {
+    void firstUnmatchedIndex_withNothingTypedIsTheFirstWord_AC_DI_22() {
         List<SentenceToken> sentence = words("So how are you");
 
         assertThat(finder.firstUnmatchedIndex(sentence, "")).isEqualTo(OptionalInt.of(0));
@@ -39,25 +39,25 @@ class NextWordFinderTest {
     }
 
     @Test
-    void firstUnmatchedIndex_stopsAtTheFirstWrongWord() {
+    void firstUnmatchedIndex_stopsAtTheFirstWrongWord_AC_DI_22() {
         assertThat(finder.firstUnmatchedIndex(words("So how are you"), "so how is you"))
                 .isEqualTo(OptionalInt.of(2));
     }
 
     @Test
-    void firstUnmatchedIndex_treatsAMisspelledWordAsNotMatched() {
+    void firstUnmatchedIndex_treatsAMisspelledWordAsNotMatched_AC_DI_22() {
         assertThat(finder.firstUnmatchedIndex(words("I like coffee"), "i like cofee"))
                 .isEqualTo(OptionalInt.of(2));
     }
 
     @Test
-    void firstUnmatchedIndex_ignoresCaseAndPunctuation() {
+    void firstUnmatchedIndex_ignoresCaseAndPunctuation_AC_DI_22() {
         assertThat(finder.firstUnmatchedIndex(words("Hello, my friend."), "HELLO my"))
                 .isEqualTo(OptionalInt.of(2));
     }
 
     @Test
-    void firstUnmatchedIndex_isEmptyWhenEveryWordIsAlreadyCorrect() {
+    void firstUnmatchedIndex_isEmptyWhenEveryWordIsAlreadyCorrect_AC_DI_23() {
         assertThat(finder.firstUnmatchedIndex(words("Oh wow"), "oh wow")).isEmpty();
         assertThat(finder.firstUnmatchedIndex(words("Oh wow"), "oh wow and more")).isEmpty();
     }

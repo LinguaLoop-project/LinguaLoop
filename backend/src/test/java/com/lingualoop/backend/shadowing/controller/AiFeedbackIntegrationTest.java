@@ -81,7 +81,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_isCreatedOnceThenServedFromStorageWithoutCharging_AC_SHADOW_24() throws Exception {
+    void feedback_isCreatedOnceThenServedFromStorageWithoutCharging_AC_AI_24() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("once"));
 
@@ -109,7 +109,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_sendsOnlyTextAndScoresIncludingWeakPhonemes_AC_SHADOW_24() throws Exception {
+    void feedback_sendsOnlyTextAndScoresIncludingWeakPhonemes_AC_AI_23() throws Exception {
         UUID user = newUser();
         Sentence s = sentence("input");
         long attempt = attempt(user, s);
@@ -135,7 +135,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_includesThePreviousAttemptOfTheSameSentenceAndTheSystemTips_AC_SHADOW_24() throws Exception {
+    void feedback_includesThePreviousAttemptOfTheSameSentenceAndTheSystemTips_AC_AI_23() throws Exception {
         UUID user = newUser();
         Sentence s = sentence("compare");
         Sentence other = sentence("other");
@@ -168,7 +168,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_ofTheFirstAttemptOfASentenceHasNoPreviousAttempt_AC_SHADOW_24() throws Exception {
+    void feedback_ofTheFirstAttemptOfASentenceHasNoPreviousAttempt_AC_AI_23() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("firstonly"));
 
@@ -180,7 +180,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_ofAnotherUsersOrUnknownAttempt_returns404_AC_SHADOW_25() throws Exception {
+    void feedback_ofAnotherUsersOrUnknownAttempt_returns404_AC_AI_26() throws Exception {
         UUID owner = newUser();
         long attempt = attempt(owner, sentence("owner"));
 
@@ -191,7 +191,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_needsTheMinimumBalance_freeIsRejectedProKeepsGoing_AC_SHADOW_27() throws Exception {
+    void feedback_needsTheMinimumBalance_freeIsRejectedProKeepsGoing_AC_AI_26() throws Exception {
         UUID free = newUser();
         UUID pro = newUser();
         makePro(pro);
@@ -220,7 +220,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_whenAiFails_returns502AndChargesNothing_AC_SHADOW_28() throws Exception {
+    void feedback_whenAiFails_returns502AndChargesNothing_AC_AI_28() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("fail"));
         when(generator.generate(any())).thenThrow(new BusinessException(ErrorCode.AI_FEEDBACK_UNAVAILABLE));
@@ -235,7 +235,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void feedback_twoRequestsAtOnce_storeOneFeedbackAndChargeOnce_AC_SHADOW_29() throws Exception {
+    void feedback_twoRequestsAtOnce_storeOneFeedbackAndChargeOnce_AC_AI_24() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("race"));
         // Cả hai yêu cầu cùng qua bước "chưa có nhận xét" rồi mới cùng viết xong: bên chậm hơn đụng khoá chính attempt_id
@@ -279,7 +279,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void stream_sendsTextPiecesThenTheFullFeedbackAndStoresIt_AC_SHADOW_30() throws Exception {
+    void stream_sendsTextPiecesThenTheFullFeedbackAndStoresIt_AC_AI_23() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("stream"));
         generatesInTwoPieces();
@@ -299,7 +299,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void stream_ofAnAttemptWithFeedback_sendsTheStoredTextOnceAndDoesNotCharge_AC_SHADOW_30() throws Exception {
+    void stream_ofAnAttemptWithFeedback_sendsTheStoredTextOnceAndDoesNotCharge_AC_AI_24() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("stream-cached"));
         feedback(user, attempt).andExpect(status().isOk());
@@ -312,7 +312,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void stream_whenAiFailsBeforeAnyText_returnsTheNormalErrorStatus_AC_SHADOW_31() throws Exception {
+    void stream_whenAiFailsBeforeAnyText_returnsTheNormalErrorStatus_AC_AI_28() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("stream-fail-early"));
         when(generator.generate(any(), any())).thenThrow(new BusinessException(ErrorCode.AI_FEEDBACK_UNAVAILABLE));
@@ -325,7 +325,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void stream_whenAiFailsAfterSomeText_endsWithAnErrorEventAndGivesTheAttemptBack_AC_SHADOW_31() throws Exception {
+    void stream_whenAiFailsAfterSomeText_endsWithAnErrorEventAndGivesTheAttemptBack_AC_AI_28() throws Exception {
         UUID user = newUser();
         long attempt = attempt(user, sentence("stream-fail-late"));
         when(generator.generate(any(), any())).thenAnswer(invocation -> {
@@ -343,7 +343,7 @@ class AiFeedbackIntegrationTest {
     }
 
     @Test
-    void stream_ofAnotherUser_isRejectedBeforeStreaming_AC_SHADOW_31() throws Exception {
+    void stream_ofAnotherUser_isRejectedBeforeStreaming_AC_AI_26() throws Exception {
         UUID owner = newUser();
         long attempt = attempt(owner, sentence("stream-guard"));
 
