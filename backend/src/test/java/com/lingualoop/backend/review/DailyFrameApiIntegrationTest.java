@@ -204,7 +204,7 @@ class DailyFrameApiIntegrationTest {
     }
 
     @Test
-    void newWordsShrinkWhenTomorrowAlreadyHasManyCards_AC_HT_77() throws Exception {
+    void plan_tomorrowAlreadyHasManyCards_shrinksNewWords_AC_HT_77() throws Exception {
         UUID user = student();
         studiedDeck(user, false, 30, "1 hour");
         scheduledCards(user, 18, "1 day");              // 18 thẻ đã hẹn vào ngày mai: giới hạn còn 20 - 18 = 2

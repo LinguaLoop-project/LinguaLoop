@@ -21,18 +21,18 @@ class PronunciationAssessmentTest {
     }
 
     @Test
-    void readingOnlyPartOfTheSentenceScalesTheScoreDown_AC_SH_29() {
+    void score_partOfSentenceRead_scalesScoreDown_AC_SH_29() {
         // cơ sở 98, đọc đủ một nửa thì còn 49
         assertThat(PronunciationAssessment.overall(100, 100, 50, 90.0)).isEqualTo(49.0);
     }
 
     @Test
-    void withoutProsodyTheWeightsAreRedistributed_AC_SH_29() {
+    void score_withoutProsody_redistributesWeights_AC_SH_29() {
         assertThat(PronunciationAssessment.overall(80, 60, 100, null)).isEqualTo(72.0);
     }
 
     @Test
-    void staysWithinZeroAndOneHundred_AC_SH_29() {
+    void score_extremeInputs_staysWithinZeroAndOneHundred_AC_SH_29() {
         assertThat(PronunciationAssessment.overall(100, 100, 100, 100.0)).isEqualTo(100.0);
         assertThat(PronunciationAssessment.overall(0, 0, 0, 0.0)).isEqualTo(0.0);
         assertThat(PronunciationAssessment.overall(120, 120, 130, 120.0)).isEqualTo(100.0);

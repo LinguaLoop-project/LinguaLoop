@@ -17,14 +17,14 @@ class WordScoringTest {
     }
 
     @Test
-    void usesTheScoreOfTheFocusPhoneme() {
+    void scoreOf_focusPhoneme_usesItsScore() {
         var retry = sentence(word("think", 90, ph("θ", 85), ph("ɪ", 60)));
 
         assertThat(WordScoring.scoreOf(retry, practice("think", "θ"))).isEqualTo(85);
     }
 
     @Test
-    void aWordWithoutAPhonemeIsScoredByTheWholeAssessment() {
+    void scoreOf_wordWithoutPhoneme_usesWholeAssessment() {
         assertThat(WordScoring.scoreOf(new SentenceResult(72, List.of()), practice("the", null))).isEqualTo(72);
     }
 
@@ -40,21 +40,21 @@ class WordScoringTest {
     }
 
     @Test
-    void whenTheSameSoundAppearsTwiceTheWorseOneCounts() {
+    void scoreOf_sameSoundTwice_usesTheWorseOne() {
         var retry = sentence(word("sister", 80, ph("s", 95), ph("s", 55)));
 
         assertThat(WordScoring.scoreOf(retry, practice("sister", "s"))).isEqualTo(55);
     }
 
     @Test
-    void ifAzureReturnedADifferentWordItSearchesEveryWord() {
+    void scoreOf_azureReturnedDifferentWord_searchesEveryWord() {
         var retry = sentence(word("tink", 60, ph("θ", 70)));
 
         assertThat(WordScoring.scoreOf(retry, practice("think", "θ"))).isEqualTo(70);
     }
 
     @Test
-    void aMissingPhonemeScoresZero() {
+    void scoreOf_missingPhoneme_isZero() {
         assertThat(WordScoring.scoreOf(sentence(word("think", 60, ph("ɪ", 70))), practice("think", "θ"))).isZero();
     }
 }

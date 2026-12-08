@@ -66,7 +66,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void sevenStudiedDaysEarnOneShield_AC_TH_36() {
+    void compute_sevenStudiedDays_earnsOneShield_AC_TH_36() {
         Streak s = compute(range(8, 14), 14);
 
         assertThat(s.current()).isEqualTo(7);
@@ -74,7 +74,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void shieldsAreCappedAtTwo_AC_TH_36() {
+    void compute_manyStudiedDays_capsShieldsAtTwo_AC_TH_36() {
         Streak s = compute(range(8, 28), 28);
 
         assertThat(s.current()).isEqualTo(21);
@@ -82,7 +82,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void aMissedDayUsesAShieldAndDoesNotAddToTheRun_AC_TH_37() {
+    void compute_missedDayWithShield_usesShieldWithoutAddingToRun_AC_TH_37() {
         Streak s = compute(plus(range(8, 14), 16), 16);
 
         assertThat(s.current()).isEqualTo(8);
@@ -100,7 +100,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void withoutShieldsAMissedDayBreaksTheRun_AC_TH_38() {
+    void compute_missedDayWithoutShield_breaksTheRun_AC_TH_38() {
         Streak s = compute(range(8, 10), 12);
 
         assertThat(s.current()).isZero();
@@ -110,7 +110,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void incidentDayKeepsTheRunAndCostsNoShield_AC_TH_39() {
+    void compute_incidentDay_keepsRunWithoutSpendingShield_AC_TH_39() {
         Streak s = compute(range(8, 10), Set.of(d(11)), 12, NO_ATTEMPTS);
 
         assertThat(s.current()).isEqualTo(3);
@@ -122,7 +122,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void aBrokenStreakOfSevenOpensRecoveryWithProgressAndDeadline_AC_TH_40() {
+    void compute_brokenStreakOfSeven_opensRecoveryWithProgressAndDeadline_AC_TH_40() {
         // 7 ngày học (được 1 ngày bảo vệ), lỡ 15 dùng bảo vệ, lỡ 16 thì đứt
         Streak s = compute(range(8, 14), Set.of(), 17, attempts(17, 4));
 
@@ -136,7 +136,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void tenDifferentSentencesInTimeRestoreTheOldStreakWithoutCountingMissedDays_AC_TH_41() {
+    void compute_tenSentencesInTime_restoresOldStreakWithoutMissedDays_AC_TH_41() {
         Streak s = compute(plus(range(8, 14), 17, 18), Set.of(), 18, attempts(17, 10));
 
         assertThat(s.current()).isEqualTo(9); // 7 ngày cũ + 17 và 18, không cộng ngày lỡ 15 và 16
@@ -146,7 +146,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void recoveryExpiresAfterFortyEightHours_AC_TH_42() {
+    void compute_after48Hours_recoveryExpires_AC_TH_42() {
         Streak s = compute(range(8, 14), Set.of(), 25, attempts(17, 9));
 
         assertThat(s.current()).isZero();
@@ -155,7 +155,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void shortStreaksCannotBeRecovered_AC_TH_42() {
+    void compute_streakUnderSeven_cannotBeRecovered_AC_TH_42() {
         Streak s = compute(range(8, 12), Set.of(), 15, attempts(14, 10));
 
         assertThat(s.current()).isZero();
@@ -163,7 +163,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void recoveryIsAllowedOnceEveryThirtyDays_AC_TH_43() {
+    void compute_secondBreakWithin30Days_noRecovery_AC_TH_43() {
         // đã lấy lại chuỗi ngày 17; chuỗi 9 ngày đứt lần nữa vào 19 thì không được học bù, dù đủ 10 câu
         RecoveryAttempts both = (from, until) -> {
             List<Instant> all = new ArrayList<>(attempts(17, 10).between(from, until));
@@ -178,7 +178,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void aStreakBrokenBeforeTheFeatureStartedKeepsTheOldRules_AC_TH_38() {
+    void compute_brokenBeforeFeatureStart_keepsOldRules_AC_TH_38() {
         Set<LocalDate> days = new HashSet<>();
         for (int i = 10; i <= 20; i++) {
             days.add(LocalDate.of(2026, 11, i));
@@ -192,7 +192,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void learnersWithASevenDayStreakOnReleaseDayGetOneShield_AC_TH_36() {
+    void compute_sevenDayStreakOnReleaseDay_getsOneShield_AC_TH_36() {
         Set<LocalDate> days = new HashSet<>();
         for (int i = 30; i <= 30; i++) {
             days.add(LocalDate.of(2026, 11, i));
@@ -207,7 +207,7 @@ class StreakProtectionTest {
     }
 
     @Test
-    void whenTheStreakIsLostTheTotalDaysAndNextMilestoneStayVisible_AC_TH_44() {
+    void compute_lostStreak_keepsTotalDaysAndNextMilestone_AC_TH_44() {
         Streak lost = compute(range(8, 10), 20);
         assertThat(lost.totalDays()).isEqualTo(3);
         assertThat(lost.nextMilestone().target()).isEqualTo(7);

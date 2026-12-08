@@ -76,25 +76,25 @@ class StreakIncidentApiIntegrationTest {
     }
 
     @Test
-    void markingTheSameDayTwiceIsRejected_AC_NK_29() throws Exception {
+    void markIncident_sameDayTwice_isRejected_AC_NK_29() throws Exception {
         add(DAY.toString(), null).andExpect(status().isCreated());
 
         add(DAY.toString(), "lần hai").andExpect(status().isConflict());
     }
 
     @Test
-    void futureDaysAndTooLongNotesAreRejected_AC_NK_29() throws Exception {
+    void markIncident_futureDayOrLongNote_isRejected_AC_NK_29() throws Exception {
         add(LocalDate.now().plusDays(10).toString(), null).andExpect(status().isBadRequest());
         add(DAY.toString(), "x".repeat(201)).andExpect(status().isBadRequest());
     }
 
     @Test
-    void removingAnUnmarkedDayIsNotFound_AC_NK_29() throws Exception {
+    void removeIncident_unmarkedDay_isNotFound_AC_NK_29() throws Exception {
         asAdmin(delete(URL + "/" + DAY)).andExpect(status().isNotFound());
     }
 
     @Test
-    void onlyAdminsCanUseIt_AC_NK_30() throws Exception {
+    void incidents_nonAdmin_isForbidden_AC_NK_30() throws Exception {
         UUID learner = data.user(Role.STUDENT, "Học viên");
 
         mockMvc.perform(get(URL).header(HttpHeaders.AUTHORIZATION, data.bearer(learner, Role.STUDENT)))

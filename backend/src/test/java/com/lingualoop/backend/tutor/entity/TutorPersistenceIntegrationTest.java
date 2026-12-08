@@ -77,7 +77,7 @@ class TutorPersistenceIntegrationTest {
     }
 
     @Test
-    void sessionsOfAnotherUserAreInvisible_AC_TUTOR_09() {
+    void find_anotherUsersSession_isInvisible_AC_TUTOR_09() {
         Fixture f = fixture();
         UUID id = tx.execute(status -> sessions.save(TutorSession.open(f.user, f.attempt, Instant.now(), List.of())).getId());
 
@@ -87,7 +87,7 @@ class TutorPersistenceIntegrationTest {
     }
 
     @Test
-    void theLockQueryReturnsTheSessionInsideATransaction() {
+    void findForUpdate_insideTransaction_returnsSession() {
         Fixture f = fixture();
         UUID id = tx.execute(status -> sessions.save(TutorSession.open(f.user, f.attempt, Instant.now(), List.of())).getId());
 
@@ -97,7 +97,7 @@ class TutorPersistenceIntegrationTest {
     }
 
     @Test
-    void unstartedQueryFindsOnlyOpenUnstartedSessionsOlderThanTheCutoff() {
+    void findUnstarted_olderThanCutoff_returnsOnlyOpenUnstarted() {
         Fixture f = fixture();
         Instant old = Instant.now().minusSeconds(120);
         UUID unstarted = tx.execute(status -> sessions.save(TutorSession.open(f.user, f.attempt, old, List.of())).getId());
@@ -120,7 +120,7 @@ class TutorPersistenceIntegrationTest {
     }
 
     @Test
-    void theLatestOfferIsFoundPerLesson() {
+    void findLatestOffer_perLesson_returnsTheLatest() {
         Fixture f = fixture();
         Long first = offers.save(TutorOffer.of(f.user, f.lesson, f.attempt)).getId();
         Long second = offers.saveAndFlush(TutorOffer.of(f.user, f.lesson, f.attempt)).getId();

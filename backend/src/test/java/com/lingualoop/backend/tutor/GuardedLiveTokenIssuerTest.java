@@ -15,7 +15,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 class GuardedLiveTokenIssuerTest {
 
     @Test
-    void opensAfterRepeatedFailuresAndStopsCallingGemini() {
+    void issue_repeatedFailures_opensGuardAndStopsCallingGemini() {
         AtomicInteger calls = new AtomicInteger();
         LiveTokenIssuer failing = prompt -> {
             calls.incrementAndGet();
@@ -33,7 +33,7 @@ class GuardedLiveTokenIssuerTest {
     }
 
     @Test
-    void passesTheTokenThroughWhileHealthy() {
+    void issue_healthy_passesTokenThrough() {
         LiveTokenIssuer.LiveToken token = new LiveTokenIssuer.LiveToken("t", "m", Instant.EPOCH);
         GuardedLiveTokenIssuer guarded = new GuardedLiveTokenIssuer(prompt -> token, 4, 2, 50, Duration.ofSeconds(30));
 

@@ -34,7 +34,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void keepsAValidAnswerAndAttachesTheSystemTipForTheSound() throws Exception {
+    void normalize_validAnswer_keepsItAndAttachesSystemTip() throws Exception {
         JsonNode out = normalize("""
                 {"summary": "Bạn đọc khá liền mạch.", "strengths": ["Từ it đọc đúng."],
                  "issues": [{"words": ["without"], "phonemes": ["d"], "problem": "without: /ð/ nghe giống /d/."}],
@@ -54,7 +54,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void whenTheAnswerLeavesSoundsEmptyTakesThemFromTheWeakSoundsOfThoseWords() throws Exception {
+    void normalize_emptySounds_takesThemFromWeakSoundsOfThoseWords() throws Exception {
         JsonNode out = normalize("""
                 {"summary": "Tổng quan.",
                  "issues": [{"words": ["without"], "phonemes": [], "problem": "without bị đọc nhầm."}]}""");
@@ -66,7 +66,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void dropsWordsAndSoundsThatAreNotInTheData() throws Exception {
+    void normalize_wordsAndSoundsNotInData_areDropped() throws Exception {
         JsonNode out = normalize("""
                 {"summary": "Tổng quan.",
                  "issues": [{"words": ["banana"], "phonemes": ["θ"], "problem": "Bịa."},
@@ -83,7 +83,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void keepsAtMostThreeIssuesAndTwoStrengths() throws Exception {
+    void normalize_manyIssuesAndStrengths_keepsAtMostThreeAndTwo() throws Exception {
         String issue = "{\"words\": [\"watch\"], \"problem\": \"Lỗi.\"}";
         JsonNode out = normalize("{\"summary\": \"Tổng quan.\", \"strengths\": [\"a\", \"b\", \"c\"], \"issues\": ["
                 + String.join(",", issue, issue, issue, issue, issue) + "]}");
@@ -93,7 +93,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void fallsBackToASafeNextStepWhenTheActionIsInvalidOrHasNoWord() throws Exception {
+    void normalize_invalidActionOrNoWord_fallsBackToSafeNextStep() throws Exception {
         assertThat(normalize("{\"summary\": \"T.\", \"next\": {\"action\": \"dance\"}}").path("next").path("action").asText())
                 .isEqualTo("keep_going"); // không có lỗi nào
         assertThat(normalize("{\"summary\": \"T.\", \"issues\": [{\"words\": [\"watch\"], \"problem\": \"L.\"}],"
@@ -106,7 +106,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void acceptsAnswersWrappedInACodeFence() throws Exception {
+    void normalize_answerInCodeFence_isAccepted() throws Exception {
         JsonNode out = normalize("```json\n{\"summary\": \"Tổng quan.\"}\n```");
 
         assertThat(out.path("summary").asText()).isEqualTo("Tổng quan.");
@@ -114,7 +114,7 @@ class StructuredFeedbackTest {
     }
 
     @Test
-    void rejectsAnswersThatAreNotJsonOrHaveNoSummary() {
+    void normalize_notJsonOrNoSummary_isRejected() {
         for (String bad : List.of("không phải json", "{\"issues\": []}", "{\"summary\": \"  \"}")) {
             assertThatThrownBy(() -> StructuredFeedback.normalize(bad, request()))
                     .isInstanceOfSatisfying(BusinessException.class,

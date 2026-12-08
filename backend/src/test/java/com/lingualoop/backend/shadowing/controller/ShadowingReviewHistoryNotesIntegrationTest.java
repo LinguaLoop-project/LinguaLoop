@@ -156,7 +156,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void theTwoModesAreIndependent_AC_SHADOW_50() throws Exception {
+    void reviewHistory_dictationAndShadowing_areIndependent_AC_SHADOW_50() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("both");
         dictate(user, sentence);

@@ -95,7 +95,7 @@ class LiveCostIntegrationTest {
     }
 
     @Test
-    void rejectedSessionStillRecordsTheTokensGeminiUsed() {
+    void recordLiveCost_rejectedSession_stillRecordsGeminiTokens() {
         UUID user = student();
         UUID session = UUID.randomUUID();
         creditService.logFailure(user, AiFeature.TUTOR_SESSION, true, session);

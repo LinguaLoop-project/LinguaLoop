@@ -23,12 +23,12 @@ class AttemptRuleTest {
     }
 
     @Test
-    void passingTheLastWordAsksForTheWholeSentence() {
+    void afterWordAttempt_passingLastWord_asksForWholeSentence() {
         assertThat(rule.afterWordAttempt(1, 90, false).nextStep()).isEqualTo(NextStep.SENTENCE);
     }
 
     @Test
-    void scoreOfExactly80Passes() {
+    void afterWordAttempt_scoreOfExactly80_passes() {
         assertThat(rule.afterWordAttempt(1, 80, true).passed()).isTrue();
         assertThat(rule.afterWordAttempt(1, 79.9, true).passed()).isFalse();
     }
@@ -44,7 +44,7 @@ class AttemptRuleTest {
     }
 
     @Test
-    void failingTheThirdAttemptMarksExhaustedAndMovesOn() {
+    void afterWordAttempt_thirdFailure_marksExhaustedAndMovesOn() {
         var withMore = rule.afterWordAttempt(3, 50, true);
         var last = rule.afterWordAttempt(3, 50, false);
 
@@ -55,13 +55,13 @@ class AttemptRuleTest {
     }
 
     @Test
-    void sentenceAttemptEndsOnlyWhenNoWordIsPending() {
+    void afterSentenceAttempt_wordStillPending_doesNotEnd() {
         assertThat(rule.afterSentenceAttempt(false)).isEqualTo(NextStep.END);
         assertThat(rule.afterSentenceAttempt(true)).isEqualTo(NextStep.NEXT_WORD);
     }
 
     @Test
-    void rejectsAttemptNumberOutsideRange() {
+    void afterWordAttempt_attemptNumberOutsideRange_isRejected() {
         assertThatThrownBy(() -> rule.afterWordAttempt(0, 90, true)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> rule.afterWordAttempt(4, 90, true)).isInstanceOf(IllegalArgumentException.class);
     }

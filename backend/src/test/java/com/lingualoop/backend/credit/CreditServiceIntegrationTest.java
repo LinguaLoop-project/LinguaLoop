@@ -50,7 +50,7 @@ class CreditServiceIntegrationTest {
 
     /** AC-AI-29, BR-GA-03: tặng một lần, không đặt lại, hết thì không tặng lại. */
     @Test
-    void newStudentGetsTheTrialCreditsOnceAndNeverAgain() {
+    void trialCredits_newStudent_grantedOnceAndNeverAgain() {
         UUID user = newUser();
 
         CreditBalance first = creditService.balanceOf(user);
@@ -70,7 +70,7 @@ class CreditServiceIntegrationTest {
 
     /** AC-GA-04: số credit dùng thử mới chỉ áp dụng cho học viên được tặng sau khi sửa. */
     @Test
-    void changedTrialAmountAppliesOnlyToLaterStudents() {
+    void trialCredits_changedAmount_appliesOnlyToLaterStudents() {
         UUID before = newUser();
         assertThat(creditService.balanceOf(before).balance()).isEqualTo(100);
         try {
@@ -84,7 +84,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void seededPricesFollowTheBusinessUnits() {
+    void prices_seededConfig_followTheBusinessUnits() {
         assertThat(creditService.prices()).containsExactly(
                 Map.entry(AiFeature.SHADOWING_FEEDBACK, 2),
                 Map.entry(AiFeature.LESSON_CHAT, 5),
@@ -94,7 +94,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void rejectionIsLogged() {
+    void charge_rejected_isLogged() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 4);
 
@@ -130,7 +130,7 @@ class CreditServiceIntegrationTest {
 
     /** AC-BH-72: số dư phải đủ cho mọi câu đã chọn, không chỉ một câu. */
     @Test
-    void requireCanStartChecksEveryUnit() {
+    void requireCanStart_everyUnit_isChecked() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 15);
 
@@ -142,7 +142,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void chargeIsTheFixedPriceTimesQuantityWhateverTheTokens() {
+    void charge_anyTokens_isFixedPriceTimesQuantity() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 100);
 
@@ -157,7 +157,7 @@ class CreditServiceIntegrationTest {
 
     /** AC-GA-05: mức credit mới áp dụng cho lần dùng sau, lần đã ghi giữ nguyên. */
     @Test
-    void newPriceAppliesOnlyToLaterUses() {
+    void charge_priceChanged_appliesOnlyToLaterUses() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 20);
         creditService.charge(user, AiFeature.SHADOWING_FEEDBACK, AiUsage.tokens(1, 1, "m"));
@@ -172,7 +172,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void chargeNeverGoesNegative() {
+    void charge_balanceTooLow_neverGoesNegative() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 1);
 
@@ -185,7 +185,7 @@ class CreditServiceIntegrationTest {
 
     /** BR-GA-12, AC-GA-44: chi phí thật theo đơn giá lúc dùng, tách khỏi credit trừ. */
     @Test
-    void successIsLoggedWithUnitsCreditsAndRealCost() {
+    void charge_success_isLoggedWithUnitsCreditsAndRealCost() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 50);
 
@@ -206,7 +206,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void fixedCostAndLiveEstimateAreLogged() {
+    void charge_fixedCostAndLiveEstimate_areLogged() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 50);
 
@@ -249,7 +249,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void extraCostIsLoggedWithoutCharging() {
+    void charge_extraCost_isLoggedWithoutCharging() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 10);
 
@@ -264,7 +264,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void failureIsLoggedNotCharged() {
+    void charge_failure_isLoggedNotCharged() {
         UUID user = newUser();
         TestData.setCredits(jdbc, user, 10);
 
@@ -277,7 +277,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void proWalletUsesMonthlyCredits() {
+    void wallet_proStudent_usesMonthlyCredits() {
         UUID user = newUser();
         TestData.grantPro(jdbc, user, 1);
 
@@ -290,7 +290,7 @@ class CreditServiceIntegrationTest {
 
     /** BR-GA-03: kích hoạt Pro thì bỏ credit dùng thử còn lại, số dư bằng credit tháng của gói. */
     @Test
-    void buyingProReplacesTheRemainingTrialCredits() {
+    void wallet_buyingPro_replacesRemainingTrialCredits() {
         UUID user = newUser();
         assertThat(creditService.balanceOf(user).balance()).isEqualTo(100);
         jdbc.update("UPDATE ai_wallets SET balance = 20 WHERE user_id = ?", user);
@@ -305,7 +305,7 @@ class CreditServiceIntegrationTest {
 
     /** BR-GA-03, BR-GA-10: gói hết hạn thì số dư về 0 và không được tặng credit dùng thử. */
     @Test
-    void expiredProLeavesAnEmptyWalletWithoutTrial() {
+    void wallet_expiredPro_isEmptyWithoutTrial() {
         UUID user = newUser();
         Instant start = Instant.now().minusSeconds(86400L * 40);
         TestData.grantPro(jdbc, user, 1, 500, start); // đã hết hạn cách đây khoảng 10 ngày
@@ -321,7 +321,7 @@ class CreditServiceIntegrationTest {
 
     /** BR-GA-03, BR-QT-04: tài khoản đổi từ giáo viên sang học viên không được tặng credit dùng thử. */
     @Test
-    void teacherTurnedStudentGetsNoTrial() {
+    void trialCredits_teacherTurnedStudent_getsNone() {
         UUID user = newUser();
         jdbc.update("UPDATE users SET role = 'teacher' WHERE id = ?", user);
         assertThat(creditService.balanceOf(user).kind()).isEqualTo("staff");
@@ -334,7 +334,7 @@ class CreditServiceIntegrationTest {
     }
 
     @Test
-    void staffWalletIsNeverReset() {
+    void wallet_staff_isNeverReset() {
         UUID teacher = newUser();
         jdbc.update("UPDATE users SET role = 'teacher' WHERE id = ?", teacher);
         jdbc.update("INSERT INTO ai_wallets (user_id, balance, resets_at) VALUES (?, 5, NULL)", teacher);

@@ -26,7 +26,7 @@ class JwtTokenServiceTest {
     private final JwtConfig config = new JwtConfig();
 
     @Test
-    void issuedTokenDecodesWithSubjectRoleAndExpiry() {
+    void decode_issuedToken_hasSubjectRoleAndExpiry() {
         JwtProperties props = new JwtProperties(SECRET, "lingualoop", Duration.ofMinutes(30));
         SecretKey key = config.jwtSecretKey(props);
         JwtTokenService service = new JwtTokenService(config.jwtEncoder(key), props);
@@ -46,7 +46,7 @@ class JwtTokenServiceTest {
     }
 
     @Test
-    void tokenIssuedWithoutSessionHasNoSidClaim() {
+    void issue_withoutSession_hasNoSidClaim() {
         JwtProperties props = new JwtProperties(SECRET, "lingualoop", Duration.ofMinutes(30));
         SecretKey key = config.jwtSecretKey(props);
         JwtTokenService service = new JwtTokenService(config.jwtEncoder(key), props);
@@ -58,7 +58,7 @@ class JwtTokenServiceTest {
     }
 
     @Test
-    void tokenSignedWithOtherSecretIsRejected() {
+    void decode_otherSecret_isRejected() {
         JwtProperties props = new JwtProperties(SECRET, "lingualoop", Duration.ofMinutes(30));
         JwtProperties other = new JwtProperties("b".repeat(40), "lingualoop",
                 Duration.ofMinutes(30));
@@ -70,7 +70,7 @@ class JwtTokenServiceTest {
     }
 
     @Test
-    void tokenFromOtherIssuerIsRejected() {
+    void decode_otherIssuer_isRejected() {
         JwtProperties props = new JwtProperties(SECRET, "lingualoop", Duration.ofMinutes(30));
         String token = tokenFor(new JwtProperties(SECRET, "someone-else", Duration.ofMinutes(30)));
 
@@ -80,7 +80,7 @@ class JwtTokenServiceTest {
     }
 
     @Test
-    void expiredTokenIsRejected() {
+    void decode_expiredToken_isRejected() {
         JwtProperties props = new JwtProperties(SECRET, "lingualoop", Duration.ofMinutes(5));
         SecretKey key = config.jwtSecretKey(props);
         Clock anHourAgo = Clock.fixed(Instant.now().minus(Duration.ofHours(1)), ZoneOffset.UTC);
@@ -93,7 +93,7 @@ class JwtTokenServiceTest {
     }
 
     @Test
-    void unknownRoleClaimGivesNoAuthorities() {
+    void authorities_unknownRoleClaim_isEmpty() {
         Jwt jwt = Jwt.withTokenValue("t").header("alg", "HS256").subject("x").claim("role", "hacker").build();
 
         assertThat(SecurityConfig.roleAuthorities(jwt)).isEmpty();

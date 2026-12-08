@@ -128,7 +128,7 @@ class LessonChatApiIntegrationTest {
     }
 
     @Test
-    void tutorIsGivenTheLearnerLevelNotTheLessonLevel_AC_AI_35() throws Exception {
+    void chat_tutorPrompt_usesLearnerLevelNotLessonLevel_AC_AI_35() throws Exception {
         UUID user = newUser();
         jdbc.update("UPDATE users SET cefr_level = 'A2' WHERE id = ?", user);
 

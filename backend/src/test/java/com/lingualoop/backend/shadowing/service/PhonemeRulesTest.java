@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class PhonemeRulesTest {
 
     @Test
-    void lowScoreAlwaysNeedsFix() {
+    void needsFix_lowScore_isAlwaysTrue() {
         assertThat(PhonemeRules.needsFix(59.9, "f", "f")).isTrue();
         assertThat(PhonemeRules.needsFix(59.9, "f", null)).isTrue();
     }

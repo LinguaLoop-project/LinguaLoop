@@ -111,7 +111,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void aSessionThatNeverStartedEndsAsConnectFailedWithoutCharge_AC_TUTOR_13() throws Exception {
+    void lifecycle_neverStartedSession_endsAsConnectFailedWithoutCharge_AC_TUTOR_13() throws Exception {
         S s = open("Think about it", word("think", 45, "θ", 20));
         jdbc.update("UPDATE tutor_sessions SET created_at = now() - interval '20 seconds' WHERE id = ?", s.id);
 
@@ -125,7 +125,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void theCleanupJobClosesStaleUnstartedSessionsOnly() throws Exception {
+    void cleanup_staleUnstartedSessions_areClosedOnly() throws Exception {
         S stale = open("Think about it", word("think", 45, "θ", 20));
         S fresh = open("Think again", word("think", 45, "θ", 20));
         S started = open("Think once", word("think", 45, "θ", 20));
@@ -142,7 +142,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void theCleanupJobAlsoClosesStartedSessionsPastTheMaxPlusGrace() throws Exception {
+    void cleanup_startedSessionPastMaxPlusGrace_isClosed() throws Exception {
         S overdue = startedSession("Think about it", word("think", 45, "θ", 20));
         S withinGrace = startedSession("Think again", word("think", 45, "θ", 20));
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '631 seconds' WHERE id = ?", overdue.id);
@@ -157,7 +157,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void afterTheMaxPlusGraceEveryRequestIsRefusedBeforeAnyAzureCallAndRepeatsKeepTheSameOutcome() throws Exception {
+    void lifecycle_afterMaxPlusGrace_refusesBeforeAzureCallWithSameOutcome() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20), word("about", 90, "ə", 90));
         assessWord("think", "θ", 90);
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '631 seconds' WHERE id = ?", s.id);
@@ -176,7 +176,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void aSessionStillInsideTheGraceKeepsWorking() throws Exception {
+    void lifecycle_insideGrace_keepsWorking() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
         assessWord("think", "θ", 90);
         jdbc.update("UPDATE tutor_sessions SET started_at = now() - interval '620 seconds' WHERE id = ?", s.id);
@@ -383,7 +383,7 @@ class TutorSessionLifecycleIntegrationTest {
     // ── UC-TUTOR-07 / 08 ────────────────────────────────────────────────────────────
 
     @Test
-    void offTopicTurnsEscalateAndEndTheSessionOnTheThird_AC_TUTOR_24() throws Exception {
+    void logTurn_offTopicThreeTimes_endsSession_AC_TUTOR_24() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         event(s, topic("off_topic")).andExpect(jsonPath("$.data.offTopicStreak").value(1))
@@ -398,7 +398,7 @@ class TutorSessionLifecycleIntegrationTest {
     }
 
     @Test
-    void anOnTopicTurnResetsTheStreak_AC_TUTOR_25() throws Exception {
+    void logTurn_onTopicTurn_resetsStreak_AC_TUTOR_25() throws Exception {
         S s = startedSession("Think about it", word("think", 45, "θ", 20));
 
         event(s, topic("off_topic"));

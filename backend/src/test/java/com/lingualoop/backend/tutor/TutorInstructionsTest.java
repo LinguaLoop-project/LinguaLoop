@@ -11,7 +11,7 @@ class TutorInstructionsTest {
     private final AttemptRule rule = new AttemptRule();
 
     @Test
-    void retryInstructionNamesTheWordAndAttemptAndAsksForTheToolCall() {
+    void afterWordAttempt_retry_namesWordAndAttemptAndAsksForToolCall() {
         var d = rule.afterWordAttempt(2, 50, true);
 
         String text = TutorInstructions.afterWordAttempt(d, 50, 2, THINK, null);
@@ -20,7 +20,7 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void passingAndMovingOnDescribesTheNextWordWithItsTip() {
+    void afterWordAttempt_pass_describesNextWordWithItsTip() {
         var d = rule.afterWordAttempt(1, 90, true);
 
         String text = TutorInstructions.afterWordAttempt(d, 90, 1, THINK, THIS);
@@ -30,7 +30,7 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void exhaustedWordIsRecordedWithoutNagging() {
+    void afterWordAttempt_exhaustedWord_isRecordedWithoutNagging() {
         var d = rule.afterWordAttempt(3, 40, true);
 
         String text = TutorInstructions.afterWordAttempt(d, 40, 3, THINK, THIS);
@@ -39,7 +39,7 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void finishingTheListAsksForTheWholeSentence() {
+    void afterWordAttempt_listFinished_asksForWholeSentence() {
         var d = rule.afterWordAttempt(1, 90, false);
 
         assertThat(TutorInstructions.afterWordAttempt(d, 90, 1, THIS, null))
@@ -47,7 +47,7 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void sentenceAttemptEndsWithCompletedOrContinuesWithPendingWord() {
+    void afterSentenceAttempt_wordPendingOrNot_continuesOrCompletes() {
         assertThat(TutorInstructions.afterSentenceAttempt(AttemptRule.NextStep.END, 82, null))
                 .contains("end_session(reason=\"completed\")");
         assertThat(TutorInstructions.afterSentenceAttempt(AttemptRule.NextStep.NEXT_WORD, 82, THIS))
@@ -55,14 +55,14 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void switchInstructionTellsHowManyAttemptsRemain() {
+    void switchTo_word_tellsHowManyAttemptsRemain() {
         var progress = new WordProgress(THIS, 1, WordStatus.PENDING, 60.0);
 
         assertThat(TutorInstructions.afterSwitch(progress)).contains("\"this\"").contains("Còn 2 lượt");
     }
 
     @Test
-    void wordWithoutPhonemeOrTipTellsTutorToExplainItself() {
+    void afterWordAttempt_wordWithoutPhonemeOrTip_tellsTutorToExplainItself() {
         var plain = new PracticeWord("the", null, 0, null);
 
         assertThat(TutorInstructions.describe(plain)).contains("chưa có mẹo soạn sẵn");
@@ -70,7 +70,7 @@ class TutorInstructionsTest {
     }
 
     @Test
-    void offTopicEscalatesWarnThenEnd() {
+    void offTopic_repeated_escalatesWarnThenEnd() {
         assertThat(TutorInstructions.offTopic(1)).contains("1/3").contains("tối đa một câu");
         assertThat(TutorInstructions.offTopic(2)).contains("2/3").contains("Không trả lời nội dung")
                 .contains("kết thúc phiên");
