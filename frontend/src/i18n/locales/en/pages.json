@@ -10,13 +10,8 @@
       "overline": "Lesson Library",
       "subtitle": "Dictation and shadowing with authentic video & audio · {{total}} lessons · {{topics}} topics",
       "ytCard": {
-        "title": "Create Lesson from YouTube Video",
-        "desc": "Paste an English video URL. AI transcribes sentences, sets timestamps, and estimates CEFR level. Reviewed before public release.",
-        "placeholder": "https://youtube.com/watch?v=…",
-        "createBtn": "Create lesson",
-        "toast": "AI is extracting sentences and estimating level… Lesson will be reviewed before going public",
         "openBtn": "Create lesson from YouTube",
-        "proOnly": "Creating lessons from YouTube is a Pro feature."
+        "unavailable": "Creating lessons from YouTube isn't available in this version yet. We'll add it later."
       },
       "toolbar": {
         "searchPlaceholder": "Search lessons by title…",

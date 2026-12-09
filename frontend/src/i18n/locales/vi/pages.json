@@ -10,13 +10,8 @@
       "overline": "Thư viện bài học",
       "subtitle": "Nghe chép và shadowing trên video, audio thật · {{total}} bài · {{topics}} chủ đề",
       "ytCard": {
-        "title": "Tạo bài từ video YouTube",
-        "desc": "Dán link video tiếng Anh, AI tách câu, gắn mốc thời gian và ước lượng trình độ. Bài được duyệt trước khi hiện công khai.",
-        "placeholder": "https://youtube.com/watch?v=…",
-        "createBtn": "Tạo bài",
-        "toast": "AI đang tách câu và ước lượng trình độ… Bài sẽ chờ duyệt trước khi công khai",
         "openBtn": "Tạo bài từ YouTube",
-        "proOnly": "Tạo bài từ YouTube là tính năng của gói Pro."
+        "unavailable": "Tính năng tạo bài từ YouTube chưa được triển khai trong phiên bản này. Chúng mình sẽ bổ sung sau."
       },
       "toolbar": {
         "searchPlaceholder": "Tìm bài học theo tên…",
