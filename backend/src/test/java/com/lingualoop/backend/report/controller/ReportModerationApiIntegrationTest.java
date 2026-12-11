@@ -117,7 +117,7 @@ class ReportModerationApiIntegrationTest {
         UUID s5 = data.sentence(lesson, "S5", "s5", 13);
         UUID r3 = data.sentenceReport(student, s3, "offensive", "waiting_admin", now);
         UUID r8 = data.sentenceReport(student, s8, "offensive", "waiting_admin", now);
-        UUID r5 = data.sentenceReport(student, s5, "ipa", "waiting_teacher", now);
+        UUID r5 = data.sentenceReport(student, s5, "subtitle_en", "waiting_teacher", now);
 
         asAdmin(get(ADMIN + "/" + r3)).andExpect(jsonPath("$.data.takedownCount").value(2));
         takedown(r3, "Từ ngữ thô tục").andExpect(status().isNoContent());
@@ -431,7 +431,7 @@ class ReportModerationApiIntegrationTest {
         UUID s3 = data.sentence(lesson, "S3", "s3", 8);
         UUID s5 = data.sentence(lesson, "S5", "s5", 13);
         UUID offensive = data.sentenceReport(student, s3, "offensive", "waiting_admin", now);
-        UUID ipa = data.sentenceReport(student, s5, "ipa", "waiting_teacher", now);
+        UUID contentError = data.sentenceReport(student, s5, "subtitle_en", "waiting_teacher", now);
 
         asAdmin(get(ADMIN + "/offensive-count").param("targetType", "lesson").param("targetId", lesson.toString()))
                 .andExpect(jsonPath("$.data.count").value(1));
@@ -442,7 +442,7 @@ class ReportModerationApiIntegrationTest {
         assertThat(data.takedownSource("lesson_id", lesson)).isEqualTo("manual");
         assertThat(data.status(offensive)).isEqualTo("resolved");
         assertThat(data.note(offensive)).isEqualTo("Video vi phạm bản quyền");
-        assertThat(data.status(ipa)).isEqualTo("waiting_teacher");
+        assertThat(data.status(contentError)).isEqualTo("waiting_teacher");
         assertThat(data.notifications(teacher)).anyMatch(m -> m.contains("Video vi phạm bản quyền"));
         publishLesson(lesson).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("REPORT_REVIEW_REQUIRED"));
@@ -521,7 +521,7 @@ class ReportModerationApiIntegrationTest {
         UUID systemReport = data.cardReport(student, data.cardIn(data.group(systemDeck), "x"), "word",
                 "waiting_teacher", now.minus(Duration.ofDays(9)));
         UUID lesson = data.lesson(teacher, "Airport", true);
-        UUID hidden = data.sentenceReport(student, data.sentence(lesson, "S", "s", 3), "ipa", "waiting_teacher",
+        UUID hidden = data.sentenceReport(student, data.sentence(lesson, "S", "s", 3), "subtitle_en", "waiting_teacher",
                 now.minus(Duration.ofDays(10)));
         data.deleteLesson(lesson);
 
@@ -549,10 +549,10 @@ class ReportModerationApiIntegrationTest {
     void maintenance_closesReportsOfDeletedSentenceAndPurgedLesson_AC_XL_61() {
         UUID lesson = data.lesson(teacher, "Airport", true);
         UUID sentence = data.sentence(lesson, "S", "s", 3);
-        UUID ofSentence = data.sentenceReport(student, sentence, "ipa", "waiting_teacher", now);
+        UUID ofSentence = data.sentenceReport(student, sentence, "subtitle_en", "waiting_teacher", now);
         data.deleteSentence(sentence);
         UUID purgedLesson = data.lesson(teacher, "Old", true);
-        UUID purged = data.sentenceReport(student, data.sentence(purgedLesson, "P", "p", 3), "ipa",
+        UUID purged = data.sentenceReport(student, data.sentence(purgedLesson, "P", "p", 3), "subtitle_en",
                 "waiting_teacher", now);
         data.deleteLessonAt(purgedLesson, now.minus(Duration.ofDays(31)));
 

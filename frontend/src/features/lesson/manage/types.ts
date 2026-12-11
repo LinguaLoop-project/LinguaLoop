@@ -129,8 +129,6 @@ export interface UpdateLessonInput {
 export interface SentenceEdit {
   id: string;
   textEn: string;
-  ipaUs: string | null;
-  ipaUk: string | null;
   textVi: string | null;
   startMs: number;
   endMs: number;
@@ -140,8 +138,6 @@ export interface SentenceEdit {
 export interface NewSentence {
   key: string;
   textEn: string;
-  ipaUs: string | null;
-  ipaUk: string | null;
   textVi: string | null;
   startMs: number;
   endMs: number;
