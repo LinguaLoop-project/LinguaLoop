@@ -3,9 +3,12 @@ import type { ReportFilter, ReportReason, ReportTargetType, SubmitReportInput } 
 /** Độ dài tối đa của bản sửa, mô tả, ghi chú và lý do (BR-BC-06, BR-XL-04). */
 export const REPORT_TEXT_MAX = 500;
 
-/** Lý do theo loại nội dung, đúng thứ tự hiển thị (BR-BC-05). */
+/**
+ * Lý do theo loại nội dung, đúng thứ tự hiển thị (BR-BC-05). Câu không có "Sai phiên âm (IPA)": IPA của câu do hệ
+ * thống tạo từ câu tiếng Anh, giáo viên không sửa tay (BR-BH-13); lý do `ipa` chỉ còn ở báo cáo gửi trước đây.
+ */
 export const REASONS: Record<ReportTargetType, ReportReason[]> = {
-  sentence: ["subtitle_en", "ipa", "translation", "timing", "offensive", "other"],
+  sentence: ["subtitle_en", "translation", "timing", "offensive", "other"],
   card: ["word", "phonetic", "meaning", "example", "offensive", "other"],
 };
 
@@ -49,6 +52,14 @@ const FIX_FIELDS: Partial<Record<ReportReason, string[]>> = {
   meaning: ["meaning_vi", "definition_en", "definition_vi"],
   example: ["example_en", "example_vi"],
 };
+
+/**
+ * Bản sửa đề xuất áp dụng được không (BR-XL-10): lý do còn gửi được cho loại nội dung đó. Báo cáo cũ "Sai phiên âm
+ * (IPA)" về câu không áp dụng được vì IPA câu không sửa tay (BR-BH-13).
+ */
+export function canApplyFix(reason: ReportReason, targetType: ReportTargetType): boolean {
+  return requiresFix(reason) && REASONS[targetType].includes(reason);
+}
 
 /** Lý do bắt buộc bản sửa đúng; các lý do còn lại bắt buộc mô tả (BR-BC-05). */
 export function requiresFix(reason: ReportReason): boolean {

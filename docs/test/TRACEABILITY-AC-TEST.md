@@ -25,8 +25,8 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | Module | Số AC | Đã có test | Một phần | Thiếu | Thủ công | Không áp dụng | % phủ đủ AC | % tự động |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [AI-thuc-hanh-voi-ai](traceability/AI-thuc-hanh-voi-ai.md) | 33 | 14 | 2 | 17 | 0 | 0 | 42% | 100% |
-| [BC-bao-cao-noi-dung](traceability/BC-bao-cao-noi-dung.md) | 8 | 3 | 3 | 2 | 0 | 0 | 38% | 100% |
-| [BH-quan-ly-bai-hoc](traceability/BH-quan-ly-bai-hoc.md) | 107 | 70 | 3 | 30 | 0 | 4 | 65% | 100% |
+| [BC-bao-cao-noi-dung](traceability/BC-bao-cao-noi-dung.md) | 9 | 4 | 3 | 2 | 0 | 0 | 44% | 100% |
+| [BH-quan-ly-bai-hoc](traceability/BH-quan-ly-bai-hoc.md) | 107 | 71 | 3 | 29 | 0 | 4 | 66% | 100% |
 | [BT-quan-ly-bo-the](traceability/BT-quan-ly-bo-the.md) | 81 | 54 | 20 | 7 | 0 | 0 | 67% | 100% |
 | [CD-quan-ly-chu-de-danh-muc](traceability/CD-quan-ly-chu-de-danh-muc.md) | 28 | 16 | 8 | 0 | 4 | 0 | 57% | 85.7% |
 | [DI-dictation-cau-da-luu](traceability/DI-dictation-cau-da-luu.md) | 45 | 0 | 0 | 45 | 0 | 0 | 0% | — |
@@ -42,4 +42,4 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 85 | 46 | 25 | 12 | 2 | 0 | 54% | 97.3% |
 | [TN-xem-thong-ke-noi-dung](traceability/TN-xem-thong-ke-noi-dung.md) | 24 | 0 | 19 | 5 | 0 | 0 | 0% | 100% |
 | [XL-xu-ly-bao-cao](traceability/XL-xu-ly-bao-cao.md) | 62 | 14 | 27 | 21 | 0 | 0 | 23% | 100% |
-| **Tổng** | **893** | **399** | **180** | **280** | **30** | **4** | **45%** | **95.1%** |
+| **Tổng** | **894** | **401** | **180** | **279** | **30** | **4** | **45%** | **95.1%** |

@@ -73,14 +73,15 @@ describe("sentenceDraft (UC-BH-05)", () => {
     expect(collectChanges(rows, originals).sentences[0].textVi).toBeNull();
   });
 
-  it("đổi câu tiếng Anh thì gửi IPA trống để server tạo lại; không đổi chữ thì giữ IPA cũ (BR-BH-13)", () => {
+  it("BUG-002 #65 · AC-BH-35: không gửi IPA khi lưu, server tạo lại IPA theo câu tiếng Anh (BR-BH-13)", () => {
     const originals = [sentence(0), sentence(1)];
     const rows = toDraft(originals);
     rows[0] = { ...rows[0], textEn: "Sentence zero" };
     rows[1] = { ...rows[1], textVi: "Bản dịch mới" };
     const [first, second] = collectChanges(rows, originals).sentences;
-    expect(first).toMatchObject({ id: "s0", ipaUs: null, ipaUk: null });
-    expect(second).toMatchObject({ id: "s1", ipaUs: "ipa 1" });
+    expect(first).toEqual({ id: "s0", textEn: "Sentence zero", textVi: "Câu 0", startMs: 0, endMs: 1500 });
+    expect(second).not.toHaveProperty("ipaUs");
+    expect(second).not.toHaveProperty("ipaUk");
   });
 
   it("báo mốc chồng lấn câu kề bên (AC-BH-37, âm)", () => {
@@ -185,7 +186,7 @@ describe("splitRow and mergeWithNext", () => {
     const rows = splitRow(toDraft(original), "a", "Like and share.".length, "new-1");
     expect(rows).not.toBeNull();
     const [first, second] = rows ?? [];
-    expect(first).toMatchObject({ id: "a", textEn: "Like and share.", start: "00:00.0", end: "", ipaUs: "" });
+    expect(first).toMatchObject({ id: "a", textEn: "Like and share.", start: "00:00.0", end: "" });
     expect(first.textVi).toBe("Thích và chia sẻ. Đăng ký.");
     expect(second).toMatchObject({ id: "new-1", isNew: true, textEn: "Subscribe now.", start: "", end: "00:04.0", textVi: "" });
     expect(validateDraft(rows ?? [], 60_000)).toMatchObject({ a: { endMs: "Required" }, "new-1": { startMs: "Required" } });
@@ -193,9 +194,10 @@ describe("splitRow and mergeWithNext", () => {
     const filled = (rows ?? []).map((r) => (r.id === "a" ? { ...r, end: "00:01.5" } : r.id === "new-1" ? { ...r, start: "00:01.5" } : r));
     const { added, sentences } = collectChanges(filled, original);
     expect(added).toEqual([
-      { key: "new-1", textEn: "Subscribe now.", ipaUs: null, ipaUk: null, textVi: null, startMs: 1500, endMs: 4000 },
+      { key: "new-1", textEn: "Subscribe now.", textVi: null, startMs: 1500, endMs: 4000 },
     ]);
-    expect(sentences[0]).toMatchObject({ id: "a", endMs: 1500, ipaUs: null });
+    expect(sentences[0]).toMatchObject({ id: "a", endMs: 1500 });
+    expect(sentences[0]).not.toHaveProperty("ipaUs");
   });
 
   it("does not split at the very start or end of the text", () => {
@@ -210,7 +212,6 @@ describe("splitRow and mergeWithNext", () => {
       textVi: "Thích và chia sẻ. Đăng ký. Tạm biệt.",
       start: "00:00.0",
       end: "00:06.0",
-      ipaUs: "",
     });
     expect(rows[1].deleted).toBe(true);
     expect(collectChanges(rows, original).deletedIds).toEqual(["b"]);

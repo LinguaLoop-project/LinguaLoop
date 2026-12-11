@@ -29,8 +29,8 @@ public interface LessonModerationService {
 
     /**
      * Ghi bản sửa đề xuất của học viên vào một trường của câu chưa xóa (UC-XL-02 nhánh 2a, BR-XL-10); quyền chủ bài do
-     * feature {@code report} kiểm. {@code column} là {@code text_en}, {@code ipa_us}, {@code ipa_uk} hoặc
-     * {@code text_vi}. Câu đã xóa ném {@code REPORT_TARGET_NOT_FOUND}. Trả về giá trị cũ của trường.
+     * feature {@code report} kiểm. {@code column} là {@code text_en} (IPA được tạo lại theo câu mới, BR-BH-13) hoặc
+     * {@code text_vi}; IPA không sửa tay. Câu đã xóa ném {@code REPORT_TARGET_NOT_FOUND}. Trả về giá trị cũ của trường.
      */
     String applyReportFix(UUID sentenceId, String column, String value);
 }

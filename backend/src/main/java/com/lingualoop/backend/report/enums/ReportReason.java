@@ -11,7 +11,11 @@ import java.util.Set;
  */
 public enum ReportReason {
     SUBTITLE_EN("subtitle_en", Set.of(ReportTargetType.SENTENCE), List.of("text_en"), List.of("text_en")),
-    IPA("ipa", Set.of(ReportTargetType.SENTENCE), List.of("ipa_us", "ipa_uk"), List.of("ipa_us", "ipa_uk")),
+    /**
+     * Sai IPA của câu: không còn gửi được vì IPA câu do hệ thống tạo, không sửa tay (BR-BC-05, BR-BH-13). Giữ để đọc và
+     * xử lý báo cáo đã gửi trước đó; bản sửa của nó không áp dụng được.
+     */
+    IPA("ipa", Set.of(), List.of("ipa_us", "ipa_uk"), List.of("ipa_us", "ipa_uk")),
     TRANSLATION("translation", Set.of(ReportTargetType.SENTENCE), List.of("text_vi"), List.of("text_vi")),
     TIMING("timing", Set.of(ReportTargetType.SENTENCE), List.of(), List.of("start_ms", "end_ms")),
     WORD("word", Set.of(ReportTargetType.CARD), List.of("word"), List.of("word")),
@@ -40,6 +44,7 @@ public enum ReportReason {
         return value;
     }
 
+    /** Lý do gửi được cho loại nội dung {@code target} (BR-BC-05). */
     public boolean appliesTo(ReportTargetType target) {
         return targets.contains(target);
     }

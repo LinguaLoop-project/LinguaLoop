@@ -13,6 +13,8 @@ import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.lesson.entity.Lesson;
 import com.lingualoop.backend.lesson.entity.Sentence;
 import com.lingualoop.backend.lesson.enums.LessonStatus;
+import com.lingualoop.backend.lesson.ipa.IpaGenerator;
+import com.lingualoop.backend.lesson.ipa.IpaGenerator.SentenceIpa;
 import com.lingualoop.backend.lesson.repository.LessonRepository;
 import com.lingualoop.backend.lesson.repository.SentenceRepository;
 
@@ -24,6 +26,7 @@ class LessonModerationServiceImpl implements LessonModerationService {
 
     private final LessonRepository lessons;
     private final SentenceRepository sentences;
+    private final IpaGenerator ipaGenerator;
 
     @Override
     @Transactional
@@ -79,14 +82,12 @@ class LessonModerationServiceImpl implements LessonModerationService {
             case "text_en" -> {
                 old = sentence.getTextEn();
                 sentence.setTextEn(fixed);
-            }
-            case "ipa_us" -> {
-                old = sentence.getIpaUs();
-                sentence.setIpaUs(fixed);
-            }
-            case "ipa_uk" -> {
-                old = sentence.getIpaUk();
-                sentence.setIpaUk(fixed);
+                if (!fixed.equals(old)) {
+                    // IPA đi theo câu tiếng Anh, tạo lại bằng công cụ phiên âm (BR-BH-13, BR-BH-14).
+                    SentenceIpa ipa = ipaGenerator.generate(List.of(fixed)).get(0);
+                    sentence.setIpaUs(ipa.us());
+                    sentence.setIpaUk(ipa.uk());
+                }
             }
             case "text_vi" -> {
                 old = sentence.getTextVi();
