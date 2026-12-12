@@ -131,11 +131,18 @@ jobs:
         # Nếu muốn cho phép cảnh báo thì bỏ flag này.
         run: npx eslint . --max-warnings 0
 
+      - name: Chạy test + đo coverage cho SonarCloud
+        if: env.SONAR_TOKEN != ''
+        working-directory: ${{ env.WORKING_DIR }}
+        # Sinh frontend/coverage/lcov.info trước khi quét để SonarCloud đọc được coverage
+        # qua property sonar.javascript.lcov.reportPaths trong sonar-project.properties.
+        run: npm run test:coverage
+
       - name: SonarCloud
         if: env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         with:
-          # Scanner đọc frontend/sonar-project.properties (organization, projectKey, sources).
+          # Scanner đọc frontend/sonar-project.properties (organization, projectKey, sources, lcov).
           projectBaseDir: ${{ env.WORKING_DIR }}
         env:
           SONAR_HOST_URL: https://sonarcloud.io
