@@ -119,7 +119,7 @@ Quy tắc đặt tên: `describe` là tên hàm hoặc module; `it` nêu hành v
 | Phần | Phép đo | Ngưỡng |
 |---|---|---|
 | Backend | JaCoCo, loại `config`, `dto`, `entity`, `BackendApplication` | Dòng ≥ 70% (cổng trong `pom.xml`) |
-| Frontend | Vitest v8 trên `features/**`, `stores/**`, `hooks/**`, loại `*.tsx` giao diện và `types.ts` | [Điền sau khi đo lần đầu] |
+| Frontend | Vitest v8 trên `features/**`, `stores/**`, `hooks/**`, loại `*.tsx` giao diện và `types.ts` | Dòng ≥ 70% (cổng trong `vite.config.ts`) |
 
 Không hạ ngưỡng để qua CI; thiếu thì viết thêm test.
 

@@ -1119,6 +1119,18 @@
 - **Commit:** 1b0e93c
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-097
+
+- **Ngày:** 2026-12-12
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** DEVOPS_CI
+- **Loại công việc (`Task Type`):** CODE_MODIFICATION
+- **Prompt chính / yêu cầu:** Giải thích và cấu hình gửi kết quả coverage từ Vitest lên SonarCloud cho frontend; đồng bộ phạm vi đo coverage (`features/**`, `stores/**`, `hooks/**`, loại `*.tsx` giao diện và `types.ts`) cùng ngưỡng dòng ≥ 70% theo `docs/convention/TESTING-CONVENTION.md` mục 5 (phạm vi phụ: `FRONTEND`, `TESTING`)
+- **Vị trí code do AI sinh (`file:hàm`):** `frontend/vite.config.ts` (`test.coverage`), `frontend/package.json` (`scripts.test:coverage`), `frontend/sonar-project.properties` (`sonar.javascript.lcov.reportPaths`, `sonar.coverage.exclusions`), `.github/workflows/frontend-ci.yml` (bước chạy `npm run test:coverage` trước `SonarCloud` trong job `lint`), `docs/convention/TESTING-CONVENTION.md` (mục 5 bảng Coverage)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên định hướng đồng bộ đúng quy ước `TESTING-CONVENTION.md` mục 5 (phạm vi đo và ngưỡng dòng ≥ 70%) và xác nhận kết quả trước khi mở PR #133. Chưa sửa thủ công nội dung AI sinh.
+- **Commit:** 1ff9261
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
