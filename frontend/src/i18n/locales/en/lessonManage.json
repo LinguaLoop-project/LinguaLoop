@@ -173,6 +173,7 @@
     "translated": "Suggested translations for {{count}} sentences",
     "charged": ", used {{charged}} credits, {{balance}} left",
     "retry": "Try again",
+    "noResponse": "No suggestions arrived (the AI took too long or the connection dropped). Your cells are unchanged. Check your credit balance before trying again.",
     "dismiss": "Dismiss",
     "missing_one": "AI could not suggest {{count}} sentence; it was left unchanged.",
     "missing_other": "AI could not suggest {{count}} sentences; they were left unchanged."

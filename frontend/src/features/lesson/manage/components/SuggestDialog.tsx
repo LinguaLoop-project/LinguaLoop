@@ -6,7 +6,7 @@ import { FormAlert } from "@/components/common/FormAlert";
 import SegmentedControl from "@/components/common/SegmentedControl";
 import CreditCost from "@/features/subscription/components/CreditCost";
 import { AI_ACTION_LESSON_SUGGEST } from "@/features/subscription/types";
-import { errorMessage } from "../errors";
+import { suggestErrorMessage } from "../errors";
 import { useSuggest } from "../hooks";
 import {
   suggestTargets,
@@ -64,14 +64,19 @@ export default function SuggestDialog({ lessonId, rows, selected, onClose, onApp
         },
         onError: (e) => {
           setConfirmOverwrite(false);
-          setError(errorMessage(t, e));
+          setError(suggestErrorMessage(t, e));
         },
       },
     );
   };
 
+  // Đang chờ AI thì không cho đóng hộp (Esc, bấm nền): đóng lúc này làm mất gợi ý mà credit vẫn bị trừ (BUG-011).
+  const close = () => {
+    if (!suggest.isPending) onClose();
+  };
+
   return (
-    <Dialog open onClose={onClose} labelledBy={TITLE_ID} wide>
+    <Dialog open onClose={close} labelledBy={TITLE_ID} wide>
       <div className="flex flex-col gap-4">
         <h2 id={TITLE_ID} className="text-lg font-bold text-text">
           {t("suggest.title")}

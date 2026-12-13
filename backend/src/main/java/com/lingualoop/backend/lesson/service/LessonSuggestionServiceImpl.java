@@ -32,6 +32,8 @@ import lombok.RequiredArgsConstructor;
 /**
  * Không đánh dấu {@code @Transactional}: gọi Gemini mất nhiều giây, không giữ kết nối DB. Gợi ý dịch trừ credit mỗi câu
  * (BR-BH-20): kiểm số dư đủ cho mọi câu đã chọn trước khi gọi AI, chỉ trừ cho các câu có gợi ý. IPA không tốn credit.
+ * Trừ credit là bước cuối, sau khi đã dựng xong response: bản dịch gợi ý không được lưu ở đâu, nên lỗi ở bất kỳ bước
+ * nào trước đó làm mất bản dịch thì cũng không được trừ (BR-BH-20, BUG-011).
  */
 @Service
 @RequiredArgsConstructor
@@ -65,42 +67,39 @@ class LessonSuggestionServiceImpl implements LessonSuggestionService {
         }
 
         List<String> texts = request.sentences().stream().map(item -> item.textEn().strip()).toList();
-        Charged translation = request.translation() ? translate(teacherId, texts) : null;
+        Translation translation = null;
+        if (request.translation()) {
+            credits.requireCanStart(teacherId, AiFeature.LESSON_SUGGEST, texts.size()); // 3b
+            translation = translator.translate(texts);
+        }
         List<SentenceIpa> ipa = request.ipa() ? ipaGenerator.generate(texts)
                 : Collections.nCopies(texts.size(), SentenceIpa.NONE);
 
         List<SentenceSuggestionResponse.Item> items = new ArrayList<>(texts.size());
         int ipaCount = 0;
         for (int i = 0; i < texts.size(); i++) {
-            String vi = translation == null ? null : translation.translated().translations().get(i);
+            String vi = translation == null ? null : translation.translations().get(i);
             SentenceIpa p = ipa.get(i);
             if (p.us() != null) {
                 ipaCount++;
             }
             items.add(new SentenceSuggestionResponse.Item(request.sentences().get(i).id(), vi, p.us(), p.uk()));
         }
-        return new SentenceSuggestionResponse(items,
-                translation == null ? 0 : (int) translation.translated().translatedCount(), ipaCount,
-                translation == null ? null : translation.translated().outcome().name(),
-                translation == null ? 0 : translation.charged(), credits.balanceOf(teacherId).balance());
+        int translated = translation == null ? 0 : (int) translation.translatedCount();
+        int balance = credits.balanceOf(teacherId).balance();
+        int charged = translation == null ? 0 : charge(teacherId, translation, translated);
+        // Không đọc lại số dư sau khi trừ: sau bước trừ không còn việc nào được phép ném lỗi
+        return new SentenceSuggestionResponse(items, translated, ipaCount,
+                translation == null ? null : translation.outcome().name(), charged, balance - charged);
     }
 
-    /** Kiểm số dư cho mọi câu (3b), gọi AI rồi trừ credit cho các câu có gợi ý (4a); không câu nào có gợi ý thì ghi lỗi. */
-    private Charged translate(UUID teacherId, List<String> texts) {
-        credits.requireCanStart(teacherId, AiFeature.LESSON_SUGGEST, texts.size());
-        Translation translation = translator.translate(texts);
-        int translated = (int) translation.translatedCount();
-        int charged = 0;
-        if (translated > 0) {
-            charged = credits.charge(teacherId, AiFeature.LESSON_SUGGEST,
-                    AiUsage.units(translated, translation.inputTokens(), translation.outputTokens(), null));
-        } else {
+    /** Trừ credit cho các câu có gợi ý (4, 4a); không câu nào có gợi ý thì chỉ ghi lỗi, không trừ (4b). */
+    private int charge(UUID teacherId, Translation translation, int translated) {
+        if (translated == 0) {
             credits.logFailure(teacherId, AiFeature.LESSON_SUGGEST, false);
+            return 0;
         }
-        return new Charged(translation, charged);
-    }
-
-    /** Bản dịch gợi ý kèm credit đã trừ cho nó. */
-    private record Charged(Translation translated, int charged) {
+        return credits.charge(teacherId, AiFeature.LESSON_SUGGEST,
+                AiUsage.units(translated, translation.inputTokens(), translation.outputTokens(), null));
     }
 }
