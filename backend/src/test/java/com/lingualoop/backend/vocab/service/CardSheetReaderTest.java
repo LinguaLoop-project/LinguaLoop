@@ -29,20 +29,20 @@ class CardSheetReaderTest {
     }
 
     @Test
-    void parseCsv_quotedFieldsWithCommaQuoteAndNewline() {
+    void parseCsv_quotedFieldsWithCommaQuoteAndNewline_AC_NT_48() {
         List<List<String>> table = CardSheetReader.parseCsv("a,\"b, c\",\"say \"\"hi\"\"\"\r\n\"x\ny\",,z");
 
         assertThat(table).containsExactly(List.of("a", "b, c", "say \"hi\""), List.of("x\ny", "", "z"));
     }
 
     @Test
-    void parseCsv_unclosedQuote_rejectedAsFormat() {
+    void parseCsv_unclosedQuote_rejectedAsFormat_AC_NT_53() {
         assertThatThrownBy(() -> CardSheetReader.parseCsv("a,\"b"))
                 .satisfies(ex -> assertThat(reasonOf(ex)).isEqualTo("FORMAT"));
     }
 
     @Test
-    void read_csvWithBomAndReorderedColumns_mapsByHeaderName() {
+    void read_csvWithBomAndReorderedColumns_mapsByHeaderName_AC_NT_48() {
         List<SheetRow> rows = readCsv(CardSheetReader.BOM + "  nghĩa TIẾNG việt ,Từ vựng,Cột lạ\nduy trì,sustain,x\n");
 
         assertThat(rows).hasSize(1);
@@ -52,26 +52,26 @@ class CardSheetReaderTest {
     }
 
     @Test
-    void read_blankRowsSkipped_lineNumbersMatchSpreadsheetRows() {
+    void read_blankRowsSkipped_lineNumbersMatchSpreadsheetRows_AC_NT_48() {
         List<SheetRow> rows = readCsv("Từ vựng,Nghĩa tiếng Việt\napple,táo\n,\nbanana,chuối");
 
         assertThat(rows).extracting(SheetRow::line).containsExactly(2, 4);
     }
 
     @Test
-    void read_missingRequiredColumn_rejected() {
+    void read_missingRequiredColumn_rejected_AC_NT_53() {
         assertThatThrownBy(() -> readCsv("Từ vựng,Loại từ\napple,danh từ"))
                 .satisfies(ex -> assertThat(reasonOf(ex)).isEqualTo("MISSING_COLUMNS"));
     }
 
     @Test
-    void read_headerOnly_rejectedAsEmpty() {
+    void read_headerOnly_rejectedAsEmpty_AC_NT_53() {
         assertThatThrownBy(() -> readCsv("Từ vựng,Nghĩa tiếng Việt\n\n"))
                 .satisfies(ex -> assertThat(reasonOf(ex)).isEqualTo("EMPTY"));
     }
 
     @Test
-    void read_invalidUtf8OrOtherExtensionOrFakeXlsx_rejectedAsFormat() {
+    void read_invalidUtf8OrOtherExtensionOrFakeXlsx_rejectedAsFormat_AC_NT_53() {
         byte[] latin1 = "Từ vựng,Nghĩa tiếng Việt\ncafé,cà phê".getBytes(StandardCharsets.ISO_8859_1);
 
         assertThatThrownBy(() -> reader.read("the.csv", latin1))
@@ -83,7 +83,7 @@ class CardSheetReaderTest {
     }
 
     @Test
-    void read_templateFiles_roundTripExampleRow() {
+    void read_templateFiles_roundTripExampleRow_AC_NT_49() {
         CardImportTemplate template = new CardImportTemplate();
 
         for (List<SheetRow> rows : List.of(reader.read("mau.csv", template.csv()),

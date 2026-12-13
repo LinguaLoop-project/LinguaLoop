@@ -7,7 +7,7 @@ function apiError(patch: Partial<DeckApiError>): DeckApiError {
   return { kind: "unknown", status: null, message: null, fieldErrors: [], code: null, details: {}, ...patch };
 }
 
-describe("deckLifecycle (UC-BT-05 đến UC-BT-08)", () => {
+describe("deckLifecycle (UC-BT-05, 06, 07, 08)", () => {
   it("Bộ có nhóm, mỗi nhóm có thẻ thì đủ điều kiện xuất bản (AC-BT-26, dương)", () => {
     const issues = publishIssues([
       { id: "g1", name: "Nhóm 1", cardCount: 3 },

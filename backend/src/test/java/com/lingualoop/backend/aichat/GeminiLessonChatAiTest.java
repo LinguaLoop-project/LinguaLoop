@@ -47,6 +47,23 @@ class GeminiLessonChatAiTest {
     }
 
     @Test
+    void openAndReply_readTheSentenceNumberOfTheQuestionAndIgnoreBadOnes_AC_AI_36() {
+        when(gemini.generate(any())).thenReturn(new Result("{\"question\": \"Q?\", \"sentence\": 3}", 5, 1));
+        assertThat(ai.open(LESSON).value()).isEqualTo(new LessonChatAi.Question("Q?", 3));
+
+        when(gemini.generate(any())).thenReturn(new Result("{\"question\": \"Q?\", \"sentence\": \"three\"}", 5, 1));
+        assertThat(ai.open(LESSON).value().sentence()).isNull();
+
+        when(gemini.generate(any())).thenReturn(new Result(
+                "{\"feedback\": \"Ok.\", \"nextQuestion\": \"Where?\", \"nextSentence\": 2}", 5, 1));
+        assertThat(ai.reply(LESSON, HISTORY, "A man.", false).value().nextSentence()).isEqualTo(2);
+
+        when(gemini.generate(any())).thenReturn(new Result(
+                "{\"feedback\": \"Ok.\", \"nextQuestion\": \"Where?\", \"nextSentence\": 0}", 5, 1));
+        assertThat(ai.reply(LESSON, HISTORY, "A man.", false).value().nextSentence()).isNull();
+    }
+
+    @Test
     void reply_onTheLastTurnNeedsNoNextQuestion_AC_AI_05() {
         when(gemini.generate(any())).thenReturn(new Result("{\"feedback\": \"Xong.\", \"better\": \"\"}", 10, 2));
 
@@ -77,11 +94,11 @@ class GeminiLessonChatAiTest {
         when(gemini.generate(any())).thenReturn(new Result("{\"question\": \"Q?\"}", 10, 2));
         var huge = new LessonChatAi.Lesson("Long", "B2", "x".repeat(LessonChatPrompts.MAX_TRANSCRIPT_CHARS + 5000));
 
-        assertThat(ai.open(huge).value()).isEqualTo("Q?");
+        assertThat(ai.open(huge).value().text()).isEqualTo("Q?");
 
         ArgumentCaptor<Request> request = ArgumentCaptor.forClass(Request.class);
         verify(gemini).generate(request.capture());
         assertThat(request.getValue().systemInstruction().length())
-                .isLessThan(LessonChatPrompts.MAX_TRANSCRIPT_CHARS + 2000);
+                .isLessThan(LessonChatPrompts.MAX_TRANSCRIPT_CHARS + 4000);
     }
 }

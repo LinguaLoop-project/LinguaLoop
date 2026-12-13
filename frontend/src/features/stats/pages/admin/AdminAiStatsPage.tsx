@@ -78,6 +78,7 @@ export default function AdminAiStatsPage() {
               format={int}
               ariaLabel={t("ai.creditsChart")}
               emptyText={noUsage ? t("empty") : undefined}
+              variant="stacked"
             />
           </Panel>
 
@@ -87,7 +88,7 @@ export default function AdminAiStatsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="border-b border-border text-xs text-text-subtle">
+                  <thead className="border-b border-border text-xs uppercase tracking-wide text-text-subtle">
                     <tr>
                       <th className="py-2 pr-3 font-semibold">{t("ai.colName")}</th>
                       <th className="px-3 py-2 font-semibold">{t("ai.colPlan")}</th>
@@ -97,7 +98,7 @@ export default function AdminAiStatsPage() {
                   </thead>
                   <tbody className="tabular-nums">
                     {data.topAccounts.map((account) => (
-                      <tr key={account.userId} className="border-b border-border last:border-0">
+                      <tr key={account.userId} className="border-b border-border transition-colors last:border-0 hover:bg-surface-hover">
                         <td className="py-2.5 pr-3">
                           <Link to={`/admin/users/${account.userId}`} className="flex min-w-0 flex-col hover:underline">
                             <span className="truncate font-medium text-text">{account.name}</span>

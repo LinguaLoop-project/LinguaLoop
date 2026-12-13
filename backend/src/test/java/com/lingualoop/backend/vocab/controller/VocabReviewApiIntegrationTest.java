@@ -135,7 +135,7 @@ class VocabReviewApiIntegrationTest {
     }
 
     @Test
-    void queue_limitTakesFewerCards_butNeverMoreThanFifty_BR_HT_24() throws Exception {
+    void queue_limitTakesFewerCards_butNeverMoreThanFifty_BR_HT_24_AC_HT_18() throws Exception {
         List<UUID> cards = vocab.fill(vocab.deck(base, false), 7, 10, base);
         UUID user = users.newUser();
         for (int i = 0; i < 70; i++) {
@@ -229,7 +229,7 @@ class VocabReviewApiIntegrationTest {
     }
 
     @Test
-    void queue_ofAnUnknownDeck_is404() throws Exception {
+    void queue_ofAnUnknownDeck_is404_AC_HT_08() throws Exception {
         as(users.newUser(), get(REVIEW + "?deck=" + UUID.randomUUID())).andExpect(status().isNotFound());
         UUID owner = users.newUser();
         UUID privateDeck = UUID.randomUUID();

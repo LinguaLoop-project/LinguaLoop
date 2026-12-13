@@ -45,7 +45,7 @@ describe("formatDay", () => {
   });
 });
 
-describe("bảng tính năng AI", () => {
+describe("sortFeaturesForTable", () => {
   const row = (feature: string, uses: number, costVnd: number) => ({ feature, uses, costVnd });
 
   it("tính năng có dùng xếp trước theo chi phí giảm dần, chưa dùng xuống cuối theo thứ tự cố định", () => {

@@ -1,6 +1,5 @@
 import YouTubeLogo from "@/components/common/YouTubeLogo";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Badge from "@/components/common/Badge";
 import Button from "@/components/common/Button";
@@ -12,24 +11,18 @@ import { AI_ACTION_LESSON_IMPORT } from "@/features/subscription/types";
 import { useAiEnergy } from "@/hooks/useAiEnergy";
 import { toast } from "@/stores/toastStore";
 
-/** Nút "Tạo bài từ YouTube" ở đầu trang và hộp thoại của nó (`ytOpen` trong lessons.html). Hiện là phần giao diện, chưa gọi API tạo bài. */
+/** Nút "Tạo bài từ YouTube" ở đầu trang và hộp thoại của nó (`ytOpen` trong lessons.html). Tính năng chưa nằm trong phạm vi kỳ này: bấm "Tạo bài" chỉ hiện thông báo chưa triển khai, không gọi API. */
 export default function YouTubeImportButton() {
   const { t } = useTranslation("pages");
-  const navigate = useNavigate();
   const { isPro } = useAiEnergy();
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState("");
   const p = "student.lessons.ytCard";
 
   const submit = () => {
-    if (!isPro) {
-      setOpen(false);
-      navigate("/student/subscription?choose=1");
-      return;
-    }
     setOpen(false);
     setUrl("");
-    toast(t(`${p}.toast`, "AI đang tách câu và ước lượng trình độ… Bài sẽ chờ duyệt trước khi công khai"), { icon: "wand-sparkles" });
+    toast(t(`${p}.unavailable`, "Tính năng tạo bài từ YouTube chưa được triển khai trong phiên bản này. Chúng mình sẽ bổ sung sau."), { icon: "info" });
   };
 
   return (

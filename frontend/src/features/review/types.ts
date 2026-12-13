@@ -45,6 +45,16 @@ export interface TodaySuggestions {
   shadowingLesson: LessonSuggestion | null;
 }
 
+/**
+ * Hướng dẫn ở phần câu cho học viên mới (BR-HT-37). `START`: chưa luyện câu nào, kèm một bài Nghe chép và một bài Shadowing
+ * cụ thể; `FIRST_DAY`: lượt luyện câu đầu tiên là hôm nay, hai bài để trống.
+ */
+export interface SentenceGuide {
+  kind: "START" | "FIRST_DAY";
+  dictationLesson: LessonSuggestion | null;
+  shadowingLesson: LessonSuggestion | null;
+}
+
 /** Số thẻ của phiên theo nguồn (BR-HT-29): thẻ đến hạn, từ mới và thẻ củng cố. */
 export interface CardSources {
   due: number;
@@ -66,7 +76,7 @@ export interface DailyCards {
   cards: DailyCardItem[];
 }
 
-/** Kế hoạch Luyện tập hằng ngày (`DailyPlanView`). Thẻ của phiên lấy từ `GET /review/daily-cards`. */
+/** Kế hoạch Luyện tập hôm nay (`DailyPlanView`). Thẻ của phiên lấy từ `GET /review/daily-cards`. */
 export interface DailyPlan {
   dailyMinutes: number;
   /** Số thẻ tối đa của cả ngày theo mục tiêu ngày (Định mức ôn ngày, BR-HT-33). */
@@ -92,6 +102,8 @@ export interface DailyPlan {
   sentences: PlanSentence[];
   /** Chỉ có khi phiên trống (đã đủ định mức hoặc hết việc đến hạn): việc gợi ý thay cho phiên ôn. */
   suggestions: TodaySuggestions | null;
+  /** Chỉ có khi phần câu trống và học viên chưa luyện câu nào hoặc mới luyện lần đầu hôm nay (BR-HT-37). */
+  sentenceGuide: SentenceGuide | null;
 }
 
 /** Kết quả một câu trong phiên ôn: `skipped` là học viên bỏ qua hoặc không chấm được, nên không được tính đã ôn. */

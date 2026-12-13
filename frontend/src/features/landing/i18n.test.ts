@@ -13,7 +13,7 @@ function leafKeys(obj: unknown, prefix = ""): string[] {
 }
 
 describe("landing i18n parity", () => {
-  it("keeps vi and en landing translation keys in sync", () => {
+  it("khóa dịch trang chủ ở hai ngôn ngữ vi và en khớp nhau", () => {
     expect(leafKeys(vi).sort()).toEqual(leafKeys(en).sort());
   });
 });

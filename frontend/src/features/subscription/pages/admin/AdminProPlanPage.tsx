@@ -50,7 +50,7 @@ export default function AdminProPlanPage() {
       <div className="overflow-x-auto rounded-xl border border-border bg-surface">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-border text-left text-text-muted">
+            <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-text-subtle">
               <th className="px-4 py-3 font-semibold">{t("plans.columns.name")}</th>
               <th className="px-4 py-3 text-right font-semibold">{t("plans.columns.months")}</th>
               <th className="px-4 py-3 text-right font-semibold">{t("plans.columns.price")}</th>
@@ -62,7 +62,7 @@ export default function AdminProPlanPage() {
           </thead>
           <tbody>
             {query.data.map((plan) => (
-              <tr key={plan.id} className="border-b border-border last:border-0">
+              <tr key={plan.id} className="border-b border-border transition-colors last:border-0 hover:bg-surface-hover">
                 <td className="px-4 py-3 font-semibold text-text">{plan.name}</td>
                 <td className="px-4 py-3 text-right text-text">{t("plans.monthsValue", { count: plan.months })}</td>
                 <td className="px-4 py-3 text-right text-text">{formatVnd(plan.priceVnd, i18n.language)}</td>

@@ -6,7 +6,7 @@
     "sentenceCount_one": "{{count}} sentence",
     "sentenceCount_other": "{{count}} sentences",
     "chips": {
-      "questions": "Up to 5 questions",
+      "questions": "Up to 8 questions",
       "questionsHint": "Deep dive into the lesson",
       "time": "15 min / session",
       "timeHint": "Wrap-up at the end",
@@ -17,14 +17,14 @@
   "card": {
     "title": "Practice with AI",
     "desc": "Talk to a tutor about the lesson, like a call. The tutor asks, you answer out loud, and you get feedback tied to the video after every question.",
-    "meta": "Up to 5 questions · 15 minutes",
+    "meta": "Up to 8 questions · 15 minutes",
     "start": "Start talking",
     "openWithPro": "Unlock with Pro"
   },
   "intro": {
     "heading": "Chat with a tutor about this lesson",
     "desc": "The tutor talks to you live about the people and events in the video, like a call. Answer in English; the tutor checks your answer against the transcript and asks the next question. You can interrupt the tutor any time.",
-    "ruleQuestions": "Up to 5 questions per conversation",
+    "ruleQuestions": "Up to 8 questions per conversation",
     "ruleTime": "Up to 15 minutes, then the tutor wraps up",
     "ruleCredit": "Each conversation costs a fixed amount, charged once when the tutor speaks the first question; hints and history are free",
     "ruleWatch": "Watch the video once before you start",
@@ -46,10 +46,12 @@
     "you": "You",
     "voice": "Voice",
     "feedback": "Feedback",
-    "better": "A more natural way to say it",
+    "better": "A more natural way to answer it",
     "hint": "Hint",
     "thinking": "The tutor is replying…",
     "creditUsed": "−{{charged}} credits · {{balance}} left",
+    "replay": "Replay this part",
+    "replayHint": "Replay the part of the video this question is about (free, unlimited)",
     "label": "Conversation"
   },
   "answer": {
@@ -133,7 +135,7 @@
     "useText": "Use text chat",
     "playingClip": "Replaying a part of the video",
     "replay": "Replay this part",
-    "replayHint": "Replay the part of the video this question is about (free, once per question)"
+    "replayHint": "Replay the part of the video this question is about (free, as often as you like)"
   },
   "text": {
     "badge": "Text chat"

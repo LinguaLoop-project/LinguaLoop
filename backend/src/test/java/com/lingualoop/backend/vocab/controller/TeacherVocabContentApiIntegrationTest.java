@@ -785,7 +785,7 @@ class TeacherVocabContentApiIntegrationTest {
         }
 
         @Test
-        void updateCard_withoutImageFields_keepsImage() throws Exception {
+        void updateCard_withoutImageFields_keepsImage_AC_NT_75() throws Exception {
             UUID deck = draftDeck();
             UUID group = data.group(deck, "Nhóm", false);
             UUID card = data.card(group, "sustain", false);
@@ -1132,7 +1132,7 @@ class TeacherVocabContentApiIntegrationTest {
         }
 
         @Test
-        void import_unknownPos_reportsRow() throws Exception {
+        void import_unknownPos_reportsRow_AC_NT_53() throws Exception {
             UUID deck = draftDeck();
             UUID group = data.group(deck, "Nhóm", false);
 
@@ -1155,7 +1155,7 @@ class TeacherVocabContentApiIntegrationTest {
         }
 
         @Test
-        void import_500Rows_accepted() throws Exception {
+        void import_500Rows_accepted_AC_NT_55() throws Exception {
             UUID deck = draftDeck();
             UUID group = data.group(deck, "Nhóm", false);
 

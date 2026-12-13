@@ -5,6 +5,7 @@ import ErrorState from "@/components/common/ErrorState";
 import { FormAlert } from "@/components/common/FormAlert";
 import Icon from "@/components/common/Icon";
 import Skeleton from "@/components/common/Skeleton";
+import { useListReturnPath } from "@/hooks/useListParams";
 import { errorMessage } from "../errors";
 import { useLessonDetail } from "../hooks";
 import { ADMIN_LESSONS_PATH, TEACHER_LESSONS_PATH } from "../paths";
@@ -18,7 +19,7 @@ import LessonWorkspace from "./LessonWorkspace";
 export default function LessonDetailView({ role, lessonId }: Readonly<{ role: ManageRole; lessonId: string }>) {
   const { t } = useTranslation("lessonManage");
   const navigate = useNavigate();
-  const listPath = role === "teacher" ? TEACHER_LESSONS_PATH : ADMIN_LESSONS_PATH;
+  const listPath = useListReturnPath(role === "teacher" ? TEACHER_LESSONS_PATH : ADMIN_LESSONS_PATH);
   const query = useLessonDetail(role, lessonId);
 
   if (query.isLoading) return <Skeleton className="h-96 w-full" />;

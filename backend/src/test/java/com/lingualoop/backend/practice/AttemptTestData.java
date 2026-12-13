@@ -7,7 +7,7 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class AttemptTestData {
 
     private final JdbcTemplate jdbc;
     private final UserAccountService userAccountService;
-    private final LessonFixtures lessonFixtures;
+    private final LessonTestData lessonTestData;
 
     public UUID newUser() {
         return userAccountService.createLocal("p-" + UUID.randomUUID() + "@x.com", "Practice", "h").id();
@@ -30,11 +30,11 @@ public class AttemptTestData {
 
     public UUID newLesson() {
         String tag = UUID.randomUUID().toString().substring(0, 8);
-        return lessonFixtures.publishedLesson(lessonFixtures.topic("Topic " + tag), "Lesson " + tag);
+        return lessonTestData.publishedLesson(lessonTestData.topic("Topic " + tag), "Lesson " + tag);
     }
 
     public UUID newSentence(UUID lessonId, int sortOrder) {
-        return lessonFixtures.sentence(lessonId, sortOrder, "sentence " + sortOrder);
+        return lessonTestData.sentence(lessonId, sortOrder, "sentence " + sortOrder);
     }
 
     /** Chèn một lượt nghe chép (mode = dictation) và trả về id. */

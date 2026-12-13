@@ -15,9 +15,11 @@ public final class LessonChatView {
     /**
      * Một dòng hội thoại. Dòng của gia sư mang câu hỏi và gợi ý đã tạo; dòng của học viên mang câu trả lời, nhận xét và
      * cách nói tự nhiên hơn.
+     *
+     * @param clip đoạn video của câu mà câu hỏi của gia sư liên quan nhất, để nghe lại; null nếu không gắn câu nào
      */
     public record Message(long id, String role, String text, String feedback, String better, String hint, boolean voice,
-            Instant at) {
+            Instant at, Clip clip) {
     }
 
     /**

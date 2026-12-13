@@ -14,7 +14,7 @@ class SentenceTokenServiceTest {
 
     private static final String LATTE = "I'd like a large iced latte with oat milk, please.";
 
-    private final SentenceTokenService service = GradingTestSupport.tokenService();
+    private final SentenceTokenService service = GradingTestData.tokenService();
 
     @Test
     void tokenize_keepsPositionsDisplayAndNormalized() {

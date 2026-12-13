@@ -10,7 +10,7 @@ const user = {
   termsAccepted: true,
 } as MeResponse;
 
-describe("profilePayload (tab Tài khoản và Giao diện của Cài đặt, UC-TK-10)", () => {
+describe("profilePayload (UC-TK-10)", () => {
   it("giữ nguyên các trường không đổi từ hồ sơ đang lưu", () => {
     expect(profilePayload(user, {})).toEqual({
       displayName: "Lan Nguyen",

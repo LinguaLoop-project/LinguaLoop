@@ -8,7 +8,7 @@ import com.lingualoop.backend.common.exception.ErrorCode;
 
 /**
  * Kiểu trò chuyện của phiên giọng nói, học viên chọn ở màn giới thiệu. Cả ba đều bám nội dung bài (BR-AI-07) và tính tối
- * đa 5 lượt mời học viên nói (BR-AI-11); chỉ khác cách gia sư mời nói.
+ * đa 8 lượt mời học viên nói (BR-AI-11); chỉ khác cách gia sư mời nói.
  */
 enum LessonChatStyle {
     /** Hỏi đáp: gia sư hỏi về chi tiết trong video và hỏi tiếp theo điều học viên vừa nói. */

@@ -744,6 +744,17 @@
 - **Commit:** eaeee40
 - **Lỗi liên quan:** NONE
 
+### AI-KE-065
+
+- **Ngày:** 2026-12-06
+- **Công cụ AI / model:** Claude Code (Opus 5.5)
+- **Phạm vi (`Scope`):** FRONTEND
+- **Loại công việc (`Task Type`):** CODE_MODIFICATION
+- **Prompt chính / yêu cầu:** Giữ bộ lọc, từ khóa và trang khi quay về danh sách admin/giáo viên, debounce ô tìm kiếm, thống nhất giao diện admin với các trang giáo viên
+- **Vị trí code do AI sinh (`file:hàm`):** `src/hooks/listParams.ts`; `src/hooks/useListParams.ts:useListParams`, `:usePageClamp`; các trang danh sách và chi tiết admin/giáo viên; `src/features/stats/pages/admin/*`
+- **Commit:** a37d7dc, e4da7eb
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

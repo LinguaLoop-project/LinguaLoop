@@ -4,9 +4,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
 /** Tạo bản ghi WAV giả (im lặng) cho test shadowing. */
-public final class WavFixtures {
+public final class WavTestData {
 
-    private WavFixtures() {
+    private WavTestData() {
     }
 
     /** WAV PCM 16-bit mono 16 kHz, độ dài {@code durationMs}. */

@@ -35,7 +35,7 @@ class SecurityIntegrationTest {
     private JwtTokenService jwtTokenService;
 
     @Test
-    void healthIsPublicAndCarriesRequestId() throws Exception {
+    void health_anonymousRequest_isPublicAndCarriesRequestId() throws Exception {
         mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())
                 .andExpect(header().exists(RequestIdFilter.HEADER));
@@ -82,7 +82,7 @@ class SecurityIntegrationTest {
     }
 
     @Test
-    void corsPreflightFromFrontendIsAllowed() throws Exception {
+    void cors_preflightFromFrontend_isAllowed() throws Exception {
         mockMvc.perform(options("/api/v1/probe/me")
                 .header(HttpHeaders.ORIGIN, "http://localhost:5173")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))
@@ -91,7 +91,7 @@ class SecurityIntegrationTest {
     }
 
     @Test
-    void corsPreflightFromUnknownOriginIsRejected() throws Exception {
+    void cors_preflightFromUnknownOrigin_isRejected() throws Exception {
         mockMvc.perform(options("/api/v1/probe/me")
                 .header(HttpHeaders.ORIGIN, "https://evil.example")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))

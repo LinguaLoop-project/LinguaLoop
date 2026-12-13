@@ -57,6 +57,21 @@
       "fri": "T6",
       "sat": "T7",
       "sun": "CN"
+    },
+    "keepItShielded": "Học hôm nay để giữ chuỗi {{count}} ngày. Không học thì sẽ dùng 1 trong {{shields}} ngày bảo vệ",
+    "lost": "Chuỗi {{count}} ngày đã đứt. Học hôm nay để bắt đầu chuỗi mới",
+    "shields": "{{count}}/{{max}} ngày bảo vệ",
+    "shieldsHint": "Học đủ 7 ngày thì nhận 1 ngày bảo vệ, giữ tối đa {{max}}. Lỡ một ngày sẽ tự dùng 1 ngày bảo vệ",
+    "lastLost": "Chuỗi vừa mất",
+    "totalDays": "Tổng số ngày đã học",
+    "nextMilestone": "Mốc kế tiếp",
+    "milestone": "Còn {{remaining}} ngày để đạt mốc {{target}} ngày",
+    "marks": {
+      "studied": "đã học",
+      "protected": "được giữ bằng ngày bảo vệ",
+      "recovered": "được giữ nhờ học bù",
+      "incident": "ngày hệ thống gặp sự cố, chuỗi được giữ",
+      "none": "chưa học"
     }
   },
   "summary": {
@@ -264,5 +279,14 @@
       "practice": "Luyện ngay",
       "practiceLibrary": "Chọn bài để luyện"
     }
+  },
+  "recovery": {
+    "aria": "Lấy lại chuỗi",
+    "title": "Lấy lại chuỗi {{count}} ngày",
+    "hint": "Luyện đủ {{required}} câu khác nhau ở Nghe chép hoặc Shadowing",
+    "timeLeft": "còn {{hours}} giờ",
+    "progress": "{{done}}/{{required}} câu",
+    "progressAria": "Đã luyện {{done}} trên {{required}} câu để lấy lại chuỗi",
+    "cta": "Luyện ngay"
   }
 }

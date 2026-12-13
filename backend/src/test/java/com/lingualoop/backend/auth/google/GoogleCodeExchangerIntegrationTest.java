@@ -36,7 +36,7 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMoc
         "app.google.redirect-uri=http://localhost:5173/authenticate",
         "spring.cloud.openfeign.client.config.default.read-timeout=700" })
 @Import(TestcontainersConfiguration.class)
-class GoogleCodeExchangerTest {
+class GoogleCodeExchangerIntegrationTest {
 
     @RegisterExtension
     static WireMockExtension google = WireMockExtension.newInstance()

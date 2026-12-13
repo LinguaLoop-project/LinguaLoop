@@ -29,7 +29,7 @@ export default function GoogleCallback() {
   const denied = params.get("error") !== null;
 
   useEffect(() => {
-    // Đóng hoặc từ chối ở Google (`error=access_denied`), hoặc vào thẳng trang này: về đăng nhập, không báo lỗi (AC-AUTH-21)
+    // Đóng hoặc từ chối ở Google (`error=access_denied`), hoặc vào thẳng trang này: về đăng nhập, không báo lỗi (AC-TK-21)
     if (denied || !code) {
       navigate("/auth/login", { replace: true });
       return;

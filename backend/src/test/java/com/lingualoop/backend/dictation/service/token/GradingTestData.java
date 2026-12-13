@@ -1,9 +1,9 @@
 package com.lingualoop.backend.dictation.service.token;
 
 /** Dựng SentenceTokenService cho test ở package khác (Impl là package-private). */
-public final class GradingTestSupport {
+public final class GradingTestData {
 
-    private GradingTestSupport() {
+    private GradingTestData() {
     }
 
     public static SentenceTokenService tokenService() {

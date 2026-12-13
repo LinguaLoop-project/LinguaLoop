@@ -67,7 +67,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void evening_remindsDueCardsOnceWithCountAndLink_butNotTheStreakBefore20h() {
+    void evening_remindsDueCardsOnceWithCountAndLink_butNotTheStreakBefore20h_AC_TK_77() {
         assertThat(service.run(EVENING_VN)).isEqualTo(1);
 
         verify(notifications).send(eq(user), eq(NotificationType.REVIEW_DUE), anyString(), eq("/student/review/daily"),
@@ -81,11 +81,23 @@ class LearningReminderServiceTest {
         assertThat(service.run(LATE_EVENING_VN)).isEqualTo(2);
 
         verify(notifications).send(eq(user), eq(NotificationType.STREAK_AT_RISK), anyString(), eq("/student"),
-                eq(java.util.Map.of("days", "5")), eq("streak-at-risk:2026-11-26"));
+                eq(java.util.Map.of("days", "5", "shields", "0")), eq("streak-at-risk:2026-11-26"));
     }
 
     @Test
-    void nothingDue_orStreakShortOrAlreadyStudiedToday_sendsNothing() {
+    void streakReminder_saysHowManyShieldsAreLeft_AC_TH_45() {
+        when(stats.streak(user)).thenReturn(new Streak(9, 9, false, List.of(false, false, false, false, false, false, false),
+                3, 2, List.of("none", "none", "none", "none", "none", "none", "none"), 12, null, null, null));
+
+        assertThat(service.run(LATE_EVENING_VN)).isEqualTo(2);
+
+        verify(notifications).send(eq(user), eq(NotificationType.STREAK_AT_RISK),
+                org.mockito.ArgumentMatchers.contains("2 ngày bảo vệ"), eq("/student"),
+                eq(java.util.Map.of("days", "9", "shields", "2")), eq("streak-at-risk:2026-11-26"));
+    }
+
+    @Test
+    void nothingDue_orStreakShortOrAlreadyStudiedToday_sendsNothing_AC_TK_77() {
         when(vocabReview.dueSummary(user)).thenReturn(new DueSummary(0, null));
         when(stats.streak(user)).thenReturn(streak(2, false));
         assertThat(service.run(LATE_EVENING_VN)).isZero();
@@ -95,7 +107,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void alreadyRemindedToday_orTurnedOff_skipsEvenTheExpensiveChecks() {
+    void alreadyRemindedToday_orTurnedOff_skipsEvenTheExpensiveChecks_AC_TK_77() {
         when(repository.hasKey(user, "review-due:2026-11-26")).thenReturn(true);
         when(repository.isEnabled(user, "STREAK_AT_RISK")).thenReturn(false);
 
@@ -106,7 +118,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void outsideTheEveningWindowOfTheLearnersOwnZone_doesNothing() {
+    void outsideTheEveningWindowOfTheLearnersOwnZone_doesNothing_AC_TK_77() {
         // 02:00 UTC = 09:00 giờ Việt Nam
         assertThat(service.run(Instant.parse("2026-11-26T02:00:00Z"))).isZero();
         // Học viên ở New York: 11:30 UTC là 06:30 sáng ở đó
@@ -120,7 +132,7 @@ class LearningReminderServiceTest {
     }
 
     @Test
-    void aBrokenLearnerDoesNotBlockTheOthers() {
+    void remind_oneLearnerFails_doesNotBlockTheOthers_AC_TK_77() {
         UUID broken = UUID.randomUUID();
         UUID badZone = UUID.randomUUID();
         when(repository.studentsInLocalHours(any(), anyInt(), anyInt())).thenReturn(List.of(

@@ -10,6 +10,8 @@ export interface ChatMessage {
   hint: string | null;
   voice: boolean;
   at: string;
+  /** Đoạn video của câu mà câu hỏi của gia sư liên quan nhất; không có thì không có nút nghe lại (chat chữ, BR-AI-22). */
+  clip?: ChatClip | null;
 }
 
 export type ChatStatus = "active" | "completed" | "error";

@@ -32,9 +32,10 @@ class GeminiLessonChatAi implements LessonChatAi {
     private final GeminiProperties properties;
 
     @Override
-    public Generated<String> open(Lesson lesson) {
+    public Generated<Question> open(Lesson lesson) {
         Result result = call(lesson, LessonChatPrompts.open());
-        return generated(result, text(parse(result), "question"));
+        JsonNode node = parse(result);
+        return generated(result, new Question(text(node, "question"), sentence(node, "sentence")));
     }
 
     @Override
@@ -43,7 +44,8 @@ class GeminiLessonChatAi implements LessonChatAi {
         JsonNode node = parse(result);
         String feedback = text(node, "feedback");
         String next = finalTurn ? "" : text(node, "nextQuestion");
-        return generated(result, new Reply(feedback, node.path("better").asText("").strip(), next));
+        Integer sentence = next.isEmpty() ? null : sentence(node, "nextSentence");
+        return generated(result, new Reply(feedback, node.path("better").asText("").strip(), next, sentence));
     }
 
     @Override
@@ -60,7 +62,7 @@ class GeminiLessonChatAi implements LessonChatAi {
 
     private Result call(Lesson lesson, String prompt) {
         return gemini.generate(
-                new Request(LessonChatPrompts.system(lesson), prompt, null, properties.timeout(), THINKING, false));
+                new Request(LessonChatPrompts.system(lesson, LessonChatServiceImpl.MAX_QUESTIONS), prompt, null, properties.timeout(), THINKING, false));
     }
 
     private static <T> Generated<T> generated(Result result, T value) {
@@ -84,6 +86,12 @@ class GeminiLessonChatAi implements LessonChatAi {
             throw new BusinessException(ErrorCode.AI_FEEDBACK_UNAVAILABLE);
         }
         return value;
+    }
+
+    /** Số câu AI gắn với câu hỏi: số nguyên dương hoặc thiếu; việc kiểm khoảng hợp lệ nằm ở service. */
+    private static Integer sentence(JsonNode node, String field) {
+        JsonNode value = node.path(field);
+        return value.isInt() && value.asInt() > 0 ? value.asInt() : null;
     }
 
     private static String stripFence(String json) {

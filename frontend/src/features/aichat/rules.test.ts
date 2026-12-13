@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { asText, tick } from "./rules";
 import type { TickInput } from "./rules";
 
-const limits = { maxQuestions: 5, maxSeconds: 900, wrapUpAtSeconds: 840, startTimeoutSeconds: 15, idleAskSeconds: 60, idleEndSeconds: 90 };
+const limits = { maxQuestions: 8, maxSeconds: 900, wrapUpAtSeconds: 840, startTimeoutSeconds: 15, idleAskSeconds: 60, idleEndSeconds: 90 };
 const base: TickInput = { activeMs: 0, idleMs: 0, idleAsked: false, wrapUpSent: false, dtMs: 250, tutorSpeaking: false, limits };
 
 describe("tick", () => {

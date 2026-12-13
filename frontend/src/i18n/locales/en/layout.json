@@ -145,7 +145,8 @@
         "topics": "Topics",
         "categories": "Deck categories",
         "practiceStats": "Practice stats",
-        "aiStats": "AI stats"
+        "aiStats": "AI stats",
+        "streakIncidents": "Incident days"
       }
     },
     "topbar": {

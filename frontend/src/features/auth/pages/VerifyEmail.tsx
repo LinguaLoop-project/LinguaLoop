@@ -53,7 +53,7 @@ const VerifyEmail = () => {
       });
   }, [token]);
 
-  // Xác thực xong thì tự chuyển tới trang đăng nhập (AC-AUTH-28)
+  // Xác thực xong thì tự chuyển tới trang đăng nhập (AC-TK-28)
   useEffect(() => {
     if (status !== "verified") return;
     const timer = setTimeout(() => navigate("/auth/login"), REDIRECT_DELAY_MS);

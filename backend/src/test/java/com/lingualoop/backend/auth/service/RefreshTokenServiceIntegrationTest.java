@@ -30,7 +30,7 @@ import com.lingualoop.backend.user.service.UserAccountService;
 
 @SpringBootTest
 @Import({ TestcontainersConfiguration.class, TestClockConfiguration.class })
-class RefreshTokenServiceTest {
+class RefreshTokenServiceIntegrationTest {
 
     @Autowired
     private RefreshTokenService service;

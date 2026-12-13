@@ -37,10 +37,10 @@ import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.ErrorType;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.PhonemeResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.WordResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
-import com.lingualoop.backend.support.WavFixtures;
+import com.lingualoop.backend.support.WavTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
-/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SHADOW-23). */
+/** Mẹo sửa chỉ là phần thêm: bảng mẹo lỗi thì kết quả chấm vẫn được trả và lượt vẫn được lưu (AC-SH-20). */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -58,7 +58,7 @@ class ShadowingHintsFailureIntegrationTest {
     @MockitoBean private PronunciationHints hints;
 
     @Test
-    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SHADOW_23() throws Exception {
+    void assess_whenTipLookupFails_stillReturnsTheScoreAndKeepsTheAttempt_AC_SH_20() throws Exception {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("think", 70, 70, 70, 100, null,
                 List.of(new WordResult("think", 70, ErrorType.MISPRONUNCIATION, List.of(new PhonemeResult("θ", 40))))));
         when(hints.hintsFor(any(), any())).thenThrow(new IllegalStateException("bảng mẹo lỗi"));
@@ -66,7 +66,7 @@ class ShadowingHintsFailureIntegrationTest {
         Sentence sentence = sentence();
 
         mockMvc.perform(multipart("/api/v1/sentences/{id}/shadowing-attempts", sentence.getId())
-                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_000)))
+                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_000)))
                         .headers(auth(user)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.score").value(70.0))
@@ -94,7 +94,7 @@ class ShadowingHintsFailureIntegrationTest {
         Lesson lesson = new Lesson();
         lesson.setTopic(topic);
         lesson.setTitle("hint " + tag);
-        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonFixtures.SYSTEM_TEACHER);
+        lesson.setOwnerId(com.lingualoop.backend.lesson.LessonTestData.SYSTEM_TEACHER);
         lesson.setYoutubeId(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 11));
         lesson.setDurationSec(600);
         lesson.setCefrLevel(CefrLevel.B1);

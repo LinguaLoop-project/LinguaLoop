@@ -127,6 +127,7 @@ export default function AdminOverviewPage() {
                 format={int}
                 ariaLabel={t("overview.activeUsersChart")}
                 emptyText={isEmptySeries(data.daily, ["activeUsers"]) ? t("empty") : undefined}
+                variant="stacked"
               />
             </Panel>
             <Panel title={t("overview.newAccountsChart")}>
@@ -138,6 +139,7 @@ export default function AdminOverviewPage() {
                 format={int}
                 ariaLabel={t("overview.newAccountsChart")}
                 emptyText={isEmptySeries(data.daily, ["newAccounts"]) ? t("empty") : undefined}
+                variant="stacked"
               />
             </Panel>
           </div>

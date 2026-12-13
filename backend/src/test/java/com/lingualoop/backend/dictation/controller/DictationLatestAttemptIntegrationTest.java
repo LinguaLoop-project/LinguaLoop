@@ -53,7 +53,7 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_returnsTheSameResultAsTheSubmitResponse_withErrorsAndHomophones() throws Exception {
+    void latest_returnsTheSameResultAsTheSubmitResponse_withErrorsAndHomophones_AC_DI_03() throws Exception {
         UUID sentence = sentence("l1", "Their cat sleeps over there.");
         UUID user = data.newUser();
         String submitted = submit(user, sentence,
@@ -69,7 +69,7 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_listsInsertedWordsAfterTheSentenceWordsWithoutAPosition() throws Exception {
+    void latest_listsInsertedWordsAfterTheSentenceWordsWithoutAPosition_AC_DI_03() throws Exception {
         UUID sentence = sentence("l1b", "Their cat sleeps over there.");
         UUID user = data.newUser();
         submit(user, sentence, "{\"level\":\"hard\",\"typedText\":\"their cat very sleeps over there\"}");
@@ -84,7 +84,7 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_forEasyReturnsTheBlankWordsAndTheWholeSentenceTokens() throws Exception {
+    void latest_forEasyReturnsTheBlankWordsAndTheWholeSentenceTokens_AC_DI_03() throws Exception {
         UUID sentence = sentence("l2", "I'd like a large iced latte.");
         UUID user = data.newUser();
         String submitted = submit(user, sentence,
@@ -111,7 +111,7 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_isTheNewestAttemptAndKeepsRetryAndGaveUpFlags() throws Exception {
+    void latest_isTheNewestAttemptAndKeepsRetryAndGaveUpFlags_AC_DI_26() throws Exception {
         UUID sentence = sentence("l4", "Could I get that to go?");
         UUID user = data.newUser();
         submit(user, sentence, "{\"level\":\"normal\",\"typedText\":\"could i get that to go\"}");
@@ -126,14 +126,14 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_withNoAttemptYet_returns404() throws Exception {
+    void latest_withNoAttemptYet_returns404_AC_DI_03() throws Exception {
         UUID sentence = sentence("l5", "Could I get that to go?");
 
         latest(data.newUser(), sentence).andExpect(status().isNotFound());
     }
 
     @Test
-    void latest_doesNotShowAnotherUsersAttempt() throws Exception {
+    void latest_doesNotShowAnotherUsersAttempt_AC_DI_33() throws Exception {
         UUID sentence = sentence("l6", "Could I get that to go?");
         submit(data.newUser(), sentence, "{\"level\":\"normal\",\"typedText\":\"could\"}");
 
@@ -141,7 +141,7 @@ class DictationLatestAttemptIntegrationTest {
     }
 
     @Test
-    void latest_blocksProUnknownDraftAndAnonymous() throws Exception {
+    void latest_blocksProUnknownDraftAndAnonymous_AC_DI_08() throws Exception {
         UUID free = data.newUser();
         UUID paid = data.newSentence(data.newLesson("lp-" + tag, true, "APPROVED", false), 0, "Could I get that?", "x");
         UUID draft = data.newSentence(data.newLesson("ld-" + tag, false, "DRAFT", false), 0, "Hello there", "x");

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import type { LessonAction } from "../../manage/actions";
 import CreatingLessons from "../../manage/components/CreatingLessons";
 import LessonActionDialog from "../../manage/components/LessonActionDialog";
@@ -13,7 +14,6 @@ import {
   type CreateLessonInput,
   type LessonApiError,
   type LessonItem,
-  type LessonListFilter,
 } from "../../manage/types";
 
 /**
@@ -23,13 +23,10 @@ import {
 export default function TeacherLessonListPage() {
   const { t } = useTranslation("lessonManage");
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  // Mở từ "Việc cần làm" của trang Tổng quan (UC-TN-01 nhánh 4b) thì lọc sẵn bài Nháp.
-  const [filter, setFilter] = useState<LessonListFilter>(() =>
-    searchParams.get("status") === "draft" ? { ...DEFAULT_FILTER, status: "draft" } : DEFAULT_FILTER,
-  );
-  const [page, setPage] = useState(0);
-  const query = useLessonList("teacher", filter, page);
+  // Bộ lọc nằm trên địa chỉ: "Việc cần làm" của trang Tổng quan mở `?status=draft` là lọc sẵn bài Nháp (UC-TN-01 nhánh 4b).
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage, topRef } = useListParams(DEFAULT_FILTER, "q");
+  const query = useLessonList("teacher", appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const topics = useLessonTopics();
   const [pending, setPending] = useState<{ action: LessonAction; lesson: LessonItem } | null>(null);
   // Đổi `prefill.version` để dựng lại thẻ tạo bài với dữ liệu của lượt lỗi cần sửa.
@@ -56,25 +53,25 @@ export default function TeacherLessonListPage() {
           requestAnimationFrame(focusCreate);
         }}
       />
-      <LessonManageList
-        role="teacher"
-        filter={filter}
-        onFilterChange={(next) => {
-          setFilter(next);
-          setPage(0);
-        }}
-        page={page}
-        onPageChange={setPage}
-        data={query.data}
-        isLoading={query.isLoading}
-        error={query.isError ? (query.error as unknown as LessonApiError) : null}
-        onRetry={() => void query.refetch()}
-        topics={topics.data ?? []}
-        onCreate={focusCreate}
-        onOpen={(lesson) => navigate(`${TEACHER_LESSONS_PATH}/${lesson.id}`)}
-        onAction={(action, lesson) => setPending({ action, lesson })}
-        onStats={(lesson) => navigate(`${TEACHER_LESSONS_PATH}/${lesson.id}/stats`)}
-      />
+      {/* Đổi trang thì cuộn về đầu danh sách, không về đầu trang (thẻ tạo bài nằm phía trên). */}
+      <div ref={topRef} className="scroll-mt-20">
+        <LessonManageList
+          role="teacher"
+          filter={filter}
+          onFilterChange={setFilter}
+          page={page}
+          onPageChange={setPage}
+          data={query.data}
+          isLoading={query.isLoading}
+          error={query.isError ? (query.error as unknown as LessonApiError) : null}
+          onRetry={() => void query.refetch()}
+          topics={topics.data ?? []}
+          onCreate={focusCreate}
+          onOpen={(lesson) => navigate(`${TEACHER_LESSONS_PATH}/${lesson.id}`)}
+          onAction={(action, lesson) => setPending({ action, lesson })}
+          onStats={(lesson) => navigate(`${TEACHER_LESSONS_PATH}/${lesson.id}/stats`)}
+        />
+      </div>
       {pending && (
         <LessonActionDialog
           role="teacher"

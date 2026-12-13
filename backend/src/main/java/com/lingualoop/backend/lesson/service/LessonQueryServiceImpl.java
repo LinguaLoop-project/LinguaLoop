@@ -61,7 +61,7 @@ import lombok.RequiredArgsConstructor;
 @Transactional(readOnly = true)
 class LessonQueryServiceImpl implements LessonQueryService {
 
-    private static final int CONTINUE_LIMIT = 3;
+    private static final int CONTINUE_LIMIT = 2;
     /** Số bài gần nhất lấy ra trước khi loại bài đã hoàn thành, để vẫn đủ {@link #CONTINUE_LIMIT} bài đang học. */
     private static final int RECENT_WINDOW = 30;
     private static final int POPULAR_PER_TOPIC = 8;

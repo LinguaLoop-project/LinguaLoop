@@ -50,6 +50,21 @@ jobs:
               - ".github/workflows/backend-ci.yml"
 
   # ===========================================================================
+  # QUY ƯỚC TEST
+  # Tên, vị trí file test và mã AC theo docs/convention/TESTING-CONVENTION.md.
+  # Không lọc đường dẫn vì kiểm tra cả backend lẫn frontend; chỉ mất vài giây.
+  # ===========================================================================
+  test-convention:
+    name: "Quy ước test"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra quy ước đặt tên và vị trí test
+        run: PYTHONUTF8=1 python3 tools/test-report/generate.py lint
+
+  # ===========================================================================
   # JOB 1 — BUILD
   # Mục tiêu: bắt lỗi biên dịch sớm nhất có thể. Nếu job này đỏ thì 3 job sau
   # không cần chạy -> tiết kiệm runner minutes.

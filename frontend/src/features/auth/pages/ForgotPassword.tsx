@@ -43,7 +43,7 @@ const ForgotPassword = () => {
       setSubmittedEmail(email);
     } catch (err: unknown) {
       const error = toApiError(err);
-      // 400 theo field (email sai định dạng) hiện ngay dưới ô email, lỗi khác hiện ở khung báo lỗi chung (AC-AUTH-37)
+      // 400 theo field (email sai định dạng) hiện ngay dưới ô email, lỗi khác hiện ở khung báo lỗi chung (AC-TK-37)
       if (applyFieldErrors(error, setError, { email: "email" }) === 0) {
         setApiError(error);
       }

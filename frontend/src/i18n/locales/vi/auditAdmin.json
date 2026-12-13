@@ -164,5 +164,24 @@
     "report": "Báo cáo",
     "account": "Tài khoản",
     "security": "Bảo mật"
+  },
+  "incidents": {
+    "title": "Ngày sự cố",
+    "intro": "Đánh dấu ngày website ngừng hoạt động hoặc bảo trì lâu. Học viên không học trong ngày này vẫn giữ chuỗi, không tốn ngày bảo vệ và ngày đó không cộng vào chuỗi.",
+    "day": "Ngày",
+    "note": "Ghi chú",
+    "noteHint": "Không bắt buộc, tối đa {{max}} ký tự",
+    "add": "Đánh dấu",
+    "remove": "Bỏ đánh dấu",
+    "empty": "Chưa có ngày sự cố nào",
+    "added": "Đã đánh dấu ngày {{day}} là ngày sự cố",
+    "removed": "Đã bỏ đánh dấu ngày {{day}}",
+    "errors": {
+      "dayRequired": "Chọn ngày sự cố",
+      "dayInFuture": "Không đánh dấu được ngày chưa tới",
+      "noteTooLong": "Ghi chú quá dài",
+      "duplicate": "Ngày này đã được đánh dấu",
+      "generic": "Không lưu được, thử lại sau"
+    }
   }
 }

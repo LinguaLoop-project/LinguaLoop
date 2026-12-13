@@ -69,6 +69,7 @@ const AdminUserDetailPage = lazy(() => import("@/features/user/pages/admin/Admin
 const AdminCreditConfigPage = lazy(() => import("@/features/credit/pages/admin/AdminCreditConfigPage"));
 const AdminProPlanPage = lazy(() => import("@/features/subscription/pages/admin/AdminProPlanPage"));
 const AdminAuditLogPage = lazy(() => import("@/features/audit/pages/admin/AdminAuditLogPage"));
+const AdminStreakIncidentsPage = lazy(() => import("@/features/audit/pages/admin/AdminStreakIncidentsPage"));
 const AdminOverviewPage = lazy(() => import("@/features/stats/pages/admin/AdminOverviewPage"));
 const AdminPracticeStatsPage = lazy(() => import("@/features/stats/pages/admin/AdminPracticeStatsPage"));
 const AdminAiStatsPage = lazy(() => import("@/features/stats/pages/admin/AdminAiStatsPage"));
@@ -441,6 +442,10 @@ const getRoutesConfig = (): RouteObject[] => {
         {
           path: "audit",
           element: <AdminAuditLogPage />,
+        },
+        {
+          path: "streak-incidents",
+          element: <AdminStreakIncidentsPage />,
         },
         {
           path: "credit",

@@ -42,7 +42,7 @@ class DictationLessonProgressIntegrationTest {
     }
 
     @Test
-    void submit_updatesTheLessonProgressSeenOnTheLessonPage() throws Exception {
+    void submit_updatesTheLessonProgressSeenOnTheLessonPage_AC_DI_28() throws Exception {
         UUID lesson = data.newLesson("lp-" + tag, false, "APPROVED", false);
         UUID first = data.newSentence(lesson, 0, "Could I get that to go?", "x");
         UUID second = data.newSentence(lesson, 1, "Oh wow", "x");

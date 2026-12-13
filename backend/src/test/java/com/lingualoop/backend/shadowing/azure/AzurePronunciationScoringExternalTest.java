@@ -34,7 +34,7 @@ class AzurePronunciationScoringExternalTest {
         assertThat(result.pronunciationScore()).isBetween(0.0, 100.0);
         assertThat(result.words()).isNotEmpty();
         assertThat(result.words().get(0).phonemes()).isNotEmpty();
-        // Mọi âm Azure trả về phải chuyển được sang bảng phonemes (AC-SHADOW-12 với dữ liệu thật)
+        // Mọi âm Azure trả về phải chuyển được sang bảng phonemes (AC-SH-16 với dữ liệu thật)
         result.words().forEach(w -> {
             var azure = w.phonemes().stream().map(PronunciationAssessment.PhonemeResult::symbol).toList();
             assertThat(AzurePhonemeMapper.toTableSymbols(azure)).as("word %s: %s", w.word(), azure).doesNotContainNull();

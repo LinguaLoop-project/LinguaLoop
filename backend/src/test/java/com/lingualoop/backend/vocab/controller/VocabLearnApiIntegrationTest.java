@@ -126,7 +126,7 @@ class VocabLearnApiIntegrationTest {
     }
 
     @Test
-    void part_unknownDeckOrPart_is404() throws Exception {
+    void part_unknownDeckOrPart_is404_AC_HT_08() throws Exception {
         freeDeck();
         UUID user = users.newUser();
         as(user, get(DECKS + UUID.randomUUID() + "/parts/1")).andExpect(status().isNotFound());
@@ -135,7 +135,7 @@ class VocabLearnApiIntegrationTest {
     }
 
     @Test
-    void part_proDeckIsLockedForAFreeUser_onTheServer_BR_HT_07() throws Exception {
+    void part_proDeckIsLockedForAFreeUser_onTheServer_BR_HT_07_AC_HT_15() throws Exception {
         vocab.fill(vocab.deck(base, true), 4, 3, base);
         UUID free = users.newUser();
 
@@ -291,7 +291,7 @@ class VocabLearnApiIntegrationTest {
     }
 
     @Test
-    void flashcardForgot_retriesInTenMinutes_thenGoodStartsOver_BR_HT_11() throws Exception {
+    void flashcardForgot_retriesInTenMinutes_thenGoodStartsOver_BR_HT_11_AC_HT_11() throws Exception {
         List<UUID> cards = freeDeck();
         UUID user = users.newUser();
         vocab.progress(user, cards.get(0), 3, 15, "now() - interval '1 day'");
@@ -348,7 +348,7 @@ class VocabLearnApiIntegrationTest {
     }
 
     @Test
-    void resendingTheSameAnswer_isLoggedAndAppliedOnce_BR_HT_16() throws Exception {
+    void resendingTheSameAnswer_isLoggedAndAppliedOnce_BR_HT_16_AC_HT_22() throws Exception {
         List<UUID> cards = freeDeck();
         UUID user = users.newUser();
         UUID session = openSession(user, base, 1);
@@ -396,7 +396,7 @@ class VocabLearnApiIntegrationTest {
     }
 
     @Test
-    void answeringACardOfAProDeck_is403_forAFreeUser_andWritesNothing_BR_HT_07() throws Exception {
+    void answeringACardOfAProDeck_is403_forAFreeUser_andWritesNothing_BR_HT_07_AC_HT_15() throws Exception {
         List<UUID> cards = vocab.fill(vocab.deck(base + "p", true), 3, 2, base + "p");
         List<UUID> free = freeDeck();
         UUID user = users.newUser();

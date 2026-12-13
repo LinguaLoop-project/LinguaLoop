@@ -20,6 +20,7 @@ import com.lingualoop.backend.credit.AiFeature;
 import com.lingualoop.backend.credit.AiUsage;
 import com.lingualoop.backend.credit.CreditService;
 import com.lingualoop.backend.credit.dto.CreditBalance;
+import com.lingualoop.backend.level.LearnerLevelService;
 import com.lingualoop.backend.shadowing.dto.AttemptSnapshot;
 import com.lingualoop.backend.shadowing.repository.PhonemeRepository;
 import com.lingualoop.backend.shadowing.service.AttemptSnapshots;
@@ -46,6 +47,7 @@ public class TutorSessionService {
     private final CreditService creditService;
     private final PracticeWordSelector selector;
     private final TutorPromptBuilder promptBuilder;
+    private final LearnerLevelService levels;
     private final LiveTokenIssuer tokenIssuer;
     private final TutorSessionRepository sessions;
     private final TutorOfferRepository offers;
@@ -89,7 +91,7 @@ public class TutorSessionService {
 
         LiveTokenIssuer.LiveToken token;
         try {
-            token = tokenIssuer.issue(promptBuilder.build(current.sentenceText(), words));
+            token = tokenIssuer.issue(promptBuilder.build(current.sentenceText(), words, levels.currentLevel(userId).level()));
         } catch (RuntimeException e) {
             log.warn("Không cấp được token Gemini Live: {}", e.toString());
             throw new BusinessException(ErrorCode.TUTOR_LIVE_UNAVAILABLE, Map.of("words", fallbackWords(words)));
