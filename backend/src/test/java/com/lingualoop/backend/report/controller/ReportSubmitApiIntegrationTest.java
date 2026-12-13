@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -98,7 +99,7 @@ class ReportSubmitApiIntegrationTest {
     void submit_missingOrInvalidFields_rejectsWithFieldError_AC_BC_03() throws Exception {
         submit(body("sentence", sentence, "", null, null))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors[0].field").value("reason"));
-        submit(body("sentence", sentence, "ipa", "  ", "ipa_us", null))
+        submit(body("sentence", sentence, "translation", "  ", null))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors[0].field").value("suggestedFix"));
         // Lý do nhiều trường mà chưa chọn trường, hoặc chọn trường không thuộc lý do (BR-BC-11).
         submit(body("card", card, "meaning", "môi trường", null))
@@ -118,6 +119,18 @@ class ReportSubmitApiIntegrationTest {
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors[0].field").value("reason"));
 
         assertThat(data.countReports(student)).isZero();
+    }
+
+    @Test
+    @DisplayName("BUG-002 #65 · AC-BC-09: câu không còn lý do Sai phiên âm (IPA) vì IPA do hệ thống tạo")
+    void submit_sentenceIpaReason_isRejected_AC_BC_09() throws Exception {
+        submit(body("sentence", sentence, "ipa", "/ɡeɪt/", "ipa_us", null))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("reason"))
+                .andExpect(jsonPath("$.errors[0].code").value("Invalid"));
+        submit(body("card", card, "phonetic", "/ˈmʌni/", "ipa_us", null)).andExpect(status().isCreated());
+
+        assertThat(data.countReports(student)).isEqualTo(1);
     }
 
     @Test

@@ -10,8 +10,6 @@ import type {
 export interface DraftRow {
   id: string;
   textEn: string;
-  ipaUs: string;
-  ipaUk: string;
   textVi: string;
   start: string;
   end: string;
@@ -27,8 +25,7 @@ export interface DraftRow {
 /** Câu mới tách rồi lại bị xóa hoặc gộp: chưa từng lưu nên không phải thay đổi. */
 const discarded = (row: DraftRow) => row.isNew === true && row.deleted;
 
-export type DraftField =
-  "textEn" | "ipaUs" | "ipaUk" | "textVi" | "startMs" | "endMs";
+export type DraftField = "textEn" | "textVi" | "startMs" | "endMs";
 
 /** Lỗi theo câu và ô; mã lỗi khớp backend (`NotBlank`, `Size`, `Overlap`, ...). */
 export type DraftErrors = Record<string, Partial<Record<DraftField, string>>>;
@@ -40,8 +37,6 @@ export function toDraft(sentences: LessonSentence[]): DraftRow[] {
   return sentences.map((s) => ({
     id: s.id,
     textEn: s.textEn,
-    ipaUs: s.ipaUs ?? "",
-    ipaUk: s.ipaUk ?? "",
     textVi: s.textVi ?? "",
     start: formatMs(s.startMs),
     end: formatMs(s.endMs),
@@ -63,8 +58,6 @@ function timeOf(text: string, originalMs: number | undefined): number | null {
 function changed(row: DraftRow, original: LessonSentence): boolean {
   return (
     row.textEn.trim() !== original.textEn ||
-    orNull(row.ipaUs) !== original.ipaUs ||
-    orNull(row.ipaUk) !== original.ipaUk ||
     orNull(row.textVi) !== original.textVi ||
     timeOf(row.start, original.startMs) !== original.startMs ||
     timeOf(row.end, original.endMs) !== original.endMs
@@ -127,8 +120,6 @@ export function validateDraft(rows: DraftRow[], videoMs: number): DraftErrors {
     const text = row.textEn.trim();
     if (text === "") add(row.id, "textEn", "NotBlank");
     else if ([...text].length > TEXT_MAX) add(row.id, "textEn", "Size");
-    if ([...row.ipaUs.trim()].length > TEXT_MAX) add(row.id, "ipaUs", "Size");
-    if ([...row.ipaUk.trim()].length > TEXT_MAX) add(row.id, "ipaUk", "Size");
     if ([...row.textVi.trim()].length > TEXT_MAX) add(row.id, "textVi", "Size");
     const start = parseMs(row.start);
     const end = parseMs(row.end);
@@ -163,8 +154,8 @@ export function serverErrors(list: SentenceFieldError[]): DraftErrors {
 
 /**
  * Các câu đã đổi và các câu đã chọn "Xóa", để gửi trong một lần "Lưu". Gọi sau khi `validateDraft` không có lỗi.
- * Giáo viên không sửa IPA trên màn này: câu mới hoặc câu đổi chữ tiếng Anh gửi IPA trống để server tạo lại theo bảng
- * phonemes mà shadowing đọc được (BR-BH-13); câu không đổi chữ giữ IPA cũ.
+ * Không gửi IPA: IPA không sửa tay, server tạo lại cho câu mới và câu đổi chữ tiếng Anh, câu không đổi chữ giữ IPA cũ
+ * (BR-BH-13).
  */
 export function collectChanges(
   rows: DraftRow[],
@@ -177,8 +168,6 @@ export function collectChanges(
     .map((r) => ({
       key: r.id,
       textEn: r.textEn.trim(),
-      ipaUs: orNull(r.ipaUs),
-      ipaUk: orNull(r.ipaUk),
       textVi: orNull(r.textVi),
       startMs: parseMs(r.start) ?? 0,
       endMs: parseMs(r.end) ?? 0,
@@ -189,18 +178,13 @@ export function collectChanges(
       const original = byId.get(r.id);
       return original !== undefined && changed(r, original);
     })
-    .map((r) => {
-      const textChanged = r.textEn.trim() !== byId.get(r.id)?.textEn;
-      return {
-        id: r.id,
-        textEn: r.textEn.trim(),
-        ipaUs: textChanged ? null : orNull(r.ipaUs),
-        ipaUk: textChanged ? null : orNull(r.ipaUk),
-        textVi: orNull(r.textVi),
-        startMs: timeOf(r.start, byId.get(r.id)?.startMs) ?? 0,
-        endMs: timeOf(r.end, byId.get(r.id)?.endMs) ?? 0,
-      };
-    });
+    .map((r) => ({
+      id: r.id,
+      textEn: r.textEn.trim(),
+      textVi: orNull(r.textVi),
+      startMs: timeOf(r.start, byId.get(r.id)?.startMs) ?? 0,
+      endMs: timeOf(r.end, byId.get(r.id)?.endMs) ?? 0,
+    }));
   return { sentences, deletedIds, added };
 }
 
@@ -246,15 +230,11 @@ export function splitRow(
   const first: DraftRow = {
     ...row,
     textEn: before,
-    ipaUs: "",
-    ipaUk: "",
     end: "",
   };
   const second: DraftRow = {
     id: newId,
     textEn: after,
-    ipaUs: "",
-    ipaUk: "",
     textVi: "",
     start: "",
     end: row.end,
@@ -271,8 +251,8 @@ export function nextAlive(rows: DraftRow[], id: string): DraftRow | null {
 }
 
 /**
- * Gộp câu `id` với câu ngay sau: nối chữ và bản dịch, lấy mốc bắt đầu của câu trước và mốc kết thúc của câu sau, xóa
- * IPA để server tạo lại; câu sau được đánh dấu xóa và nhớ đã gộp vào câu nào, câu trước nhớ nội dung trước khi gộp, để
+ * Gộp câu `id` với câu ngay sau: nối chữ và bản dịch, lấy mốc bắt đầu của câu trước và mốc kết thúc của câu sau (server
+ * tạo lại IPA khi lưu); câu sau được đánh dấu xóa và nhớ đã gộp vào câu nào, câu trước nhớ nội dung trước khi gộp, để
  * hoàn tác được (`undoMerge`). Câu mới chưa lưu bị gộp thì không gửi lên khi lưu. Không có câu sau thì trả `null`.
  */
 export function mergeWithNext(rows: DraftRow[], id: string): DraftRow[] | null {
@@ -285,8 +265,6 @@ export function mergeWithNext(rows: DraftRow[], id: string): DraftRow[] | null {
     ...row,
     textEn: join(row.textEn, next.textEn),
     textVi: join(row.textVi, next.textVi),
-    ipaUs: "",
-    ipaUk: "",
     end: next.end,
     lastMerge: { nextId: next.id, before: row },
   };

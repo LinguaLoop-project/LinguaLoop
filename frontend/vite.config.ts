@@ -9,7 +9,18 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}"],
-    coverage: { provider: "v8", include: ["src/features/shadowing/utils.ts"] },
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html", "json", "lcovonly"],
+      reportsDirectory: "./coverage",
+      include: [
+        "src/features/**/*.ts",
+        "src/stores/**/*.ts",
+        "src/hooks/**/*.ts",
+      ],
+      exclude: ["**/*.test.ts", "**/*.d.ts", "**/types.ts"],
+      thresholds: { lines: 70 },
+    },
   },
   resolve: {
     alias: {

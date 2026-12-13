@@ -25,16 +25,9 @@ import com.lingualoop.backend.shadowing.azure.ExpectedPhonemes;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Tạo IPA Mỹ bằng {@code espeak-ng -q --ipa -v en-us} và IPA Anh bằng {@code -v en-gb}, như cách seed sinh hai cột
- * (ADR 0007). Mỗi token (từ tách theo khoảng trắng) là một dòng stdin, nhờ đó số cụm IPA luôn bằng số từ của câu dù token
- * là số, từ ghép hay có dấu nháy. Dấu câu ở hai đầu token bị bỏ trước khi đọc; phần còn lại ({@code 20-somethings},
- * {@code I've}, {@code 3,500}) espeak tự đọc, các phần của một token được ghép thành một cụm. Text đi qua stdin, không qua
- * tham số dòng lệnh.
- * <p>
- * IPA Anh chỉ để hiển thị nên chỉ tạo cho câu đã có IPA Mỹ; câu nào thiếu thì để trống, không đoán.
- * <p>
- * Mỗi token được đọc riêng nên espeak ra dạng đầy đủ của từ chức năng ("a" thành "ˈeɪ", "to" thành "tˈuː"); dạng yếu chưa
- * làm ở giai đoạn này.
+ * Sinh IPA Mỹ (en-us) và Anh (en-gb) bằng espeak-ng (ADR 0007).
+ * Mỗi từ một dòng stdin để số cụm IPA khớp số từ. IPA Anh chỉ tạo khi đã có IPA Mỹ.
+ * Từ đọc riêng nên ra dạng đầy đủ ("a" → ˈeɪ), chưa có dạng yếu.
  */
 @Slf4j
 @Component

@@ -5,6 +5,9 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.nullValue;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -17,6 +20,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,9 +31,12 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
 import com.lingualoop.backend.TestcontainersConfiguration;
+import com.lingualoop.backend.lesson.ipa.IpaGenerator;
+import com.lingualoop.backend.lesson.ipa.IpaGenerator.SentenceIpa;
 import com.lingualoop.backend.report.ReportTestData;
 import com.lingualoop.backend.security.Role;
 
@@ -45,6 +52,7 @@ class ReportReviewApiIntegrationTest {
     @Autowired private MockMvc mockMvc;
     @Autowired private ReportTestData data;
     @Autowired private JdbcTemplate jdbc;
+    @MockitoBean private IpaGenerator ipa;
 
     private UUID teacherA;
     private UUID admin;
@@ -60,6 +68,8 @@ class ReportReviewApiIntegrationTest {
         student = data.user(Role.STUDENT, "Nguyễn An");
         lesson = data.lesson(teacherA, "Airport Check-in", true);
         sentence = data.sentence(lesson, "Where is the gate?", "Cửa", 3);
+        when(ipa.generate(anyList())).thenAnswer(inv -> ((List<?>) inv.getArgument(0)).stream()
+                .map(text -> new SentenceIpa("ipa-us", "ipa-uk")).toList());
     }
 
     private ResultActions as(UUID user, Role role, AbstractMockHttpServletRequestBuilder<?> request)
@@ -90,17 +100,17 @@ class ReportReviewApiIntegrationTest {
     void list_teacher_seesOnlyOwnContentErrorsWaitingTeacher_AC_XL_01() throws Exception {
         UUID second = data.sentence(lesson, "Gate three.", "Cổng ba", 6);
         report("translation", "waiting_teacher", Duration.ofHours(2));
-        data.sentenceReport(student, second, "ipa", "waiting_teacher", now.minus(Duration.ofHours(1)));
+        data.sentenceReport(student, second, "subtitle_en", "waiting_teacher", now.minus(Duration.ofHours(1)));
         report("offensive", "waiting_admin", Duration.ofHours(1));
-        report("ipa", "resolved", Duration.ofHours(1));
+        report("subtitle_en", "resolved", Duration.ofHours(1));
         UUID teacherB = data.user(Role.TEACHER, "Giáo viên B");
-        data.sentenceReport(student, data.sentence(data.lesson(teacherB, "B", true), "B.", "B", 1), "ipa",
-                "waiting_teacher", now);
+        data.sentenceReport(student, data.sentence(data.lesson(teacherB, "B", true), "B.", "B", 1),
+                "subtitle_en", "waiting_teacher", now);
 
         asTeacher(get(TEACHER))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.totalElements").value(2))
-                .andExpect(jsonPath("$.data.items[*].reason").value(contains("ipa", "translation")))
+                .andExpect(jsonPath("$.data.items[*].reason").value(contains("subtitle_en", "translation")))
                 .andExpect(jsonPath("$.data.items[0].containerName").value("Airport Check-in"));
     }
 
@@ -128,7 +138,7 @@ class ReportReviewApiIntegrationTest {
     @Test
     void detail_onlyAdminSeesReporterNameAndStats_AC_XL_08_AC_XL_10() throws Exception {
         UUID id = report("translation", "waiting_teacher", Duration.ofHours(1));
-        report("ipa", "rejected", Duration.ofDays(2));
+        report("subtitle_en", "rejected", Duration.ofDays(2));
 
         asTeacher(get(TEACHER + "/" + id))
                 .andExpect(jsonPath("$.data.reports[0].reporterName").value(nullValue()))
@@ -151,7 +161,7 @@ class ReportReviewApiIntegrationTest {
             data.sentenceReport(mild, data.sentence(lesson, "M" + i, "m", 40 + 3 * i), "other", "rejected",
                     now.minus(Duration.ofDays(1)));
         }
-        UUID open = data.sentenceReport(spammer, sentence, "ipa", "waiting_teacher", now);
+        UUID open = data.sentenceReport(spammer, sentence, "subtitle_en", "waiting_teacher", now);
         data.sentenceReport(mild, sentence, "translation", "waiting_teacher", now);
 
         asAdmin(get(ADMIN).param("frequentRejected", "true")
@@ -163,7 +173,7 @@ class ReportReviewApiIntegrationTest {
     @Test
     void list_overdueAfterSevenDays_AC_XL_11() throws Exception {
         UUID old = report("translation", "waiting_teacher", Duration.ofDays(8));
-        report("ipa", "waiting_teacher", Duration.ofDays(2));
+        report("subtitle_en", "waiting_teacher", Duration.ofDays(2));
 
         asTeacher(get(TEACHER).param("overdue", "true"))
                 .andExpect(jsonPath("$.data.totalElements").value(1))
@@ -230,21 +240,50 @@ class ReportReviewApiIntegrationTest {
 
     @Test
     void applyFix_choosesOneFixOfDuplicateGroup_AC_XL_20() throws Exception {
-        UUID first = data.sentenceReport(data.user(Role.STUDENT, "B"), sentence, "ipa", "waiting_teacher",
+        UUID first = data.sentenceReport(data.user(Role.STUDENT, "B"), sentence, "translation", "waiting_teacher",
                 now.minus(Duration.ofHours(3)));
-        UUID second = data.sentenceReport(data.user(Role.STUDENT, "C"), sentence, "ipa", "waiting_teacher",
+        UUID second = data.sentenceReport(data.user(Role.STUDENT, "C"), sentence, "translation", "waiting_teacher",
                 now.minus(Duration.ofHours(2)));
-        UUID newest = report("ipa", "waiting_teacher", Duration.ofHours(1));
-        data.setFix(first, "/ɡæt/", "ipa_us");
-        data.setFix(second, "/ɡeɪt/", "ipa_us");
-        data.setFix(newest, "/ɡeɪd/", "ipa_us");
+        UUID newest = report("translation", "waiting_teacher", Duration.ofHours(1));
+        data.setFix(first, "Cổng", "text_vi");
+        data.setFix(second, "Cửa ra máy bay", "text_vi");
+        data.setFix(newest, "Cửa ra", "text_vi");
 
         asTeacher(applyFix(newest, second)).andExpect(status().isNoContent());
-        asTeacher(action(TEACHER + "/" + newest + "/resolve", "Đã sửa IPA")).andExpect(status().isNoContent());
+        asTeacher(action(TEACHER + "/" + newest + "/resolve", "Đã sửa bản dịch")).andExpect(status().isNoContent());
 
-        assertThat(data.field("sentences", sentence, "ipa_us")).isEqualTo("/ɡeɪt/");
+        assertThat(data.field("sentences", sentence, "text_vi")).isEqualTo("Cửa ra máy bay");
         assertThat(List.of(data.status(first), data.status(second), data.status(newest)))
                 .containsOnly("resolved");
+    }
+
+    @Test
+    @DisplayName("BUG-002 #65 · AC-BH-35: áp dụng bản sửa câu tiếng Anh tạo lại IPA theo câu mới")
+    void applyFix_subtitleEn_regeneratesIpa_AC_XL_19_AC_BH_35() throws Exception {
+        data.updateSentence(sentence, "ipa_us", "/old-us/");
+        data.updateSentence(sentence, "ipa_uk", "/old-uk/");
+        UUID id = report("subtitle_en", "waiting_teacher", Duration.ofHours(1));
+        data.setFix(id, "Where is gate 3?", "text_en");
+
+        asTeacher(applyFix(id, id)).andExpect(status().isNoContent());
+
+        assertThat(data.field("sentences", sentence, "text_en")).isEqualTo("Where is gate 3?");
+        assertThat(data.field("sentences", sentence, "ipa_us")).isEqualTo("ipa-us");
+        assertThat(data.field("sentences", sentence, "ipa_uk")).isEqualTo("ipa-uk");
+        verify(ipa).generate(List.of("Where is gate 3?"));
+    }
+
+    @Test
+    @DisplayName("BUG-002 #65 · BR-BH-13: bản sửa IPA của báo cáo cũ về câu không áp dụng được")
+    void applyFix_legacySentenceIpaFix_isRejected_AC_XL_21() throws Exception {
+        data.updateSentence(sentence, "ipa_us", "/old-us/");
+        UUID id = report("ipa", "waiting_teacher", Duration.ofHours(1));
+        data.setFix(id, "/hand-made/", "ipa_us");
+
+        asTeacher(applyFix(id, id)).andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("REPORT_FIX_UNAVAILABLE"));
+
+        assertThat(data.field("sentences", sentence, "ipa_us")).isEqualTo("/old-us/");
     }
 
     @Test
@@ -307,31 +346,32 @@ class ReportReviewApiIntegrationTest {
 
     @Test
     void resolve_onlyChosenFixFieldCounts_AC_XL_27() throws Exception {
-        UUID id = report("ipa", "waiting_teacher", Duration.ofHours(1));
-        data.setFix(id, "/ɡeɪt/", "ipa_us");
+        UUID card = data.card(data.deck(teacherA, "TOEIC " + UUID.randomUUID(), true), "sustain", "duy");
+        UUID id = data.cardReport(student, card, "meaning", "waiting_teacher", now.minus(Duration.ofHours(1)));
+        data.setFix(id, "duy trì", "meaning_vi");
 
-        data.updateSentence(sentence, "ipa_uk", "/ɡeɪt/");
+        data.updateCard(card, "definition_en", "to keep something going");
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa"))
                 .andExpect(status().isUnprocessableContent())
-                .andExpect(jsonPath("$.details.fields").value(contains("ipa_us")));
-        data.updateSentence(sentence, "ipa_us", "/ɡeɪt/");
+                .andExpect(jsonPath("$.details.fields").value(contains("meaning_vi")));
+        data.updateCard(card, "meaning_vi", "duy trì");
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa")).andExpect(status().isNoContent());
     }
 
     @Test
     void resolve_withoutChangingField_isRejected_AC_XL_26_AC_XL_27() throws Exception {
-        UUID id = report("ipa", "waiting_teacher", Duration.ofHours(1));
+        UUID id = report("subtitle_en", "waiting_teacher", Duration.ofHours(1));
 
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa"))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code").value("REPORT_NOT_FIXED"))
-                .andExpect(jsonPath("$.details.fields").value(contains("ipa_us", "ipa_uk")));
+                .andExpect(jsonPath("$.details.fields").value(contains("text_en")));
         data.updateSentence(sentence, "text_vi", "Cổng");
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa")).andExpect(status().isUnprocessableContent());
-        data.updateSentence(sentence, "ipa_us", "/ɡeɪt/");
-        data.updateSentence(sentence, "ipa_us", "/ɡæt/");
+        data.updateSentence(sentence, "text_en", "Where is gate 3?");
+        data.updateSentence(sentence, "text_en", "Where is the gate?");
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa")).andExpect(status().isUnprocessableContent());
-        data.updateSentence(sentence, "ipa_us", "/ɡeɪt/");
+        data.updateSentence(sentence, "text_en", "Where is gate 3?");
         asTeacher(action(TEACHER + "/" + id + "/resolve", "Đã sửa")).andExpect(status().isNoContent());
 
         assertThat(data.status(id)).isEqualTo("resolved");
@@ -342,7 +382,7 @@ class ReportReviewApiIntegrationTest {
         UUID offensive = report("offensive", "waiting_admin", Duration.ofHours(1));
         UUID teacherB = data.user(Role.TEACHER, "Giáo viên B");
         UUID ofB = data.sentenceReport(student, data.sentence(data.lesson(teacherB, "B", true), "B.", "B", 1),
-                "ipa", "waiting_teacher", now);
+                "subtitle_en", "waiting_teacher", now);
 
         asTeacher(action(TEACHER + "/" + offensive + "/resolve", "x")).andExpect(status().isForbidden());
         asTeacher(action(TEACHER + "/" + ofB + "/resolve", "x")).andExpect(status().isForbidden());
@@ -431,7 +471,7 @@ class ReportReviewApiIntegrationTest {
     void rejectAll_byReporter_onlyThatStudentsOpenReports_AC_XL_32() throws Exception {
         UUID a = report("translation", "waiting_teacher", Duration.ofHours(2));
         UUID b = report("offensive", "waiting_admin", Duration.ofHours(1));
-        UUID done = report("ipa", "resolved", Duration.ofHours(1));
+        UUID done = report("subtitle_en", "resolved", Duration.ofHours(1));
         UUID otherStudent = data.user(Role.STUDENT, "Lê Chi");
         UUID theirs = data.sentenceReport(otherStudent, sentence, "translation", "waiting_teacher", now);
 

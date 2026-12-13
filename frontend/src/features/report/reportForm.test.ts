@@ -2,6 +2,7 @@ import { AxiosError, AxiosHeaders, type AxiosResponse } from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { reportApi, toReportApiError } from "./api";
 import {
+  canApplyFix,
   DEFAULT_REPORT_FILTER,
   defaultFixField,
   isFiltered,
@@ -19,8 +20,8 @@ const { get, post } = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
 vi.mock("@/api/axiosClient", () => ({ axiosClient: { get, post } }));
 
 describe("REASONS (BR-BC-05)", () => {
-  it("có đúng 6 lý do cho câu và 6 cho thẻ, đều có Phản cảm và Khác", () => {
-    expect(REASONS.sentence).toEqual(["subtitle_en", "ipa", "translation", "timing", "offensive", "other"]);
+  it("BUG-002 #65: câu có 5 lý do (không có Sai phiên âm vì IPA do hệ thống tạo), thẻ có 6, đều có Phản cảm và Khác", () => {
+    expect(REASONS.sentence).toEqual(["subtitle_en", "translation", "timing", "offensive", "other"]);
     expect(REASONS.card).toEqual(["word", "phonetic", "meaning", "example", "offensive", "other"]);
   });
 });
@@ -28,7 +29,7 @@ describe("REASONS (BR-BC-05)", () => {
 describe("reasonFilterGroups (BR-BC-05, BR-XL-01)", () => {
   it("không chọn loại: nhóm Câu, nhóm Thẻ, rồi nhóm chung ở cuối; giáo viên không có Phản cảm", () => {
     expect(reasonFilterGroups("", "admin")).toEqual([
-      { group: "sentence", reasons: ["subtitle_en", "ipa", "translation", "timing"] },
+      { group: "sentence", reasons: ["subtitle_en", "translation", "timing"] },
       { group: "card", reasons: ["word", "phonetic", "meaning", "example"] },
       { group: "common", reasons: ["offensive", "other"] },
     ]);
@@ -41,9 +42,19 @@ describe("reasonFilterGroups (BR-BC-05, BR-XL-01)", () => {
 
   it("đổi loại nội dung thì lý do không hợp bị bỏ", () => {
     expect(reasonFitsType("ipa", "card")).toBe(false);
+    expect(reasonFitsType("ipa", "sentence")).toBe(false);
     expect(reasonFitsType("phonetic", "card")).toBe(true);
     expect(reasonFitsType("other", "sentence")).toBe(true);
     expect(reasonFitsType("ipa", "")).toBe(true);
+  });
+});
+
+describe("canApplyFix (BR-XL-10)", () => {
+  it("BUG-002 #65 · BR-BH-13: báo cáo cũ Sai IPA của câu không áp dụng được bản sửa; IPA của thẻ thì được", () => {
+    expect(canApplyFix("ipa", "sentence")).toBe(false);
+    expect(canApplyFix("phonetic", "card")).toBe(true);
+    expect(canApplyFix("subtitle_en", "sentence")).toBe(true);
+    expect(canApplyFix("other", "sentence")).toBe(false);
   });
 });
 
@@ -55,7 +66,7 @@ describe("validateReportForm (AC-BC-03)", () => {
   });
 
   it("lý do có bản sửa mà bản sửa trống hoặc chỉ khoảng trắng", () => {
-    expect(validateReportForm({ reason: "ipa", fixField: "ipa_us", suggestedFix: "   ", description: "" })).toEqual({
+    expect(validateReportForm({ reason: "phonetic", fixField: "ipa_us", suggestedFix: "   ", description: "" })).toEqual({
       suggestedFix: "NotBlank",
     });
   });
@@ -72,10 +83,10 @@ describe("validateReportForm (AC-BC-03)", () => {
   it("so bản sửa với đúng trường đã chọn", () => {
     const current = { ipa_us: "/ɡæt/", ipa_uk: "/ɡeɪt/" };
     expect(
-      validateReportForm({ reason: "ipa", fixField: "ipa_uk", suggestedFix: "/ɡæt/", description: "" }, current),
+      validateReportForm({ reason: "phonetic", fixField: "ipa_uk", suggestedFix: "/ɡæt/", description: "" }, current),
     ).toEqual({});
     expect(
-      validateReportForm({ reason: "ipa", fixField: "ipa_uk", suggestedFix: "/ɡeɪt/", description: "" }, current),
+      validateReportForm({ reason: "phonetic", fixField: "ipa_uk", suggestedFix: "/ɡeɪt/", description: "" }, current),
     ).toEqual({ suggestedFix: "Different" });
   });
 
