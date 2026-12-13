@@ -11,6 +11,7 @@ import { contentTransferPath } from "@/features/user";
 import { useListReturnPath } from "@/hooks/useListParams";
 import { useReportDetail } from "../hooks";
 import { reportListPath, contentEditPath } from "../paths";
+import { canApplyFix } from "../reportForm";
 import { cellText, compareRows, formatDateTime, statusKey } from "../reportFormat";
 import type { ReportApiError, ReportDetail, ReportEntry, ReviewRole } from "../types";
 import ApplyFixDialog from "./ApplyFixDialog";
@@ -96,8 +97,9 @@ function DetailBody({
   const hasSnapshot = Object.keys(detail.snapshot).length > 0;
   const can = (action: string) => detail.actions.includes(action as never);
   const editPath = role === "teacher" ? contentEditPath(item) : null;
-  // Chỉ giáo viên chủ, khi dòng còn chờ mình xử lý, mới áp dụng được bản sửa đề xuất (BR-XL-10).
-  const canApply = role === "teacher" && can("resolve");
+  // Chỉ giáo viên chủ, khi dòng còn chờ mình xử lý, mới áp dụng được bản sửa đề xuất (BR-XL-10); báo cáo cũ về IPA
+  // của câu không áp dụng được vì IPA câu không sửa tay (BR-BH-13).
+  const canApply = role === "teacher" && can("resolve") && canApplyFix(item.reason, item.targetType);
 
   return (
     <>

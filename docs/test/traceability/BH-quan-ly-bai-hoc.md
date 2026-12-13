@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/BH-quan-ly-bai-hoc/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp dụng.
+Tổng hợp: 107 AC, 71 đã có test, 3 một phần, 29 thiếu, 4 không áp dụng.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -47,9 +47,9 @@ Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp
 | AC-BH-31 | Bài đã bị xóa trong lúc sửa | UC-BH-04 | A | LessonManageApiIntegrationTest.updateInfo_otherTeacherOrDeleted_AC_BH_30_31 | Đã có |
 | AC-BH-32 | Hủy chỉnh sửa | UC-BH-04 |  |  | Thiếu |
 | AC-BH-33 | Mất kết nối khi lưu | UC-BH-04 |  |  | Thiếu |
-| AC-BH-34 | Sửa câu tiếng Anh và bản dịch | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_savesTranslationAndIpaWithoutAudit_AC_BH_34_35_36; sentenceDraft.test.ts "chỉ gửi câu đã đổi và câu đã chọn xóa" | Đã có |
-| AC-BH-35 | IPA được tạo lại khi sửa câu tiếng Anh | UC-BH-05 | D | Chưa có: test hiện tại chỉ kiểm lưu IPA gửi lên, chưa kiểm tạo lại IPA khi câu tiếng Anh đổi | Thiếu |
-| AC-BH-36 | Sửa mốc thời gian | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_savesTranslationAndIpaWithoutAudit_AC_BH_34_35_36; sentenceDraft.test.ts "định dạng và đọc lại mốc thời gian" | Đã có |
+| AC-BH-34 | Sửa câu tiếng Anh và bản dịch | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_savesTranslationAndTimesWithoutAudit_AC_BH_34_36; sentenceDraft.test.ts "chỉ gửi câu đã đổi và câu đã chọn xóa" | Đã có |
+| AC-BH-35 | IPA được tạo lại khi sửa câu tiếng Anh | UC-BH-05 | D | LessonManageApiIntegrationTest.updateSentences_textChangedWithOldIpa_regeneratesIpaAndIgnoresClientIpa_AC_BH_35; ReportReviewApiIntegrationTest.applyFix_subtitleEn_regeneratesIpa_AC_XL_19_AC_BH_35; `frontend/src/features/lesson/manage/sentenceDraft.test.ts` | Đã có |
+| AC-BH-36 | Sửa mốc thời gian | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_savesTranslationAndTimesWithoutAudit_AC_BH_34_36; sentenceDraft.test.ts "định dạng và đọc lại mốc thời gian" | Đã có |
 | AC-BH-37 | Mốc thời gian không hợp lệ | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_invalidTimesOrText_rejectsAll_AC_BH_37_38; sentenceDraft.test.ts "báo mốc chồng lấn câu kề bên", "báo đoạn ngắn hơn 0,5 giây…" | Đã có |
 | AC-BH-38 | Câu tiếng Anh để trống hoặc quá dài | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_invalidTimesOrText_rejectsAll_AC_BH_37_38; sentenceDraft.test.ts "câu tiếng Anh trống hoặc bản dịch 501 ký tự" | Đã có |
 | AC-BH-39 | Xóa câu | UC-BH-05 | A | LessonManageApiIntegrationTest.updateSentences_deleteRenumbers_AC_BH_39; sentenceDraft.test.ts "chỉ gửi câu đã đổi và câu đã chọn xóa" | Đã có |

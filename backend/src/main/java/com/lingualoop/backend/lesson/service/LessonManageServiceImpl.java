@@ -225,8 +225,9 @@ class LessonManageServiceImpl implements LessonManageService {
             remaining.add(e == null
                     ? new Draft(s.getId(), s.getId(), s.getTextEn(), s.getIpaUs(), s.getIpaUk(), s.getTextVi(),
                             s.getStartMs(), s.getEndMs())
-                    : new Draft(s.getId(), s.getId(), strip(e.textEn()), blankToNull(e.ipaUs()),
-                            blankToNull(e.ipaUk()), blankToNull(e.textVi()), e.startMs(), e.endMs()));
+                    // IPA không sửa tay (BR-BH-13): giữ IPA đang lưu, fillMissingIpa tạo lại nếu đổi chữ.
+                    : new Draft(s.getId(), s.getId(), strip(e.textEn()), s.getIpaUs(), s.getIpaUk(),
+                            blankToNull(e.textVi()), e.startMs(), e.endMs()));
         }
         Set<String> keys = new HashSet<>();
         for (NewSentence n : request.added()) {
@@ -234,8 +235,8 @@ class LessonManageServiceImpl implements LessonManageService {
             if (key == null || !keys.add(key)) {
                 throw new FieldValidationException("added.key", "NotBlank");
             }
-            remaining.add(new Draft(key, null, strip(n.textEn()), blankToNull(n.ipaUs()), blankToNull(n.ipaUk()),
-                    blankToNull(n.textVi()), n.startMs(), n.endMs()));
+            remaining.add(new Draft(key, null, strip(n.textEn()), null, null, blankToNull(n.textVi()), n.startMs(),
+                    n.endMs()));
         }
 
         List<Map<String, Object>> errors = validateSentences(remaining, lesson.getDurationSec() * 1000);
@@ -295,16 +296,15 @@ class LessonManageServiceImpl implements LessonManageService {
     }
 
     /**
-     * Câu mới, hoặc câu đổi chữ tiếng Anh mà IPA để trống (trình duyệt xóa IPA cũ khi tách, gộp câu), được tạo lại IPA
-     * bằng công cụ phiên âm, không tốn credit (BR-BH-14). Không tạo được thì để trống, giáo viên nhập tay.
+     * Câu mới và câu đổi chữ tiếng Anh được tạo lại IPA bằng công cụ phiên âm, không tốn credit (BR-BH-13, BR-BH-14);
+     * IPA trình duyệt gửi kèm bị bỏ qua. Không tạo được thì IPA để trống.
      */
     private List<Draft> fillMissingIpa(List<Draft> drafts, Map<UUID, Sentence> byId) {
         List<Integer> targets = new ArrayList<>();
         for (int i = 0; i < drafts.size(); i++) {
             Draft d = drafts.get(i);
             Sentence old = d.id() == null ? null : byId.get(d.id());
-            boolean textChanged = old == null || !Objects.equals(old.getTextEn(), d.textEn());
-            if (d.ipaUs() == null && textChanged) {
+            if (old == null || !Objects.equals(old.getTextEn(), d.textEn())) {
                 targets.add(i);
             }
         }
@@ -321,7 +321,7 @@ class LessonManageServiceImpl implements LessonManageService {
     }
 
     /**
-     * Kiểm các câu còn lại theo BR-BH-09: câu tiếng Anh 1 đến 500 ký tự; IPA, bản dịch tối đa 500; mốc bắt đầu nhỏ hơn
+     * Kiểm các câu còn lại theo BR-BH-09: câu tiếng Anh 1 đến 500 ký tự; bản dịch tối đa 500; mốc bắt đầu nhỏ hơn
      * mốc kết thúc, đoạn ít nhất 0,5 giây, không vượt độ dài video và không chồng lấn câu kề bên.
      */
     private static List<Map<String, Object>> validateSentences(List<Draft> drafts, int videoMs) {
@@ -331,12 +331,6 @@ class LessonManageServiceImpl implements LessonManageService {
                 errors.add(error(d.key(), "textEn", "NotBlank"));
             } else if (tooLong(d.textEn())) {
                 errors.add(error(d.key(), "textEn", "Size"));
-            }
-            if (tooLong(d.ipaUs())) {
-                errors.add(error(d.key(), "ipaUs", "Size"));
-            }
-            if (tooLong(d.ipaUk())) {
-                errors.add(error(d.key(), "ipaUk", "Size"));
             }
             if (tooLong(d.textVi())) {
                 errors.add(error(d.key(), "textVi", "Size"));

@@ -186,10 +186,12 @@ class ReportReviewServiceImpl implements ReportReviewService {
                 .filter(e -> e.id().equals(entryId))
                 .findFirst()
                 .orElseThrow(() -> new BusinessException(ErrorCode.REPORT_NOT_FOUND));
-        if (entry.suggestedFix() == null || entry.fixField() == null) {
+        ReportTargetType type = targetTypeOf(item);
+        // Lý do không còn gửi được (Sai IPA của câu) thì bản sửa cũ cũng không áp dụng được (BR-BH-13).
+        boolean applicable = ReportReason.fromValue(item.reason()).filter(r -> r.appliesTo(type)).isPresent();
+        if (entry.suggestedFix() == null || entry.fixField() == null || !applicable) {
             throw new BusinessException(ErrorCode.REPORT_FIX_UNAVAILABLE);
         }
-        ReportTargetType type = targetTypeOf(item);
         // Áp dụng bản sửa là sửa nội dung, không ghi nhật ký; lần đánh dấu Đã xử lý sau đó mới ghi (BR-NK-18).
         if (type == ReportTargetType.SENTENCE) {
             lessons.applyReportFix(item.targetId(), entry.fixField(), entry.suggestedFix());

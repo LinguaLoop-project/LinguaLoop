@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -299,21 +300,44 @@ class LessonManageApiIntegrationTest {
     // ------------------------------------------------------------------ UC-BH-05 sửa câu
 
     @Test
-    void updateSentences_savesTranslationAndIpaWithoutAudit_AC_BH_34_35_36() throws Exception {
+    void updateSentences_savesTranslationAndTimesWithoutAudit_AC_BH_34_36() throws Exception {
         UUID id = lesson(teacherA, "L", "draft");
         List<UUID> s = sentences(id, 3);
 
         asA(put(TEACHER_URL + "/" + id + "/sentences").content("""
-                {"sentences":[{"id":"%s","textEn":"Sentence 1","ipaUs":"new ipa","textVi":"Bản dịch mới",
+                {"sentences":[{"id":"%s","textEn":"Sentence 1","textVi":"Bản dịch mới",
                   "startMs":1000,"endMs":1600}]}""".formatted(s.get(1))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.sentences[1].textVi").value("Bản dịch mới"))
-                .andExpect(jsonPath("$.data.sentences[1].ipaUs").value("new ipa"))
                 .andExpect(jsonPath("$.data.sentences[1].endMs").value(1600))
                 .andExpect(jsonPath("$.data.sentences[0].textVi").value("Câu 0"));
 
         // Sửa câu không ghi nhật ký (BR-NK-18)
         assertThat(auditCount(s.get(1), "update")).isZero();
+    }
+
+    @Test
+    @DisplayName("BUG-002 #65 · AC-BH-35: IPA tạo lại theo câu mới, bỏ qua IPA client gửi")
+    void updateSentences_textChangedWithOldIpa_regeneratesIpaAndIgnoresClientIpa_AC_BH_35() throws Exception {
+        UUID id = lesson(teacherA, "L", "draft");
+        List<UUID> s = sentences(id, 3);
+        jdbc.update("UPDATE sentences SET ipa_us = 'old-us', ipa_uk = 'old-uk' WHERE lesson_id = ?", id);
+
+        // Câu #1 đổi chữ nhưng gửi kèm IPA cũ; câu #2 giữ chữ nhưng gửi IPA tùy ý.
+        asA(put(TEACHER_URL + "/" + id + "/sentences").content("""
+                {"sentences":[
+                  {"id":"%s","textEn":"I have a pen","ipaUs":"old-us","ipaUk":"old-uk","textVi":"Câu 0",
+                   "startMs":0,"endMs":900},
+                  {"id":"%s","textEn":"Sentence 1","ipaUs":"hand-made","ipaUk":"hand-made","textVi":"Câu 1",
+                   "startMs":1000,"endMs":1900}]}""".formatted(s.get(0), s.get(1))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.sentences[0].textEn").value("I have a pen"))
+                .andExpect(jsonPath("$.data.sentences[0].ipaUs").value("ipa-us"))
+                .andExpect(jsonPath("$.data.sentences[0].ipaUk").value("ipa-uk"))
+                .andExpect(jsonPath("$.data.sentences[1].ipaUs").value("old-us"))
+                .andExpect(jsonPath("$.data.sentences[1].ipaUk").value("old-uk"))
+                .andExpect(jsonPath("$.data.sentences[2].ipaUs").value("old-us"));
+        verify(ipa).generate(List.of("I have a pen"));
     }
 
     @Test
