@@ -58,6 +58,7 @@ Mỗi lỗi gắn thêm một nhãn `severity:blocker|critical|major|minor` và 
 | BUG-008 | Nút "Dùng thử Pro" và nâng cấp dẫn tới trang 404 | Major | Đóng | P2 | Lâm | AC-TC-32 | #107 | liên kết nâng cấp Pro (internalLinks.test.ts) | 2026-12-04 | 2026-12-05 |
 | BUG-009 | Nhấn Space trong phiên gia sư theo câu làm trang bị cuộn | Minor | Đóng | P2 | Lâm | AC-AI-33 | #105 | phím Space trong phiên gia sư (rules.test.ts) | 2026-12-04 | 2026-12-05 |
 | BUG-010 | Làm xong một chế độ thì bài bị tính là hoàn thành (lọc Đã xong, thống kê, bỏ lưu hàng loạt) | Major | Đã sửa | P2 | Lâm | AC-TC-04, AC-TC-37, AC-TC-43 | #121 | search_finishingOnlyOneModeKeepsTheLessonInProgress_AC_TC_04 (LessonLibraryIntegrationTest) | 2026-12-06 | 2026-12-06 |
+| BUG-011 | Gợi ý bản dịch báo lỗi nhưng vẫn trừ credit | Critical | Đã sửa | P1 | Kế | AC-BH-74, AC-BH-91, AC-BH-108 | #79 | LessonManageApiIntegrationTest.suggest_failsAfterTranslation_chargesNothing_AC_BH_74; SentenceTranslatorTest.stops_before_the_total_timeout_and_keeps_the_translated_part_AC_BH_108; errors.test.ts "BUG-011 #79 · AC-BH-91" | 2026-11-26 | — |
 
 <!-- Mẫu một dòng (đổi XXX thành số thứ tự, ví dụ BUG-001). Giữ nguyên thứ tự 4 cột đầu vì script báo cáo đọc theo vị trí:
 | BUG-XXX | Đăng nhập sai 5 lần không khóa | Critical | Đóng | P1 | Kế | AC-TK-13 | #123 | LoginIntegrationTest.login_fifthWrongPassword_locksAccountFor15Minutes_AC_TK_13 | 2026-11-01 | 2026-11-02 |

@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/BH-quan-ly-bai-hoc/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp dụng.
+Tổng hợp: 108 AC, 72 đã có test, 3 một phần, 29 thiếu, 4 không áp dụng.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -105,9 +105,10 @@ Tổng hợp: 107 AC, 70 đã có test, 3 một phần, 30 thiếu, 4 không áp
 | AC-BH-71 | Ghi đè cần xác nhận | UC-BH-10 |  |  | Thiếu |
 | AC-BH-72 | Không đủ credit cho các câu đã chọn | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72; CreditServiceIntegrationTest.requireCanStart_everyUnit_isChecked | Đã có |
 | AC-BH-73 | AI không trả gợi ý cho một số câu | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiAnswersOnlySomeSentences_chargesOnlyThose_AC_BH_73 | Đã có |
-| AC-BH-74 | Lỗi hệ thống không trừ credit | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiFailure_keepsCellsEmpty_AC_BH_74 | Đã có |
+| AC-BH-74 | Lỗi hệ thống không trừ credit | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiFailure_keepsCellsEmpty_AC_BH_74; LessonManageApiIntegrationTest.suggest_failsAfterTranslation_chargesNothing_AC_BH_74 | Đã có |
 | AC-BH-75 | Gợi ý chưa lưu thì không đổi nội dung bài | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75 | Đã có |
-| AC-BH-91 | Mất kết nối khi tạo gợi ý | UC-BH-10 |  |  | Thiếu |
+| AC-BH-91 | Không nhận được kết quả gợi ý | UC-BH-10 | A | errors.test.ts "BUG-011 #79 · AC-BH-91: không nhận được phản hồi thì nhắc xem số dư, không báo 'chưa lưu'" | Đã có |
+| AC-BH-108 | Dừng khi vượt giới hạn tổng thời gian | UC-BH-10 | B | SentenceTranslatorTest.stops_before_the_total_timeout_and_keeps_the_translated_part_AC_BH_108 | Đã có |
 | AC-BH-97 | (Bỏ) Tạo lại IPA khi hết credit | UC-BH-10 | A | UC-BH-10 chỉ gợi ý bản dịch; IPA tạo tự động không tốn credit | Không áp dụng |
 | AC-BH-107 | Chọn nhanh các câu thiếu bản dịch | UC-BH-10 |  |  | Thiếu |
 | AC-BH-22 | (Bỏ) Tạo bài không cần credit | UC-BH-03 | A | Tạo bài trừ credit mỗi bài (ADR 0013), thay bằng AC-BH-102 | Không áp dụng |

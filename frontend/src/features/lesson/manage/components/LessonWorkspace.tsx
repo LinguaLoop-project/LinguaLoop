@@ -10,7 +10,7 @@ import { TakedownNotice, useIsTakenDown } from "@/features/report";
 import { toast } from "@/stores/toastStore";
 import { useListReturnPath } from "@/hooks/useListParams";
 import { lessonActions, type LessonAction } from "../actions";
-import { errorMessage } from "../errors";
+import { errorMessage, suggestErrorMessage } from "../errors";
 import { lessonManageKeys, useSuggest, useUpdateSentences } from "../hooks";
 import { ADMIN_LESSONS_PATH, TEACHER_LESSONS_PATH } from "../paths";
 import {
@@ -282,10 +282,13 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
       { sentences: targets.map((r) => ({ id: r.id, textEn: r.textEn.trim() })), translation: true, ipa: false },
       {
         onSuccess: (result) => applySuggestions(result, suggestRetry.mode),
-        onError: (e) => setRetryError(errorMessage(t, e)),
+        onError: (e) => setRetryError(suggestErrorMessage(t, e)),
       },
     );
   };
+
+  // Câu đang chờ gợi ý lại: khóa sửa, nếu không gõ vào ô trống lúc chờ thì gợi ý bị bỏ mà credit vẫn bị trừ (BUG-011).
+  const awaitingIds = retrySuggest.isPending && suggestRetry ? new Set(suggestRetry.ids) : null;
 
   /** Bài chưa đủ điều kiện xuất bản: mở câu đầu tiên còn thiếu bản dịch (UC-BH-06 2a). */
   const openFirstMissing = () => {
@@ -484,13 +487,14 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
             <ol className="flex flex-col gap-2.5">
               {rows.map((row) => {
                 const index = alive.indexOf(row);
+                const awaiting = awaitingIds?.has(row.id) ?? false;
                 return (
                   <SentenceCard
                     key={row.id}
                     row={row}
                     index={index < 0 ? rows.indexOf(row) : index}
-                    editable={editable}
-                    editing={editing.has(row.id)}
+                    editable={editable && !awaiting}
+                    editing={editing.has(row.id) && !awaiting}
                     active={activeId === row.id}
                     playing={player.playingKey === row.id}
                     changed={editable && isRowChanged(row, originals.get(row.id))}

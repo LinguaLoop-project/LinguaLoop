@@ -704,6 +704,24 @@ class LessonManageApiIntegrationTest {
         assertThat(balance(teacherA)).isEqualTo(100); // lỗi hệ thống không trừ credit
     }
 
+    /** BUG-011 (#79): AI đã dịch xong nhưng bước sau lỗi, giáo viên không nhận được bản dịch thì không bị trừ. */
+    @Test
+    void suggest_failsAfterTranslation_chargesNothing_AC_BH_74() throws Exception {
+        UUID id = lesson(teacherA, "L", "draft");
+        List<UUID> s = sentences(id, 1);
+        when(gemini.generate(any())).thenReturn(new Result("{\"items\":[{\"id\":0,\"vi\":\"Một\"}]}", 300, 100));
+        when(ipa.generate(anyList())).thenThrow(new IllegalStateException("espeak-ng lỗi"));
+
+        asA(post(TEACHER_URL + "/" + id + "/suggestions").content("""
+                {"sentences":[{"id":"%s","textEn":"Sentence 0"}],"translation":true,"ipa":true}"""
+                .formatted(s.get(0))))
+                .andExpect(status().isInternalServerError());
+
+        assertThat(balance(teacherA)).isEqualTo(100);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_usage_logs WHERE user_id = ? "
+                + "AND feature = 'lesson_suggest' AND status = 'success'", Integer.class, teacherA)).isZero();
+    }
+
     @Test
     void suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72() throws Exception {
         UUID id = lesson(teacherA, "L", "draft");

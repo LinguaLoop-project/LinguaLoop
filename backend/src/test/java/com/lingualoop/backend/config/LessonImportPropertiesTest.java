@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 class LessonImportPropertiesTest {
 
     private static LessonImportProperties withThinkingLevel(String level) {
-        return new LessonImportProperties(null, null, null, null, null, null, null, level, null, null);
+        return new LessonImportProperties(null, null, null, null, null, null, null, null, level, null, null);
     }
 
     @Test

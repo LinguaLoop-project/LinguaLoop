@@ -1,5 +1,8 @@
 package com.lingualoop.backend.lesson.transcript;
 
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -31,7 +34,7 @@ public class SentenceTranslator {
     public enum Outcome {
         /** Mọi câu đã có bản dịch. */
         COMPLETE,
-        /** Gemini lỗi; các câu chưa dịch để trống. */
+        /** Gemini lỗi hoặc hết tổng thời gian cho phép; các câu chưa dịch để trống. */
         AI_FAILED
     }
 
@@ -65,10 +68,19 @@ public class SentenceTranslator {
 
     private final GeminiJsonClient gemini;
     private final LessonImportProperties properties;
+    private final Clock clock;
 
+    /**
+     * Dịch theo lô, dừng sớm khi Gemini lỗi hoặc khi lô kế tiếp có thể kéo quá tổng thời gian cho phép
+     * ({@code translate-total-timeout}): kết quả phải về tới client trước khi client bỏ cuộc, nếu không giáo viên bị trừ
+     * credit cho bản dịch mình không nhận được (BUG-011).
+     */
     public Translation translate(List<String> sentences) {
         String[] result = new String[sentences.size()];
         int batchSize = properties.translateBatchSize();
+        Instant deadline = clock.instant().plus(properties.translateTotalTimeout());
+        // Một lô gọi Gemini tối đa hai lần (lần đầu quá tải hoặc hết giờ thì thử model còn lại), nghỉ 1 giây ở giữa
+        Duration worstBatch = properties.translateTimeout().multipliedBy(2).plusSeconds(1);
         Outcome outcome = Outcome.COMPLETE;
         // Model chính quá tải ở một lô thì các lô sau gọi thẳng model dự phòng, khỏi mất thêm một lần 503 mỗi lô
         boolean preferFallback = false;
@@ -77,6 +89,12 @@ public class SentenceTranslator {
 
         for (int from = 0; from < sentences.size(); from += batchSize) {
             int to = Math.min(from + batchSize, sentences.size());
+            if (from > 0 && clock.instant().plus(worstBatch).isAfter(deadline)) {
+                log.warn("Dừng gợi ý dịch ở lô {}-{}: có thể vượt tổng thời gian {}", from, to,
+                        properties.translateTotalTimeout());
+                outcome = Outcome.AI_FAILED;
+                break;
+            }
             Request request = Request.text(prompt(sentences, result, from, to), properties.translateTimeout(),
                     properties.thinkingLevel());
             Result reply;

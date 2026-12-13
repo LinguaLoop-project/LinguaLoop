@@ -23,7 +23,7 @@ import type {
 const REQUEST_TIMEOUT_MS = 15_000;
 /** Tạo bài: lấy phụ đề, chia câu và tạo IPA; video dài có thể mất vài chục giây. */
 const CREATE_TIMEOUT_MS = 3 * 60_000;
-/** Gợi ý cho cả bài gọi Gemini nhiều lô. */
+/** Gợi ý cho cả bài gọi Gemini nhiều lô; phải lớn hơn tổng thời gian dịch của server (`translate-total-timeout`, 2 phút). */
 const SUGGEST_TIMEOUT_MS = 3 * 60_000;
 
 /** Đổi lỗi axios thành `LessonApiError`; không có phản hồi (mất mạng, hết thời gian) là "network". */

@@ -17,6 +17,16 @@ export function errorMessage(t: TFunction, error: unknown): string {
 }
 
 /**
+ * Câu báo lỗi của gợi ý bản dịch (UC-BH-10 4c). Không nhận được phản hồi (hết thời gian chờ hoặc mất kết nối) thì
+ * không dùng câu "chưa lưu" mà nói chưa nhận được gợi ý và nhắc xem số dư trước khi thử lại (BUG-011).
+ */
+export function suggestErrorMessage(t: TFunction, error: unknown): string {
+  const e = error as Partial<LessonApiError> | null;
+  if (e?.kind === "network") return t("suggest.noResponse");
+  return errorMessage(t, error);
+}
+
+/**
  * Lỗi do danh sách đang mở đã cũ (bài đã đổi trạng thái hoặc bị xóa ở cửa sổ khác, không có quyền): báo rồi đóng hộp
  * để danh sách tự làm mới. Lỗi kết nối hoặc máy chủ: giữ hộp để thử lại.
  */
