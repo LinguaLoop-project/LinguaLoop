@@ -383,7 +383,7 @@ export default function AiChatPage() {
 
             {!locked && mode === "text" && (
               <div hidden={!!reviewId}>
-                <TextChatPanel key={run} lessonId={lessonId} onAgain={again} onBack={() => navigate(lessonPath)} />
+                <TextChatPanel key={run} lessonId={lessonId} playClip={playClip} onAgain={again} onBack={() => navigate(lessonPath)} />
               </div>
             )}
           </div>

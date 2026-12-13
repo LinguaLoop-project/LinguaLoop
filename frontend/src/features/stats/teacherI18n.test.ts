@@ -16,7 +16,7 @@ const sources = Object.values(
   import.meta.glob(["./pages/teacher/*.tsx", "./components/TeacherStatsBits.tsx"], { query: "?raw", import: "default", eager: true }),
 ) as string[];
 
-describe("chuỗi giao diện của thống kê giáo viên (UC-TN-01 đến 03)", () => {
+describe("locales/statsTeacher.json (UC-TN-01, 02, 03)", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect(leafPaths(en).sort()).toEqual(leafPaths(vi).sort());
   });

@@ -60,10 +60,10 @@ Tổng hợp: 107 AC, 71 đã có test, 3 một phần, 29 thiếu, 4 không áp
 | AC-BH-87 | Rời màn hình khi chưa lưu | UC-BH-05 |  |  | Thiếu |
 | AC-BH-88 | Mất kết nối khi lưu câu | UC-BH-05 |  |  | Thiếu |
 | AC-BH-98 | Tách câu của bài chưa từng xuất bản | UC-BH-05 | D | LessonManageApiIntegrationTest.split_neverPublishedDraft_addsSentenceAndFillsIpa_AC_BH_98; sentenceDraft.test.ts "splitRow and mergeWithNext" | Đã có |
-| AC-BH-99 | Gộp hai câu | UC-BH-05 | D | LessonManageApiIntegrationTest.merge_twoSentences_keepsFirstIdAndDeletesSecond_AC_BH_99; sentenceDraft.test.ts "merges with the next sentence" | Đã có |
+| AC-BH-99 | Gộp hai câu | UC-BH-05 | D | LessonManageApiIntegrationTest.merge_twoSentences_keepsFirstIdAndDeletesSecond_AC_BH_99; sentenceDraft.test.ts "gộp với câu kế: nối chữ, giữ mốc ngoài cùng, xóa câu thứ hai" | Đã có |
 | AC-BH-100 | Bài đã từng xuất bản không tách, gộp được | UC-BH-05 | A | LessonManageApiIntegrationTest.split_lessonPublishedBefore_isLockedEvenAfterUnpublish_AC_BH_100 | Đã có |
-| AC-BH-101 | Chưa nhập mốc tách | UC-BH-05 | B | LessonManageApiIntegrationTest.split_newSentenceWithoutSplitTime_reportsErrorOnItsKey_AC_BH_101; sentenceDraft.test.ts "splits at the cursor" | Đã có |
-| AC-BH-106 | Hoàn tác gộp câu | UC-BH-05 | D, B | sentenceDraft.test.ts "AC_BH_106 undoing a merge restores both sentences and leaves nothing to save"; sentenceDraft.test.ts "AC_BH_106 undoing an earlier merge also undoes the later ones on the same sentence" | Đã có |
+| AC-BH-101 | Chưa nhập mốc tách | UC-BH-05 | B | LessonManageApiIntegrationTest.split_newSentenceWithoutSplitTime_reportsErrorOnItsKey_AC_BH_101; sentenceDraft.test.ts "tách tại con trỏ, để trống mốc tách và gửi câu mới như câu thêm" | Đã có |
+| AC-BH-106 | Hoàn tác gộp câu | UC-BH-05 | D, B | sentenceDraft.test.ts "AC_BH_106 hoàn tác gộp khôi phục cả hai câu và không còn gì để lưu"; sentenceDraft.test.ts "AC_BH_106 hoàn tác lần gộp trước cũng hoàn tác các lần gộp sau trên cùng câu" | Đã có |
 | AC-BH-43 | Xuất bản thành công | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_completeDraft_publishesAndAudits_AC_BH_43 | Đã có |
 | AC-BH-44 | Chủ đề trở thành hiển thị | UC-BH-06 |  |  | Thiếu |
 | AC-BH-45 | Thiếu bản dịch | UC-BH-06 | A | LessonManageApiIntegrationTest.publish_missingTranslationsOrNoSentences_AC_BH_45_46; ReportModerationApiIntegrationTest.publishAndRepublish_takenDownLessonMissingTranslation_checksPublishableFirst_AC_BH_45 | Đã có |
@@ -103,7 +103,7 @@ Tổng hợp: 107 AC, 71 đã có test, 3 một phần, 29 thiếu, 4 không áp
 | AC-BH-69 | Tạo lại gợi ý cho một câu | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75; sentenceDraft.test.ts "ghi đè lấy mọi câu trong phạm vi; phạm vi câu đang chọn" | Đã có |
 | AC-BH-70 | Điền cho toàn bài, chỉ ô còn trống | UC-BH-10 | D | sentenceDraft.test.ts "chỉ điền ô còn trống: chỉ lấy câu chưa có bản dịch, thiếu IPA không tính"; chưa test phần điền gợi ý vào ô | Một phần |
 | AC-BH-71 | Ghi đè cần xác nhận | UC-BH-10 |  |  | Thiếu |
-| AC-BH-72 | Không đủ credit cho các câu đã chọn | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72; CreditServiceIntegrationTest.requireCanStartChecksEveryUnit | Đã có |
+| AC-BH-72 | Không đủ credit cho các câu đã chọn | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_notEnoughCreditForEverySelectedSentence_suggestsNothing_AC_BH_72; CreditServiceIntegrationTest.requireCanStart_everyUnit_isChecked | Đã có |
 | AC-BH-73 | AI không trả gợi ý cho một số câu | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiAnswersOnlySomeSentences_chargesOnlyThose_AC_BH_73 | Đã có |
 | AC-BH-74 | Lỗi hệ thống không trừ credit | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_aiFailure_keepsCellsEmpty_AC_BH_74 | Đã có |
 | AC-BH-75 | Gợi ý chưa lưu thì không đổi nội dung bài | UC-BH-10 | A | LessonManageApiIntegrationTest.suggest_translationAndIpa_savesNothing_AC_BH_69_75 | Đã có |

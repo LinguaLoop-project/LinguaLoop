@@ -26,7 +26,7 @@ describe("relativeTime (BR-TK-16, AC-TK-53)", () => {
   });
 });
 
-describe("tham số của trang Thông báo (AC-TK-59, AC-TK-60)", () => {
+describe("parseNotificationFilter, parsePageIndex (AC-TK-59, AC-TK-60)", () => {
   it("bộ lọc lạ về Tất cả, chỉ nhận unread", () => {
     expect(parseNotificationFilter("unread")).toBe("unread");
     expect(parseNotificationFilter("old")).toBe("all");

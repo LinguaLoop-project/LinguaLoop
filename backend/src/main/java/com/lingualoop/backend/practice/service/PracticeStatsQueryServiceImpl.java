@@ -35,6 +35,11 @@ class PracticeStatsQueryServiceImpl implements PracticeStatsQueryService {
     }
 
     @Override
+    public List<Instant> firstValidAttemptTimes(UUID userId, Instant from, Instant until) {
+        return stats.firstValidAttemptTimes(userId, from, until);
+    }
+
+    @Override
     public SentenceCountsView sentenceCounts(UUID userId, Instant since) {
         return stats.sentenceCounts(userId, since);
     }

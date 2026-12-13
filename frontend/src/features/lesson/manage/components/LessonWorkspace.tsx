@@ -8,6 +8,7 @@ import { FormAlert } from "@/components/common/FormAlert";
 import Icon from "@/components/common/Icon";
 import { TakedownNotice, useIsTakenDown } from "@/features/report";
 import { toast } from "@/stores/toastStore";
+import { useListReturnPath } from "@/hooks/useListParams";
 import { lessonActions, type LessonAction } from "../actions";
 import { errorMessage } from "../errors";
 import { lessonManageKeys, useSuggest, useUpdateSentences } from "../hooks";
@@ -63,7 +64,7 @@ export default function LessonWorkspace({ role, lesson }: Readonly<{ role: Manag
   const editable = role === "teacher";
   // Khung "Bị quản trị viên gỡ" đã nêu lý do gỡ, nên không lặp lại dòng "Quản trị viên đã gỡ xuất bản".
   const takenDown = useIsTakenDown("lesson", editable ? lesson.id : undefined);
-  const listPath = role === "teacher" ? TEACHER_LESSONS_PATH : ADMIN_LESSONS_PATH;
+  const listPath = useListReturnPath(role === "teacher" ? TEACHER_LESSONS_PATH : ADMIN_LESSONS_PATH);
 
   const [rows, setRows] = useState<DraftRow[]>(() => toDraft(lesson.sentences));
   const [errors, setErrors] = useState<DraftErrors>({});

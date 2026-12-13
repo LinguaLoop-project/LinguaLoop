@@ -5,7 +5,7 @@
     "rulesTitle": "Lưu ý khi thực hành",
     "sentenceCount_other": "{{count}} câu",
     "chips": {
-      "questions": "Tối đa 5 câu",
+      "questions": "Tối đa 8 câu",
       "questionsHint": "Hỏi sâu theo bài",
       "time": "15 phút / phiên",
       "timeHint": "Có tổng kết cuối",
@@ -16,14 +16,14 @@
   "card": {
     "title": "Thực hành với AI",
     "desc": "Nói chuyện trực tiếp với gia sư về nội dung bài, như một cuộc gọi. Gia sư hỏi, bạn trả lời bằng giọng, nhận xét sát với video sau từng câu.",
-    "meta": "Tối đa 5 câu hỏi · 15 phút",
+    "meta": "Tối đa 8 câu hỏi · 15 phút",
     "start": "Bắt đầu nói chuyện",
     "openWithPro": "Mở với Pro"
   },
   "intro": {
     "heading": "Trò chuyện với gia sư về bài học này",
     "desc": "Gia sư nói chuyện trực tiếp với bạn về nhân vật và diễn biến trong video, như một cuộc gọi. Bạn trả lời bằng tiếng Anh, gia sư nhận xét đối chiếu với lời thoại rồi hỏi tiếp. Bạn có thể ngắt lời gia sư bất cứ lúc nào.",
-    "ruleQuestions": "Tối đa 5 câu hỏi cho mỗi cuộc trò chuyện",
+    "ruleQuestions": "Tối đa 8 câu hỏi cho mỗi cuộc trò chuyện",
     "ruleTime": "Tối đa 15 phút, hết giờ gia sư sẽ tổng kết",
     "ruleCredit": "Mỗi cuộc trò chuyện trừ cố định một lần khi gia sư nói câu đầu; xin gợi ý và xem lại lịch sử miễn phí",
     "ruleWatch": "Nên xem video một lần trước khi bắt đầu",
@@ -45,10 +45,12 @@
     "you": "Bạn",
     "voice": "Giọng nói",
     "feedback": "Nhận xét",
-    "better": "Cách nói tự nhiên hơn",
+    "better": "Cách trả lời tự nhiên hơn",
     "hint": "Gợi ý",
     "thinking": "Gia sư đang trả lời…",
     "creditUsed": "−{{charged}} credit · còn {{balance}}",
+    "replay": "Nghe lại đoạn này",
+    "replayHint": "Nghe lại đoạn video liên quan tới câu hỏi (miễn phí, không giới hạn)",
     "label": "Cuộc trò chuyện"
   },
   "answer": {
@@ -132,7 +134,7 @@
     "useText": "Dùng chat chữ",
     "playingClip": "Đang phát lại đoạn video",
     "replay": "Nghe lại đoạn này",
-    "replayHint": "Nghe lại đoạn video liên quan tới câu hỏi (miễn phí, một lần cho mỗi câu hỏi)"
+    "replayHint": "Nghe lại đoạn video liên quan tới câu hỏi (miễn phí, nghe lại được nhiều lần)"
   },
   "text": {
     "badge": "Chat chữ"

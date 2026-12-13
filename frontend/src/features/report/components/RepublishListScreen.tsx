@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import Badge from "@/components/common/Badge";
@@ -6,17 +5,22 @@ import EmptyState from "@/components/common/EmptyState";
 import ErrorState from "@/components/common/ErrorState";
 import Pagination from "@/components/common/Pagination";
 import Skeleton from "@/components/common/Skeleton";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import { useRepublishList } from "../hooks";
 import { REPUBLISH_PATH } from "../paths";
 import { formatDateTime } from "../reportFormat";
 import type { ReportApiError } from "../types";
 
+/** Danh sách không có bộ lọc, chỉ lưu số trang trên địa chỉ. */
+const NO_FILTER = {};
+
 /** Danh sách yêu cầu xuất bản lại đang chờ duyệt, cũ nhất trước, 10 dòng mỗi trang (UC-XL-05 Bước 1, 2, nhánh 2a). */
 export default function RepublishListScreen() {
   const { t, i18n } = useTranslation("report");
   const navigate = useNavigate();
-  const [page, setPage] = useState(0);
+  const { page, setPage, clampPage } = useListParams(NO_FILTER);
   const query = useRepublishList(page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const items = query.data?.items ?? [];
   const totalPages = query.data?.totalPages ?? 0;
 
@@ -36,7 +40,7 @@ export default function RepublishListScreen() {
             <button
               type="button"
               onClick={() => navigate(`${REPUBLISH_PATH}/${item.id}`)}
-              className="flex w-full flex-col gap-2 rounded-lg border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex w-full flex-col gap-2 rounded-xl border border-border bg-surface p-4 text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] hover:shadow-[0_6px_20px_-12px_var(--primary)] focus-visible:outline-2 focus-visible:outline-primary"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="primary">{t(`republish.type.${item.targetType}`)}</Badge>

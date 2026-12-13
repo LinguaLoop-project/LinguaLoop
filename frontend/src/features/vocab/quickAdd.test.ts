@@ -28,14 +28,14 @@ beforeEach(() => {
 });
 
 describe("pickDeckId and pickGroupId (UC-HT-10, Q2)", () => {
-  it("prefers the last used deck, then the first deck, then a new deck", () => {
+  it("ưu tiên bộ thẻ dùng gần nhất, rồi bộ thẻ đầu tiên, rồi bộ thẻ mới", () => {
     const list = [{ id: "a" }, { id: "b" }];
     expect(pickDeckId(list, "b")).toBe("b");
     expect(pickDeckId(list, "gone")).toBe("a");
     expect(pickDeckId([], "b")).toBe(NEW_OPTION);
   });
 
-  it("prefers the last used group, then the last group of the deck, then a new group", () => {
+  it("ưu tiên nhóm dùng gần nhất, rồi nhóm cuối của bộ thẻ, rồi nhóm mới", () => {
     const list = [{ id: "g1" }, { id: "g2" }];
     expect(pickGroupId(list, "g1")).toBe("g1");
     expect(pickGroupId(list, "gone")).toBe("g2");
@@ -56,14 +56,14 @@ describe("last choice storage", () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it("remembers the choice per learner", () => {
+  it("nhớ lựa chọn riêng cho từng học viên", () => {
     saveLastChoice("u1", { deckId: "d", groupId: "g" });
     expect(loadLastChoice("u1")).toEqual({ deckId: "d", groupId: "g" });
     expect(loadLastChoice("u2")).toBeNull();
     expect(loadLastChoice(undefined)).toBeNull();
   });
 
-  it("ignores corrupt data", () => {
+  it("bỏ qua dữ liệu hỏng", () => {
     store.set("ll.quickAdd.u1", "{oops");
     expect(loadLastChoice("u1")).toBeNull();
     store.set("ll.quickAdd.u1", JSON.stringify({ deckId: 3 }));
@@ -72,7 +72,7 @@ describe("last choice storage", () => {
 });
 
 describe("runQuickAdd (BR-HT-28)", () => {
-  it("adds straight to an existing deck and group", async () => {
+  it("thêm thẳng vào bộ thẻ và nhóm đã có", async () => {
     decks.addFromDictionary.mockResolvedValue(card);
     const result = await runQuickAdd({ headword: "invoice", meaningNo: 1, deck: { id: "d" }, group: { id: "g" } });
     expect(result).toEqual({ deckId: "d", groupId: "g", card });
@@ -81,7 +81,7 @@ describe("runQuickAdd (BR-HT-28)", () => {
     expect(content.addGroup).not.toHaveBeenCalled();
   });
 
-  it("creates the deck and the group first when they are new and passes the lesson sentence", async () => {
+  it("khi bộ thẻ và nhóm là mới thì tạo chúng trước và truyền kèm câu của bài học", async () => {
     decks.create.mockResolvedValue({ id: "nd" });
     content.addGroup.mockResolvedValue({ id: "ng" });
     decks.addFromDictionary.mockResolvedValue(card);
@@ -99,7 +99,7 @@ describe("runQuickAdd (BR-HT-28)", () => {
     expect(decks.addFromDictionary).toHaveBeenCalledWith("nd", "ng", { headword: "invoice", meaningNo: 2, sentenceId: "s1" });
   });
 
-  it("removes the group it just created when the word is already in the deck", async () => {
+  it("xóa nhóm vừa tạo khi từ đã có trong bộ thẻ", async () => {
     content.addGroup.mockResolvedValue({ id: "ng" });
     decks.addFromDictionary.mockRejectedValue(apiError({ kind: "conflict", code: "VOCAB_CARD_WORD_TAKEN" }));
     await expect(
@@ -109,7 +109,7 @@ describe("runQuickAdd (BR-HT-28)", () => {
     expect(decks.remove).not.toHaveBeenCalled();
   });
 
-  it("removes the deck it just created when adding the card fails", async () => {
+  it("xóa bộ thẻ vừa tạo khi thêm thẻ thất bại", async () => {
     decks.create.mockResolvedValue({ id: "nd" });
     content.addGroup.mockResolvedValue({ id: "ng" });
     decks.addFromDictionary.mockRejectedValue(apiError({ kind: "notFound", code: "VOCAB_MEANING_NOT_FOUND" }));
@@ -119,7 +119,7 @@ describe("runQuickAdd (BR-HT-28)", () => {
     expect(decks.remove).toHaveBeenCalledWith("nd");
   });
 
-  it("keeps an existing group untouched when adding fails and reports the failing stage", async () => {
+  it("giữ nguyên nhóm đã có khi thêm thất bại và báo bước bị lỗi", async () => {
     decks.addFromDictionary.mockRejectedValue(apiError({ kind: "network" }));
     const error = await runQuickAdd({ headword: "x", meaningNo: 1, deck: { id: "d" }, group: { id: "g" } }).catch((e) => e);
     expect(error).toBeInstanceOf(QuickAddError);
@@ -128,7 +128,7 @@ describe("runQuickAdd (BR-HT-28)", () => {
     expect(decks.remove).not.toHaveBeenCalled();
   });
 
-  it("stops at the deck step when the deck name is taken", async () => {
+  it("dừng ở bước tạo bộ thẻ khi tên bộ thẻ đã bị dùng", async () => {
     decks.create.mockRejectedValue(apiError({ kind: "conflict" }));
     const error = await runQuickAdd({ headword: "x", meaningNo: 1, deck: { newName: "A" }, group: { newName: "B" } }).catch((e) => e);
     expect((error as QuickAddError).stage).toBe("deck");
@@ -139,18 +139,18 @@ describe("runQuickAdd (BR-HT-28)", () => {
 describe("quickAddFailure (AC-HT-73, AC-HT-74)", () => {
   const at = (stage: "deck" | "group" | "card", error: DeckApiError) => quickAddFailure(new QuickAddError(stage, error));
 
-  it("names the group that already holds the word", () => {
+  it("nêu tên nhóm đã chứa từ đó", () => {
     const error = apiError({ kind: "conflict", code: "VOCAB_CARD_WORD_TAKEN", details: { groupName: "Văn phòng" } });
     expect(at("card", error)).toEqual({ kind: "taken", groupName: "Văn phòng" });
   });
 
-  it("maps a missing meaning, a forbidden lesson and a missing deck", () => {
+  it("ánh xạ thiếu nghĩa, bài học bị cấm và bộ thẻ không tồn tại", () => {
     expect(at("card", apiError({ kind: "notFound", code: "VOCAB_MEANING_NOT_FOUND" }))).toEqual({ kind: "meaningGone" });
     expect(at("card", apiError({ kind: "forbidden" }))).toEqual({ kind: "forbidden" });
     expect(at("card", apiError({ kind: "notFound", code: "VOCAB_DECK_NOT_FOUND" }))).toEqual({ kind: "gone" });
   });
 
-  it("puts deck and group name errors on their own field", () => {
+  it("đưa lỗi tên bộ thẻ và tên nhóm vào đúng trường của từng loại", () => {
     expect(at("deck", apiError({ kind: "conflict" }))).toEqual({ kind: "deckName", error: "Duplicate" });
     expect(at("group", apiError({ kind: "conflict", code: "VOCAB_GROUP_NAME_TAKEN" }))).toEqual({ kind: "groupName", error: "Duplicate" });
     expect(at("group", apiError({ kind: "validation", fieldErrors: [{ field: "name", code: "Size" }] }))).toEqual({
@@ -159,7 +159,7 @@ describe("quickAddFailure (AC-HT-73, AC-HT-74)", () => {
     });
   });
 
-  it("asks to retry on network and unknown errors", () => {
+  it("yêu cầu thử lại khi lỗi mạng hoặc lỗi không xác định", () => {
     expect(at("card", apiError({ kind: "network" }))).toEqual({ kind: "retry" });
     expect(quickAddFailure(new Error("boom"))).toEqual({ kind: "retry" });
   });

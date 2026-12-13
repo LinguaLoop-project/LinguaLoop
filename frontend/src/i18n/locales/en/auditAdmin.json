@@ -164,5 +164,24 @@
     "report": "Reports",
     "account": "Accounts",
     "security": "Security"
+  },
+  "incidents": {
+    "title": "Incident days",
+    "intro": "Mark a day when the site was down or under long maintenance. Learners who did not study that day keep their streak, spend no shield and the day does not count toward the streak.",
+    "day": "Day",
+    "note": "Note",
+    "noteHint": "Optional, up to {{max}} characters",
+    "add": "Mark",
+    "remove": "Unmark",
+    "empty": "No incident days yet",
+    "added": "{{day}} marked as an incident day",
+    "removed": "{{day}} unmarked",
+    "errors": {
+      "dayRequired": "Choose the incident day",
+      "dayInFuture": "You cannot mark a day that has not come",
+      "noteTooLong": "The note is too long",
+      "duplicate": "This day is already marked",
+      "generic": "Could not save, try again later"
+    }
   }
 }

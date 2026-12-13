@@ -31,6 +31,7 @@ import com.lingualoop.backend.credit.AiFeature;
 import com.lingualoop.backend.credit.AiUsage;
 import com.lingualoop.backend.credit.CreditService;
 import com.lingualoop.backend.credit.dto.CreditBalance;
+import com.lingualoop.backend.level.LearnerLevelService;
 import com.lingualoop.backend.subscription.service.SubscriptionQueryService;
 import com.lingualoop.backend.tutor.LiveTokenIssuer;
 import com.lingualoop.backend.tutor.LiveTokenIssuer.LiveToken;
@@ -51,7 +52,7 @@ import lombok.extern.slf4j.Slf4j;
 class LessonChatServiceImpl implements LessonChatService {
 
     /** Số câu hỏi tối đa của một phiên (BR-AI-11). */
-    static final int MAX_QUESTIONS = 5;
+    static final int MAX_QUESTIONS = 8;
     /** Thời lượng tối đa của một phiên (BR-AI-11). */
     static final Duration MAX_DURATION = Duration.ofMinutes(15);
     /** Độ dài câu trả lời gõ chữ sau khi bỏ khoảng trắng hai đầu (BR-AI-06). */
@@ -72,6 +73,7 @@ class LessonChatServiceImpl implements LessonChatService {
     private final CreditService credits;
     private final SubscriptionQueryService subscriptions;
     private final LiveTokenIssuer tokenIssuer;
+    private final LearnerLevelService levels;
     private final Clock clock;
 
     // ── Chế độ giọng nói ───────────────────────────────────────────────────────────
@@ -86,7 +88,8 @@ class LessonChatServiceImpl implements LessonChatService {
         List<SentenceRow> sentences = repository.sentences(lessonId);
         LiveToken token;
         try {
-            token = tokenIssuer.issueWith(LessonChatLive.spec(numbered(lesson, sentences), style, MAX_QUESTIONS));
+            token = tokenIssuer.issueWith(LessonChatLive.spec(
+                    numbered(lesson, sentences, userId, conversationId), style, MAX_QUESTIONS));
         } catch (RuntimeException e) {
             log.warn("Không cấp được token Gemini Live cho phiên theo bài: {}", e.toString());
             repository.failUnlessCharged(conversationId);
@@ -127,7 +130,7 @@ class LessonChatServiceImpl implements LessonChatService {
         if (text.isEmpty()) {
             throw new BusinessException(ErrorCode.AI_CHAT_ANSWER_INVALID, Map.of("reason", "empty"));
         }
-        repository.addQuestion(conversation.id(), text, MAX_QUESTIONS);
+        repository.addQuestion(conversation.id(), text, null, MAX_QUESTIONS);
         return detail(userId, lessonId, conversationId);
     }
 
@@ -159,7 +162,7 @@ class LessonChatServiceImpl implements LessonChatService {
             LessonRow lesson = requireLesson(userId, lessonId);
             Generated<String> summary;
             try {
-                summary = ai.summarize(context(lesson), lines(messages));
+                summary = ai.summarize(context(userId, lesson, conversationId), lines(messages));
             } catch (RuntimeException e) {
                 // Phiên vẫn mở để học viên bấm tạo lại nhận xét; câu trả lời đã lưu không mất
                 credits.logFailure(userId, FEATURE, false);
@@ -184,13 +187,15 @@ class LessonChatServiceImpl implements LessonChatService {
         if (!paidByLive) {
             credits.requireCanStart(userId, FEATURE);
         }
-        LessonChatAi.Lesson context = context(lesson);
+        LessonChatAi.Lesson context = context(userId, lesson, NO_CONVERSATION);
+        int sentenceCount = repository.sentences(lessonId).size();
 
         UUID conversationId = repository.startFresh(userId, lessonId, "text", LessonChatStyle.QA.dbValue());
-        Generated<String> opening;
+        Generated<LessonChatAi.Question> opening;
         try {
             opening = ai.open(context);
-            repository.addTutorMessage(conversationId, opening.value());
+            repository.addTutorMessage(conversationId, opening.value().text(),
+                    validSentence(opening.value().sentence(), sentenceCount));
         } catch (RuntimeException e) {
             // Không có câu hỏi nào đến tay học viên: đóng phiên ở trạng thái lỗi, không trừ credit (BR-AI-04)
             repository.fail(conversationId);
@@ -223,7 +228,7 @@ class LessonChatServiceImpl implements LessonChatService {
             throw new BusinessException(ErrorCode.AI_CHAT_TURN_CONFLICT);
         }
         boolean finalTurn = messages.stream().filter(MessageRow::tutor).count() >= MAX_QUESTIONS;
-        LessonChatAi.Lesson context = context(lesson);
+        LessonChatAi.Lesson context = context(userId, lesson, conversationId);
 
         Generated<Reply> reply;
         try {
@@ -234,7 +239,8 @@ class LessonChatServiceImpl implements LessonChatService {
         }
         Reply value = reply.value();
         repository.saveTurn(conversationId, question.id(), answer, value.feedback(), value.better(),
-                finalTurn ? null : value.nextQuestion());
+                finalTurn ? null : value.nextQuestion(),
+                finalTurn ? null : validSentence(value.nextSentence(), repository.sentences(lessonId).size()));
         // Cuộc trò chuyện đã trừ credit ở câu hỏi mở đầu; các lượt sau chỉ ghi chi phí (BR-AI-04)
         recordCost(userId, reply);
         int charged = 0;
@@ -261,7 +267,7 @@ class LessonChatServiceImpl implements LessonChatService {
         LessonRow lesson = requireLesson(userId, lessonId);
         int charged;
         try {
-            charged = summarize(userId, context(lesson), conversationId, lines(messages));
+            charged = summarize(userId, context(userId, lesson, conversationId), conversationId, lines(messages));
         } catch (RuntimeException e) {
             credits.logFailure(userId, FEATURE, false);
             throw e;
@@ -291,7 +297,7 @@ class LessonChatServiceImpl implements LessonChatService {
             return new Hint(question.hint(), true);
         }
         LessonRow lesson = requireLesson(userId, lessonId);
-        Generated<String> generated = ai.hint(context(lesson), lines(messages));
+        Generated<String> generated = ai.hint(context(userId, lesson, conversationId), lines(messages));
         String stored = repository.saveHint(conversationId, question.id(), generated.value());
         recordCost(userId, generated);
         // Gợi ý không trừ credit (BR-AI-08), chỉ ghi chi phí; yêu cầu đến trước đã lưu bản khác thì trả bản đó
@@ -396,7 +402,7 @@ class LessonChatServiceImpl implements LessonChatService {
         int charged = 0;
         if (answered(messages) >= 1) {
             try {
-                charged = summarize(userId, context(lesson), conversation.id(), lines(messages));
+                charged = summarize(userId, context(userId, lesson, conversation.id()), conversation.id(), lines(messages));
             } catch (RuntimeException e) {
                 log.warn("Hết giờ nhưng chưa tạo được nhận xét tổng quát cho {}: {}", conversation.id(), e.getMessage());
             }
@@ -437,11 +443,13 @@ class LessonChatServiceImpl implements LessonChatService {
         int answered = answered(messages);
         Instant expiresAt = conversation.startedAt().plus(MAX_DURATION);
         boolean awaitingSummary = "active".equals(conversation.status()) && answered >= MAX_QUESTIONS;
+        List<Clip> clips = messages.stream().anyMatch(m -> m.sentenceNo() != null)
+                ? clips(repository.sentences(conversation.lessonId())) : List.of();
         return new Session(conversation.id(), conversation.mode(), conversation.style(), conversation.status(), conversation.startedAt(),
                 conversation.endedAt(), expiresAt, answered, MAX_QUESTIONS, awaitingSummary, conversation.summary(),
                 messages.stream()
                         .map(m -> new Message(m.id(), m.tutor() ? "tutor" : "student", m.content(), m.feedback(),
-                                m.better(), m.hint(), m.voice(), m.createdAt()))
+                                m.better(), m.hint(), m.voice(), m.createdAt(), clipOf(m.sentenceNo(), clips)))
                         .toList());
     }
 
@@ -453,13 +461,29 @@ class LessonChatServiceImpl implements LessonChatService {
         return messages.stream().map(m -> new Line(m.tutor(), m.content())).toList();
     }
 
-    /** Lời thoại đánh số từ 1 để gia sư gọi {@code play_clip} đúng câu; cùng thứ tự với {@link #clips}. */
-    private static LessonChatAi.Lesson numbered(LessonRow lesson, List<SentenceRow> sentences) {
+    /**
+     * Lời thoại đánh số từ 1 để gia sư gọi {@code play_clip} và gắn câu hỏi với câu của bài đúng số; cùng thứ tự với
+     * {@link #clips}. Kèm trình độ học viên (BR-AI-26) và các câu hỏi ở cuộc trước để không hỏi lại (BR-AI-25).
+     */
+    private LessonChatAi.Lesson numbered(LessonRow lesson, List<SentenceRow> sentences, UUID userId,
+            UUID exceptConversationId) {
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < sentences.size(); i++) {
             out.append('[').append(i + 1).append("] ").append(sentences.get(i).text()).append('\n');
         }
-        return new LessonChatAi.Lesson(lesson.title(), lesson.cefrLevel(), out.toString().stripTrailing());
+        return new LessonChatAi.Lesson(lesson.title(), lesson.cefrLevel(), out.toString().stripTrailing(),
+                levels.currentLevel(userId).level(),
+                repository.earlierQuestions(userId, lesson.id(), exceptConversationId,
+                        LessonChatPrompts.EARLIER_QUESTIONS));
+    }
+
+    /** Số câu AI gắn cho câu hỏi chỉ nhận khi nằm trong bài; ngoài khoảng thì xem như không gắn câu nào. */
+    private static Integer validSentence(Integer n, int sentenceCount) {
+        return n != null && n >= 1 && n <= sentenceCount ? n : null;
+    }
+
+    private static Clip clipOf(Integer sentenceNo, List<Clip> clips) {
+        return sentenceNo == null ? null : clips.stream().filter(c -> c.n() == sentenceNo).findFirst().orElse(null);
     }
 
     private static List<Clip> clips(List<SentenceRow> sentences) {
@@ -468,7 +492,10 @@ class LessonChatServiceImpl implements LessonChatService {
                 .toList();
     }
 
-    private LessonChatAi.Lesson context(LessonRow lesson) {
-        return new LessonChatAi.Lesson(lesson.title(), lesson.cefrLevel(), repository.transcript(lesson.id()));
+    /** Chưa có cuộc nào cần loại khỏi các câu hỏi trước (đang tạo cuộc mới). */
+    private static final UUID NO_CONVERSATION = new UUID(0, 0);
+
+    private LessonChatAi.Lesson context(UUID userId, LessonRow lesson, UUID conversationId) {
+        return numbered(lesson, repository.sentences(lesson.id()), userId, conversationId);
     }
 }

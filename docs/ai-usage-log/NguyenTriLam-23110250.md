@@ -1121,6 +1121,78 @@
 
 ### AI-LAM-097
 
+- **Ngày:** 2026-12-05
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Ở Luyện tập hôm nay, người mới không có câu nào để ôn mà không được giải thích, người học giỏi (mọi câu từ 80 điểm) không có câu để ôn; đổi tên use case "Ôn tập kiến thức" thành "Luyện tập hôm nay"
+- **Vị trí code do AI sinh (`file:hàm`):** `practice/repository/SentenceReviewRepository.java:findExtraToday` (bậc câu từ 80 điểm), `review/DailyReviewServiceImpl.java:sentenceGuide`, `review/DailyPlanView.java:SentenceGuide`, `frontend/src/features/review/components/SentenceGuideNotice.tsx`, `flow.ts:planDescriptionKey`; BR-HT-37, BR-HT-31, AC-HT-83 đến 85
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên phát hiện vấn đề, chọn mốc 7 ngày và yêu cầu đổi tên use case. Chưa sửa nội dung AI viết
+- **Commit:** 32e269a
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-098
+
+- **Ngày:** 2026-12-06
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Giải quyết issue #109 (AI hỏi và nhận xét theo trình độ học viên, trò chuyện theo bài 8 câu, trải đều video, không lặp câu đã hỏi) và #99 (nghe lại đoạn video khi Thực hành với AI, ở cả giọng nói và chat chữ); sau đó khóa micro trong lúc phát đoạn video
+- **Vị trí code do AI sinh (`file:hàm`):** `level/LevelGuidance.java`, `aichat/LessonChatPrompts.java:system, live, open, reply`, `aichat/LessonChatServiceImpl.java:numbered, context, clipOf`, `aichat/LessonChatRepository.java:earlierQuestions`, `V20261206_1000__ai_message_sentence.sql`, `ai/FeedbackPromptBuilder.java`, `tutor/TutorPromptBuilder.java`, `frontend/src/features/aichat/controller.ts:replayClip, #runClip`, `components/ChatThread.tsx`; BR-AI-25, BR-AI-26, AC-AI-34 đến 37
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn hai issue, đặt yêu cầu về nhận dạng giọng nói và quyết định tắt micro khi phát đoạn video. Chưa sửa nội dung AI viết. Chưa thử với Gemini thật và chưa kiểm tra trên trình duyệt
+- **Commit:** d16bf38
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-099
+
+- **Ngày:** 2026-12-06
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Triển khai issue #114: ngày bảo vệ chuỗi, học bù 48 giờ, ngày sự cố do quản trị viên đánh dấu, hiển thị kỷ lục, chuỗi vừa mất, tổng ngày học và mốc kế tiếp, nhắc học nêu số ngày bảo vệ
+- **Vị trí code do AI sinh (`file:hàm`):** `stats/StreakCalculator.java:compute`, `stats/StreakIncidentService.java`, `stats/AdminStreakIncidentController.java`, `practice/repository/PracticeStatsRepository.java:firstValidAttemptTimes`, `V20261207_1000__streak_incident_days.sql`, `user/service/LearningReminderService.java`, `frontend/src/features/stats/components/StreakCard.tsx`, `StreakRecoveryCard.tsx`, `features/audit/pages/admin/AdminStreakIncidentsPage.tsx`; BR-TH-20 đến 25, BR-NK-19, AC-TH-36 đến 45, AC-NK-28 đến 30
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên viết issue, chọn các kịch bản thử và phát hiện thẻ chuỗi bị xuống dòng. Chưa sửa nội dung AI viết. Chưa tích hợp nhật ký kiểm toán cho thao tác đánh dấu ngày sự cố
+- **Commit:** 29a8aa07
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-100
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Đưa tên và vị trí file test về đúng TESTING-CONVENTION.md, giai đoạn 1: lớp dữ liệu mẫu theo dạng `<Module>TestData`, test frontend đặt cạnh file nguồn, thêm lệnh kiểm tra `lint` (PR #126)
+- **Vị trí code do AI sinh (`file:hàm`):** `LessonTestData`, `WavTestData`, `TutorResultsTestData`, `GradingTestData`, `frontend/src/test/internalLinks.test.ts`, `tools/test-report/generate.py:cmd_lint`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn làm giai đoạn 1 trước và quyết định giữ các ngoại lệ của quy ước. Chưa sửa nội dung AI viết. Chưa chạy CI trên PR
+- **Commit:** d69ad5aa
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-101
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Giai đoạn 2: đổi 173 phương thức test backend tên một cụm sang dạng `hànhĐộng_điềuKiện_kếtQuả` và cập nhật tham chiếu trong bảng truy vết (PR #127)
+- **Vị trí code do AI sinh (`file:hàm`):** các lớp test ở credit, tutor, stats, subscription, security, ai, shadowing; `tools/test-report/generate.py:cmd_lint` (kiểm tra tên phương thức)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu làm giai đoạn 2. Phần hành động trong tên mới do AI suy ra từ nội dung test, chưa đối chiếu hết với tên phương thức thật. Chưa sửa nội dung AI viết
+- **Commit:** aac78a4f
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-102
+
+- **Ngày:** 2026-12-07
+- **Công cụ AI / model:** Claude Code (Sonnet 5.5)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** REFACTORING
+- **Prompt chính / yêu cầu:** Giai đoạn 3 (phần 1): gắn mã AC vào tên test, đổi mã AC không có trong SRS (AC_SHADOW, AC_TUTOR, AC_LESSON, AC_DICT) sang mã thật và điền cột Test của bảng truy vết (PR #128)
+- **Vị trí code do AI sinh (`file:hàm`):** các lớp test của dictation, shadowing, tutor, ai, credit, review, vocab, lesson; `docs/test/traceability/*.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên duyệt cách làm ở module mẫu (DI) rồi yêu cầu làm tiếp các module còn lại. Việc ánh xạ test sang AC do AI suy ra từ nội dung test và Given/When/Then, chưa có người đối chiếu từng cái. Chưa sửa nội dung AI viết
+- **Commit:** b11553b8, ee66a10b, 1a862fb3
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-103
+
 - **Ngày:** 2026-12-12
 - **Công cụ AI / model:** Other: Google Antigravity (Gemini)
 - **Phạm vi (`Scope`):** DEVOPS_CI

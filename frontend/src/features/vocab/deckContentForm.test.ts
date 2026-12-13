@@ -26,12 +26,12 @@ const apiError = (over: Partial<DeckApiError>): DeckApiError => ({
 });
 
 describe("validateGroupName (BR-NT-02)", () => {
-  it("rejects blank and whitespace-only names (AC-NT-05)", () => {
+  it("từ chối tên trống hoặc chỉ gồm khoảng trắng (AC-NT-05)", () => {
     expect(validateGroupName("")).toBe("NotBlank");
     expect(validateGroupName("   ")).toBe("NotBlank");
   });
 
-  it("counts length after trimming, max 100", () => {
+  it("đếm độ dài sau khi cắt khoảng trắng, tối đa 100", () => {
     expect(validateGroupName(`  ${"a".repeat(100)}  `)).toBeNull();
     expect(validateGroupName("a".repeat(101))).toBe("Size");
   });
@@ -40,26 +40,26 @@ describe("validateGroupName (BR-NT-02)", () => {
 describe("validateCard (BR-NT-03)", () => {
   const valid: CardFormValues = { ...EMPTY_CARD, word: "sustain", meaningVi: "duy trì" };
 
-  it("requires word and Vietnamese meaning (AC-NT-29)", () => {
+  it("bắt buộc có từ và nghĩa tiếng Việt (AC-NT-29)", () => {
     expect(validateCard({ ...valid, word: "  " })).toEqual({ word: "NotBlank" });
     expect(validateCard({ ...valid, meaningVi: "" })).toEqual({ meaningVi: "NotBlank" });
   });
 
-  it("limits word and IPA to 100, other texts to 500", () => {
+  it("giới hạn từ và IPA ở 100 ký tự, các trường chữ khác ở 500", () => {
     expect(validateCard({ ...valid, word: "a".repeat(101) })).toEqual({ word: "Size" });
     expect(validateCard({ ...valid, ipaUs: "a".repeat(101) })).toEqual({ ipaUs: "Size" });
     expect(validateCard({ ...valid, definitionVi: "a".repeat(500) })).toEqual({});
     expect(validateCard({ ...valid, exampleEn: "a".repeat(501) })).toEqual({ exampleEn: "Size" });
   });
 
-  it("accepts only part-of-speech codes of the card list", () => {
+  it("chỉ chấp nhận mã từ loại có trong danh sách thẻ", () => {
     expect(validateCard({ ...valid, pos: "phrasal verb" })).toEqual({});
     expect(validateCard({ ...valid, pos: "abbreviation" })).toEqual({ pos: "Pattern" });
   });
 });
 
 describe("toCardInput", () => {
-  it("trims values and sends empty optional fields as null", () => {
+  it("cắt khoảng trắng các giá trị và gửi trường tùy chọn trống dạng null", () => {
     expect(toCardInput({ ...EMPTY_CARD, word: " sustain ", meaningVi: "duy trì ", ipaUk: "  ", pos: "verb" })).toEqual({
       word: "sustain",
       meaningVi: "duy trì",
@@ -87,7 +87,7 @@ describe("cardValuesFromDictionary (BR-NT-08)", () => {
     exampleVi: "Bảo vệ môi trường.",
   };
 
-  it("fills every field and replaces previous content (AC-NT-24, AC-NT-33)", () => {
+  it("điền mọi trường và thay nội dung cũ (AC-NT-24, AC-NT-33)", () => {
     expect(cardValuesFromDictionary(choice)).toEqual({
       word: "environment",
       meaningVi: "môi trường",
@@ -101,18 +101,18 @@ describe("cardValuesFromDictionary (BR-NT-08)", () => {
     });
   });
 
-  it("leaves part of speech empty when the dictionary uses one outside the card list (AC-NT-60)", () => {
+  it("để trống từ loại khi từ điển dùng từ loại ngoài danh sách thẻ (AC-NT-60)", () => {
     expect(cardValuesFromDictionary({ ...choice, headword: "UN", pos: "abbreviation" }).pos).toBe("");
   });
 
-  it("detects whether the form already has content", () => {
+  it("nhận biết biểu mẫu đã có nội dung hay chưa", () => {
     expect(hasCardContent(EMPTY_CARD)).toBe(false);
     expect(hasCardContent({ ...EMPTY_CARD, exampleVi: "x" })).toBe(true);
   });
 });
 
 describe("contentFailure", () => {
-  it("maps not-found codes to the matching gone state (AC-NT-03, 12, 27, 36)", () => {
+  it("ánh xạ các mã không tìm thấy sang trạng thái đã mất tương ứng (AC-NT-03, 12, 27, 36)", () => {
     expect(contentFailure(apiError({ kind: "notFound", status: 404, code: "VOCAB_DECK_NOT_FOUND" }))).toEqual({
       kind: "deckGone",
     });
@@ -124,11 +124,11 @@ describe("contentFailure", () => {
     });
   });
 
-  it("maps another teacher's deck to forbidden (AC-NT-02)", () => {
+  it("ánh xạ bộ thẻ của giáo viên khác sang trạng thái bị cấm (AC-NT-02)", () => {
     expect(contentFailure(apiError({ kind: "forbidden", status: 403 }))).toEqual({ kind: "forbidden" });
   });
 
-  it("maps duplicate group name and duplicate word to field errors (AC-NT-06, 30)", () => {
+  it("ánh xạ trùng tên nhóm và trùng từ sang lỗi ở từng trường (AC-NT-06, 30)", () => {
     expect(contentFailure(apiError({ kind: "conflict", status: 409, code: "VOCAB_GROUP_NAME_TAKEN" }))).toEqual({
       kind: "fields",
       errors: { name: "Duplicate" },
@@ -145,7 +145,7 @@ describe("contentFailure", () => {
     ).toEqual({ kind: "fields", errors: { word: "Duplicate" }, wordTaken: { word: "Sustain", groupName: "Môi trường" } });
   });
 
-  it("maps the publishable rule with its reason (AC-NT-20, 45, 58)", () => {
+  it("ánh xạ điều kiện xuất bản kèm lý do (AC-NT-20, 45, 58)", () => {
     expect(
       contentFailure(
         apiError({ kind: "conflict", status: 409, code: "VOCAB_DECK_MUST_STAY_PUBLISHABLE", details: { reason: "LAST_CARD" } }),
@@ -153,7 +153,7 @@ describe("contentFailure", () => {
     ).toEqual({ kind: "mustStayPublishable", reason: "LAST_CARD" });
   });
 
-  it("keeps the first server error of each field", () => {
+  it("giữ lỗi đầu tiên của server cho mỗi trường", () => {
     expect(
       contentFailure(
         apiError({
@@ -169,7 +169,7 @@ describe("contentFailure", () => {
     ).toEqual({ kind: "fields", errors: { word: "NotBlank", pos: "Pattern" } });
   });
 
-  it("asks to retry on network or server errors (AC-NT-07, 31)", () => {
+  it("yêu cầu thử lại khi lỗi mạng hoặc lỗi server (AC-NT-07, 31)", () => {
     expect(contentFailure(apiError({ kind: "network" }))).toEqual({ kind: "retry" });
     expect(contentFailure(apiError({ kind: "server", status: 500 }))).toEqual({ kind: "retry" });
   });
@@ -178,7 +178,7 @@ describe("contentFailure", () => {
 describe("attachImagesInBatches (UC-NT-08)", () => {
   const image = (name: string, size = 1000, type = "image/jpeg") => ({ name, size, type });
 
-  it("skips non-images and oversized files, reports failed uploads and merges server results", async () => {
+  it("bỏ qua tệp không phải ảnh hoặc quá lớn, báo các lần tải lên lỗi và gộp kết quả của server", async () => {
     const files = [image("sustain.jpg"), image("note.pdf", 10, "application/pdf"), image("big.png", 3_000_000, "image/png"), image("lost.jpg")];
     const upload = vi.fn(async (file: { name: string }) => {
       if (file.name === "lost.jpg") throw new Error("network");
@@ -199,7 +199,7 @@ describe("attachImagesInBatches (UC-NT-08)", () => {
     expect(attach).toHaveBeenCalledWith([{ fileName: "sustain.jpg", imageKey: "key-sustain.jpg" }]);
   });
 
-  it("sends at most 100 images per request, in the order chosen", async () => {
+  it("mỗi yêu cầu gửi tối đa 100 ảnh, theo đúng thứ tự đã chọn", async () => {
     const files = Array.from({ length: ATTACH_BATCH + 5 }, (_, i) => image(`w${i}.jpg`));
     const batches: string[][] = [];
     const summary = await attachImagesInBatches(
@@ -216,7 +216,7 @@ describe("attachImagesInBatches (UC-NT-08)", () => {
     expect(summary.unmatched).toHaveLength(ATTACH_BATCH + 5);
   });
 
-  it("does not call the server when no image is valid", async () => {
+  it("không gọi server khi không có ảnh nào hợp lệ", async () => {
     const attach = vi.fn();
     const summary = await attachImagesInBatches([image("a.gif", 10, "image/gif")], vi.fn(), attach);
 
@@ -226,7 +226,7 @@ describe("attachImagesInBatches (UC-NT-08)", () => {
 });
 
 describe("import file (BR-NT-07)", () => {
-  it("accepts .xlsx and .csv up to 2 MB (AC-NT-53)", () => {
+  it("chấp nhận .xlsx và .csv tới 2 MB (AC-NT-53)", () => {
     expect(validateImportFile({ name: "the.XLSX", size: 10 })).toBeNull();
     expect(validateImportFile({ name: "the.csv", size: 2_097_152 })).toBeNull();
     expect(validateImportFile({ name: "the.pdf", size: 10 })).toBe("FORMAT");
@@ -234,7 +234,7 @@ describe("import file (BR-NT-07)", () => {
     expect(validateImportFile({ name: "the.csv", size: 0 })).toBe("EMPTY");
   });
 
-  it("maps server import errors (AC-NT-53, 54, 55)", () => {
+  it("ánh xạ các lỗi nhập tệp từ server (AC-NT-53, 54, 55)", () => {
     expect(
       importFailure(
         apiError({

@@ -8,10 +8,18 @@ import java.util.Map;
  * bảng {@code phonemes}.
  *
  * @param previous lượt trước của cùng câu (để so sánh tiến bộ); null nếu đây là lượt đầu
+ * @param learnerLevel mức CEFR của học viên, chỉ để chỉnh cách diễn đạt nhận xét; null nếu không biết
  * @param tips     mẹo khẩu hình theo ký hiệu âm, chỉ cho các âm yếu của lượt này; do hệ thống gắn vào nhận xét, AI không tự viết
  */
 public record FeedbackRequest(String sentenceText, double score, Double accuracy, Double fluency,
-        Double completeness, Double prosody, List<Word> words, Previous previous, Map<String, String> tips) {
+        Double completeness, Double prosody, List<Word> words, Previous previous, Map<String, String> tips,
+        String learnerLevel) {
+
+    /** Lượt không kèm trình độ học viên: nhận xét viết ở mức mặc định. */
+    public FeedbackRequest(String sentenceText, double score, Double accuracy, Double fluency, Double completeness,
+            Double prosody, List<Word> words, Previous previous, Map<String, String> tips) {
+        this(sentenceText, score, accuracy, fluency, completeness, prosody, words, previous, tips, null);
+    }
 
     /** Lượt không có lượt trước và không có mẹo. */
     public FeedbackRequest(String sentenceText, double score, Double accuracy, Double fluency, Double completeness,

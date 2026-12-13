@@ -17,7 +17,7 @@ class FeedbackPromptBuilderTest {
     }
 
     @Test
-    void userPrompt_listsSentenceScoresAndEachWordWithItsWeakSounds() {
+    void userPrompt_listsSentenceScoresAndEachWordWithItsWeakSounds_AC_AI_23() {
         String prompt = FeedbackPromptBuilder.userPrompt(request());
 
         assertThat(prompt).contains("Câu mẫu: Think about it");
@@ -26,6 +26,22 @@ class FeedbackPromptBuilderTest {
         assertThat(prompt).contains("- think: 45 điểm, đọc sai, âm yếu: /θ/ 30, /ŋ/ 52");
         assertThat(prompt).contains("- about: 0 điểm, bị bỏ sót");
         assertThat(prompt).contains("- uh: 0 điểm, từ thừa");
+    }
+
+    @Test
+    void userPrompt_asksForSimplerWordingForA1ButKeepsScoresUntouched_AC_AI_35() {
+        FeedbackRequest base = new FeedbackRequest("Hi", 80, 80.0, 80.0, 100.0, 90.0,
+                List.of(new FeedbackRequest.Word("hi", 80, "correct", List.of())), null, java.util.Map.of(), "A1");
+        FeedbackRequest advanced = new FeedbackRequest("Hi", 80, 80.0, 80.0, 100.0, 90.0,
+                List.of(new FeedbackRequest.Word("hi", 80, "correct", List.of())), null, java.util.Map.of(), "C1");
+
+        String a1 = FeedbackPromptBuilder.userPrompt(base);
+        String c1 = FeedbackPromptBuilder.userPrompt(advanced);
+
+        assertThat(a1).contains("mức A1", "ít thuật ngữ", "Điểm tổng: 80/100");
+        assertThat(c1).contains("mức C1").doesNotContain("ít thuật ngữ").contains("Điểm tổng: 80/100");
+        assertThat(FeedbackPromptBuilder.userPrompt(new FeedbackRequest("Hi", 80, null, null, null, null, List.of())))
+                .doesNotContain("Cách viết nhận xét");
     }
 
     @Test
@@ -57,11 +73,11 @@ class FeedbackPromptBuilderTest {
     }
 
     @Test
-    void systemInstruction_asksForGroupedPrioritizedJsonAndForbidsInventedMouthTips() {
+    void systemInstruction_asksForGroupedPrioritizedJsonAndForbidsInventedMouthTips_AC_AI_23() {
         String system = FeedbackPromptBuilder.systemInstruction();
 
         assertThat(system).contains("tiếng Việt", "không bịa", "TỐI ĐA 3 lỗi", "GOM theo âm", "JSON");
         assertThat(system).contains("từ chức năng", "KHÔNG viết cách đặt lưỡi", "keep_going", "listen_word", "ask_tutor", "retry");
-        assertThat(FeedbackPromptBuilder.VERSION).isEqualTo("shadowing-feedback-v2");
+        assertThat(FeedbackPromptBuilder.VERSION).isEqualTo("shadowing-feedback-v3");
     }
 }

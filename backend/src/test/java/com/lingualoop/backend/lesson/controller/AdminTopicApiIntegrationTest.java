@@ -30,7 +30,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import com.jayway.jsonpath.JsonPath;
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.lesson.service.AdminTopicService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.user.AdminUserTestData;
@@ -44,14 +44,14 @@ import jakarta.persistence.EntityManagerFactory;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({TestcontainersConfiguration.class, AdminUserTestData.class, LessonFixtures.class})
+@Import({TestcontainersConfiguration.class, AdminUserTestData.class, LessonTestData.class})
 class AdminTopicApiIntegrationTest {
 
     private static final String TOPICS = "/api/v1/admin/topics";
 
     @Autowired private MockMvc mockMvc;
     @Autowired private AdminUserTestData data;
-    @Autowired private LessonFixtures lessons;
+    @Autowired private LessonTestData lessons;
     @Autowired private JdbcTemplate jdbc;
     @Autowired private AdminTopicService service;
     @Autowired private EntityManagerFactory entityManagerFactory;
@@ -151,14 +151,14 @@ class AdminTopicApiIntegrationTest {
     }
 
     @Test
-    void list_wildcardCharactersAreLiteral() throws Exception {
+    void list_wildcardCharactersAreLiteral_AC_CD_02() throws Exception {
         lessons.topic(base + "Du lịch");
 
         list(base + "%", null).andExpect(status().isOk()).andExpect(jsonPath("$.data.length()").value(0));
     }
 
     @Test
-    void list_countsInOneQuery_noNPlusOne() {
+    void list_countsInOneQuery_noNPlusOne_AC_CD_01() {
         for (int i = 0; i < 5; i++) {
             publishedLessons(lessons.topic(base + "Chủ đề " + i), 2);
         }
@@ -277,7 +277,7 @@ class AdminTopicApiIntegrationTest {
     }
 
     @Test
-    void rename_changeOnlyCaseOfOwnName_allowed() throws Exception {
+    void rename_changeOnlyCaseOfOwnName_allowed_AC_CD_13() throws Exception {
         UUID travel = lessons.topic(base + "du lịch");
 
         rename(travel, base + "Du Lịch").andExpect(status().isOk())

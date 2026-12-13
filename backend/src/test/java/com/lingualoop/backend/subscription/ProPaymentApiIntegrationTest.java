@@ -364,7 +364,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void pendingOrderExpiresAfterFifteenMinutes_AC_PR_15() throws Exception {
+    void expire_pendingOrder_after15Minutes_AC_PR_15() throws Exception {
         String orderId = pending(student, monthPlan, "upgrade")[0];
         jdbc.update("UPDATE pro_orders SET created_at = created_at - interval '16 minutes', "
                 + "expires_at = expires_at - interval '16 minutes' WHERE id = ?", UUID.fromString(orderId));
@@ -394,7 +394,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void forgedResultFromBrowserIsRejected_AC_PR_17() throws Exception {
+    void return_forgedBrowserResult_isRejected_AC_PR_17() throws Exception {
         String orderId = pending(student, monthPlan, "upgrade")[0];
         Map<String, String> forged = new LinkedHashMap<>(result(orderId, 99_000, "00"));
         forged.put("vnp_SecureHash", "0".repeat(128));
@@ -412,7 +412,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void ipnAloneActivatesWhenBrowserNeverReturns_AC_PR_18() throws Exception {
+    void ipn_browserNeverReturns_activatesPro_AC_PR_18() throws Exception {
         String orderId = pending(student, monthPlan, "upgrade")[0];
         ipn(result(orderId, 99_000, "00")).andExpect(jsonPath("$.RspCode").value("00"));
 
@@ -423,19 +423,19 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void ipnForUnknownOrderIsNotFound() throws Exception {
+    void ipn_unknownOrder_isNotFound() throws Exception {
         ipn(result(UUID.randomUUID().toString(), 99_000, "00")).andExpect(jsonPath("$.RspCode").value("01"));
     }
 
     @Test
-    void returnForAnotherStudentsOrderIsNotFound_AC_PR_04() throws Exception {
+    void return_anotherStudentsOrder_isNotFound_AC_PR_04() throws Exception {
         String orderId = pending(student, monthPlan, "upgrade")[0];
         UUID other = data.user(Role.STUDENT, "Học viên 2");
         vnpayReturn(other, result(orderId, 99_000, "24")).andExpect(status().isNotFound());
     }
 
     @Test
-    void retryingCancelsPreviousPendingOrderAndIssuesNewTxnRef_AC_PR_23() throws Exception {
+    void retry_pendingOrder_cancelsPreviousAndIssuesNewTxnRef_AC_PR_23() throws Exception {
         String[] first = pending(student, monthPlan, "upgrade");
         String[] second = pending(student, monthPlan, "upgrade");
 
@@ -446,7 +446,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void lateSuccessForCanceledOrderIsHonoredAndChained_AC_PR_24() throws Exception {
+    void ipn_lateSuccessForCanceledOrder_isHonoredAndChained_AC_PR_24() throws Exception {
         String a = pending(student, monthPlan, "upgrade")[0];
         String b = pending(student, monthPlan, "upgrade")[0];
         ipn(result(b, 99_000, "00")).andExpect(jsonPath("$.RspCode").value("00"));
@@ -462,7 +462,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void lateSuccessForExpiredOrderIsHonored_AC_PR_24() throws Exception {
+    void ipn_lateSuccessForExpiredOrder_isHonored_AC_PR_24() throws Exception {
         String orderId = pending(student, monthPlan, "upgrade")[0];
         jdbc.update("UPDATE pro_orders SET status = 'expired' WHERE id = ?", UUID.fromString(orderId));
         ipn(result(orderId, 99_000, "00")).andExpect(jsonPath("$.RspCode").value("00"));
@@ -473,7 +473,7 @@ class ProPaymentApiIntegrationTest {
     // ------------------------------------------------------------------ UC-PR-04
 
     @Test
-    void renewChainsOntoCurrentEnd_AC_PR_19() throws Exception {
+    void renew_activePro_chainsOntoCurrentEnd_AC_PR_19() throws Exception {
         UUID current = activePro(student, 20, 10);
         Instant currentEnd = ((Timestamp) jdbc.queryForObject("SELECT ends_at FROM pro_orders WHERE id = ?",
                 Timestamp.class, current)).toInstant();
@@ -488,7 +488,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void freeStudentCannotRenew_AC_PR_21() throws Exception {
+    void renew_freeStudent_isRefused_AC_PR_21() throws Exception {
         checkout(student, monthPlan, "renew")
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("PRO_NOT_ACTIVE"));
         activePro(student, 31, -1);
@@ -497,7 +497,7 @@ class ProPaymentApiIntegrationTest {
     }
 
     @Test
-    void renewingTwiceAddsBothPeriods_AC_PR_22() throws Exception {
+    void renew_twice_addsBothPeriods_AC_PR_22() throws Exception {
         UUID current = activePro(student, 20, 10);
         Instant currentEnd = ((Timestamp) jdbc.queryForObject("SELECT ends_at FROM pro_orders WHERE id = ?",
                 Timestamp.class, current)).toInstant();
@@ -513,7 +513,7 @@ class ProPaymentApiIntegrationTest {
     // ------------------------------------------------------------------ gói 0 đồng
 
     @Test
-    void freePlanIsActivatedWithoutVnpay() throws Exception {
+    void purchase_freePlan_activatesWithoutVnpay() throws Exception {
         UUID zero = plan("0 đồng", 1, 0, 100, true);
         checkout(student, zero, "upgrade").andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.order.status").value("paid"))

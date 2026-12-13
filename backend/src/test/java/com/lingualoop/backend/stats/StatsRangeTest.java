@@ -19,13 +19,13 @@ class StatsRangeTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 25);
 
     @Test
-    void blankDefaultsTo30Days_AC_TH_01() {
+    void parse_blank_defaultsTo30Days_AC_TH_01() {
         assertThat(StatsRange.parse(null)).isEqualTo(StatsRange.DAYS_30);
         assertThat(StatsRange.parse(" ")).isEqualTo(StatsRange.DAYS_30);
     }
 
     @Test
-    void acceptsOnlyThe3Values_AC_TH_03() {
+    void parse_unknownValue_isRejectedOnlyThreeAccepted_AC_TH_03() {
         assertThat(StatsRange.parse("7d")).isEqualTo(StatsRange.DAYS_7);
         assertThat(StatsRange.parse("30d")).isEqualTo(StatsRange.DAYS_30);
         assertThat(StatsRange.parse("all")).isEqualTo(StatsRange.ALL);
@@ -36,25 +36,25 @@ class StatsRangeTest {
     }
 
     @Test
-    void sevenDaysIsTodayAndThe6CalendarDaysBefore_AC_TH_03() {
+    void since_sevenDays_isTodayAndSixDaysBefore_AC_TH_03() {
         Instant since = StatsRange.DAYS_7.since(TODAY, ZONE);
 
         assertThat(since).isEqualTo(LocalDate.of(2026, 11, 19).atStartOfDay(ZONE).toInstant());
     }
 
     @Test
-    void thirtyDaysIsTodayAndThe29CalendarDaysBefore_AC_TH_03() {
+    void since_thirtyDays_isTodayAnd29DaysBefore_AC_TH_03() {
         assertThat(StatsRange.DAYS_30.since(TODAY, ZONE))
                 .isEqualTo(LocalDate.of(2026, 10, 27).atStartOfDay(ZONE).toInstant());
     }
 
     @Test
-    void allStartsAtTheBeginningOfTime_AC_TH_03() {
+    void since_all_startsAtTheBeginningOfTime_AC_TH_03() {
         assertThat(StatsRange.ALL.since(TODAY, ZONE)).isEqualTo(Instant.EPOCH);
     }
 
     @Test
-    void previousPeriodIsTheSameNumberOfCalendarDaysRightBeforeTheRange_AC_TH_27() {
+    void previousPeriod_range_isSameLengthRightBefore_AC_TH_27() {
         // 7 ngày: 19/11 đến 25/11, khoảng liền trước: 12/11 đến 18/11
         assertThat(StatsRange.DAYS_7.previousSince(TODAY, ZONE))
                 .isEqualTo(LocalDate.of(2026, 11, 12).atStartOfDay(ZONE).toInstant());
@@ -63,7 +63,7 @@ class StatsRangeTest {
     }
 
     @Test
-    void allHasNoPreviousPeriod_AC_TH_27() {
+    void previousPeriod_all_isEmpty_AC_TH_27() {
         assertThat(StatsRange.ALL.previousSince(TODAY, ZONE)).isNull();
     }
 }

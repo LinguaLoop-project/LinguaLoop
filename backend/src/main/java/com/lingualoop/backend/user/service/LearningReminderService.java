@@ -100,10 +100,14 @@ public class LearningReminderService {
         if (streak.studiedToday() || streak.current() < MIN_STREAK_DAYS) {
             return false;
         }
-        return notifications.send(target.userId(), NotificationType.STREAK_AT_RISK,
-                "Chuỗi " + streak.current() + " ngày học của bạn sẽ đứt nếu hôm nay bạn chưa học. "
-                        + "Luyện nhanh vài phút để giữ chuỗi.", STREAK_LINK,
-                Map.of("days", Integer.toString(streak.current())), key);
+        int shields = streak.shields();
+        String text = shields > 0
+                ? "Chuỗi " + streak.current() + " ngày học của bạn đang có " + shields + " ngày bảo vệ. "
+                        + "Hôm nay chưa học thì sẽ dùng 1 ngày bảo vệ; luyện nhanh vài phút để giữ nguyên ngày bảo vệ."
+                : "Chuỗi " + streak.current() + " ngày học của bạn sẽ đứt nếu hôm nay bạn chưa học và không còn ngày "
+                        + "bảo vệ. Luyện nhanh vài phút để giữ chuỗi.";
+        return notifications.send(target.userId(), NotificationType.STREAK_AT_RISK, text, STREAK_LINK,
+                Map.of("days", Integer.toString(streak.current()), "shields", Integer.toString(shields)), key);
     }
 
     /** Đã nhắc trong ngày hoặc học viên đã tắt loại này thì bỏ qua. */

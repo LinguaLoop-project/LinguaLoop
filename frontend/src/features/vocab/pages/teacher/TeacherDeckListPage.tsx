@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
 import DeckActionDialog from "../../components/manage/DeckActionDialog";
@@ -9,7 +10,7 @@ import type { LifecycleAction } from "../../deckLifecycle";
 import { DEFAULT_DECK_LIST_FILTER } from "../../deckListState";
 import { useDeckCategories, useTeacherDecks } from "../../deckManageHooks";
 import { TEACHER_DECKS_PATH } from "../../deckManagePaths";
-import type { DeckApiError, DeckListFilter, ManageDeckItem } from "../../deckManageTypes";
+import type { DeckApiError, ManageDeckItem } from "../../deckManageTypes";
 
 /**
  * Danh sách bộ thẻ của giáo viên (UC-BT-01). Đổi bộ lọc thì quay về trang đầu. Xuất bản, gỡ xuất bản, xóa, khôi phục
@@ -18,13 +19,10 @@ import type { DeckApiError, DeckListFilter, ManageDeckItem } from "../../deckMan
 export default function TeacherDeckListPage() {
   const { t } = useTranslation("vocab");
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  // Mở từ "Việc cần làm" của trang Tổng quan (UC-TN-01 nhánh 4b) thì lọc sẵn bộ thẻ Nháp.
-  const [filter, setFilter] = useState<DeckListFilter>(() =>
-    searchParams.get("status") === "draft" ? { ...DEFAULT_DECK_LIST_FILTER, status: "draft" } : DEFAULT_DECK_LIST_FILTER,
-  );
-  const [page, setPage] = useState(0);
-  const query = useTeacherDecks(filter, page);
+  // Bộ lọc nằm trên địa chỉ: "Việc cần làm" của trang Tổng quan mở `?status=draft` là lọc sẵn bộ Nháp (UC-TN-01 nhánh 4b).
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(DEFAULT_DECK_LIST_FILTER, "q");
+  const query = useTeacherDecks(appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const categories = useDeckCategories("teacher");
   const [pending, setPending] = useState<{ action: LifecycleAction; deck: ManageDeckItem } | null>(null);
   const goCreate = () => navigate(`${TEACHER_DECKS_PATH}/new`);
@@ -42,10 +40,7 @@ export default function TeacherDeckListPage() {
       <ManageDeckList
         role="teacher"
         filter={filter}
-        onFilterChange={(next) => {
-          setFilter(next);
-          setPage(0);
-        }}
+        onFilterChange={setFilter}
         page={page}
         onPageChange={setPage}
         data={query.data}

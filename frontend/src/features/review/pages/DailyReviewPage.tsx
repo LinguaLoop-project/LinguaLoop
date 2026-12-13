@@ -14,6 +14,7 @@ import CardSourceChips from "../components/CardSourceChips";
 import DailyCards from "../components/DailyCards";
 import ReviewShell, { type ShellStep } from "../components/ReviewShell";
 import ReviewSummary from "../components/ReviewSummary";
+import SentenceGuideNotice from "../components/SentenceGuideNotice";
 import SuggestionCards from "../components/SuggestionCards";
 import SentenceReviewFlow from "../components/SentenceReviewFlow";
 import { cardCount, hasSuggestions, phaseAfterCards, startPhase, stepStates, type DailyPhase } from "../flow";
@@ -38,6 +39,11 @@ function NothingToReview({ plan }: { plan: DailyPlan }) {
             <Icon name="layers" className="h-4 w-4" />
             {t("today.more", { count: plan.cardsMore })}
           </Link>
+        </div>
+      )}
+      {plan.sentenceGuide && (
+        <div className="mt-4 w-full max-w-xl text-left">
+          <SentenceGuideNotice guide={plan.sentenceGuide} showLessons={!hasSuggestions(plan.suggestions)} />
         </div>
       )}
       {hasSuggestions(plan.suggestions) ? (
@@ -67,7 +73,7 @@ interface SessionProps {
   onContinue: () => void;
 }
 
-/** Một lượt của phiên Luyện tập hằng ngày: thẻ rồi câu, chuyển liền mạch, kết thúc bằng tổng kết chung (UC-HT-05). */
+/** Một lượt của phiên Luyện tập hôm nay: thẻ rồi câu, chuyển liền mạch, kết thúc bằng tổng kết chung (UC-HT-05). */
 function DailySession({ plan, run, extra, onContinue }: SessionProps) {
   const { t } = useTranslation("review");
   const sentences = extra ? [] : plan.sentences;
@@ -178,7 +184,7 @@ function DailySession({ plan, run, extra, onContinue }: SessionProps) {
   );
 }
 
-/** Luyện tập hằng ngày (UC-HT-05): lập kế hoạch theo mục tiêu ngày rồi dẫn học viên qua thẻ và câu. */
+/** Luyện tập hôm nay (UC-HT-05): lập kế hoạch theo mục tiêu ngày rồi dẫn học viên qua thẻ và câu. */
 export default function DailyReviewPage() {
   const { t } = useTranslation("review");
   const [run, setRun] = useState(0);

@@ -48,7 +48,7 @@ const ResetPassword = () => {
     mode: "onTouched",
   });
 
-  // Báo link hỏng ngay khi mở link, không đợi nhập xong mật khẩu mới báo (AC-AUTH-39)
+  // Báo link hỏng ngay khi mở link, không đợi nhập xong mật khẩu mới báo (AC-TK-39)
   useEffect(() => {
     if (!token || started.current) return;
     started.current = true;
@@ -67,7 +67,7 @@ const ResetPassword = () => {
       });
   }, [token]);
 
-  // Đặt xong thì tự chuyển tới trang đăng nhập (AC-AUTH-35)
+  // Đặt xong thì tự chuyển tới trang đăng nhập (AC-TK-35)
   useEffect(() => {
     if (status !== "done") return;
     const timer = setTimeout(() => navigate("/auth/login", { state: { passwordReset: true } }), REDIRECT_DELAY_MS);

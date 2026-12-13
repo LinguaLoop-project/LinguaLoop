@@ -42,6 +42,21 @@ public class PracticeStatsRepository {
                 .query(LocalDate.class).list());
     }
 
+    /**
+     * Thời điểm lượt hợp lệ đầu tiên của mỗi câu khác nhau trong {@code [from, until)}, tăng dần, để tính học bù
+     * (BR-TH-22): Nghe chép hoặc Shadowing, không tính lượt bỏ cuộc ({@code gave_up}, "Hiện cả câu").
+     */
+    public List<Instant> firstValidAttemptTimes(UUID userId, Instant from, Instant until) {
+        return jdbc.sql("""
+                SELECT min(created_at) AS at
+                FROM sentence_attempts
+                WHERE user_id = :user AND created_at >= :from AND created_at < :until AND NOT gave_up
+                GROUP BY sentence_id
+                ORDER BY at""")
+                .param("user", userId).param("from", Timestamp.from(from)).param("until", Timestamp.from(until))
+                .query((rs, i) -> rs.getTimestamp("at").toInstant()).list();
+    }
+
     public SentenceCountsView sentenceCounts(UUID userId, Instant since) {
         return jdbc.sql("""
                 SELECT count(DISTINCT sentence_id) AS total,

@@ -29,7 +29,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 
 import com.lingualoop.backend.TestcontainersConfiguration;
 import com.lingualoop.backend.dictation.DictationTestData;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.practice.AttemptTestData;
 import com.lingualoop.backend.security.JwtTokenService;
 import com.lingualoop.backend.security.Role;
@@ -52,7 +52,8 @@ class StatsApiIntegrationTest {
     @Autowired private DictationTestData users;
     @Autowired private AttemptTestData attempts;
     @Autowired private VocabTestData vocab;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private StreakIncidentService incidents;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JwtTokenService jwtTokenService;
 
     private final String base = "st" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
@@ -106,7 +107,7 @@ class StatsApiIntegrationTest {
     }
 
     @Test
-    void overview_countsALessonAsDoneOnceEverySentenceIsAttemptedInOneMode_AC_TH_01() throws Exception {
+    void overview_countsALessonAsDoneOnlyOnceEverySentenceIsAttemptedInBothModes_AC_TH_01() throws Exception {
         UUID user = users.newUser();
         UUID lesson = lesson(false, "published");
         UUID s1 = sentence(lesson, 0);
@@ -114,7 +115,11 @@ class StatsApiIntegrationTest {
         dictation(user, s1, at(1), 80);
         as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(1))
                 .andExpect(jsonPath("$.data.lessons.done").value(0));
-        dictation(user, s2, at(1), 80);
+        dictation(user, s2, at(1), 80);                 // xong Nghe chép nhưng chưa đọc Shadowing: vẫn đang học
+        as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(1))
+                .andExpect(jsonPath("$.data.lessons.done").value(0));
+        shadowing(user, s1, at(1), 80);
+        shadowing(user, s2, at(1), 80);
         as(user, get(OVERVIEW)).andExpect(jsonPath("$.data.lessons.doing").value(0))
                 .andExpect(jsonPath("$.data.lessons.done").value(1));
     }
@@ -148,6 +153,29 @@ class StatsApiIntegrationTest {
         }
         as(lapsed, get(OVERVIEW)).andExpect(jsonPath("$.data.streak.current").value(0))
                 .andExpect(jsonPath("$.data.streak.longest").value(4));
+    }
+
+    @Test
+    void streak_keepsTheRunOverIncidentDaysTheAdminMarked_AC_TH_39() throws Exception {
+        UUID user = users.newUser();
+        UUID s = sentence(lesson(false, "published"), 0);
+        dictation(user, s, at(4), 80);
+        dictation(user, s, at(3), 80);
+        LocalDate yesterday = LocalDate.now(ZONE).minusDays(1);
+        LocalDate twoDaysAgo = LocalDate.now(ZONE).minusDays(2);
+
+        as(user, get("/api/v1/stats/streak")).andExpect(jsonPath("$.data.current").value(0))
+                .andExpect(jsonPath("$.data.lostStreak").value(2));
+
+        try {
+            incidents.add(user, twoDaysAgo, "Mất kết nối máy chủ");
+            incidents.add(user, yesterday, null);
+            as(user, get("/api/v1/stats/streak")).andExpect(jsonPath("$.data.current").value(2))
+                    .andExpect(jsonPath("$.data.shields").value(0));
+        } finally {
+            incidents.remove(twoDaysAgo);
+            incidents.remove(yesterday);
+        }
     }
 
     @Test

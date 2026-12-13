@@ -145,7 +145,8 @@
         "topics": "Chủ đề",
         "categories": "Danh mục bộ thẻ",
         "practiceStats": "Thống kê luyện tập",
-        "aiStats": "Thống kê AI"
+        "aiStats": "Thống kê AI",
+        "streakIncidents": "Ngày sự cố"
       }
     },
     "topbar": {

@@ -17,7 +17,7 @@ class RequestIdFilterTest {
     private final RequestIdFilter filter = new RequestIdFilter();
 
     @Test
-    void keepsSafeIncomingRequestId() throws Exception {
+    void doFilter_safeIncomingId_keepsIt() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/lessons");
         request.addHeader(RequestIdFilter.HEADER, "3f2c1d4e-5b6a-4c7d-8e9f-0a1b2c3d4e5f");
         MockHttpServletResponse response = new MockHttpServletResponse();
@@ -31,7 +31,7 @@ class RequestIdFilterTest {
     }
 
     @Test
-    void generatesIdWhenHeaderMissing() throws Exception {
+    void doFilter_missingHeader_generatesId() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/actuator/health");
         MockHttpServletResponse response = new MockHttpServletResponse();
 
@@ -41,7 +41,7 @@ class RequestIdFilterTest {
     }
 
     @Test
-    void replacesUnsafeIncomingId() throws Exception {
+    void doFilter_unsafeIncomingId_replacesIt() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/lessons");
         request.addHeader(RequestIdFilter.HEADER, "bad\nlog line");
         MockHttpServletResponse response = new MockHttpServletResponse();
@@ -52,7 +52,7 @@ class RequestIdFilterTest {
     }
 
     @Test
-    void clearsMdcEvenWhenChainThrows() {
+    void doFilter_chainThrows_stillClearsMdc() {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/lessons");
         FilterChain failing = (req, res) -> {
             throw new IllegalStateException("boom");

@@ -289,7 +289,7 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
-    void reset_blankToken_returns400ValidationFailed() throws Exception {
+    void reset_blankToken_returns400ValidationFailed_AC_TK_39() throws Exception {
         reset("", NEW_PASSWORD).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
                 .andExpect(jsonPath("$.errors[0].field").value("token"));

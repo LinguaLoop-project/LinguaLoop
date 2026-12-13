@@ -15,7 +15,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
 /**
@@ -27,7 +27,7 @@ import com.lingualoop.backend.user.service.UserAccountService;
 class SchemaGapsIntegrationTest {
 
     @Autowired private JdbcTemplate jdbc;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private UserAccountService userAccountService;
 
     private UUID newUser() {

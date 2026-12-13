@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { useListParams, usePageClamp } from "@/hooks/useListParams";
 import type { LessonAction } from "../../manage/actions";
 import LessonActionDialog from "../../manage/components/LessonActionDialog";
 import LessonManageList from "../../manage/components/LessonManageList";
@@ -10,7 +11,6 @@ import {
   DEFAULT_FILTER,
   type LessonApiError,
   type LessonItem,
-  type LessonListFilter,
   type TopicOption,
 } from "../../manage/types";
 
@@ -21,9 +21,9 @@ import {
 export default function AdminLessonListPage() {
   const { t } = useTranslation("lessonManage");
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<LessonListFilter>(DEFAULT_FILTER);
-  const [page, setPage] = useState(0);
-  const query = useLessonList("admin", filter, page);
+  const { filter, appliedFilter, page, setFilter, setPage, clampPage } = useListParams(DEFAULT_FILTER, "q");
+  const query = useLessonList("admin", appliedFilter, page);
+  usePageClamp(clampPage, query.data, query.isPlaceholderData);
   const topics = useLessonTopics();
   const [pending, setPending] = useState<{ action: LessonAction; lesson: LessonItem } | null>(null);
   const items = query.data?.items;
@@ -39,10 +39,7 @@ export default function AdminLessonListPage() {
       <LessonManageList
         role="admin"
         filter={filter}
-        onFilterChange={(next) => {
-          setFilter(next);
-          setPage(0);
-        }}
+        onFilterChange={setFilter}
         page={page}
         onPageChange={setPage}
         data={query.data}

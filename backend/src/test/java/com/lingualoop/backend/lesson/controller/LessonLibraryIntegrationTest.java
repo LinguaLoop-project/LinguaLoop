@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.security.JwtTokenService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.user.dto.UserAccountView;
@@ -39,17 +39,17 @@ class LessonLibraryIntegrationTest {
     @Autowired private MockMvc mockMvc;
     @Autowired private JwtTokenService jwtTokenService;
     @Autowired private UserAccountService userAccountService;
-    @Autowired private LessonFixtures fixtures;
+    @Autowired private LessonTestData fixtures;
     @Autowired private JdbcTemplate jdbc;
     @Autowired private EntityManagerFactory entityManagerFactory;
 
     /** Mỗi test một tag riêng để lọc đúng dữ liệu của mình trên DB dùng chung. */
     private final String tag = UUID.randomUUID().toString().substring(0, 8);
 
-    // ---------------------------------------------------------------- AC-LESSON-01..02
+    // ---------------------------------------------------------------- AC-TC-01, AC-TC-03
 
     @Test
-    void search_returnsOnlyPublishedAndNotDeletedLessons_AC_LESSON_01() throws Exception {
+    void search_returnsOnlyPublishedAndNotDeletedLessons_AC_TC_01() throws Exception {
         UUID topic = topic("t");
         lesson(topic, "published", false, "published", "A1", 0);
         lesson(topic, "draft", false, "draft", "A1", 0);
@@ -62,7 +62,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_filtersByTopicCefrLevelAndFree_AC_LESSON_02() throws Exception {
+    void search_filtersByTopicCefrLevelAndFree_AC_TC_03() throws Exception {
         UUID a = topic("a");
         UUID b = topic("b");
         lesson(a, "a1-free", false, "published", "A1", 0);
@@ -82,10 +82,10 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data.items[0].cefrLevel").value("A1"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-03
+    // ---------------------------------------------------------------- AC-TC-04
 
     @Test
-    void search_filtersByLearningState_AC_LESSON_03() throws Exception {
+    void search_filtersByLearningState_AC_TC_04() throws Exception {
         UUID topic = topic("t");
         UUID todo = lesson(topic, "todo", false, "published", "A1", 0);
         UUID doing = lesson(topic, "doing", false, "published", "A1", 0);
@@ -109,16 +109,37 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_unknownState_returns400_AC_LESSON_03() throws Exception {
+    void search_finishingOnlyOneModeKeepsTheLessonInProgress_AC_TC_04() throws Exception {
+        UUID topic = topic("t");
+        UUID oneMode = lesson(topic, "one-mode", false, "published", "A1", 0);
+        UUID bothModes = lesson(topic, "both-modes", false, "published", "A1", 0);
+        fixtures.sentence(oneMode, 0, "a");
+        fixtures.sentence(oneMode, 90, "b");
+        UUID user = newUser();
+        for (UUID s : jdbc.queryForList("SELECT id FROM sentences WHERE lesson_id = ?", UUID.class, oneMode)) {
+            dictationAttempt(user, s, "normal", false, false, "70");
+        }
+        startLesson(user, bothModes, true);
+
+        as(user, get("/api/v1/lessons").param("q", tag).param("state", "doing"))
+                .andExpect(jsonPath("$.data.totalElements").value(1))
+                .andExpect(jsonPath("$.data.items[0].id").value(oneMode.toString()));
+        as(user, get("/api/v1/lessons").param("q", tag).param("state", "done"))
+                .andExpect(jsonPath("$.data.totalElements").value(1))
+                .andExpect(jsonPath("$.data.items[0].id").value(bothModes.toString()));
+    }
+
+    @Test
+    void search_unknownState_returns400_AC_TC_04() throws Exception {
         as(newUser(), get("/api/v1/lessons").param("state", "finished"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-04
+    // ---------------------------------------------------------------- AC-TC-05
 
     @Test
-    void search_usesPageResponseShapeAndSentenceCounts_AC_LESSON_04() throws Exception {
+    void search_usesPageResponseShapeAndSentenceCounts_AC_TC_05() throws Exception {
         UUID topic = topic("t");
         for (int i = 0; i < 3; i++) {
             UUID l = lesson(topic, "l" + i, false, "published", "A1", 0);
@@ -140,7 +161,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_buildsThumbnailFromYoutubeId_AC_LESSON_04() throws Exception {
+    void search_buildsThumbnailFromYoutubeId_AC_TC_05() throws Exception {
         UUID l = lesson(topic("t"), "thumb", false, "published", "A1", 0);
         String youtubeId = jdbc.queryForObject("SELECT youtube_id FROM lessons WHERE id = ?", String.class, l);
 
@@ -150,10 +171,10 @@ class LessonLibraryIntegrationTest {
                         .value("https://img.youtube.com/vi/" + youtubeId + "/hqdefault.jpg"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-05
+    // ---------------------------------------------------------------- AC-TC-06, AC-TC-07
 
     @Test
-    void topics_areOrderedByNameWithCounts_AC_LESSON_05() throws Exception {
+    void topics_areOrderedByNameWithCounts_AC_TC_06() throws Exception {
         UUID second = topic("second");
         UUID first = topic("first");
         lesson(first, "x", false, "published", "A1", 0);
@@ -175,14 +196,14 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void topic_unknown_returns404_AC_LESSON_05() throws Exception {
+    void topic_unknown_returns404_AC_TC_07() throws Exception {
         as(newUser(), get("/api/v1/topics/" + UUID.randomUUID())).andExpect(status().isNotFound());
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-06..07
+    // ---------------------------------------------------------------- AC-TC-11, AC-TC-12, AC-TC-13, AC-TC-16
 
     @Test
-    void detail_returnsTopicSentenceCountAndRelatedLessons_AC_LESSON_06() throws Exception {
+    void detail_returnsTopicSentenceCountAndRelatedLessons_AC_TC_11() throws Exception {
         UUID topic = topic("t");
         UUID main = lesson(topic, "main", false, "published", "B1", 5);
         lesson(topic, "related", false, "published", "B1", 50);
@@ -201,7 +222,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void detail_reportsProgressFromAttempts_AC_LESSON_06() throws Exception {
+    void detail_reportsProgressFromAttempts_AC_TC_16() throws Exception {
         UUID main = lesson(topic("t"), "main", false, "published", "B1", 5);
         List<UUID> all = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
@@ -225,7 +246,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void detail_draftDeletedOrUnknown_returns404_AC_LESSON_06() throws Exception {
+    void detail_draftDeletedOrUnknown_returns404_AC_TC_12() throws Exception {
         UUID topic = topic("t");
         UUID draft = lesson(topic, "draft", false, "draft", "A1", 0);
         fixtures.sentence(draft, 0, "hidden");
@@ -242,7 +263,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void detail_personalLesson_isNotInTheLibrary_AC_LESSON_06() throws Exception {
+    void detail_personalLesson_isNotInTheLibrary_AC_TC_12() throws Exception {
         UUID personal = lesson(topic("t"), "personal", false, "published", "A1", 0);
         jdbc.update("UPDATE lessons SET kind = 'personal' WHERE id = ?", personal);
 
@@ -252,7 +273,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void sentences_areReturnedInTimeOrderWithoutDeletedOnes_AC_LESSON_07() throws Exception {
+    void sentences_areReturnedInTimeOrderWithoutDeletedOnes_AC_TC_13() throws Exception {
         UUID l = lesson(topic("t"), "s", false, "published", "A1", 0);
         fixtures.sentence(l, 2, "third");
         fixtures.sentence(l, 0, "first");
@@ -268,10 +289,10 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data[2].textEn").value("third"));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-08
+    // ---------------------------------------------------------------- AC-TC-14, AC-TC-15
 
     @Test
-    void proLesson_isLockedForFreeUser_AC_LESSON_08() throws Exception {
+    void proLesson_isLockedForFreeUser_AC_TC_14() throws Exception {
         UUID pro = lesson(topic("t"), "pro", true, "published", "B2", 0);
         fixtures.sentence(pro, 0, "secret");
         UUID free = newUser();
@@ -288,7 +309,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void proLesson_isOpenForProUser_AC_LESSON_08() throws Exception {
+    void proLesson_isOpenForProUser_AC_TC_15() throws Exception {
         UUID pro = lesson(topic("t"), "pro", true, "published", "B2", 0);
         fixtures.sentence(pro, 0, "secret");
         UUID proUser = newUser();
@@ -305,10 +326,10 @@ class LessonLibraryIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-09
+    // ---------------------------------------------------------------- AC-TC-10
 
     @Test
-    void everyEndpoint_withoutToken_returns401_AC_LESSON_09() throws Exception {
+    void everyEndpoint_withoutToken_returns401_AC_TC_10() throws Exception {
         String id = UUID.randomUUID().toString();
         for (String path : new String[] {"/api/v1/lessons", "/api/v1/lessons/overview", "/api/v1/lessons/" + id,
                 "/api/v1/lessons/" + id + "/sentences", "/api/v1/topics", "/api/v1/topics/" + id}) {
@@ -316,10 +337,10 @@ class LessonLibraryIntegrationTest {
         }
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-10
+    // ---------------------------------------------------------------- AC-TC-02 và các ca biên của AC-TC-03 đến AC-TC-06, AC-TC-11
 
     @Test
-    void overview_returnsContinueLessonsAndTopRows_withBoundedQueryCount_AC_LESSON_10() throws Exception {
+    void overview_returnsContinueLessonsAndTopRows_withBoundedQueryCount_AC_TC_02() throws Exception {
         UUID user = newUser();
         UUID inProgress = null;
         for (int t = 0; t < 6; t++) {
@@ -350,7 +371,7 @@ class LessonLibraryIntegrationTest {
     // ---------------------------------------------------------------- bổ sung ca biên theo AC
 
     @Test
-    void search_ignoresBlankQueryAndUnknownLevels_AC_LESSON_02() throws Exception {
+    void search_ignoresBlankQueryAndUnknownLevels_AC_TC_03() throws Exception {
         UUID topic = topic("t");
         lesson(topic, "viet", false, "published", "A2", 0);
         lesson(topic, "other", false, "published", "A2", 0);
@@ -367,7 +388,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_freeFalseKeepsProLessons_AC_LESSON_02() throws Exception {
+    void search_freeFalseKeepsProLessons_AC_TC_03() throws Exception {
         UUID topic = topic("t");
         lesson(topic, "free", false, "published", "A1", 0);
         lesson(topic, "pro", true, "published", "A1", 0);
@@ -377,7 +398,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_filtersByMaxDuration_AC_LESSON_02() throws Exception {
+    void search_filtersByMaxDuration_AC_TC_03() throws Exception {
         UUID topic = topic("t");
         UUID shortLesson = lesson(topic, "short", false, "published", "A1", 0);
         UUID longLesson = lesson(topic, "long", false, "published", "A1", 0);
@@ -392,7 +413,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_flagsLessonsTheCallerSaved_AC_LESSON_02() throws Exception {
+    void search_flagsLessonsTheCallerSaved_AC_TC_03() throws Exception {
         UUID topic = topic("t");
         UUID saved = lesson(topic, "saved", false, "published", "A1", 0);
         lesson(topic, "plain", false, "published", "A1", 0);
@@ -405,7 +426,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_stateFilterIsPerUserAndKeepsProLockFlag_AC_LESSON_03() throws Exception {
+    void search_stateFilterIsPerUserAndKeepsProLockFlag_AC_TC_04() throws Exception {
         UUID pro = lesson(topic("t"), "pro", true, "published", "A1", 0);
         UUID user = newUser();
         UUID other = newUser();
@@ -421,7 +442,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void topic_withoutCompletedLessons_reportsZeroProgress_AC_LESSON_05() throws Exception {
+    void topic_withoutCompletedLessons_reportsZeroProgress_AC_TC_06() throws Exception {
         UUID topic = topic("t");
         lesson(topic, "only", false, "published", "A1", 0);
 
@@ -432,7 +453,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void topics_withoutLessons_haveZeroCounts_AC_LESSON_05() throws Exception {
+    void topics_withoutLessons_haveZeroCounts_AC_TC_06() throws Exception {
         UUID topic = topic("empty");
 
         String json = as(newUser(), get("/api/v1/topics")).andExpect(status().isOk())
@@ -444,7 +465,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void detail_relatedLessonsExcludeSelfAndAreCappedAtThree_AC_LESSON_06() throws Exception {
+    void detail_relatedLessonsExcludeSelfAndAreCappedAtThree_AC_TC_11() throws Exception {
         UUID topic = topic("t");
         UUID main = lesson(topic, "main", false, "published", "A1", 1);
         for (int i = 0; i < 5; i++) {
@@ -457,7 +478,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void detail_ofLessonWithoutRelatedOrSentences_hasEmptyCollections_AC_LESSON_06() throws Exception {
+    void detail_ofLessonWithoutRelatedOrSentences_hasEmptyCollections_AC_TC_11() throws Exception {
         UUID alone = lesson(topic("solo"), "alone", false, "published", "A1", 0);
         UUID user = newUser();
 
@@ -470,7 +491,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void overview_forNewUserHasNoContinueLessonsAndHidesEmptyOrDraft_AC_LESSON_10() throws Exception {
+    void overview_forNewUserHasNoContinueLessonsAndHidesEmptyOrDraft_AC_TC_02() throws Exception {
         UUID topic = topic("t");
         UUID pro = lesson(topic, "pro", true, "published", "A1", 9);
         lesson(topic, "draft", false, "draft", "A1", 99);
@@ -486,7 +507,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void overview_doesNotListCompletedLessonsAsContinue_AC_LESSON_10() throws Exception {
+    void overview_doesNotListCompletedLessonsAsContinue_AC_TC_02() throws Exception {
         UUID done = lesson(topic("t"), "done", false, "published", "A1", 0);
         UUID user = newUser();
         startLesson(user, done, true);
@@ -495,10 +516,10 @@ class LessonLibraryIntegrationTest {
                 .andExpect(jsonPath("$.data.continueLessons.length()").value(0));
     }
 
-    // ---------------------------------------------------------------- AC-LESSON-13..14
+    // ---------------------------------------------------------------- AC-TC-16, AC-TC-17
 
     @Test
-    void detail_reportsDictationPercentAsSentencesWithAResultOverAllSentences_AC_LESSON_13() throws Exception {
+    void detail_reportsDictationPercentAsSentencesWithAResultOverAllSentences_AC_TC_16() throws Exception {
         UUID l = lesson(topic("t"), "pct", false, "published", "A1", 0);
         List<UUID> ids = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
@@ -518,7 +539,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void search_reportsDictationPercentPerLessonOfTheCaller_AC_LESSON_13() throws Exception {
+    void search_reportsDictationPercentPerLessonOfTheCaller_AC_TC_05_AC_TC_16() throws Exception {
         UUID topic = topic("t");
         UUID done = lesson(topic, "done", false, "published", "A1", 2);
         UUID fresh = lesson(topic, "fresh", false, "published", "A1", 1);
@@ -536,7 +557,7 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void sentences_reportTheCallersBestScorePerModeOrNothing_AC_LESSON_14() throws Exception {
+    void sentences_reportTheCallersBestScorePerModeOrNothing_AC_TC_17() throws Exception {
         UUID l = lesson(topic("t"), "best", false, "published", "A1", 0);
         UUID scored = fixtures.sentence(l, 0, "scored");
         fixtures.sentence(l, 1, "untouched");
@@ -604,6 +625,9 @@ class LessonLibraryIntegrationTest {
         }
         for (UUID sentenceId : completed ? ids : ids.subList(0, 1)) {
             dictationAttempt(userId, sentenceId, "normal", false, false, "70");
+            if (completed) {
+                shadowingAttempt(userId, sentenceId);
+            }
         }
     }
 }

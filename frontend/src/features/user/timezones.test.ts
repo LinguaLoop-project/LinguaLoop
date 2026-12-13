@@ -14,7 +14,7 @@ describe("formatTimezoneName (AC-TK-65)", () => {
   });
 });
 
-describe("formatTimezoneOffset và formatTimezoneTime (AC-TK-65)", () => {
+describe("formatTimezoneOffset, formatTimezoneTime (AC-TK-65)", () => {
   it("độ lệch UTC dạng UTC+07:00, múi giờ UTC là UTC+00:00", () => {
     expect(formatTimezoneOffset("Asia/Ho_Chi_Minh", NOON_UTC)).toBe("UTC+07:00");
     expect(formatTimezoneOffset("UTC", NOON_UTC)).toBe("UTC+00:00");

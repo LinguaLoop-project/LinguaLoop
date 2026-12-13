@@ -8,7 +8,7 @@ import LessonThumb from "../LessonThumb";
 import SectionHeading from "../SectionHeading";
 import type { PracticeMode } from "../ModeButton";
 
-const MAX_ITEMS = 3;
+const MAX_ITEMS = 2;
 
 /** Chế độ đang làm dở: theo bộ lọc nếu có, không thì lấy chế độ có tiến độ cao hơn. */
 function activeMode(l: LessonSummary, filter: PracticeMode | "all"): { mode: PracticeMode; percent: number } {
@@ -28,7 +28,7 @@ export default function ContinueSection({ lessons, mode: filter = "all" }: { les
   return (
     <>
       <SectionHeading icon="circle-play" title={t("student.lessons.continue.title", "Tiếp tục học")} />
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {lessons.slice(0, MAX_ITEMS).map((l) => {
           const { mode, percent } = activeMode(l, filter);
           const total = l.sentenceCount || 0;

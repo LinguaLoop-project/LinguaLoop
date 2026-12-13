@@ -49,7 +49,7 @@ const seeded = (seed = 1) => {
   };
 };
 
-describe("lượt học", () => {
+describe("roundsOf", () => {
   const many = (count: number, status: (i: number) => CardStatus = () => "new") =>
     Array.from({ length: count }, (_, i) => card(`c${i}`, { status: status(i) }));
 
@@ -73,7 +73,7 @@ describe("lượt học", () => {
   });
 });
 
-describe("che từ trong ví dụ của Đoán (BR-HT-17)", () => {
+describe("maskExample (BR-HT-17)", () => {
   it("thay mỗi chữ cái bằng một dấu *", () => {
     expect(maskExample("I bought him a present.", "present")).toBe("I bought him a *******.");
   });
@@ -107,7 +107,7 @@ describe("che từ trong ví dụ của Đoán (BR-HT-17)", () => {
   });
 });
 
-describe("gợi ý và chấm Đoán (BR-HT-17, AC-HT-13)", () => {
+describe("letterCount, hintMask (BR-HT-17, AC-HT-13)", () => {
   it("ô báo hiện số chữ cái và mỗi gợi ý thêm một chữ từ trái sang", () => {
     expect(letterCount("present")).toBe(7);
     expect(hintMask("present", 0)).toBe("*******");
@@ -136,7 +136,7 @@ describe("gợi ý và chấm Đoán (BR-HT-17, AC-HT-13)", () => {
   });
 });
 
-describe("đáp án Trắc nghiệm", () => {
+describe("buildOptions", () => {
   const pool = ["a", "b", "c", "d", "e", "f"].map((id) => card(id));
 
   it("có bốn đáp án, đúng một đáp án đúng và không trùng chữ", () => {
@@ -168,7 +168,7 @@ describe("đáp án Trắc nghiệm", () => {
   });
 });
 
-describe("khoảng ôn trên nút Flashcard (BR-HT-10, BR-HT-11)", () => {
+describe("intervalParts (BR-HT-10, BR-HT-11)", () => {
   it("hiện theo phút, giờ, ngày, tháng", () => {
     expect(intervalParts(10)).toEqual({ unit: "minute", count: 10 });
     expect(intervalParts(0)).toEqual({ unit: "minute", count: 1 });
@@ -179,7 +179,7 @@ describe("khoảng ôn trên nút Flashcard (BR-HT-10, BR-HT-11)", () => {
   });
 });
 
-describe("trạng thái lượt học (UC-HT-02, BR-HT-14, BR-HT-19)", () => {
+describe("startRound, answerCard, nextCard (UC-HT-02, BR-HT-14, BR-HT-19)", () => {
   const cards = ["a", "b", "c"].map((id) => card(id));
   const ids = (state: ReturnType<typeof startRound>) => state.queue.map((c) => c.id);
 

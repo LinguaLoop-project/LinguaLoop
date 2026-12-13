@@ -7,6 +7,7 @@ Chạy từ thư mục gốc của repo:
     python tools/test-report/generate.py report            # sinh docs/test/reports/BAO-CAO-<ngày>.md
     python tools/test-report/generate.py report --ci-status pass
     python tools/test-report/generate.py check             # kiểm tra mọi test được ghi trong bảng truy vết còn tồn tại
+    python tools/test-report/generate.py lint              # kiểm tra tên và vị trí file test theo TESTING-CONVENTION.md
 
 Có thể trỏ tới SRS hoặc thư mục test ở nơi khác (ví dụ worktree khác):
     python tools/test-report/generate.py sync  --srs-dir ../OtherWorktree/docs/srs
@@ -233,6 +234,69 @@ def cmd_sync(root: str, srs_dir: str | None = None) -> int:
 
 
 # --------------------------------------------------------------------------- số liệu cho báo cáo
+VI_CHARS = re.compile("[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]", re.I)
+# Lớp hạ tầng của test backend (không phải test, không phải dữ liệu mẫu); xem TESTING-CONVENTION.md mục 2.1.
+BACKEND_TEST_INFRA = {"TestBackendApplication", "TestcontainersConfiguration", "MutableClock", "TestClockConfiguration", "TestData"}
+BACKEND_METHOD_NAME_EXEMPT = {"BackendApplicationTests"}  # contextLoads do Spring Initializr sinh
+BOOTS_SPRING = re.compile(r"@(?:SpringBootTest|DataJpaTest|JdbcTest|WebMvcTest)|TestcontainersConfiguration")
+BACKEND_TEST_SUFFIXES =("IntegrationTest", "ExternalTest", "Tests", "Test", "TestData")
+
+
+def cmd_lint(root: str) -> int:
+    """Tên và vị trí file test theo docs/convention/TESTING-CONVENTION.md (mục 2 và 3)."""
+    problems: list[str] = []
+    java_root = os.path.join(root, "backend", "src", "test", "java")
+    for f in glob.glob(os.path.join(java_root, "**", "*.java"), recursive=True):
+        name = os.path.basename(f)[:-5]
+        if name.endswith(("Test", "IntegrationTest", "ExternalTest")) and name not in BACKEND_METHOD_NAME_EXEMPT:
+            for m in re.finditer(r"@Test[^\n]*\n(?:\s*@\w+[^\n]*\n)*\s*(?:public )?void (\w+)\(", read(f)):
+                core = re.sub(r"(_AC_[A-Z]+_\d+)+$", "", m.group(1))
+                if len([p for p in core.split("_") if p]) < 2:
+                    problems.append(f"{os.path.relpath(f, root)}: tên phương thức {m.group(1)} phải có dạng hànhĐộng_điềuKiện_kếtQuả (ít nhất hànhĐộng_mô tả)")
+        if (name.endswith("Test") and not name.endswith(("IntegrationTest", "ExternalTest"))
+                and BOOTS_SPRING.search(read(f))):
+            problems.append(f"{os.path.relpath(f, root)}: unit test không được khởi động Spring hay CSDL; đổi tên lớp thành IntegrationTest")
+        if name not in BACKEND_TEST_INFRA and not name.endswith(BACKEND_TEST_SUFFIXES):
+            problems.append(f"{os.path.relpath(f, root)}: tên lớp phải kết thúc bằng Test, IntegrationTest, ExternalTest hoặc TestData")
+    src_root = os.path.join(root, "frontend", "src")
+    for f in glob.glob(os.path.join(src_root, "**", "*.test.ts*"), recursive=True):
+        rel = os.path.relpath(f, root).replace(os.sep, "/")
+        code = read(f)
+        if "/__tests__/" in rel:
+            problems.append(f"{rel}: không dùng thư mục __tests__")
+        base = f[: f.rindex(".test.")]
+        shared = "/frontend/src/test/" in f.replace(os.sep, "/")
+        i18n = os.path.basename(base).lower().endswith("i18n")
+        if not shared and not i18n and not any(os.path.exists(base + ext) for ext in (".ts", ".tsx", "")):
+            problems.append(f"{rel}: không có file nguồn cùng tên ở cạnh (test chung nhiều file đặt ở frontend/src/test/)")
+        for m in re.finditer(r"\bdescribe\(\s*([\"'`])(.+?)\1", code):
+            if VI_CHARS.search(m.group(2)):
+                problems.append(f"{rel}: describe phải là tên hàm hoặc module, không viết tiếng Việt: {m.group(2)!r}")
+        for m in re.finditer(r"\bit\(\s*([\"'`])(.+?)\1", code):
+            if not VI_CHARS.search(m.group(2)):
+                problems.append(f"{rel}: it phải nêu hành vi bằng tiếng Việt: {m.group(2)!r}")
+    # Mã AC cũ (AC-AUTH-*, AC_TUTOR_*, _AC08) không còn trong SRS; không để trong test lẫn mã nguồn.
+    old_ac = re.compile(r"AC[-_](?:AUTH|TUTOR|SHADOW|LESSON|DICT)[-_]\d+|_AC\d{2}\b|AC[-_][A-Z]{2}[-_][A-Z]+[-_]\d+")
+    for base in (java_root, src_root, os.path.join(root, "backend", "src", "main")):
+        for f in glob.glob(os.path.join(base, "**", "*.*"), recursive=True):
+            if f.endswith((".java", ".ts", ".tsx")):
+                for n, line in enumerate(read(f).splitlines(), 1):
+                    if old_ac.search(line):
+                        problems.append(f"{os.path.relpath(f, root)}:{n}: còn mã AC cũ, dùng mã AC mới theo SRS")
+    # Dòng AC trong bảng truy vết phải đủ 6 cột; thừa cột thì sync không đếm được trạng thái.
+    for f in glob.glob(os.path.join(root, "docs", "test", "traceability", "*.md")):
+        for n, line in enumerate(read(f).splitlines(), 1):
+            if not re.match(r"\| AC-[A-Z]+-\d+ \|", line):
+                continue
+            cells = [c.strip() for c in line.strip()[1:-1].split("|")]
+            if len(cells) != 6 or not cells[5].startswith(("Đã có", "Một phần", "Thiếu", "Thủ công", "Không áp dụng")):
+                problems.append(f"{os.path.relpath(f, root)}:{n}: dòng AC phải có 6 cột và trạng thái hợp lệ")
+    for p in problems:
+        print(f"[LỆCH] {p}")
+    print(f"Đã kiểm tra quy ước đặt tên và vị trí test, {len(problems)} chỗ lệch.")
+    return 1 if problems else 0
+
+
 def backend_tests(root: str) -> dict[str, int] | None:
     files = glob.glob(os.path.join(root, "backend", "target", "surefire-reports", "TEST-*.xml"))
     if not files:
@@ -387,7 +451,7 @@ def cmd_report(root: str, ci_status: str | None, today: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["sync", "report", "check"])
+    ap.add_argument("command", choices=["sync", "report", "check", "lint"])
     ap.add_argument("--srs-dir", help="thư mục chứa các module SRS (mặc định: docs/srs trong root)")
     ap.add_argument("--tests-dir", help="thư mục test backend cho lệnh check (mặc định: backend/src/test trong root)")
     ap.add_argument("--root", default=".", help="thư mục gốc repo (mặc định: thư mục hiện tại)")
@@ -401,6 +465,8 @@ def main() -> int:
         return cmd_sync(root, srs_dir)
     if a.command == "check":
         return cmd_check(root, tests_dir)
+    if a.command == "lint":
+        return cmd_lint(root)
     return cmd_report(root, a.ci_status, a.date)
 
 

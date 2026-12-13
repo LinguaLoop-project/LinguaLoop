@@ -18,7 +18,7 @@ import com.lingualoop.backend.user.entity.User;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
-class UserRepositoryTest {
+class UserRepositoryIntegrationTest {
 
     @Autowired
     private UserRepository userRepository;

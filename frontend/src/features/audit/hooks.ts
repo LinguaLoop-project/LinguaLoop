@@ -1,5 +1,5 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { auditApi } from "./api";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { auditApi, incidentApi } from "./api";
 import type { AuditFilter } from "./types";
 
 const AUDIT_KEY = ["admin", "audit-logs"] as const;
@@ -23,4 +23,19 @@ export function useAuditDetail(id: number | null) {
     staleTime: Infinity,
     retry: false,
   });
+}
+
+const INCIDENT_KEY = ["admin", "streak-incidents"] as const;
+
+export function useStreakIncidents() {
+  return useQuery({ queryKey: INCIDENT_KEY, queryFn: incidentApi.list, retry: false });
+}
+
+/** Thêm hoặc bỏ một ngày sự cố rồi tải lại danh sách (UC-NK-05). */
+export function useIncidentMutations() {
+  const client = useQueryClient();
+  const refresh = () => client.invalidateQueries({ queryKey: INCIDENT_KEY });
+  const add = useMutation({ mutationFn: (v: { day: string; note: string }) => incidentApi.add(v.day, v.note), onSuccess: refresh });
+  const remove = useMutation({ mutationFn: (day: string) => incidentApi.remove(day), onSuccess: refresh });
+  return { add, remove };
 }

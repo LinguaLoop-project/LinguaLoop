@@ -14,7 +14,7 @@ import { PasswordField, TextField } from "@/components/common/TextField";
 export const Login = () => {
   const { t } = useTranslation("auth");
   const navigate = useNavigate();
-  // Trang đặt lại mật khẩu chuyển về đây kèm state để báo thành công (AC-AUTH-35)
+  // Trang đặt lại mật khẩu chuyển về đây kèm state để báo thành công (AC-TK-35)
   const passwordReset = (useLocation().state as { passwordReset?: boolean } | null)?.passwordReset === true;
 
   const login = useAuthStore((state) => state.login);
@@ -46,7 +46,7 @@ export const Login = () => {
     } catch (err: unknown) {
       const apiError = toApiError(err);
       if (apiError.code === "AUTH_EMAIL_NOT_VERIFIED") {
-        // Đúng mật khẩu nhưng chưa xác thực email: không cấp phiên, mời gửi lại thư (AC-AUTH-10)
+        // Đúng mật khẩu nhưng chưa xác thực email: không cấp phiên, mời gửi lại thư (AC-TK-09)
         clearError();
         navigate("/auth/check-email", { state: { email: data.email.trim(), mailSent: null } });
         return;

@@ -143,7 +143,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_concurrentCreate_picksUpTheAccountTheOtherRequestCreated() {
+    void login_concurrentCreate_picksUpTheAccountTheOtherRequestCreated_AC_TK_17() {
         UserAccountView created = account(true, false, false, true);
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty(), Optional.of(created));
         when(users.findByEmail("minh@gmail.com")).thenReturn(Optional.empty());
@@ -155,7 +155,7 @@ class GoogleAuthServiceTest {
     }
 
     @Test
-    void login_concurrentCreateButNothingFoundAfterwards_rethrows() {
+    void login_concurrentCreateButNothingFoundAfterwards_rethrows_AC_TK_17() {
         when(users.findByGoogleSub(SUB)).thenReturn(Optional.empty());
         when(users.findByEmail("minh@gmail.com")).thenReturn(Optional.empty());
         when(users.createFromGoogle(eq(SUB), anyString(), any(), any())).thenThrow(new DataIntegrityViolationException("dup"));

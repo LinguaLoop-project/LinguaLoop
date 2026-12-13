@@ -3,13 +3,15 @@ package com.lingualoop.backend.ai;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+import com.lingualoop.backend.level.LevelGuidance;
+
 /**
  * Dựng prompt cho Nhận xét AI. Đổi nội dung prompt thì tăng {@link #VERSION} để biết nhận xét nào sinh từ bản nào.
  * Bản 2 trả JSON có cấu trúc (xem {@link StructuredFeedback}); mẹo khẩu hình do hệ thống gắn, không do AI viết.
  */
 public final class FeedbackPromptBuilder {
 
-    public static final String VERSION = "shadowing-feedback-v2";
+    public static final String VERSION = "shadowing-feedback-v3";
 
     private static final String SYSTEM = """
             Bạn là gia sư phát âm tiếng Anh cho người Việt. Bạn nhận kết quả chấm phát âm của MỘT câu người học vừa đọc theo mẫu
@@ -52,6 +54,10 @@ public final class FeedbackPromptBuilder {
     public static String userPrompt(FeedbackRequest r) {
         StringBuilder sb = new StringBuilder();
         sb.append("Câu mẫu: ").append(r.sentenceText()).append('\n');
+        if (r.learnerLevel() != null) {
+            sb.append("Cách viết nhận xét: ").append(LevelGuidance.forFeedback(r.learnerLevel()))
+                    .append(" Điểm và đánh giá đạt hay chưa không đổi theo trình độ.\n");
+        }
         sb.append("Điểm tổng: ").append(round(r.score())).append("/100\n");
         sb.append("Chính xác: ").append(score(r.accuracy()))
                 .append(", trôi chảy: ").append(score(r.fluency()))

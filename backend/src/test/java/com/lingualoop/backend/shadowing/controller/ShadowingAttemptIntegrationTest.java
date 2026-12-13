@@ -55,7 +55,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.ErrorType;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.PhonemeResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.WordResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
-import com.lingualoop.backend.support.WavFixtures;
+import com.lingualoop.backend.support.WavTestData;
 import com.lingualoop.backend.user.service.UserAccountService;
 
 @SpringBootTest
@@ -84,11 +84,11 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-01 ────────────────────────────────────────────────────────────────
 
     @Test
-    void assess_scoresAndStoresAttempt_AC_SHADOW_01() throws Exception {
+    void assess_scoresAndStoresAttempt_AC_SH_15() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("ok", false), 0, "Hello world");
 
-        post(user, s.getId(), WavFixtures.valid(2_000))
+        post(user, s.getId(), WavTestData.valid(2_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.score").value(72.0))
                 .andExpect(jsonPath("$.data.recognizedText").value("hello world"))
@@ -126,7 +126,7 @@ class ShadowingAttemptIntegrationTest {
     void migration_recomputesOldShadowingScoresAndKeepsTheAzureOnes_AC_SH_29() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("legacy", false), 0, "Hello world");
-        post(user, s.getId(), WavFixtures.valid(2_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(2_000)).andExpect(status().isOk());
         // Lượt đọc cũ: điểm tổng là của Azure, chưa có azure_score
         jdbc.update("UPDATE sentence_attempts SET total_score = 72.5, azure_score = NULL WHERE user_id = ?", user);
 
@@ -146,7 +146,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_storesEachErrorTypeWithinConstraints_AC_SHADOW_02() throws Exception {
+    void assess_storesEachErrorTypeWithinConstraints_AC_SH_15() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("types", false), 0, "Hello the world");
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("hello world", 60, 60, 60, 60, null,
@@ -156,7 +156,7 @@ class ShadowingAttemptIntegrationTest {
                         new WordResult("uh", 0, ErrorType.INSERTION, List.of()),
                         new WordResult("world", 30, ErrorType.MISPRONUNCIATION, List.of(new PhonemeResult("w", 30))))));
 
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk())
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.prosody").doesNotExist());
 
         List<String> rows = jdbc.queryForList("""
@@ -168,12 +168,12 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_freePlanIsNotLimited_AC_SHADOW_03() throws Exception {
+    void assess_freePlanIsNotLimited_AC_SH_05() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("quota", false), 0, "Hello world");
 
         for (int i = 0; i < 12; i++) {
-            post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+            post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         }
 
         verify(scoring, times(12)).assess(any(), any());
@@ -182,25 +182,25 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_proPlanIsNotLimited_AC_SHADOW_04() throws Exception {
+    void assess_proPlanIsNotLimited_AC_SH_05() throws Exception {
         UUID user = newUser();
         makePro(user);
         Sentence s = sentence(lesson("pro-ok", false), 0, "Hello world");
 
         for (int i = 0; i < 6; i++) {
-            post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+            post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         }
         assertThat(count("sentence_attempts WHERE user_id = ?", user)).isEqualTo(6);
     }
 
     @Test
-    void assess_azureFailure_savesNothing_AC_SHADOW_05() throws Exception {
+    void assess_azureFailure_savesNothing_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("azure-down", false), 0, "Hello world");
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_SCORING_UNAVAILABLE));
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.code").value("SHADOWING_SCORING_UNAVAILABLE"));
 
@@ -209,12 +209,12 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_azureBusy_returns503SavesNothingAndKeepsLaterCallsWorking_AC_SHADOW_38() throws Exception {
+    void assess_azureBusy_returns503SavesNothingAndKeepsLaterCallsWorking_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("azure-busy", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_SCORING_BUSY));
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.code").value("SHADOWING_SCORING_BUSY"));
 
@@ -223,28 +223,28 @@ class ShadowingAttemptIntegrationTest {
 
         // hết bận thì chấm bình thường, không cần chờ gì thêm (doReturn: when() sẽ gọi lại mock đang ném lỗi)
         org.mockito.Mockito.doReturn(helloWorld()).when(scoring).assess(any(), any());
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         assertThat(count("sentence_attempts WHERE user_id = ?", user)).isEqualTo(1);
     }
 
     @Test
-    void assess_unexpectedFailure_savesNothing_AC_SHADOW_05() throws Exception {
+    void assess_unexpectedFailure_savesNothing_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("boom", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new IllegalStateException("boom"));
 
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isInternalServerError());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isInternalServerError());
 
         assertThat(energyUsed(user)).isZero();
     }
 
     @Test
-    void assess_noSpeech_savesNothing_AC_SHADOW_06() throws Exception {
+    void assess_noSpeech_savesNothing_AC_SH_13() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("silent", false), 0, "Hello world");
         when(scoring.assess(any(), any())).thenThrow(new BusinessException(ErrorCode.SHADOWING_NO_SPEECH));
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code").value("SHADOWING_NO_SPEECH"));
 
@@ -253,7 +253,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_invalidAudio_isRejectedBeforeScoring_AC_SHADOW_07() throws Exception {
+    void assess_invalidAudio_isRejectedBeforeScoring_AC_SH_12() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("bad-audio", false), 0, "Hello world");
 
@@ -261,21 +261,21 @@ class ShadowingAttemptIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("SHADOWING_AUDIO_INVALID"))
                 .andExpect(jsonPath("$.details.reason").value("not_wav"));
-        post(user, s.getId(), WavFixtures.valid(100)).andExpect(status().isBadRequest());
-        post(user, s.getId(), WavFixtures.valid(31_000)).andExpect(status().isBadRequest());
+        post(user, s.getId(), WavTestData.valid(100)).andExpect(status().isBadRequest());
+        post(user, s.getId(), WavTestData.valid(31_000)).andExpect(status().isBadRequest());
 
         verifyNoInteractions(scoring);
         assertThat(energyUsed(user)).isZero();
     }
 
     @Test
-    void assess_unknownSentenceAndProLesson_AC_SHADOW_09() throws Exception {
+    void assess_unknownSentenceAndProLesson_AC_SH_10() throws Exception {
         UUID user = newUser();
         Sentence paid = sentence(lesson("paid", true), 0, "Hello world");
 
-        post(user, UUID.randomUUID(), WavFixtures.valid(1_000))
+        post(user, UUID.randomUUID(), WavTestData.valid(1_000))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("NOT_FOUND"));
-        post(user, paid.getId(), WavFixtures.valid(1_000))
+        post(user, paid.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("LESSON_PRO_REQUIRED"));
 
         verify(scoring, never()).assess(any(), any());
@@ -283,17 +283,17 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void endpoints_requireAuthentication_AC_SHADOW_10() throws Exception {
+    void endpoints_requireAuthentication_AC_SH_10() throws Exception {
         UUID id = UUID.randomUUID();
         mockMvc.perform(multipart("/api/v1/sentences/{id}/shadowing-attempts", id)
-                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_000))))
+                        .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_000))))
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/v1/lessons/x/shadowing-attempts/latest")).andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/v1/credits/balance")).andExpect(status().isUnauthorized());
     }
 
     @Test
-    void assess_concurrentRequests_areAllScored_AC_SHADOW_11() throws Exception {
+    void assess_concurrentRequests_areAllScored_AC_SH_30() throws Exception {
         Sentence s = sentence(lesson("race", false), 0, "Hello world");
 
         int threads = 8;
@@ -307,7 +307,7 @@ class ShadowingAttemptIntegrationTest {
         for (UUID user : users) {
             Callable<Integer> call = () -> {
                 start.await();
-                return post(user, s.getId(), WavFixtures.valid(1_000)).andReturn().getResponse().getStatus();
+                return post(user, s.getId(), WavTestData.valid(1_000)).andReturn().getResponse().getStatus();
             };
             results.add(pool.submit(call));
         }
@@ -340,10 +340,10 @@ class ShadowingAttemptIntegrationTest {
         ExecutorService pool = Executors.newSingleThreadExecutor();
         try {
             Future<Integer> first = pool.submit(
-                    () -> post(user, s.getId(), WavFixtures.valid(1_000)).andReturn().getResponse().getStatus());
+                    () -> post(user, s.getId(), WavTestData.valid(1_000)).andReturn().getResponse().getStatus());
             assertThat(scoringStarted.await(10, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
 
-            post(user, s.getId(), WavFixtures.valid(1_000))
+            post(user, s.getId(), WavTestData.valid(1_000))
                     .andExpect(status().isTooManyRequests())
                     .andExpect(jsonPath("$.code").value("SHADOWING_SCORING_IN_PROGRESS"));
 
@@ -364,7 +364,7 @@ class ShadowingAttemptIntegrationTest {
                 INSERT INTO scoring_daily_usage (user_id, usage_date, attempts)
                 VALUES (?, (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 300)""", user);
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isTooManyRequests())
                 .andExpect(jsonPath("$.code").value("SHADOWING_RATE_LIMITED"))
                 .andExpect(jsonPath("$.details.limit").value("day"));
@@ -376,14 +376,14 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-02 ────────────────────────────────────────────────────────────────
 
     @Test
-    void assess_unknownPhoneme_isReturnedAndStoredWithItsRawSymbol_AC_SHADOW_14() throws Exception {
+    void assess_unknownPhoneme_isReturnedAndStoredWithItsRawSymbol_AC_SH_16() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("unknown-ph", false), 0, "Hello");
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("hello", 80, 80, 80, 80, null,
                 List.of(new WordResult("hello", 80, ErrorType.NONE,
                         List.of(new PhonemeResult("h", 90), new PhonemeResult("zzz", 50), new PhonemeResult("l", 70))))));
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.words[0].phonemes.length()").value(3))
                 .andExpect(jsonPath("$.data.words[0].phonemes[1].symbol").value("zzz"));
@@ -404,7 +404,7 @@ class ShadowingAttemptIntegrationTest {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("hello", 80, 80, 80, 80, null,
                 List.of(new WordResult("hello", 80, ErrorType.NONE, List.of(new PhonemeResult("h", 90))))));
 
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
 
         assertThat(jdbc.queryForObject("SELECT duration_ms FROM sentence_attempts WHERE user_id = ?", Integer.class, user))
                 .isEqualTo(1_000);
@@ -419,12 +419,12 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_weakPhoneme_getsTipAndLockedMouthVideoForFree_AC_SHADOW_21() throws Exception {
+    void assess_weakPhoneme_getsTipAndLockedMouthVideoForFree_AC_SH_18_AC_SH_19() throws Exception {
         UUID free = newUser();
         Sentence s = sentence(lesson("tips-free", false), 0, "Think");
         givenWeakAndStrongPhonemes();
 
-        post(free, s.getId(), WavFixtures.valid(1_000))
+        post(free, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 // θ: có mẹo; video bị khoá nên không có đường dẫn
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].tip").isNotEmpty())
@@ -438,13 +438,13 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_weakPhoneme_getsMouthVideoLinkForPro_AC_SHADOW_22() throws Exception {
+    void assess_weakPhoneme_getsMouthVideoLinkForPro_AC_SH_19() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("tips-pro", false), 0, "Think");
         givenWeakAndStrongPhonemes();
 
-        post(pro, s.getId(), WavFixtures.valid(1_000))
+        post(pro, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].tip").isNotEmpty())
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].mouthVideo.locked").value(false))
@@ -452,7 +452,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SHADOW_34() throws Exception {
+    void assess_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("expected-live", false), 0, "if");
@@ -463,7 +463,7 @@ class ShadowingAttemptIntegrationTest {
                 List.of(new WordResult("if", 40, ErrorType.MISPRONUNCIATION,
                         List.of(new PhonemeResult("ɪ", 50), new PhonemeResult("v", 38))))));
 
-        post(pro, s.getId(), WavFixtures.valid(1_000))
+        post(pro, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.words[0].phonemes[1].symbol").value("v"))
                 .andExpect(jsonPath("$.data.words[0].phonemes[1].expected").value("f"))
@@ -473,7 +473,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_consonantDiffersFromModelButScoresHigh_isStillFlaggedNeedsFix_AC_SHADOW_35() throws Exception {
+    void assess_consonantDiffersFromModelButScoresHigh_isStillFlaggedNeedsFix_AC_SH_17() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("needs-fix", false), 0, "if");
         s.setIpaUs("/ɪf/");
@@ -483,7 +483,7 @@ class ShadowingAttemptIntegrationTest {
                 List.of(new WordResult("if", 100, ErrorType.NONE,
                         List.of(new PhonemeResult("ɪ", 100), new PhonemeResult("v", 100))))));
 
-        post(user, s.getId(), WavFixtures.valid(1_000))
+        post(user, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].needsFix").value(false))
                 .andExpect(jsonPath("$.data.words[0].phonemes[1].needsFix").value(true))
@@ -491,7 +491,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SHADOW_34() throws Exception {
+    void latest_heardSoundDiffersFromModel_hintFollowsTheModelSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Lesson lesson = lesson("expected-restore", false);
@@ -501,7 +501,7 @@ class ShadowingAttemptIntegrationTest {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("if", 70, 70, 70, 70, null,
                 List.of(new WordResult("if", 40, ErrorType.MISPRONUNCIATION,
                         List.of(new PhonemeResult("ɪ", 50), new PhonemeResult("v", 38))))));
-        post(pro, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(pro, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
 
         mockMvc.perform(get("/api/v1/lessons/{id}/shadowing-attempts/latest", lesson.getId()).headers(auth(pro)))
                 .andExpect(status().isOk())
@@ -513,7 +513,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_storesAzureSymbolTargetAndTopAlternative_AC_SHADOW_36() throws Exception {
+    void assess_storesAzureSymbolTargetAndTopAlternative_AC_SH_17() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("target-model", false), 0, "if");
         s.setIpaUs("/ɪf/");
@@ -525,7 +525,7 @@ class ShadowingAttemptIntegrationTest {
                         new PhonemeResult("v", 100, List.of(new PronunciationAssessment.Candidate("v", 100),
                                 new PronunciationAssessment.Candidate("f", 43))))))));
 
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
 
         assertThat(jdbc.queryForMap("""
                 SELECT rep.symbol AS reported, tgt.symbol AS target, alt.symbol AS alternative
@@ -547,7 +547,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_usesTheTargetStoredAtScoringTime_evenIfTheSentenceIpaChangesLater_AC_SHADOW_36() throws Exception {
+    void latest_usesTheTargetStoredAtScoringTime_evenIfTheSentenceIpaChangesLater_AC_SH_17() throws Exception {
         UUID user = newUser();
         Lesson lesson = lesson("target-stored", false);
         Sentence s = sentence(lesson, 0, "if");
@@ -556,7 +556,7 @@ class ShadowingAttemptIntegrationTest {
         when(scoring.assess(any(), any())).thenReturn(new PronunciationAssessment("if", 100, 100, 100, 100, null,
                 List.of(new WordResult("if", 100, ErrorType.NONE,
                         List.of(new PhonemeResult("ɪ", 100), new PhonemeResult("v", 100))))));
-        post(user, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         s.setIpaUs(null);
         sentences.save(s);
 
@@ -568,20 +568,20 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void assess_noModelIpa_expectedIsEmptyAndHintFollowsHeardSound_AC_SHADOW_34() throws Exception {
+    void assess_noModelIpa_expectedIsEmptyAndHintFollowsHeardSound_AC_SH_21() throws Exception {
         UUID pro = newUser();
         makePro(pro);
         Sentence s = sentence(lesson("expected-none", false), 0, "Think");
         givenWeakAndStrongPhonemes();
 
-        post(pro, s.getId(), WavFixtures.valid(1_000))
+        post(pro, s.getId(), WavTestData.valid(1_000))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].expected").value((Object) null))
                 .andExpect(jsonPath("$.data.words[0].phonemes[0].tip").isNotEmpty());
     }
 
     @Test
-    void tipFile_coversAll44Phonemes_AC_SHADOW_21() {
+    void tipFile_coversAll44Phonemes_AC_SH_18() {
         List<String> symbols = jdbc.queryForList("SELECT symbol FROM phonemes", String.class);
         assertThat(phonemeTips.all().keySet()).contains("θ", "ð", "ʃ", "ʒ", "z", "v", "ɹ", "s", "t", "d", "l", "ɪ", "i", "æ", "ɚ");
         // Mọi âm của bảng phonemes đều có mẹo, và không mẹo nào nói riêng về giọng Anh
@@ -616,7 +616,7 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-03 ────────────────────────────────────────────────────────────────
 
     @Test
-    void latest_returnsLatestPerSentenceOnlyForCaller_AC_SHADOW_15() throws Exception {
+    void latest_returnsLatestPerSentenceOnlyForCaller_AC_SH_02() throws Exception {
         UUID me = newUser();
         UUID other = newUser();
         Lesson lesson = lesson("latest", false);
@@ -625,11 +625,11 @@ class ShadowingAttemptIntegrationTest {
         sentence(lesson, 2, "Never read");
 
         when(scoring.assess(any(), any())).thenReturn(assessmentWithScore(90));
-        post(me, first.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(me, first.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         when(scoring.assess(any(), any())).thenReturn(assessmentWithScore(55));
-        post(me, first.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
-        post(me, second.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
-        post(other, second.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(me, first.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
+        post(me, second.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
+        post(other, second.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         jdbc.update("INSERT INTO sentence_attempts (user_id, sentence_id, mode, level, submitted_text, "
                 + "total_score) VALUES (?, ?, 'dictation', 'normal', 'x', 100)", me, first.getId());
 
@@ -647,15 +647,15 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_restoresEverythingTheAttemptResponseHad_AC_SHADOW_33() throws Exception {
+    void latest_restoresEverythingTheAttemptResponseHad_AC_SH_02() throws Exception {
         UUID free = newUser();
         UUID pro = newUser();
         makePro(pro);
         Lesson lesson = lesson("restore", false);
         Sentence s = sentence(lesson, 0, "Think");
         givenWeakAndStrongPhonemes();
-        post(free, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
-        post(pro, s.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(free, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
+        post(pro, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         long proAttempt = jdbc.queryForObject("SELECT id FROM sentence_attempts WHERE user_id = ?", Long.class, pro);
         jdbc.update("INSERT INTO ai_feedback (attempt_id, content) VALUES (?, ?)",
                 proAttempt, "Bạn đọc khá tốt.");
@@ -687,7 +687,7 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
-    void latest_unknownOrProLesson_AC_SHADOW_16() throws Exception {
+    void latest_unknownOrProLesson_AC_SH_10() throws Exception {
         UUID user = newUser();
         Lesson paid = lesson("latest-paid", true);
 
@@ -701,19 +701,19 @@ class ShadowingAttemptIntegrationTest {
     // ── UC-SHADOW-05 ────────────────────────────────────────────────────────────────
 
     @Test
-    void progress_isDerivedFromAttempts_AC_SHADOW_19_20() throws Exception {
+    void progress_isDerivedFromAttempts_AC_SH_05() throws Exception {
         UUID user = newUser();
         Lesson lesson = lesson("progress", false);
         Sentence a = sentence(lesson, 0, "One");
         Sentence b = sentence(lesson, 1, "Two");
 
-        post(user, a.getId(), WavFixtures.valid(2_500)).andExpect(status().isOk());
+        post(user, a.getId(), WavTestData.valid(2_500)).andExpect(status().isOk());
         shadowingPercent(user, lesson, 50);
 
-        post(user, b.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, b.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         shadowingPercent(user, lesson, 100);
 
-        post(user, a.getId(), WavFixtures.valid(1_000)).andExpect(status().isOk());
+        post(user, a.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
         shadowingPercent(user, lesson, 100);
     }
 
@@ -780,7 +780,7 @@ class ShadowingAttemptIntegrationTest {
         Lesson l = new Lesson();
         l.setTopic(topic);
         l.setTitle(name + " " + tag);
-        l.setOwnerId(com.lingualoop.backend.lesson.LessonFixtures.SYSTEM_TEACHER);
+        l.setOwnerId(com.lingualoop.backend.lesson.LessonTestData.SYSTEM_TEACHER);
         l.setYoutubeId(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 11));
         l.setDurationSec(600);
         l.setCefrLevel(CefrLevel.B1);

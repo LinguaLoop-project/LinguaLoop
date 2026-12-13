@@ -40,7 +40,7 @@ class DailyFrameTest {
     }
 
     @Test
-    void fill_plentyOfDueCards_leavesNoRoomForTheOtherSources() {
+    void fill_plentyOfDueCards_leavesNoRoomForTheOtherSources_AC_HT_76() {
         DailyFrame frame = DailyFrame.fill(20, 35, 7, 40, 15, DECK);
 
         assertThat(frame).isEqualTo(new DailyFrame(20, 0, 0, null));
@@ -54,7 +54,7 @@ class DailyFrameTest {
     }
 
     @Test
-    void fill_reinforceTakesWhatIsLeftEvenWithoutNewWords() {
+    void fill_reinforceTakesWhatIsLeftEvenWithoutNewWords_AC_HT_76() {
         DailyFrame frame = DailyFrame.fill(20, 3, 0, 0, 30, DECK);
 
         assertThat(frame.reinforce()).isEqualTo(17);
@@ -62,7 +62,7 @@ class DailyFrameTest {
     }
 
     @Test
-    void fill_nothingAvailable_isEmpty_andAFullQuotaIsEmptyToo() {
+    void fill_nothingAvailable_isEmpty_andAFullQuotaIsEmptyToo_AC_HT_76() {
         assertThat(DailyFrame.fill(20, 0, 7, 0, 0, DECK)).isEqualTo(DailyFrame.EMPTY);
         assertThat(DailyFrame.fill(0, 50, 7, 40, 15, DECK)).isEqualTo(DailyFrame.EMPTY);
         assertThat(DailyFrame.fill(-3, 50, 7, 40, 15, DECK)).isEqualTo(DailyFrame.EMPTY);

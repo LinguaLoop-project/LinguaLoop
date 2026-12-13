@@ -5,7 +5,7 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
-import com.lingualoop.backend.lesson.LessonFixtures;
+import com.lingualoop.backend.lesson.LessonTestData;
 import com.lingualoop.backend.security.JwtTokenService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.user.service.UserAccountService;
@@ -35,7 +35,7 @@ public class DictationTestData {
     private final JdbcTemplate jdbc;
     private final UserAccountService userAccountService;
     private final JwtTokenService jwtTokenService;
-    private final LessonFixtures lessonFixtures;
+    private final LessonTestData lessonTestData;
 
     public UUID newUser() {
         return userAccountService.createLocal("d-" + UUID.randomUUID() + "@x.com", "Dictation", "h").id();
@@ -43,7 +43,7 @@ public class DictationTestData {
 
     public UUID newProUser() {
         UUID user = newUser();
-        lessonFixtures.grantPro(user);
+        lessonTestData.grantPro(user);
         return user;
     }
 
@@ -54,12 +54,12 @@ public class DictationTestData {
     /** Bài thư viện; {@code title} nhận biệt danh để test tự đặt; {@code status} "DRAFT" là nháp, giá trị khác là đã xuất bản. */
     public UUID newLesson(String title, boolean pro, String status, boolean deleted) {
         String tag = UUID.randomUUID().toString().substring(0, 8);
-        UUID topic = lessonFixtures.topic("Topic " + tag);
-        return lessonFixtures.lesson(topic, title + " " + tag, pro, status.equalsIgnoreCase("draft") ? "draft" : "published",
+        UUID topic = lessonTestData.topic("Topic " + tag);
+        return lessonTestData.lesson(topic, title + " " + tag, pro, status.equalsIgnoreCase("draft") ? "draft" : "published",
                 "B1", 0, deleted);
     }
 
     public UUID newSentence(UUID lessonId, int order, String text, String textVi) {
-        return lessonFixtures.sentence(lessonId, order, text, textVi);
+        return lessonTestData.sentence(lessonId, order, text, textVi);
     }
 }

@@ -24,7 +24,7 @@ function lookup(tree: unknown, path: string): unknown {
 // Mọi file nguồn của feature, đọc dạng chữ để dò các lời gọi t("khoá tĩnh")
 const sources = import.meta.glob(["./**/*.ts", "./**/*.tsx", "!./**/*.test.ts"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
-describe("chuỗi giao diện của phiên ôn", () => {
+describe("locales/review.json", () => {
   it("tiếng Việt và tiếng Anh có cùng bộ khoá", () => {
     expect([...new Set(leafPaths(en))].sort()).toEqual([...new Set(leafPaths(vi))].sort());
   });

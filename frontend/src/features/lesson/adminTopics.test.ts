@@ -15,7 +15,7 @@ function apiError(partial: Partial<AdminApiError>): AdminApiError {
   return { kind: "conflict", status: 409, code: null, message: null, fieldErrors: [], details: {}, ...partial };
 }
 
-describe("topicListParams (UC-CD-01 bước 3)", () => {
+describe("topicListParams (UC-CD-01)", () => {
   it("không lọc thì không gửi tham số", () => {
     expect(topicListParams(EMPTY_TOPIC_FILTER)).toEqual({});
     expect(topicListParams({ q: "   ", visibility: "" })).toEqual({});

@@ -15,7 +15,7 @@ import lombok.RequiredArgsConstructor;
  */
 @Component
 @RequiredArgsConstructor
-public class LessonFixtures {
+public class LessonTestData {
 
     /** Giáo viên hệ thống do V2__seed_reference_data tạo. */
     public static final UUID SYSTEM_TEACHER = UUID.fromString("00000000-0000-0000-0000-000000000002");

@@ -9,6 +9,7 @@ import { FormAlert } from "@/components/common/FormAlert";
 import Icon from "@/components/common/Icon";
 import Skeleton from "@/components/common/Skeleton";
 import { toast } from "@/stores/toastStore";
+import { useListReturnPath } from "@/hooks/useListParams";
 import { useApproveRepublish, useRejectRepublish, useRepublishDetail } from "../hooks";
 import { adminContentPath, REPUBLISH_PATH } from "../paths";
 import { REPORT_TEXT_MAX, validateNote } from "../reportForm";
@@ -31,7 +32,8 @@ export default function RepublishDetailScreen() {
   const [rejecting, setRejecting] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
 
-  const back = () => navigate(REPUBLISH_PATH);
+  const listPath = useListReturnPath(REPUBLISH_PATH);
+  const back = () => navigate(listPath);
   const onError = (error: unknown) => {
     const e = error as ReportApiError;
     if (e.kind === "notFound" || e.kind === "conflict") {
@@ -81,7 +83,7 @@ export default function RepublishDetailScreen() {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-5 p-6">
-      <Link to={REPUBLISH_PATH} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
+      <Link to={listPath} className="inline-flex items-center gap-1 text-sm text-text-muted hover:text-text">
         <Icon name="arrow-left" className="size-4" />
         {t("republish.back")}
       </Link>

@@ -34,7 +34,7 @@ import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.ErrorType;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.PhonemeResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationAssessment.WordResult;
 import com.lingualoop.backend.shadowing.azure.PronunciationScoringService;
-import com.lingualoop.backend.support.WavFixtures;
+import com.lingualoop.backend.support.WavTestData;
 
 /**
  * UC-SHADOW-10..12: lịch sử lượt đọc, ghi chú dùng chung với nghe chép và Câu cần ôn của Shadowing. Azure được giả
@@ -72,7 +72,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     private ResultActions read(UUID user, UUID sentence, double score) throws Exception {
         when(scoring.assess(any(), any())).thenReturn(scored(score));
         return mockMvc.perform(multipart("/api/v1/sentences/{id}/shadowing-attempts", sentence)
-                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavFixtures.valid(1_500)))
+                .file(new MockMultipartFile("audio", "a.wav", "audio/wav", WavTestData.valid(1_500)))
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + data.tokenFor(user)))
                 .andExpect(status().isOk());
     }
@@ -100,7 +100,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     // ── UC-SHADOW-12: Câu cần ôn ────────────────────────────────────────────────────
 
     @Test
-    void scores_neverChangeTheList_onTheirOwn_AC_SHADOW_46_47_48() throws Exception {
+    void scores_neverChangeTheList_onTheirOwn_AC_SH_22_AC_SH_23_AC_SH_24() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("hands-off");
 
@@ -115,7 +115,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void save_afterALowScore_listsTheSentenceInShadowingOnly_AC_SHADOW_46() throws Exception {
+    void save_afterALowScore_listsTheSentenceInShadowingOnly_AC_SH_22_AC_SH_26() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("low");
         read(user, sentence, 40);
@@ -133,7 +133,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void pin_needsAShadowingAttempt_thenPinsAndUnpinsIdempotently_AC_SHADOW_49() throws Exception {
+    void pin_needsAShadowingAttempt_thenPinsAndUnpinsIdempotently_AC_SH_25() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("pin");
         String url = "/api/v1/review/shadowing/sentences/" + sentence;
@@ -156,7 +156,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void theTwoModesAreIndependent_AC_SHADOW_50() throws Exception {
+    void reviewHistory_dictationAndShadowing_areIndependent_AC_SH_26() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("both");
         dictate(user, sentence);
@@ -173,7 +173,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void combinedList_carriesTheModeOfEachRow_andFiltersByLesson_AC_SHADOW_52() throws Exception {
+    void combinedList_carriesTheModeOfEachRow_andFiltersByLesson_AC_SH_26() throws Exception {
         UUID user = data.newUser();
         UUID dictated = sentence("mix-d");
         UUID read = sentence("mix-s");
@@ -210,7 +210,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     // ── UC-SHADOW-11: Ghi chú theo chế độ ───────────────────────────────────────────
 
     @Test
-    void shadowingNote_needsAShadowingAttempt_AC_SHADOW_44() throws Exception {
+    void shadowingNote_needsAShadowingAttempt_AC_SH_08() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("note-need");
 
@@ -225,7 +225,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void notesOfTheTwoModes_areIndependent_AC_SHADOW_43_56() throws Exception {
+    void notesOfTheTwoModes_areIndependent_AC_SH_08() throws Exception {
         UUID user = data.newUser();
         UUID lesson = data.newLesson("note-" + tag, false, "APPROVED", false);
         UUID sentence = data.newSentence(lesson, 0, TEXT, "Xin chào");
@@ -255,7 +255,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     // ── UC-SHADOW-10: Lịch sử ───────────────────────────────────────────────────────
 
     @Test
-    void history_listsEveryAttemptNewestFirst_withSubScores_AC_SHADOW_40() throws Exception {
+    void history_listsEveryAttemptNewestFirst_withSubScores_AC_SH_07() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("hist");
         read(user, sentence, 40);
@@ -285,7 +285,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void attempt_opensAnOldAttemptWithItsOwnWords_notTheLatest_AC_SHADOW_41() throws Exception {
+    void attempt_opensAnOldAttemptWithItsOwnWords_notTheLatest_AC_SH_07() throws Exception {
         UUID user = data.newUser();
         UUID sentence = sentence("old");
         String first = read(user, sentence, 40).andReturn().getResponse().getContentAsString();
@@ -304,7 +304,7 @@ class ShadowingReviewHistoryNotesIntegrationTest {
     }
 
     @Test
-    void attempt_isNotFoundForAnotherUsersAttemptOrAnUnknownId_AC_SHADOW_42() throws Exception {
+    void attempt_isNotFoundForAnotherUsersAttemptOrAnUnknownId_AC_SH_07() throws Exception {
         UUID owner = data.newUser();
         UUID other = data.newUser();
         UUID sentence = sentence("foreign");

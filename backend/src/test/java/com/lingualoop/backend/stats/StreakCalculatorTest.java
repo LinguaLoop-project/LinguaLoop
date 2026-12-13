@@ -60,7 +60,7 @@ class StreakCalculatorTest {
     }
 
     @Test
-    void theRecordNeverDropsBelowTheCurrentRun_AC_TH_02() {
+    void compute_currentRun_recordNeverDropsBelowIt_AC_TH_02() {
         Streak s = StreakCalculator.compute(days(0, 1, 2, 10, 11), TODAY);
 
         assertThat(s.current()).isEqualTo(3);

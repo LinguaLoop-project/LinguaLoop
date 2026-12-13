@@ -34,7 +34,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void neverStudied_suggestsTheFirstPartOfTheFirstSystemDeck() {
+    void neverStudied_suggestsTheFirstPartOfTheFirstSystemDeck_AC_HT_06() {
         var suggestion = VocabSuggestionServiceImpl.pick(List.of(
                 part(DECK_A, false, 1, 20, null),      // bộ của giáo viên đứng trước theo thứ tự hiển thị
                 part(DECK_B, true, 1, 15, null),
@@ -54,7 +54,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void startedDeck_continuesWithTheNextPartThatStillHasNewCards() {
+    void startedDeck_continuesWithTheNextPartThatStillHasNewCards_AC_HT_05() {
         var suggestion = VocabSuggestionServiceImpl.pick(List.of(
                 part(DECK_A, true, 1, 0, NOW.minusSeconds(3600)),   // phần 1 đã học hết
                 part(DECK_A, true, 2, 12, NOW.minusSeconds(7200)),
@@ -118,7 +118,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void starterDeck_withoutADeckAtTheLevel_takesTheNearestLowerThenTheNearestHigher() {
+    void starterDeck_withoutADeckAtTheLevel_takesTheNearestLowerThenTheNearestHigher_AC_HT_81() {
         // B2 không có: bộ thấp gần nhất (A2) thắng bộ B1... không tồn tại; bộ thấp thắng bộ cao dù bộ cao gần hơn.
         assertThat(starterFor("B2",
                 leveled(DECK_A, true, "A1", 1, 10, null),
@@ -142,7 +142,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void starterDeck_sameRankPrefersSystemDeckThenDisplayOrder() {
+    void starterDeck_sameRankPrefersSystemDeckThenDisplayOrder_AC_HT_81() {
         assertThat(starterFor("B1",
                 leveled(DECK_A, false, "B1", 1, 10, null),
                 leveled(DECK_B, true, "B1", 1, 10, null),
@@ -153,7 +153,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void starterDeck_skipsDecksWithoutNewCards_andUsesTheirFirstPartWithNewCards() {
+    void starterDeck_skipsDecksWithoutNewCards_andUsesTheirFirstPartWithNewCards_AC_HT_81() {
         var suggestion = VocabSuggestionServiceImpl.pick(List.of(
                 leveled(DECK_A, true, "B1", 1, 0, null),          // bộ đúng cấp độ nhưng đã hết thẻ Mới
                 leveled(DECK_B, true, "A2", 1, 0, null),
@@ -164,7 +164,7 @@ class VocabSuggestionServiceTest {
     }
 
     @Test
-    void startedDeck_winsOverTheLevelRule() {
+    void startedDeck_winsOverTheLevelRule_AC_HT_82() {
         // Bộ đang học (đã chấm thẻ) luôn đứng trước, kể cả khi lệch cấp độ.
         var suggestion = VocabSuggestionServiceImpl.pick(List.of(
                 leveled(DECK_A, true, "C1", 1, 5, NOW),
