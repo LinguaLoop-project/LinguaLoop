@@ -144,6 +144,11 @@ jobs:
         with:
           # Scanner đọc frontend/sonar-project.properties (organization, projectKey, sources, lcov).
           projectBaseDir: ${{ env.WORKING_DIR }}
+          # Chờ Quality Gate, gate Failed thì job đỏ. Chỉ chờ ở PR và main:
+          # gói SonarCloud miễn phí không cho đọc gate của nhánh khác main (vd develop).
+          args: >
+            -Dsonar.qualitygate.wait=${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+            -Dsonar.qualitygate.timeout=300
         env:
           SONAR_HOST_URL: https://sonarcloud.io
 

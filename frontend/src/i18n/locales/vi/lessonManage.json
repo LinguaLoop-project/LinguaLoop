@@ -172,6 +172,7 @@
     "translated": "Đã gợi ý dịch {{count}} câu",
     "charged": ", trừ {{charged}} credit, còn {{balance}} credit",
     "retry": "Thử lại",
+    "noResponse": "Chưa nhận được gợi ý (AI xử lý quá lâu hoặc mất kết nối). Nội dung các ô giữ nguyên. Xem lại số dư credit trước khi thử lại.",
     "dismiss": "Bỏ qua",
     "missing_one": "AI chưa gợi ý được {{count}} câu; câu này để nguyên.",
     "missing_other": "AI chưa gợi ý được {{count}} câu; các câu này để nguyên."
