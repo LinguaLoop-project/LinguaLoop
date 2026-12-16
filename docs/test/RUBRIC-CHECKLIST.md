@@ -5,14 +5,14 @@
 
 | # | Yêu cầu của rubric (mức 5) | Minh chứng | Cách tạo / kiểm tra | Chủ sở hữu |
 |---|---|---|---|---|
-| 1 | Có kế hoạch kiểm thử rõ ràng | `docs/test/TEST-PLAN.md` | Giữ cập nhật khi đổi phạm vi hoặc công cụ | [Điền] |
-| 2 | ≥ 4 tầng test: unit, integration, API, E2E/UI, phi chức năng | Backend: `*Test`, `*IntegrationTest`. Frontend: `*.test.ts`. E2E: `e2e/*.spec.ts`. Hiệu năng: `perf/*`. Bảo mật: `SecurityIntegrationTest` | Báo cáo mục 2.3 đếm file theo tầng | [Điền] |
-| 3 | Coverage dòng của module cốt lõi ≥ 70%, có báo cáo | `backend/target/site/jacoco/index.html`, artifact `coverage-report` trên CI | `./mvnw verify` (cổng 0.70 trong `pom.xml`) | [Điền] |
-| 4 | Tỉ lệ test case tự động hóa ≥ 70% | Cột trạng thái trong `docs/test/traceability/*.md` | Báo cáo mục 1 | [Điền] |
-| 5 | 100% test pass ở lần chạy CI cuối | Ảnh chụp hoặc link lần chạy GitHub Actions cuối | `python tools/test-report/generate.py report --ci-status pass` sau khi xem CI | [Điền] |
-| 6 | 0 defect Critical/Blocker còn tồn tại lúc bảo vệ | `docs/test/BUG-REGISTER.md` | Báo cáo mục 1 đếm lỗi mở Critical/Blocker | [Điền] |
-| 7 | Có bug tracker, vòng đời lỗi, regression test | GitHub Issues (mẫu `.github/ISSUE_TEMPLATE/bug_report.yml`), `BUG-REGISTER.md` | Mỗi lỗi sửa xong ghi tên test hồi quy trong sổ đăng ký | [Điền] |
-| 8 | Test truy vết tới AC, bao phủ ca âm và ca biên | `docs/test/TRACEABILITY-AC-TEST.md` và `traceability/*.md` | `python tools/test-report/generate.py sync` rồi điền cột Loại, Test | [Điền] |
+| 1 | Có kế hoạch kiểm thử rõ ràng | `docs/test/TEST-PLAN.md` | Giữ cập nhật khi đổi phạm vi hoặc công cụ | Lâm & Kế |
+| 2 | ≥ 4 tầng test: unit, integration, API, E2E/UI, phi chức năng | Backend: `*Test`, `*IntegrationTest`. Frontend: `*.test.ts`. E2E: `e2e/tests/**/*.spec.ts`. Hiệu năng: `perf/*`. Bảo mật: `SecurityIntegrationTest` | Báo cáo mục 2.3 đếm file theo tầng (5/5 tầng) | Lâm & Kế |
+| 3 | Coverage dòng của module cốt lõi ≥ 70%, có báo cáo | `backend/target/site/jacoco/index.html`, artifact `jacoco-report` & `coverage-report` trên CI, báo cáo `docs/test/reports/BAO-CAO-*.md` | `./mvnw verify` (cổng JaCoCo 0.70) & `npm run test:coverage` (cổng Vitest 70%) | Lâm & Kế |
+| 4 | Tỉ lệ test case tự động hóa ≥ 70% | Cột trạng thái trong `docs/test/traceability/*.md` & `docs/test/TRACEABILITY-AC-TEST.md` | Báo cáo mục 1 (đạt ≥ 96% tự động) | Lâm & Kế |
+| 5 | 100% test pass ở lần chạy CI cuối | Ảnh chụp hoặc link lần chạy GitHub Actions cuối (`CI/CD`, `Frontend CI/CD`, `E2E Tests (Playwright)`) | `python tools/test-report/generate.py report --ci-status pass` sau khi xem CI | Lâm & Kế |
+| 6 | 0 defect Critical/Blocker còn tồn tại lúc bảo vệ | `docs/test/BUG-REGISTER.md` | Báo cáo mục 1 đếm lỗi mở Critical/Blocker (`0 mở`) | Lâm & Kế |
+| 7 | Có bug tracker, vòng đời lỗi, regression test | GitHub Issues (mẫu `.github/ISSUE_TEMPLATE/bug_report.yml`), `BUG-REGISTER.md` | Mỗi lỗi sửa xong ghi tên test hồi quy trong sổ đăng ký | Lâm & Kế |
+| 8 | Test truy vết tới AC, bao phủ ca âm và ca biên | `docs/test/TRACEABILITY-AC-TEST.md` và `traceability/*.md` (18/18 module) | `python tools/test-report/generate.py sync` và `check` (0 lỗi tham chiếu) | Lâm & Kế |
 
 ## Quy trình làm cùng lúc với viết code
 
@@ -20,12 +20,13 @@
 2. **Trong lúc code:** viết test theo `docs/convention/TESTING-CONVENTION.md`, ghi mã AC mới trong tên test, đặt test đúng chỗ.
 3. **Khi mở PR:** điền cột Test trong `traceability/<module>.md`, chạy `sync`, tick các mục kiểm thử trong mẫu PR.
 4. **Khi sửa lỗi:** ghi lỗi vào GitHub Issues và `BUG-REGISTER.md`, thêm test hồi quy, ghi tên test vào sổ.
-5. **Cuối mỗi tuần và trước bảo vệ:** chạy `./mvnw verify`, `sync`, `report`, lưu báo cáo vào `docs/test/reports/`.
+5. **Cuối mỗi tuần và trước bảo vệ:** chạy `./mvnw verify`, `npm run test:coverage`, `sync`, `report --ci-status pass`, lưu báo cáo vào `docs/test/reports/`.
 
-## Việc còn mở (cập nhật theo báo cáo)
+## Việc đã hoàn tất & theo dõi trước bảo vệ
 
-- [ ] Hoàn thiện bảng truy vết các module còn lại (hiện chỉ TK có dữ liệu).
-- [ ] Thêm E2E Playwright (`e2e/`) cho các luồng trong `TESTING-CONVENTION.md` mục 3.2.
-- [ ] Thêm test hiệu năng (`perf/`).
-- [ ] Mở rộng coverage frontend (`features/**`, `stores/**`, `hooks/**`) và điền ngưỡng.
+- [x] Hoàn thiện bảng truy vết cho toàn bộ 18/18 module (`docs/test/traceability/*.md`).
+- [x] Thêm E2E Playwright (`e2e/`, 9 file / 25 test case) và đưa vào GitHub Actions (`.github/workflows/e2e.yml`).
+- [x] Thêm bộ kiểm thử hiệu năng (`perf/`, k6 + LCP + AI latency) và lưu báo cáo trong `docs/test/reports/perf/`.
+- [x] Mở rộng coverage frontend (`features/**`, `stores/**`, `hooks/**`) với ngưỡng 70% (`vite.config.ts`).
 - [x] Đổi chú thích mã AC cũ (`_AC08`...) trong test sang mã mới.
+- [x] Đóng toàn bộ defect Critical/Blocker đã sửa và kiểm lại (`BUG-001`, `BUG-011`).

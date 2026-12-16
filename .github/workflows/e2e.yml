@@ -1,0 +1,205 @@
+# =============================================================================
+# LinguaLoop — Kiểm thử E2E / UI (Playwright trên Chromium)
+# -----------------------------------------------------------------------------
+# Chạy tách riêng khỏi CI BE/FE thường ngày để không làm chậm các PR nhỏ:
+#   - Chạy tự động khi push lên main
+#   - Chạy trên PR khi có thay đổi trong e2e/** hoặc chính workflow này
+#   - Chạy thủ công bất cứ lúc nào qua Actions -> Run workflow (workflow_dispatch)
+# Toàn bộ 9 file (25 test case) chạy thật trên PostgreSQL 17 + Mailpit +
+# Backend Spring Boot + Frontend Vite.
+# =============================================================================
+name: E2E Tests (Playwright)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - "e2e/**"
+      - ".github/workflows/e2e.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: "21"
+  JAVA_DISTRIBUTION: temurin
+  NODE_VERSION: "20"
+
+jobs:
+  e2e:
+    name: "E2E · Playwright (Chromium)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: lingualoop
+          POSTGRES_USER: lingualoop
+          POSTGRES_PASSWORD: lingualoop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lingualoop -d lingualoop"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - 1025:1025
+          - 8025:8025
+
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+
+      # Tái sử dụng cache Maven của job Test/Lint để tránh bị Maven Central giới hạn (429).
+      - name: Cache thư viện Maven
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-e2e-${{ runner.os }}-${{ hashFiles('backend/pom.xml') }}
+          restore-keys: |
+            maven-e2e-${{ runner.os }}-
+            maven-test-${{ runner.os }}-
+            maven-lint-${{ runner.os }}-
+            setup-java-${{ runner.os }}-maven-
+
+      - name: Cache bản cài Maven của wrapper
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Cài Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Cache npm cho frontend và e2e
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-e2e-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json', 'e2e/package-lock.json') }}
+          restore-keys: npm-e2e-${{ runner.os }}-
+
+      - name: Đóng gói Backend (mvn package -DskipTests)
+        run: |
+          chmod +x backend/mvnw
+          cd backend
+          ./mvnw -B -DskipTests package
+
+      - name: Cài dependencies và build Frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: http://localhost:8080/api/v1
+        run: |
+          npm ci
+          npm run build
+
+      - name: Cài dependencies E2E và trình duyệt Chromium
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Khởi động Backend Spring Boot (profile dev)
+        run: |
+          JAR_PATH=$(find backend/target -maxdepth 1 -name 'backend-*.jar' ! -name '*-plain.jar' | head -n 1)
+          echo "Chạy JAR: $JAR_PATH"
+          SPRING_PROFILES_ACTIVE=dev \
+          SPRING_DOCKER_COMPOSE_ENABLED=false \
+          SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/lingualoop \
+          SPRING_DATASOURCE_USERNAME=lingualoop \
+          SPRING_DATASOURCE_PASSWORD=lingualoop \
+          MAIL_HOST=localhost \
+          MAIL_PORT=1025 \
+          FRONTEND_URL=http://localhost:5173 \
+          CORS_ALLOWED_ORIGINS=http://localhost:5173 \
+          nohup java -jar "$JAR_PATH" > /tmp/backend.log 2>&1 &
+
+          for i in $(seq 1 45); do
+            body=$(curl -sS --max-time 3 http://localhost:8080/actuator/health || true)
+            if echo "$body" | grep -q '"status":"UP"'; then
+              echo "Backend đã sẵn sàng sau $((i * 2))s."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Backend không khởi động được sau 90 giây."
+          tail -n 120 /tmp/backend.log || true
+          exit 1
+
+      - name: Nạp dữ liệu mẫu tối thiểu cho E2E (1 bài Free, 1 bài Pro, 1 bộ từ Free)
+        env:
+          PGPASSWORD: lingualoop
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+          psql -h localhost -U lingualoop -d lingualoop -v ON_ERROR_STOP=1 -f e2e/scripts/seed-ci.sql
+
+      - name: Khởi động Frontend (vite preview :5173) và kiểm tra Mailpit (:8025)
+        working-directory: frontend
+        run: |
+          nohup npx vite preview --host 127.0.0.1 --port 5173 --strictPort > /tmp/frontend.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS --max-time 2 http://localhost:5173 > /dev/null 2>&1; then
+              echo "Frontend đã sẵn sàng tại http://localhost:5173"
+              break
+            fi
+            if [ "$i" -eq 20 ]; then
+              echo "::error::Frontend không khởi động được sau 20 giây."
+              tail -n 80 /tmp/frontend.log || true
+              exit 1
+            fi
+            sleep 1
+          done
+          curl -fsS --max-time 5 http://localhost:8025/api/v1/info > /dev/null
+          echo "Mailpit đã sẵn sàng tại http://localhost:8025"
+
+      - name: Chạy toàn bộ 25 test case E2E (Playwright)
+        working-directory: e2e
+        env:
+          CI: "true"
+          E2E_BASE_URL: http://localhost:5173
+          E2E_API_URL: http://localhost:8080/api/v1
+          E2E_MAILPIT_URL: http://localhost:8025
+        run: npx playwright test
+
+      - name: Tải báo cáo Playwright HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Tải log và trace khi E2E thất bại
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-failure-diagnostics
+          path: |
+            e2e/test-results/
+            /tmp/backend.log
+            /tmp/frontend.log
+          if-no-files-found: ignore
+          retention-days: 7

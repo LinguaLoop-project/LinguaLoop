@@ -12,6 +12,8 @@ e2e/
   fixtures/
     auth.ts                                 # tạo học viên test qua API + Mailpit, đăng nhập UI, lấy bài/bộ mẫu
     mockApi.ts                              # helper tạo ApiResponse/ErrorResponse khớp cấu trúc backend cho mock dịch vụ ngoài & lỗi mạng
+  scripts/
+    seed-ci.sql                             # dữ liệu mẫu tối thiểu (1 bài Free, 1 bài Pro, 1 bộ từ Free) cho DB trắng trên CI
   tests/
     auth/                                   # Nhóm Tài khoản & Xác thực
       tk-xac-thuc.spec.ts                   # UC-TK-01, 02, 05, 06, 08 (5 test)
@@ -137,7 +139,15 @@ $env:E2E_BASE_URL="http://localhost:5173"; $env:E2E_API_URL="http://localhost:80
   python tools/test-report/generate.py sync; python tools/test-report/generate.py check; python tools/test-report/generate.py lint
   ```
 
-## 6. Xử lý lỗi thường gặp
+## 6. Chạy trên GitHub Actions CI
+
+Workflow [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) chạy tách riêng khỏi CI backend/frontend thường ngày để không làm chậm các PR nhỏ:
+
+- **Tự động chạy** khi `push` vào `main`, hoặc trên PR có thay đổi trong `e2e/**` / `.github/workflows/e2e.yml`.
+- **Chạy thủ công** bất cứ lúc nào từ tab **Actions → E2E Tests (Playwright) → Run workflow** (`workflow_dispatch`).
+- **Hạ tầng trên runner:** PostgreSQL 17 + Mailpit (service containers) → đóng gói & chạy Backend (`SPRING_PROFILES_ACTIVE=dev`) → nạp `e2e/scripts/seed-ci.sql` → build & chạy Frontend (`vite preview :5173`) → chạy toàn bộ **25 test case** và tải artifact `playwright-report`.
+
+## 7. Xử lý lỗi thường gặp
 
 - **`ERR_CONNECTION_REFUSED` ở `localhost:5173` hoặc `8080`:** kiểm tra frontend (`npm run dev`) và backend (`mvnw spring-boot:run`) đã khởi động xong chưa.
 - **`Không tìm thấy email gửi tới ... trên Mailpit`:** kiểm tra container `backend-mailpit-1` đang chạy ở cổng `8025` (`docker ps`) và cấu hình SMTP backend trỏ về `localhost:1025`.
