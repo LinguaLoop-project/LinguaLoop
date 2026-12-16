@@ -200,6 +200,13 @@ class AdminTopicApiIntegrationTest {
         mockMvc.perform(get("/api/v1/topics").header(HttpHeaders.AUTHORIZATION, data.bearer(teacher, Role.TEACHER)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data[?(@.id == '" + id + "')].name").value(base + "Sức khỏe"));
+        // Học viên không thấy chủ đề Chưa hiển thị (BUG-012 #78, BR-CD-04, AC-CD-05)
+        UUID student = data.user(Role.STUDENT, "Học viên");
+        mockMvc.perform(get("/api/v1/topics").header(HttpHeaders.AUTHORIZATION, data.bearer(student, Role.STUDENT)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[?(@.id == '" + id + "')]").isEmpty());
+        mockMvc.perform(get("/api/v1/topics/" + id).header(HttpHeaders.AUTHORIZATION, data.bearer(student, Role.STUDENT)))
+                .andExpect(status().isNotFound());
         assertThat(audits(id)).singleElement().satisfies(a -> {
             assertThat(a).containsEntry("action", "create").containsEntry("target_name", base + "Sức khỏe");
             assertThat((String) a.get("changes")).contains("\"new\": \"" + base + "Sức khỏe\"");

@@ -79,21 +79,25 @@ class LessonQueryServiceImpl implements LessonQueryService {
     private final LessonSaveRepository lessonSaves;
 
     @Override
-    public List<TopicResponse> getTopics(UUID userId) {
+    public List<TopicResponse> getTopics(UUID userId, boolean includeEmpty) {
         List<Topic> topics = topicRepository.findAllByOrderByNameAsc();
         Map<UUID, Long> totals = lessonRepository.countVisibleGroupByTopic().stream().collect(
                 Collectors.toMap(LessonRepository.TopicCount::getTopicId, LessonRepository.TopicCount::getTotal));
         Map<UUID, Long> completed = completedByTopic(userId);
         return topics.stream()
+                .filter(t -> includeEmpty || totals.getOrDefault(t.getId(), 0L) > 0L)
                 .map(t -> withCounts(t, totals.getOrDefault(t.getId(), 0L), completed.getOrDefault(t.getId(), 0L)))
                 .toList();
     }
 
     @Override
-    public TopicRowResponse getTopic(UUID topicId, UUID userId) {
+    public TopicRowResponse getTopic(UUID topicId, UUID userId, boolean includeEmpty) {
         Topic topic = topicRepository.findById(topicId)
                 .orElseThrow(() -> new NotFoundException("Topic not found"));
         long total = lessonRepository.countVisibleByTopic(topicId);
+        if (!includeEmpty && total == 0L) {
+            throw new NotFoundException("Topic not found");
+        }
         long completed = completedByTopic(userId).getOrDefault(topicId, 0L);
         // Danh sách bài của chủ đề lấy phân trang ở GET /lessons?topicId=.
         return new TopicRowResponse(withCounts(topic, total, completed), total, Collections.emptyList());

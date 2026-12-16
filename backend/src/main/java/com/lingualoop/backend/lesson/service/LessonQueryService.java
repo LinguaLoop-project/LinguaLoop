@@ -19,9 +19,21 @@ import com.lingualoop.backend.lesson.enums.LessonState;
 
 public interface LessonQueryService {
 
-    List<TopicResponse> getTopics(UUID userId);
+    default List<TopicResponse> getTopics(UUID userId) {
+        return getTopics(userId, false);
+    }
 
-    TopicRowResponse getTopic(UUID topicId, UUID userId);
+    /**
+     * Danh sách chủ đề. {@code includeEmpty = false} lọc bỏ chủ đề chưa có bài học thư viện đã xuất bản cho học viên
+     * (BR-CD-04); {@code true} trả đủ mọi chủ đề cho giáo viên/quản trị viên khi soạn bài (AC-CD-05).
+     */
+    List<TopicResponse> getTopics(UUID userId, boolean includeEmpty);
+
+    default TopicRowResponse getTopic(UUID topicId, UUID userId) {
+        return getTopic(topicId, userId, false);
+    }
+
+    TopicRowResponse getTopic(UUID topicId, UUID userId, boolean includeEmpty);
 
     /**
      * Tìm bài trong thư viện.

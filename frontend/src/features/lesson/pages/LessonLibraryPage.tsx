@@ -248,7 +248,7 @@ export const LessonLibraryPage = ({ mode = "all" }: { mode?: PracticeMode | "all
             })}
           </p>
         </div>
-        <div className="ml-auto flex shrink-0 flex-wrap items-center gap-3">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:ml-auto sm:w-auto lg:shrink-0">
           <LoopiSay mood={MOODS[mode]} text={t(`${m}.say`, "Hôm nay học gì nào?")} />
           {playablePool.length > 0 && (
             <Button

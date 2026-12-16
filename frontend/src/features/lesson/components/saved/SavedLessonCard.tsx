@@ -35,24 +35,25 @@ export default function SavedLessonCard({ lesson, now, busy, onUnsave }: Readonl
   const modes: PracticeMode[] = ["dictation", "shadowing"];
 
   return (
-    <article
-      aria-label={t("row.aria", { title: lesson.title })}
-      tabIndex={open ? 0 : undefined}
-      onClick={() => {
-        if (open) navigate(detailPath);
-      }}
-      onKeyDown={(e) => {
-        if (open && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-          e.preventDefault();
-          navigate(detailPath);
-        }
-      }}
-      className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 ${
-        open
-          ? "cursor-pointer hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--primary)_70%,var(--border))] hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--primary)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--primary)_22%,transparent)] hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary"
-          : "opacity-75"
-      }`}
-    >
+    <div className="group h-full">
+      <article
+        aria-label={t("row.aria", { title: lesson.title })}
+        tabIndex={open ? 0 : undefined}
+        onClick={() => {
+          if (open) navigate(detailPath);
+        }}
+        onKeyDown={(e) => {
+          if (open && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            navigate(detailPath);
+          }
+        }}
+        className={`relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 ${
+          open
+            ? "cursor-pointer group-hover:-translate-y-1.5 group-hover:border-[color-mix(in_srgb,var(--primary)_70%,var(--border))] group-hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--primary)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--primary)_22%,transparent)] group-hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary"
+            : "opacity-75"
+        }`}
+      >
       <div className="relative aspect-video overflow-hidden bg-[linear-gradient(135deg,var(--primary-soft),transparent)]">
         {!thumbFailed && (
           <img
@@ -197,6 +198,7 @@ export default function SavedLessonCard({ lesson, now, busy, onUnsave }: Readonl
           </div>
         )}
       </div>
-    </article>
+      </article>
+    </div>
   );
 }

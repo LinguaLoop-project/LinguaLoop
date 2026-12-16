@@ -18,15 +18,15 @@ interface LessonCardProps {
 
 const CARD_HOVER: Record<PracticeMode | "all", { card: string; title: string }> = {
   all: {
-    card: "hover:border-[color-mix(in_srgb,var(--primary)_70%,var(--border))] hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--primary)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--primary)_22%,transparent)]",
+    card: "group-hover:border-[color-mix(in_srgb,var(--primary)_70%,var(--border))] group-hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--primary)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--primary)_22%,transparent)]",
     title: "group-hover:text-primary-text",
   },
   dictation: {
-    card: "hover:border-[color-mix(in_srgb,var(--fn-dictation)_70%,var(--border))] hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-dictation)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-dictation)_22%,transparent)]",
+    card: "group-hover:border-[color-mix(in_srgb,var(--fn-dictation)_70%,var(--border))] group-hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-dictation)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-dictation)_22%,transparent)]",
     title: "group-hover:text-fn-dictation",
   },
   shadowing: {
-    card: "hover:border-[color-mix(in_srgb,var(--fn-shadowing)_70%,var(--border))] hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-shadowing)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-shadowing)_22%,transparent)]",
+    card: "group-hover:border-[color-mix(in_srgb,var(--fn-shadowing)_70%,var(--border))] group-hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-shadowing)_42%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-shadowing)_22%,transparent)]",
     title: "group-hover:text-fn-shadowing",
   },
 };
@@ -96,9 +96,11 @@ export const LessonCard = ({ lesson, mode = "all" }: LessonCardProps) => {
   const hoverStyle = CARD_HOVER[mode];
 
   return (
-    <article
-      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 hover:-translate-y-1.5 hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary ${hoverStyle.card}`}
-      data-lesson={lesson.id}
+    /* Lớp bọc group đứng yên làm vùng nhận hover, tránh rung giật khi chuột ở mép dưới thẻ (BUG-016 #149). */
+    <div className="group h-full">
+      <article
+        className={`relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 group-hover:-translate-y-1.5 group-hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary ${hoverStyle.card}`}
+        data-lesson={lesson.id}
       tabIndex={0}
       aria-label={t("pages:student.lessons.card.aria", { title: lesson.title, defaultValue: `Bài ${lesson.title}` })}
       onClick={() => open()}
@@ -164,7 +166,8 @@ export const LessonCard = ({ lesson, mode = "all" }: LessonCardProps) => {
           })}
         </div>
       </div>
-    </article>
+      </article>
+    </div>
   );
 };
 

@@ -118,6 +118,18 @@
     "stop": "Stop and score",
     "scoring": "Scoring…"
   },
+  "shortcuts": {
+    "label": "Shortcuts",
+    "listen": "Listen / replay",
+    "listenModel": "Listen to model",
+    "submit": "Check",
+    "retry": "Try again",
+    "next": "Next sentence",
+    "skip": "Skip",
+    "record": "Read along",
+    "recordAgain": "Read again",
+    "stop": "Stop & score"
+  },
   "errors": {
     "network": "No connection. Check your network and try again.",
     "generic": "Something went wrong, please try again.",
