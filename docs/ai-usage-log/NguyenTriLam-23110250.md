@@ -1239,6 +1239,18 @@
 - **Commit:** dc4da2c5
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-107
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** CI_CD
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Tạo workflow GitHub Actions riêng chạy bộ kiểm thử E2E Playwright (Chromium) trên runner sạch với PostgreSQL 17, Mailpit, backend Spring Boot và frontend Vite kèm script seed dữ liệu mẫu tối thiểu
+- **Vị trí code do AI sinh (`file:hàm`):** `.github/workflows/e2e.yml`, `e2e/scripts/seed-ci.sql`, `e2e/README.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên quyết định chỉ đưa tầng E2E vào CI (tách workflow riêng kích hoạt theo `push main` / `paths: e2e/**` / `workflow_dispatch`) và giữ tầng perf chạy thủ công theo mốc để tránh tiêu tốn quota AI thật và tránh số đo nhiễu trên runner chia sẻ.
+- **Commit:** ca51dd9d
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
