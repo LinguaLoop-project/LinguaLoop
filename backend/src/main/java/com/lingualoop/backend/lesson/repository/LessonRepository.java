@@ -151,18 +151,31 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
      * lượt. Xong một chế độ thì bài vẫn là "Đang học". Bài không có câu không bao giờ hoàn thành.
      */
     @Query(nativeQuery = true, value = """
-            SELECT DISTINCT s0.lesson_id
-            FROM sentences s0
-            JOIN sentence_attempts a0 ON a0.sentence_id = s0.id AND a0.user_id = :userId
-            WHERE NOT EXISTS (
-                SELECT 1 FROM (VALUES ('dictation'), ('shadowing')) AS m(mode)
-                WHERE EXISTS (
-                    SELECT 1 FROM sentences s
-                    WHERE s.lesson_id = s0.lesson_id AND s.deleted_at IS NULL
-                      AND NOT EXISTS (
-                          SELECT 1 FROM sentence_attempts a
-                          WHERE a.user_id = :userId AND a.sentence_id = s.id AND a.mode = m.mode)))
-              AND EXISTS (SELECT 1 FROM sentences s2 WHERE s2.lesson_id = s0.lesson_id AND s2.deleted_at IS NULL)""")
+            WITH user_lessons AS (
+                SELECT DISTINCT s.lesson_id
+                FROM sentence_attempts a
+                JOIN sentences s ON s.id = a.sentence_id
+                WHERE a.user_id = :userId
+            ),
+            totals AS (
+                SELECT s.lesson_id, count(*) AS total_cnt
+                FROM sentences s
+                JOIN user_lessons ul ON ul.lesson_id = s.lesson_id
+                WHERE s.deleted_at IS NULL
+                GROUP BY s.lesson_id
+            ),
+            attempted AS (
+                SELECT s.lesson_id, a.mode, count(DISTINCT s.id) AS done_cnt
+                FROM sentence_attempts a
+                JOIN sentences s ON s.id = a.sentence_id AND s.deleted_at IS NULL
+                WHERE a.user_id = :userId AND a.mode IN ('dictation', 'shadowing')
+                GROUP BY s.lesson_id, a.mode
+            )
+            SELECT t.lesson_id
+            FROM totals t
+            JOIN attempted ad ON ad.lesson_id = t.lesson_id AND ad.mode = 'dictation' AND ad.done_cnt = t.total_cnt
+            JOIN attempted asw ON asw.lesson_id = t.lesson_id AND asw.mode = 'shadowing' AND asw.done_cnt = t.total_cnt
+            WHERE t.total_cnt > 0""")
     List<UUID> findCompletedLessonIds(@Param("userId") UUID userId);
 
     /** Một bài gợi ý cho người học: id, tên, mức CEFR và số câu. */
@@ -181,18 +194,27 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
      * dùng gói Free và bài chưa có câu nào.
      */
     @Query(nativeQuery = true, value = """
-            SELECT l.id AS id, l.title AS title, l.cefr_level AS cefrLevel, count(s.id) AS sentenceCount
-            FROM lessons l
-            JOIN sentences s ON s.lesson_id = l.id AND s.deleted_at IS NULL
-            WHERE l.kind = 'library' AND l.status = 'published' AND l.deleted_at IS NULL
-              AND (NOT l.is_pro OR :userPro)
-              AND NOT EXISTS (
-                  SELECT 1 FROM sentence_attempts a JOIN sentences s2 ON s2.id = a.sentence_id
-                  WHERE a.user_id = :userId AND s2.lesson_id = l.id AND a.mode = 'dictation')
-            GROUP BY l.id
-            ORDER BY sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
-                     abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)), l.view_count DESC, l.created_at, l.id
-            LIMIT 1""")
+            WITH practiced AS (
+                SELECT DISTINCT s.lesson_id
+                FROM sentence_attempts a
+                JOIN sentences s ON s.id = a.sentence_id
+                WHERE a.user_id = :userId AND a.mode = 'dictation'
+            ),
+            picked AS (
+                SELECT l.id, l.title, l.cefr_level
+                FROM lessons l
+                WHERE l.kind = 'library' AND l.status = 'published' AND l.deleted_at IS NULL
+                  AND (NOT l.is_pro OR :userPro)
+                  AND EXISTS (SELECT 1 FROM sentences s WHERE s.lesson_id = l.id AND s.deleted_at IS NULL)
+                  AND NOT EXISTS (SELECT 1 FROM practiced p WHERE p.lesson_id = l.id)
+                ORDER BY sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
+                         abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)),
+                         l.view_count DESC, l.created_at, l.id
+                LIMIT 1
+            )
+            SELECT p.id AS id, p.title AS title, p.cefr_level AS cefrLevel,
+                   (SELECT count(*) FROM sentences s WHERE s.lesson_id = p.id AND s.deleted_at IS NULL) AS sentenceCount
+            FROM picked p""")
     List<SuggestedLesson> findUnpracticedDictationLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro,
             @Param("level") String level);
 
@@ -201,21 +223,28 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID>, JpaSpecif
      * cấp độ gần học viên nhất rồi bài nhiều lượt xem. Bỏ bài Pro khi người học dùng gói Free và bài chưa có câu nào.
      */
     @Query(nativeQuery = true, value = """
-            SELECT l.id AS id, l.title AS title, l.cefr_level AS cefrLevel, count(s.id) AS sentenceCount
-            FROM lessons l
-            JOIN sentences s ON s.lesson_id = l.id AND s.deleted_at IS NULL
-            WHERE l.kind = 'library' AND l.status = 'published' AND l.deleted_at IS NULL
-              AND (NOT l.is_pro OR :userPro)
-              AND NOT EXISTS (
-                  SELECT 1 FROM sentence_attempts a JOIN sentences s2 ON s2.id = a.sentence_id
-                  WHERE a.user_id = :userId AND s2.lesson_id = l.id AND a.mode = 'shadowing')
-            GROUP BY l.id
-            ORDER BY EXISTS (
-                         SELECT 1 FROM sentence_attempts a JOIN sentences s3 ON s3.id = a.sentence_id
-                         WHERE a.user_id = :userId AND s3.lesson_id = l.id AND a.mode = 'dictation') DESC,
-                     sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
-                     abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)), l.view_count DESC, l.created_at, l.id
-            LIMIT 1""")
+            WITH practiced AS (
+                SELECT DISTINCT s.lesson_id, a.mode
+                FROM sentence_attempts a
+                JOIN sentences s ON s.id = a.sentence_id
+                WHERE a.user_id = :userId AND a.mode IN ('dictation', 'shadowing')
+            ),
+            picked AS (
+                SELECT l.id, l.title, l.cefr_level
+                FROM lessons l
+                WHERE l.kind = 'library' AND l.status = 'published' AND l.deleted_at IS NULL
+                  AND (NOT l.is_pro OR :userPro)
+                  AND EXISTS (SELECT 1 FROM sentences s WHERE s.lesson_id = l.id AND s.deleted_at IS NULL)
+                  AND NOT EXISTS (SELECT 1 FROM practiced p WHERE p.lesson_id = l.id AND p.mode = 'shadowing')
+                ORDER BY EXISTS (SELECT 1 FROM practiced p WHERE p.lesson_id = l.id AND p.mode = 'dictation') DESC,
+                         sign(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)) > 0,
+                         abs(strpos('A1A2B1B2C1C2', l.cefr_level) - strpos('A1A2B1B2C1C2', :level)),
+                         l.view_count DESC, l.created_at, l.id
+                LIMIT 1
+            )
+            SELECT p.id AS id, p.title AS title, p.cefr_level AS cefrLevel,
+                   (SELECT count(*) FROM sentences s WHERE s.lesson_id = p.id AND s.deleted_at IS NULL) AS sentenceCount
+            FROM picked p""")
     List<SuggestedLesson> findUnpracticedShadowingLesson(@Param("userId") UUID userId, @Param("userPro") boolean userPro,
             @Param("level") String level);
 

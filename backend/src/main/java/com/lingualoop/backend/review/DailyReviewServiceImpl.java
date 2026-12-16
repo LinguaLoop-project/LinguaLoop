@@ -7,6 +7,7 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.ToIntFunction;
 
@@ -58,18 +59,22 @@ class DailyReviewServiceImpl implements DailyReviewService {
         UserAccountView user = users.findById(userId).orElseThrow(() -> new BusinessException(ErrorCode.UNAUTHORIZED));
         DailyQuota quota = DailyQuota.of(user.dailyMinutes());
         Instant dayStart = dayStart(user);
+        boolean userPro = subscriptions.isPro(userId);
 
         ReviewView.DueSummary due = vocabReview.dueSummary(userId);
-        List<ReviewPlanSentence> reviewable = reviewableToday(userId, dayStart);
+        List<ReviewPlanSentence> reviewable = sentenceReview.findReviewableToday(userId, userPro, dayStart);
         int cardsDone = vocabReview.countReviewedSince(userId, dayStart);
         Map<PracticeMode, Integer> sentencesDone = sentenceReview.countReviewedSince(userId, dayStart);
 
+        // Giữ lại kết quả level và gợi ý từ mới trong phạm vi 1 request để không truy vấn lặp khi lập suggestions/guide.
+        PlanCache cache = new PlanCache(userId, userPro);
+
         // Định mức tính cho cả ngày (BR-HT-34): phiên chỉ lấy phần còn lại sau những gì đã ôn hôm nay, lấp theo khung bài
         // ngày: thẻ đến hạn, rồi từ mới, rồi thẻ củng cố (BR-HT-29).
-        DailyFrame frame = cardFrame(user, quota, dayStart, cardsDone, due.dueTotal());
+        DailyFrame frame = cardFrame(user, quota, dayStart, cardsDone, due.dueTotal(), cache);
         int cardsInPlan = frame.total();
         // Câu: Câu cần ôn trước, chế độ nào thiếu thì lấp bằng câu luyện thêm của chính chế độ đó (BR-HT-31).
-        List<ReviewPlanSentence> extras = sentenceReview.findExtraToday(userId, subscriptions.isPro(userId), dayStart,
+        List<ReviewPlanSentence> extras = sentenceReview.findExtraToday(userId, userPro, dayStart,
                 idleBefore(user), quota.sentencesPerMode());
         List<ReviewPlanSentence> chosen = choose(reviewable, extras, mode ->
                 Math.max(0, quota.sentencesPerMode() - sentencesDone.getOrDefault(mode, 0)));
@@ -88,8 +93,8 @@ class DailyReviewServiceImpl implements DailyReviewService {
         }
 
         // Đã đủ định mức hoặc hết việc thì đề xuất việc khác thay vì để học viên đứng trước một màn trống.
-        TodaySuggestions suggestions = cardsInPlan == 0 && chosen.isEmpty() ? suggestionsFor(userId) : null;
-        DailyPlanView.SentenceGuide guide = chosen.isEmpty() ? sentenceGuide(userId, dayStart, suggestions) : null;
+        TodaySuggestions suggestions = cardsInPlan == 0 && chosen.isEmpty() ? suggestionsFor(cache) : null;
+        DailyPlanView.SentenceGuide guide = chosen.isEmpty() ? sentenceGuide(userId, dayStart, suggestions, cache) : null;
 
         return new DailyPlanView(user.dailyMinutes(), quota.cards(), due.dueTotal(), cardsInPlan,
                 new DailyPlanView.CardSources(frame.due(), frame.newWords(), frame.reinforce()),
@@ -102,15 +107,21 @@ class DailyReviewServiceImpl implements DailyReviewService {
      * Hướng dẫn ở phần câu cho học viên mới (BR-HT-37): chưa luyện câu nào thì mời luyện một bài kèm bài cụ thể; lượt luyện
      * câu đầu tiên là hôm nay thì báo câu vừa luyện sẽ được ôn lại sau. Bài gợi ý dùng lại của {@code suggestions} khi đã tính.
      */
-    private DailyPlanView.SentenceGuide sentenceGuide(UUID userId, Instant dayStart, TodaySuggestions suggestions) {
+    private DailyPlanView.SentenceGuide sentenceGuide(UUID userId, Instant dayStart, TodaySuggestions suggestions,
+            PlanCache cache) {
         Instant first = sentenceReview.firstAttemptAt(userId).orElse(null);
         if (first != null) {
             return first.isBefore(dayStart) ? null : new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.FIRST_DAY,
                     null, null);
         }
-        TodaySuggestions lessonsToStart = suggestions != null ? suggestions : suggestionsFor(userId);
-        return new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.START, lessonsToStart.dictationLesson(),
-                lessonsToStart.shadowingLesson());
+        if (suggestions != null) {
+            return new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.START,
+                    suggestions.dictationLesson(), suggestions.shadowingLesson());
+        }
+        String level = cache.level();
+        return new DailyPlanView.SentenceGuide(DailyPlanView.SentenceGuide.Kind.START,
+                lessons.suggestDictationLesson(userId, cache.userPro, level).orElse(null),
+                lessons.suggestShadowingLesson(userId, cache.userPro, level).orElse(null));
     }
 
     @Override
@@ -124,8 +135,9 @@ class DailyReviewServiceImpl implements DailyReviewService {
             return new DailyCardsView(items);
         }
         Instant dayStart = dayStart(user);
+        PlanCache cache = new PlanCache(userId, subscriptions.isPro(userId));
         DailyFrame frame = cardFrame(user, quota, dayStart, vocabReview.countReviewedSince(userId, dayStart),
-                vocabReview.dueSummary(userId).dueTotal());
+                vocabReview.dueSummary(userId).dueTotal(), cache);
         if (frame.due() > 0) {
             addAll(items, vocabReview.queue(userId, null, frame.due()).cards(), DailyCardsView.Source.DUE);
         }
@@ -149,7 +161,8 @@ class DailyReviewServiceImpl implements DailyReviewService {
      * Lấp phần thẻ còn lại của định mức (BR-HT-29). Chỉ truy vấn nguồn dưới khi nguồn trên chưa lấp đủ: ngày nhiều thẻ đến
      * hạn thì không phải tìm từ mới hay thẻ củng cố.
      */
-    private DailyFrame cardFrame(UserAccountView user, DailyQuota quota, Instant dayStart, int cardsDone, int dueTotal) {
+    private DailyFrame cardFrame(UserAccountView user, DailyQuota quota, Instant dayStart, int cardsDone, int dueTotal,
+            PlanCache cache) {
         UUID userId = user.id();
         int remaining = Math.max(0, quota.cards() - cardsDone);
         if (remaining <= dueTotal) {
@@ -163,8 +176,7 @@ class DailyReviewServiceImpl implements DailyReviewService {
         int cap = DailyFrame.newWordCap(quota.cards(), scheduledTomorrow(user));
         newWordsAllowed = Math.max(0, cap - vocabReview.countNewWordsStartedSince(userId, dayStart));
         if (newWordsAllowed > 0) {
-            newWordsDeck = vocabSuggestions.nextNewWords(userId, currentLevel(userId)).map(NewWordsSuggestion::deckId)
-                    .orElse(null);
+            newWordsDeck = cache.nextNewWords().map(NewWordsSuggestion::deckId).orElse(null);
             if (newWordsDeck != null) {
                 newWordsAvailable = vocabReview.countNewWords(userId, newWordsDeck, Math.min(left, newWordsAllowed));
             }
@@ -181,18 +193,44 @@ class DailyReviewServiceImpl implements DailyReviewService {
                 today.plusDays(2).atStartOfDay(zone).toInstant());
     }
 
-    private TodaySuggestions suggestionsFor(UUID userId) {
-        boolean pro = subscriptions.isPro(userId);
-        String level = currentLevel(userId);
+    private TodaySuggestions suggestionsFor(PlanCache cache) {
+        String level = cache.level();
         return new TodaySuggestions(
-                vocabSuggestions.nextNewWords(userId, level).orElse(null),
-                lessons.suggestDictationLesson(userId, pro, level).orElse(null),
-                lessons.suggestShadowingLesson(userId, pro, level).orElse(null));
+                cache.nextNewWords().orElse(null),
+                lessons.suggestDictationLesson(cache.userId, cache.userPro, level).orElse(null),
+                lessons.suggestShadowingLesson(cache.userId, cache.userPro, level).orElse(null));
     }
 
     /** Cấp độ hiện tại của học viên (BR-HT-32). */
     private String currentLevel(UUID userId) {
         return levels.currentLevel(userId).level();
+    }
+
+    /** Bộ đệm cục bộ cho một lần gọi {@link #plan} / {@link #dailyCards}, tránh truy vấn lặp cùng thông tin. */
+    private final class PlanCache {
+        final UUID userId;
+        final boolean userPro;
+        private String level;
+        private Optional<NewWordsSuggestion> nextNewWords;
+
+        PlanCache(UUID userId, boolean userPro) {
+            this.userId = userId;
+            this.userPro = userPro;
+        }
+
+        String level() {
+            if (level == null) {
+                level = currentLevel(userId);
+            }
+            return level;
+        }
+
+        Optional<NewWordsSuggestion> nextNewWords() {
+            if (nextNewWords == null) {
+                nextNewWords = vocabSuggestions.nextNewWords(userId, level());
+            }
+            return nextNewWords;
+        }
     }
 
     @Override

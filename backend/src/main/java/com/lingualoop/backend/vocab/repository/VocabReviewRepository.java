@@ -32,13 +32,47 @@ public class VocabReviewRepository {
             """;
 
     /**
+     * Đi từ tiến độ của chính học viên (dùng chỉ mục {@code ix_ucp_due}) thay vì quét toàn bộ {@code vocab_cards}.
+     * Chỉ dùng cho truy vấn yêu cầu thẻ đã có dòng trong {@code user_card_progress}.
+     */
+    private static final String PROGRESS_JOINS = """
+            FROM user_card_progress p
+            JOIN vocab_cards c ON c.id = p.card_id AND c.deleted_at IS NULL
+            JOIN vocab_groups g ON g.id = c.group_id AND g.deleted_at IS NULL
+            JOIN vocab_decks d ON d.id = g.deck_id
+            """;
+
+    /**
      * Thẻ chưa ẩn của bộ học viên có quyền học, theo bộ nếu có {@code :deck}. Thẻ của bộ Pro không được tính với gói Free
      * vì học viên chưa có quyền học bộ đó.
      */
     private static final String VISIBLE = "WHERE c.deleted_at IS NULL AND " + CardSql.DECK_VISIBLE + """
 
               AND (CAST(:deck AS uuid) IS NULL OR d.id = CAST(:deck AS uuid))
+              AND (CAST(:deck AS uuid) IS NULL OR g.deck_id = CAST(:deck AS uuid))
+              AND (CAST(:deck AS uuid) IS NULL OR c.deck_id = CAST(:deck AS uuid))
               AND NOT (d.is_pro AND NOT :userPro)
+            """;
+
+    private static final String PROGRESS_VISIBLE = "WHERE p.user_id = :user AND " + CardSql.DECK_VISIBLE + """
+
+              AND (CAST(:deck AS uuid) IS NULL OR d.id = CAST(:deck AS uuid))
+              AND NOT (d.is_pro AND NOT :userPro)
+            """;
+
+    /** Thẻ Mới của bộ "Từ đã lưu" thuộc chính học viên: đi qua chỉ mục {@code uq_vocab_decks_saved}. */
+    private static final String SAVED_NEW_JOINS = """
+            FROM vocab_decks d
+            JOIN vocab_groups g ON g.deck_id = d.id AND g.deleted_at IS NULL
+            JOIN vocab_cards c ON c.group_id = g.id AND c.deleted_at IS NULL
+            LEFT JOIN user_card_progress p ON p.card_id = c.id AND p.user_id = :user
+            """;
+
+    private static final String SAVED_NEW_WHERE = """
+            WHERE d.owner_id = :user AND d.kind = 'saved' AND d.deleted_at IS NULL
+              AND (CAST(:deck AS uuid) IS NULL OR d.id = CAST(:deck AS uuid))
+              AND NOT (d.is_pro AND NOT :userPro)
+              AND p.card_id IS NULL
             """;
 
     /** Từ mới: thẻ Mới của bộ thư viện (BR-HT-29); thẻ Mới của bộ "Từ đã lưu" là thẻ đến hạn, không phải từ mới. */
@@ -49,33 +83,46 @@ public class VocabReviewRepository {
      * từ {@code :since} (đầu ngày của học viên).
      */
     private static final String REINFORCE = """
-            p.card_id IS NOT NULL AND p.due_at > now() AND p.interval_days < 21
+            p.due_at > now() AND p.interval_days < 21
               AND (p.repetitions < 2 OR p.ease_factor < 2.0)
               AND NOT EXISTS (SELECT 1 FROM vocab_review_logs rl
                               WHERE rl.user_id = :user AND rl.card_id = c.id AND rl.created_at >= :since)""";
+
+    private static final String CARD_CONTEXT_COLUMNS = """
+            , se.text_en AS context_en, se.text_vi AS context_vi, l.id AS lesson_id, l.title AS lesson_title
+            """;
+
+    private static final String CARD_CONTEXT_JOINS = """
+            LEFT JOIN sentences se ON se.id = c.source_sentence_id AND se.deleted_at IS NULL
+            LEFT JOIN lessons l ON l.id = se.lesson_id AND l.deleted_at IS NULL AND l.status = 'published'
+            """;
 
     /**
      * Câu truy vấn đầy đủ của từng nguồn thẻ, ghép từ hằng số lúc biên dịch: không nối chuỗi nào lúc chạy nên không có chỗ
      * cho dữ liệu ngoài lọt vào SQL (mọi giá trị đi qua tham số có tên).
      */
-    private static final String CARDS_SELECT = "SELECT " + VocabLearnRepository.CARD_COLUMNS + """
-            , se.text_en AS context_en, se.text_vi AS context_vi, l.id AS lesson_id, l.title AS lesson_title
-            """ + JOINS + """
-            LEFT JOIN sentences se ON se.id = c.source_sentence_id AND se.deleted_at IS NULL
-            LEFT JOIN lessons l ON l.id = se.lesson_id AND l.deleted_at IS NULL AND l.status = 'published'
-            """ + VISIBLE + " AND ";
+    private static final String SQL_DUE_CARDS = "SELECT * FROM ("
+            + "(SELECT " + VocabLearnRepository.CARD_COLUMNS + CARD_CONTEXT_COLUMNS
+            + ", p.due_at AS sort_due_at, c.id AS sort_id "
+            + PROGRESS_JOINS + CARD_CONTEXT_JOINS + PROGRESS_VISIBLE + " AND p.due_at <= now()) "
+            + "UNION ALL "
+            + "(SELECT " + VocabLearnRepository.CARD_COLUMNS + CARD_CONTEXT_COLUMNS
+            + ", c.created_at AS sort_due_at, c.id AS sort_id "
+            + SAVED_NEW_JOINS + CARD_CONTEXT_JOINS + SAVED_NEW_WHERE + ")"
+            + ") due_union ORDER BY due_union.sort_due_at, due_union.sort_id LIMIT :limit";
 
-    private static final String SQL_DUE_CARDS = CARDS_SELECT + CardSql.IS_DUE
-            + " ORDER BY COALESCE(p.due_at, c.created_at), c.id LIMIT :limit";
-    private static final String SQL_NEW_WORD_CARDS = CARDS_SELECT + NEW_WORD
+    private static final String SQL_NEW_WORD_CARDS = "SELECT " + VocabLearnRepository.CARD_COLUMNS + CARD_CONTEXT_COLUMNS
+            + JOINS + CARD_CONTEXT_JOINS + VISIBLE + " AND " + NEW_WORD
             + " ORDER BY g.created_at, g.id, c.created_at, c.id LIMIT :limit";
-    private static final String SQL_REINFORCE_CARDS = CARDS_SELECT + REINFORCE
+
+    private static final String SQL_REINFORCE_CARDS = "SELECT " + VocabLearnRepository.CARD_COLUMNS + CARD_CONTEXT_COLUMNS
+            + PROGRESS_JOINS + CARD_CONTEXT_JOINS + PROGRESS_VISIBLE + " AND " + REINFORCE
             + " ORDER BY p.ease_factor, p.due_at, c.id LIMIT :limit";
 
     private static final String SQL_NEW_WORD_COUNT = "SELECT count(*) FROM (SELECT 1 " + JOINS + VISIBLE + " AND "
             + NEW_WORD + " LIMIT :cap) capped";
-    private static final String SQL_REINFORCE_COUNT = "SELECT count(*) FROM (SELECT 1 " + JOINS + VISIBLE + " AND "
-            + REINFORCE + " LIMIT :cap) capped";
+    private static final String SQL_REINFORCE_COUNT = "SELECT count(*) FROM (SELECT 1 " + PROGRESS_JOINS
+            + PROGRESS_VISIBLE + " AND " + REINFORCE + " LIMIT :cap) capped";
 
     private final JdbcClient jdbc;
 
@@ -88,9 +135,11 @@ public class VocabReviewRepository {
         return cards(SQL_DUE_CARDS, params(userId, deckId, userPro), limit);
     }
 
-    /** Tổng số thẻ đến hạn, không giới hạn 50. */
+    /** Tổng số thẻ đến hạn, không giới hạn 50 (tách nhánh đã học và thẻ Mới của "Từ đã lưu" để dùng chỉ mục). */
     public int countDue(UUID userId, UUID deckId, boolean userPro) {
-        return jdbc.sql("SELECT count(*) " + JOINS + VISIBLE + " AND " + CardSql.IS_DUE)
+        return jdbc.sql("SELECT ("
+                + "(SELECT count(*) " + PROGRESS_JOINS + PROGRESS_VISIBLE + " AND p.due_at <= now()) + "
+                + "(SELECT count(*) " + SAVED_NEW_JOINS + SAVED_NEW_WHERE + "))")
                 .params(params(userId, deckId, userPro))
                 .query(Integer.class).single();
     }
@@ -124,8 +173,8 @@ public class VocabReviewRepository {
         Map<String, Object> params = params(userId, null, userPro);
         params.put("from", Timestamp.from(from));
         params.put("to", Timestamp.from(to));
-        return jdbc.sql("SELECT count(*) " + JOINS + VISIBLE + " AND p.card_id IS NOT NULL AND p.due_at >= :from"
-                + " AND p.due_at < :to")
+        return jdbc.sql("SELECT count(*) " + PROGRESS_JOINS + PROGRESS_VISIBLE
+                + " AND p.due_at >= :from AND p.due_at < :to")
                 .params(params)
                 .query(Integer.class).single();
     }
@@ -167,7 +216,7 @@ public class VocabReviewRepository {
 
     /** Thời điểm sớm nhất mà một thẻ chưa đến hạn sẽ đến hạn; trống nếu không có thẻ nào được hẹn. */
     public Instant findNextDueAt(UUID userId, UUID deckId, boolean userPro) {
-        Timestamp next = jdbc.sql("SELECT min(p.due_at) " + JOINS + VISIBLE + " AND p.due_at > now()")
+        Timestamp next = jdbc.sql("SELECT min(p.due_at) " + PROGRESS_JOINS + PROGRESS_VISIBLE + " AND p.due_at > now()")
                 .params(params(userId, deckId, userPro))
                 .query(Timestamp.class).optional().orElse(null);
         return next == null ? null : next.toInstant();
