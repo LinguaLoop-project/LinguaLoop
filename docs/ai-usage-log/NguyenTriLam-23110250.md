@@ -1215,6 +1215,18 @@
 - **Commit:** cae4d6cd
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-105
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** TEST
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Xây dựng bộ kiểm thử hiệu năng (`perf/`) khớp Bản cam kết hệ thống gồm 3 kịch bản k6 (`core-5-apis`, `auth-login`, `dictation-attempt`), kịch bản đo LCP trang chính và 6 kịch bản đo độ trễ / tỉ lệ lỗi AI tuần tự trên Chromium kèm mẫu âm thanh `sample-speech.wav`, tổng hợp và phân loại báo cáo trong `docs/test/reports/perf/`
+- **Vị trí code do AI sinh (`file:hàm`):** `perf/k6/lib/config.js`, `perf/k6/{core-5-apis,auth-login,dictation-attempt}.js`, `perf/browser/lib/ai-runner.js`, `perf/browser/{lcp-pages,ai-shadowing-scoring,ai-shadowing-feedback,ai-lesson-chat,ai-tutor-start,ai-lesson-translate,ai-error-rate-report}.js`, `perf/fixtures/sample-speech.wav`, `perf/README.md`, `docs/test/TEST-PLAN.md`, `docs/test/BUG-REGISTER.md` (`BUG-014`)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên trực tiếp chạy đo k6 và Playwright trên production (`www.lingualoop.tech`) và local, đối chiếu kết quả trước/sau tối ưu `BUG-014` (`p95 51,1s → 803,5ms`), yêu cầu lọc bỏ kịch bản dư thừa và sắp xếp lại cấu trúc báo cáo trong `docs/test/reports/perf/{website,load,ai}/`.
+- **Commit:** 1c0d26fb, 6692cb84, 0d01d9c7
+- **Lỗi liên quan:** NONE
+
 ### AI-LAM-106
 
 - **Ngày:** 2026-12-16
@@ -1222,8 +1234,8 @@
 - **Phạm vi (`Scope`):** TEST
 - **Loại công việc (`Task Type`):** CODE_GENERATION
 - **Prompt chính / yêu cầu:** Xây dựng bộ kiểm thử E2E / UI Playwright phủ trọn 12 Use Case tiêu biểu trong `SRS_SDD_LingualLoop.docx` (Mục 1.3.9) và luồng tối thiểu trong `TESTING-CONVENTION.md`, sắp xếp thư mục theo 4 nhóm vai trò (`auth`, `student`, `teacher`, `admin`), cập nhật hướng dẫn chạy, đồng bộ truy vết AC và loại trừ `e2e/node_modules/` khỏi bộ đếm tầng test trong `generate.py`
-- **Vị trí code do AI sinh (`file:hàm`):** `e2e/playwright.config.ts`, `e2e/fixtures/auth.ts`, `e2e/tests/{auth,student,teacher,admin}/*.spec.ts` (9 file, 25 test case), `e2e/README.md`, `tools/test-report/generate.py` (`layers`), `docs/test/traceability/{AI,DI,GA,HT,PR,SH,TK,XL}-*.md`
-- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phạm vi đủ 9 file (12/12 UC tiêu biểu), yêu cầu sắp xếp lại thư mục theo nhóm vai trò, kiểm thử thực tế bằng Playwright UI Mode và rà soát đối chiếu rubric TC2.5.
+- **Vị trí code do AI sinh (`file:hàm`):** `e2e/playwright.config.ts`, `e2e/fixtures/auth.ts`, `e2e/fixtures/mockApi.ts`, `e2e/tests/{auth,student,teacher,admin}/*.spec.ts` (9 file, 25 test case), `e2e/README.md`, `tools/test-report/generate.py` (`layers`), `docs/test/traceability/{AI,DI,GA,HT,PR,SH,TK,XL}-*.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phạm vi đủ 9 file (12/12 UC tiêu biểu), yêu cầu sắp xếp lại thư mục theo nhóm vai trò, kiểm thử thực tế bằng Playwright UI Mode và rà soát đối chiếu rubric TC2.5; tiếp thu review PR #146 để chuyển luồng `GA`/`XL` chạy qua backend thật, chuẩn hóa helper `ApiResponse` và siết chặt assertion.
 - **Commit:** dc4da2c5
 - **Lỗi liên quan:** NONE
 
