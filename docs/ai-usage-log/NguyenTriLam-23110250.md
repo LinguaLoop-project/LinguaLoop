@@ -1215,6 +1215,18 @@
 - **Commit:** cae4d6cd
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-105
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** TEST
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Xây dựng bộ kiểm thử hiệu năng (`perf/`) khớp Bản cam kết hệ thống gồm 3 kịch bản k6 (`core-5-apis`, `auth-login`, `dictation-attempt`), kịch bản đo LCP trang chính và 6 kịch bản đo độ trễ / tỉ lệ lỗi AI tuần tự trên Chromium kèm mẫu âm thanh `sample-speech.wav`, tổng hợp và phân loại báo cáo trong `docs/test/reports/perf/`
+- **Vị trí code do AI sinh (`file:hàm`):** `perf/k6/lib/config.js`, `perf/k6/{core-5-apis,auth-login,dictation-attempt}.js`, `perf/browser/lib/ai-runner.js`, `perf/browser/{lcp-pages,ai-shadowing-scoring,ai-shadowing-feedback,ai-lesson-chat,ai-tutor-start,ai-lesson-translate,ai-error-rate-report}.js`, `perf/fixtures/sample-speech.wav`, `perf/README.md`, `docs/test/TEST-PLAN.md`, `docs/test/BUG-REGISTER.md` (`BUG-014`)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên trực tiếp chạy đo k6 và Playwright trên production (`www.lingualoop.tech`) và local, đối chiếu kết quả trước/sau tối ưu `BUG-014` (`p95 51,1s → 803,5ms`), yêu cầu lọc bỏ kịch bản dư thừa và sắp xếp lại cấu trúc báo cáo trong `docs/test/reports/perf/{website,load,ai}/`.
+- **Commit:** 1c0d26fb, 6692cb84, 0d01d9c7
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
