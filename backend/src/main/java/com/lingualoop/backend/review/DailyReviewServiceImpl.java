@@ -211,7 +211,8 @@ class DailyReviewServiceImpl implements DailyReviewService {
         final UUID userId;
         final boolean userPro;
         private String level;
-        private Optional<NewWordsSuggestion> nextNewWords;
+        private boolean newWordsLoaded;
+        private NewWordsSuggestion nextNewWords;
 
         PlanCache(UUID userId, boolean userPro) {
             this.userId = userId;
@@ -226,10 +227,11 @@ class DailyReviewServiceImpl implements DailyReviewService {
         }
 
         Optional<NewWordsSuggestion> nextNewWords() {
-            if (nextNewWords == null) {
-                nextNewWords = vocabSuggestions.nextNewWords(userId, level());
+            if (!newWordsLoaded) {
+                nextNewWords = vocabSuggestions.nextNewWords(userId, level()).orElse(null);
+                newWordsLoaded = true;
             }
-            return nextNewWords;
+            return Optional.ofNullable(nextNewWords);
         }
     }
 
