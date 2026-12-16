@@ -17,7 +17,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 import com.lingualoop.backend.config.AuthProperties;
 import com.lingualoop.backend.config.MessageConfig;
 
+import jakarta.mail.BodyPart;
 import jakarta.mail.Message;
+import jakarta.mail.Multipart;
 import jakarta.mail.Session;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
@@ -46,8 +48,36 @@ class SmtpAuthMailSenderTest {
         return captor.getValue();
     }
 
+    private static String extractPart(Object content, String mimePrefix) throws Exception {
+        if (content instanceof Multipart mp) {
+            for (int i = 0; i < mp.getCount(); i++) {
+                BodyPart part = mp.getBodyPart(i);
+                Object partContent = part.getContent();
+                if (partContent instanceof Multipart nested) {
+                    String found = extractPart(nested, mimePrefix);
+                    if (found != null) {
+                        return found;
+                    }
+                } else if (part.isMimeType(mimePrefix)) {
+                    return String.valueOf(partContent);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String plainText(MimeMessage message) throws Exception {
+        message.saveChanges();
+        return extractPart(message.getContent(), "text/plain");
+    }
+
+    private static String htmlBody(MimeMessage message) throws Exception {
+        message.saveChanges();
+        return extractPart(message.getContent(), "text/html");
+    }
+
     @Test
-    void sendVerifyEmail_vi_hasRecipientVerifyLinkAndVietnameseText() throws Exception {
+    void sendVerifyEmail_vi_hasRecipientVerifyLinkAndVietnameseHtmlButton() throws Exception {
         sender.sendVerifyEmail("minh@x.com", "vi", "tok_en-123");
 
         MimeMessage message = sentMessage();
@@ -55,20 +85,26 @@ class SmtpAuthMailSenderTest {
                 .extracting(a -> ((InternetAddress) a).getAddress()).containsExactly("minh@x.com");
         assertThat(((InternetAddress) message.getFrom()[0]).getAddress()).isEqualTo("no-reply@lingualoop.test");
         assertThat(message.getSubject()).isEqualTo("Xác thực email LinguaLoop của bạn");
-        assertThat((String) message.getContent())
+        assertThat(plainText(message))
                 .contains("http://localhost:5173/verify-email?token=tok_en-123")
                 .contains("24 giờ");
+        assertThat(htmlBody(message))
+                .contains("href=\"http://localhost:5173/verify-email?token=tok_en-123\"")
+                .contains("Xác thực email");
     }
 
     @Test
-    void sendVerifyEmail_en_usesEnglishText() throws Exception {
+    void sendVerifyEmail_en_usesEnglishTextAndHtmlButton() throws Exception {
         sender.sendVerifyEmail("minh@x.com", "en", "tok123");
 
         MimeMessage message = sentMessage();
         assertThat(message.getSubject()).isEqualTo("Verify your LinguaLoop email");
-        assertThat((String) message.getContent())
+        assertThat(plainText(message))
                 .contains("http://localhost:5173/verify-email?token=tok123")
                 .contains("24 hours");
+        assertThat(htmlBody(message))
+                .contains("href=\"http://localhost:5173/verify-email?token=tok123\"")
+                .contains("Verify email");
     }
 
     @Test
@@ -85,31 +121,39 @@ class SmtpAuthMailSenderTest {
                 Duration.ofSeconds(10), new AuthProperties.Cookie("Lax", false));
         new SmtpAuthMailSender(javaMailSender, new MessageConfig().messageSource(), props).sendVerifyEmail("a@x.com", "vi", "t");
 
-        assertThat((String) sentMessage().getContent()).contains("http://localhost:5173/verify-email?token=t");
+        MimeMessage msg = sentMessage();
+        assertThat(plainText(msg)).contains("http://localhost:5173/verify-email?token=t");
+        assertThat(htmlBody(msg)).contains("href=\"http://localhost:5173/verify-email?token=t\"");
     }
 
     @Test
-    void sendResetPassword_vi_hasResetLinkMinutesAndVietnameseText() throws Exception {
+    void sendResetPassword_vi_hasResetLinkMinutesAndVietnameseHtmlButton() throws Exception {
         sender.sendResetPassword("minh@x.com", "vi", "tok_en-123", true);
 
         MimeMessage message = sentMessage();
         assertThat(message.getRecipients(Message.RecipientType.TO))
                 .extracting(a -> ((InternetAddress) a).getAddress()).containsExactly("minh@x.com");
         assertThat(message.getSubject()).isEqualTo("Đặt lại mật khẩu LinguaLoop");
-        assertThat((String) message.getContent())
+        assertThat(plainText(message))
                 .contains("http://localhost:5173/reset-password?token=tok_en-123")
                 .contains("30 phút");
+        assertThat(htmlBody(message))
+                .contains("href=\"http://localhost:5173/reset-password?token=tok_en-123\"")
+                .contains("Đặt lại mật khẩu");
     }
 
     @Test
-    void sendResetPassword_en_usesEnglishText() throws Exception {
+    void sendResetPassword_en_usesEnglishTextAndHtmlButton() throws Exception {
         sender.sendResetPassword("minh@x.com", "en", "tok123", true);
 
         MimeMessage message = sentMessage();
         assertThat(message.getSubject()).isEqualTo("Reset your LinguaLoop password");
-        assertThat((String) message.getContent())
+        assertThat(plainText(message))
                 .contains("http://localhost:5173/reset-password?token=tok123")
                 .contains("30 minutes");
+        assertThat(htmlBody(message))
+                .contains("href=\"http://localhost:5173/reset-password?token=tok123\"")
+                .contains("Reset password");
     }
 
     @Test
@@ -118,16 +162,21 @@ class SmtpAuthMailSenderTest {
 
         MimeMessage message = sentMessage();
         assertThat(message.getSubject()).isEqualTo("Đặt mật khẩu cho tài khoản LinguaLoop");
-        assertThat((String) message.getContent())
+        assertThat(plainText(message))
                 .contains("http://localhost:5173/reset-password?token=tok123")
                 .contains("Google");
+        assertThat(htmlBody(message))
+                .contains("href=\"http://localhost:5173/reset-password?token=tok123\"")
+                .contains("Đặt mật khẩu");
     }
 
     @Test
     void sendResetPassword_googleOnlyAccountEn_usesSetPasswordTemplate_AC_TK_36() throws Exception {
         sender.sendResetPassword("gia@x.com", "en", "tok123", false);
 
-        assertThat(sentMessage().getSubject()).isEqualTo("Set a password for your LinguaLoop account");
+        MimeMessage msg = sentMessage();
+        assertThat(msg.getSubject()).isEqualTo("Set a password for your LinguaLoop account");
+        assertThat(htmlBody(msg)).contains("Set password");
     }
 
     @Test

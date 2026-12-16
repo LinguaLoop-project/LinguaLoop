@@ -6,6 +6,7 @@ import { applyFieldErrors, authService, errorMessage, getPwScore, toApiError, us
 import type { ApiError } from "@/features/auth";
 import { toast } from "@/stores/toastStore";
 import { userApi } from "../api";
+import { getPasswordChecks } from "../passwordChecks";
 import { buildPasswordSchema, type PasswordFormData } from "../validations";
 import Button from "@/components/common/Button";
 import FormAlert from "@/components/common/FormAlert";
@@ -44,15 +45,11 @@ export default function PasswordForm() {
   const confirmPassword = useWatch({ control, name: "confirmPassword" }) ?? "";
   const pwScore = getPwScore(newPassword);
 
-  const checks = [
-    { key: "length", met: newPassword.length >= 8, label: t("settings.password.ruleLength") },
-    { key: "mix", met: /[A-Za-z]/.test(newPassword) && /\d/.test(newPassword), label: t("settings.password.ruleMix") },
-    {
-      key: "match",
-      met: newPassword.length > 0 && confirmPassword.length > 0 && newPassword === confirmPassword,
-      label: t("settings.password.ruleMatch"),
-    },
-  ];
+  const checks = getPasswordChecks(newPassword, confirmPassword).map((item) => ({
+    key: item.key,
+    met: item.met,
+    label: t(item.labelKey),
+  }));
 
   const onSubmit = async (data: PasswordFormData) => {
     setFormError(null);
@@ -157,7 +154,7 @@ export default function PasswordForm() {
         {...register("confirmPassword")}
       />
 
-      {/* Danh sách kiểm tra trực quan các yêu cầu mật khẩu */}
+      {/* Danh sách kiểm tra trực quan các yêu cầu mật khẩu (BR-TK-02) */}
       {(newPassword.length > 0 || confirmPassword.length > 0) && (
         <ul className="grid grid-cols-1 gap-1.5 rounded-md border border-border bg-bg-elevated px-3.5 py-3 text-xs sm:grid-cols-3">
           {checks.map((item) => (

@@ -10,12 +10,43 @@ import {
 } from "../../fixtures/auth";
 
 test.describe("Tài khoản và xác thực (UC-TK-01, UC-TK-02, UC-TK-05, UC-TK-06, UC-TK-08)", () => {
-  test("đăng ký báo lỗi khi thiếu điều khoản hoặc mật khẩu dưới 8 ký tự (AC-TK-02, AC-TK-03, âm, biên)", async ({ page }) => {
+  test("đăng ký đọc được điều khoản/chính sách không mất dữ liệu và báo lỗi khi thiếu điều khoản hoặc mật khẩu dưới 8 ký tự (AC-TK-02, AC-TK-03, âm, biên)", async ({ page }) => {
     await page.goto("/auth/register");
+
+    // BUG-004 #93: không hứa bài kiểm tra 10 phút đã bỏ
+    await expect(page.getByText(/10 phút/i)).toHaveCount(0);
 
     await page.getByLabel("Tên hiển thị").fill("Minh Anh");
     await page.getByLabel("Email", { exact: true }).fill("khong-hop-le");
-    await page.getByLabel("Mật khẩu", { exact: true }).fill("1234567"); // biên 7 ký tự (< 8)
+    await page.getByLabel("Mật khẩu", { exact: true }).fill("        "); // BUG-015 #152: 8 dấu cách không hợp lệ
+    await page.getByLabel("Nhập lại mật khẩu", { exact: true }).fill("        ");
+    await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+    await expect(page.getByText(/Mật khẩu không được chỉ gồm dấu cách/i)).toBeVisible();
+
+    // BR-TK-02: chỉ gồm chữ cái (thiếu chữ số) và nhập lại không khớp đều bị từ chối
+    await page.getByLabel("Mật khẩu", { exact: true }).fill("abcdefgh");
+    await page.getByLabel("Nhập lại mật khẩu", { exact: true }).fill("khacnhau1");
+    await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+    await expect(page.getByText(/Mật khẩu cần gồm cả chữ và số/i)).toBeVisible();
+    await expect(page.getByText(/Hai mật khẩu chưa khớp/i)).toBeVisible();
+
+    await page.getByLabel("Mật khẩu", { exact: true }).fill("abc1234"); // biên 7 ký tự (< 8)
+    await page.getByLabel("Nhập lại mật khẩu", { exact: true }).fill("abc1234");
+
+    // BUG-005 #94: bấm Đọc điều khoản & Đọc chính sách mở hộp thoại mà không mất dữ liệu đang nhập (AC-TK-03)
+    await page.getByRole("button", { name: "Đọc điều khoản" }).click();
+    const termsDialog = page.getByRole("dialog");
+    await expect(termsDialog.getByRole("heading", { name: "Điều khoản sử dụng" })).toBeVisible();
+    await termsDialog.getByRole("button", { name: "Đóng", exact: true }).last().click();
+    await expect(termsDialog).toBeHidden();
+
+    await page.getByRole("button", { name: "Đọc chính sách" }).click();
+    const policyDialog = page.getByRole("dialog");
+    await expect(policyDialog.getByRole("heading", { name: "Chính sách quyền riêng tư" })).toBeVisible();
+    await policyDialog.getByRole("button", { name: "Đóng", exact: true }).last().click();
+    await expect(policyDialog).toBeHidden();
+    await expect(page.getByLabel("Tên hiển thị")).toHaveValue("Minh Anh");
+
     await page.getByRole("button", { name: "Tạo tài khoản" }).click();
 
     await expect(page.getByText(/Email chưa đúng định dạng/i)).toBeVisible();
@@ -29,6 +60,7 @@ test.describe("Tài khoản và xác thực (UC-TK-01, UC-TK-02, UC-TK-05, UC-TK
     await page.getByLabel("Tên hiển thị").fill("Người dùng trùng email");
     await page.getByLabel("Email", { exact: true }).fill(TEACHER_CREDS.email);
     await page.getByLabel("Mật khẩu", { exact: true }).fill(DEFAULT_TEST_PASSWORD);
+    await page.getByLabel("Nhập lại mật khẩu", { exact: true }).fill(DEFAULT_TEST_PASSWORD);
     await page.getByLabel(/Tôi đồng ý với Điều khoản sử dụng/i).check();
     await page.getByRole("button", { name: "Tạo tài khoản" }).click();
 
@@ -47,6 +79,7 @@ test.describe("Tài khoản và xác thực (UC-TK-01, UC-TK-02, UC-TK-05, UC-TK
     await page.getByLabel("Tên hiển thị").fill("Học Viên Mới");
     await page.getByLabel("Email", { exact: true }).fill(email);
     await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
+    await page.getByLabel("Nhập lại mật khẩu", { exact: true }).fill(password);
     await page.getByLabel(/Tôi đồng ý với Điều khoản sử dụng/i).check();
     await page.getByRole("button", { name: "Tạo tài khoản" }).click();
 

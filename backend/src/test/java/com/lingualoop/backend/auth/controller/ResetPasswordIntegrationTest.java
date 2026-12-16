@@ -268,6 +268,25 @@ class ResetPasswordIntegrationTest {
     }
 
     @Test
+    void reset_passwordWithoutLetterOrDigit_returns400AndKeepsLinkUsable_AC_TK_40() throws Exception {
+        UserAccountView user = verifiedUser();
+        String token = requestResetToken(user.email());
+
+        reset(token, "abcdefgh").andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
+                .andExpect(jsonPath("$.errors[0].code").value("LetterAndDigit"));
+
+        reset(token, "12345678").andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
+                .andExpect(jsonPath("$.errors[0].code").value("LetterAndDigit"));
+
+        login(user.email(), OLD_PASSWORD).andExpect(status().isOk());
+        reset(token, NEW_PASSWORD).andExpect(status().isNoContent());
+    }
+
+    @Test
     void reset_passwordOver72Bytes_returns400_AC_TK_40() throws Exception {
         UserAccountView user = verifiedUser();
         String token = requestResetToken(user.email());

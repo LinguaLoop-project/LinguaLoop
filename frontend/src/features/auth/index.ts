@@ -4,6 +4,8 @@
 export { default as AuthSidePanel } from "./components/AuthSidePanel";
 export { default as AuthTopBar } from "./components/AuthTopBar";
 export { default as GoogleSignInButton } from "./components/GoogleSignInButton";
+export { default as LegalDocumentDialog } from "./components/LegalDocumentDialog";
+export type { LegalDoc } from "./components/LegalDocumentDialog";
 
 // Store & Types
 export { useAuthStore } from "./stores/authStore";
