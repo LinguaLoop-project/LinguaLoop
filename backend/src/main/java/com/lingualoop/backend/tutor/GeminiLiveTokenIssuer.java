@@ -11,9 +11,11 @@ import org.springframework.stereotype.Component;
 import com.google.genai.Client;
 import com.google.genai.types.AudioTranscriptionConfig;
 import com.google.genai.types.AuthToken;
+import com.google.genai.types.AutomaticActivityDetection;
 import com.google.genai.types.Content;
 import com.google.genai.types.ContextWindowCompressionConfig;
 import com.google.genai.types.CreateAuthTokenConfig;
+import com.google.genai.types.EndSensitivity;
 import com.google.genai.types.FunctionDeclaration;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.types.LanguageHints;
@@ -22,6 +24,7 @@ import com.google.genai.types.LiveConnectConstraints;
 import com.google.genai.types.Modality;
 import com.google.genai.types.Part;
 import com.google.genai.types.PrebuiltVoiceConfig;
+import com.google.genai.types.RealtimeInputConfig;
 import com.google.genai.types.Schema;
 import com.google.genai.types.SlidingWindow;
 import com.google.genai.types.SpeechConfig;
@@ -48,6 +51,11 @@ class GeminiLiveTokenIssuer implements LiveTokenIssuer {
     private static final Duration TOKEN_LIFETIME = Duration.ofMinutes(12);
     /** Người học nói tiếng Việt hoặc tiếng Anh; không gợi ý thì phần nhận dạng hay đoán sang tiếng Nhật, Hàn... */
     private static final List<String> LEARNER_LANGUAGES = List.of("en-US", "vi-VN");
+    /**
+     * Khoảng im lặng tối thiểu trước khi Gemini Live coi là hết lượt nói (#140): đủ lớn hơn ~1,5 giây để người học
+     * ngừng suy nghĩ giữa câu hoặc nói liền hai câu không bị gia sư cắt ngang.
+     */
+    static final int END_OF_SPEECH_SILENCE_MS = 2_000;
 
     private final GeminiProperties gemini;
     private final GeminiLiveProperties live;
@@ -94,7 +102,11 @@ class GeminiLiveTokenIssuer implements LiveTokenIssuer {
                 .inputAudioTranscription(AudioTranscriptionConfig.builder()
                         .languageHints(LanguageHints.builder().languageCodes(LEARNER_LANGUAGES))
                         .build())
-                .outputAudioTranscription(AudioTranscriptionConfig.builder().build());
+                .outputAudioTranscription(AudioTranscriptionConfig.builder().build())
+                .realtimeInputConfig(RealtimeInputConfig.builder()
+                        .automaticActivityDetection(AutomaticActivityDetection.builder()
+                                .endOfSpeechSensitivity(EndSensitivity.Known.END_SENSITIVITY_LOW)
+                                .silenceDurationMs(END_OF_SPEECH_SILENCE_MS)));
         if (spec.compressContext()) {
             builder.contextWindowCompression(ContextWindowCompressionConfig.builder()
                     .slidingWindow(SlidingWindow.builder()));

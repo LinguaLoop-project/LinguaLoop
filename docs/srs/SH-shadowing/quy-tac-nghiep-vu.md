@@ -27,6 +27,7 @@
 | BR-SH-12 | Mẹo sửa phát âm bằng tiếng Việt và video khẩu hình luôn được lấy theo âm đích cần sửa của từ (hoặc theo âm thực tế nếu không ghép được âm đích), dựa trên bộ mẹo chuẩn cho 44 âm vị của hệ thống; nếu âm chưa có mẹo riêng thì để trống, không lấy mô tả giọng Anh chung để tránh sai lệch với bài giọng Mỹ. | UC-SH-02, AC-SH-18, AC-SH-20, AC-SH-21 |
 | BR-SH-13 | Hệ thống chỉ giữ tạm bản ghi âm của lượt vừa đọc ngay trên trình duyệt để học viên nghe lại ("Giọng tôi") hoặc nghe nối tiếp với câu mẫu ("So sánh"); hệ thống không lưu trữ tệp âm thanh của học viên về lâu dài nên khi xem lại các lượt đọc cũ trong lịch sử sẽ không còn âm thanh để nghe lại. | UC-SH-01 (8a), AC-SH-06, AC-SH-07 |
 | BR-SH-14 | Áp dụng BR-CM-10 cho ghi chú của chế độ Shadowing; học viên chỉ tạo được ghi chú cho câu đã có ít nhất một lượt đọc Shadowing. | UC-SH-01 (8b), AC-SH-08 |
+| BR-SH-25 | Ở màn hình Thực hành Shadowing, học viên tra nghĩa và lưu từ trực tiếp theo BR-HT-01, BR-HT-03 và BR-HT-28 ở cả hai trạng thái: (a) với câu chưa chấm, mỗi từ hiển thị dấu hiệu bấm được kèm gợi ý để mở hộp tra từ và lưu nghĩa; (b) với câu đã chấm, bảng chi tiết từ hiển thị sẵn nút "Lưu" và "Thêm vào bộ" ngay trên từng nghĩa của mục Từ điển bản gọn (lưu theo từ gốc nếu là dạng chia và gắn câu nguồn đang luyện) mà không cần bấm "Xem đầy đủ". | UC-SH-01 (8c), UC-SH-02 (Bước 4) |
 
 ## Điều kiện
 

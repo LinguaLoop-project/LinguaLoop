@@ -472,7 +472,8 @@
       "word": {
         "omitted": "skipped",
         "inserted": "extra",
-        "clickHint": "Tap a word to see each sound",
+        "clickHint": "Tap a word to see each sound and save it",
+        "tapToLookup": "Tap a word to look up its meaning and save it",
         "speak": "Hear “{{word}}”",
         "listen": "Hear the word",
         "insertedHint": "Extra word: Azure heard “{{word}}”, which is not in the model sentence",
