@@ -14,8 +14,9 @@ backend/.mvn/wrapper/maven-wrapper.jar
 *.jar
 !.mvn/wrapper/maven-wrapper.jar
 
-# Node (frontend)
+# Node (frontend, e2e)
 frontend/node_modules/
+e2e/node_modules/
 frontend/dist/
 frontend/build/
 frontend/.vite/

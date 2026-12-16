@@ -114,6 +114,10 @@ async function main() {
       for (let i = 1; i <= RUNS; i += 1) {
         const sample = await measureOnce(browser, url);
         samples.push(sample);
+        const ts = new Date().toTimeString().slice(0, 8);
+        process.stderr.write(
+          `[${ts}] [${target.label} ${i}/${RUNS}] LCP = ${sample.lcpMs.toFixed(1)} ms (${sample.tag || "n/a"})\n`,
+        );
       }
       const values = samples.map((s) => s.lcpMs);
       const med = median(values);

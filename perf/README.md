@@ -1,103 +1,112 @@
 # Test hiệu năng (phi chức năng)
 
-Thư mục chứa các kịch bản đo thời gian phản hồi API, đo LCP trang chính và kiểm thử tải cục bộ, đối chiếu với `docs/test/TEST-PLAN.md` (mục 6.3) và Bản cam kết sản phẩm.
+Thư mục chứa toàn bộ kịch bản kiểm thử hiệu năng Website, tải API lõi và đo độ trễ / độ tin cậy các luồng AI, đối chiếu trực tiếp với `docs/test/TEST-PLAN.md` (mục 6.3) và Bản cam kết sản phẩm.
 
-## Cấu trúc
+## Cấu trúc kịch bản & báo cáo
 
 ```text
 perf/
   README.md
+  fixtures/
+    sample-speech.wav            # Tệp WAV mẫu TTS tiếng Anh (PCM 16kHz mono, ~4,3s) dùng chung cho Shadowing/Tutor
   k6/
     lib/
-      config.js              # Cấu hình BASE_URL, đăng nhập lấy JWT, tự tìm bài/câu mẫu, xuất báo cáo Markdown/JSON
-    core-5-apis.js           # [Bản cam kết - chỉ đọc] 5 API thường dùng × 20 lần (p95 ≤ 1s)
-    auth-login.js            # [TC2.5 - local/staging] Tải đăng nhập BCrypt đồng thời (10 VU, p95 ≤ 1,5s, AC-TK-07)
-    dictation-attempt.js     # [TC2.5 - local/staging] Tải đường ghi DB nghe chép Dictation (10 VU, p95 ≤ 1s, AC-DI-01)
+      config.js                  # Cấu hình BASE_URL, đăng nhập lấy JWT, tự tìm bài/câu mẫu, xuất Markdown/JSON
+    core-5-apis.js               # [Bản cam kết - Website] 5 API thường dùng × 20 lần (p95 ≤ 1s)
+    auth-login.js                # [TC2.5 - local/staging] Tải đăng nhập BCrypt đồng thời (10 VU, p95 ≤ 1,5s, AC-TK-07)
+    dictation-attempt.js         # [TC2.5 - local/staging] Tải đường ghi DB nghe chép Dictation (10 VU, p95 ≤ 1s, AC-DI-01)
   browser/
-    lcp-pages.js             # [Bản cam kết - chỉ đọc] LCP Chromium không cache × 5 lần trên / và /auth/login (trung vị ≤ 2,5s)
+    lib/
+      ai-runner.js               # Module dùng chung cho đo hiệu năng AI tuần tự từ trình duyệt Chromium (có log tiến độ)
+    lcp-pages.js                 # [Bản cam kết - Website] LCP Chromium không cache × 5 lần trên / và /auth/login (trung vị ≤ 2,5s)
+    ai-shadowing-scoring.js      # [Bản cam kết - AI #1 & KPI-02] Chấm phát âm Shadowing (≥ 20 lượt tuần tự, p95 ≤ 15s)
+    ai-lesson-chat.js            # [Bản cam kết - AI #2] Thực hành AI theo bài - chat chữ (≥ 20 lượt tuần tự, p95 ≤ 15s)
+    ai-shadowing-feedback.js     # [Bản cam kết - AI #3] Nhận xét AI lượt đọc qua SSE (≥ 20 lượt tuần tự, p95 ≤ 15s)
+    ai-tutor-start.js            # [Bản cam kết - AI #4] Phiên gia sư AI theo câu bắt đầu nói (≥ 20 phiên, ≥ 95% ≤ 15s)
+    ai-lesson-translate.js       # [Bản cam kết - AI #5] Gợi ý bản dịch 20 câu khi soạn bài (≥ 20 lượt, p95 ≤ 3 phút & ≥ 95% câu có dịch)
+    ai-error-rate-report.js      # [Bản cam kết - AI #6] Tổng hợp tỉ lệ yêu cầu AI lỗi / timeout ≤ 2% (từ ai_usage_logs & JSON đo AI)
+
+docs/test/reports/perf/
+  website/                       # Minh chứng Website (Bản cam kết): LCP, 5 API (trước & sau tối ưu)
+  load/                          # Minh chứng tải local (TC2.5): auth-login, dictation-attempt, core-5-apis-local
+  ai/                            # Minh chứng AI (Bản cam kết): báo cáo .md & .json của 6 chỉ tiêu AI
 ```
 
 ## Quy tắc
 
-- **Ngưỡng rõ ràng:** Mọi kịch bản đều khai báo ngưỡng pass/fail khớp `docs/test/TEST-PLAN.md` mục 6.3.
-- **Luôn chạy từ thư mục gốc repo** (`D:\Learning\TLCN\LinguaLoopApp`) để đường dẫn script (`perf/k6/...`) và đường dẫn xuất báo cáo (`docs/test/reports/...`) chính xác.
-- **Tách biệt môi trường đo:**
-  - Trên môi trường đang có người dùng thực nghiệm (`https://www.lingualoop.tech`), **chỉ chạy 2 kịch bản chỉ-đọc, tải nhẹ**: `perf/browser/lcp-pages.js` và `perf/k6/core-5-apis.js` (1 VU, dùng 1 tài khoản học viên test riêng đã xác thực email).
-  - Các kịch bản chịu tải (`auth-login.js`, `dictation-attempt.js`) **chỉ chạy ở local hoặc staging riêng**, tuyệt đối không chạy vào production đang có người dùng thật (tránh tăng tải và ghi dữ liệu mẫu vào `sentence_attempts`).
-- **Không hardcode secret:** Truyền tài khoản học viên mẫu qua biến môi trường `PERF_EMAIL` và `PERF_PASSWORD`. Không commit mật khẩu hay token vào repo (CI chạy Gitleaks).
-- **Không đưa dịch vụ ngoài tính phí vào kịch bản tải:** Azure Speech bậc F0 (giới hạn 1 yêu cầu đồng thời) và Gemini không được bắn tải đồng thời bằng k6.
-- **Lưu minh chứng:** Xuất báo cáo tóm tắt vào `docs/test/reports/` bằng biến `REPORT_MD` (và `REPORT_JSON` nếu cần).
+- **Luôn chạy từ thư mục gốc repo** (`D:\Learning\TLCN\LinguaLoopApp`) để đường dẫn script (`perf/...`) và nơi lưu báo cáo (`docs/test/reports/perf/...`) chính xác.
+- **Không hardcode secret:** Truyền tài khoản mẫu qua biến môi trường (`PERF_EMAIL`, `PERF_PASSWORD`, `PERF_TEACHER_EMAIL`, `PERF_TEACHER_PASSWORD`). Không commit mật khẩu hay token vào repo (CI chạy Gitleaks).
+- **Tách biệt môi trường & tránh tải đồng thời vào AI:**
+  - `auth-login.js` và `dictation-attempt.js` **chỉ chạy trên local/staging riêng**, tuyệt đối không chạy vào production đang có người dùng thật.
+  - Các kịch bản AI (`perf/browser/ai-*.js`) **luôn chạy tuần tự 1 lượt/lần** có giãn cách (`AI_DELAY_MS`) để không vượt giới hạn Azure Speech F0 (1 yêu cầu đồng thời), giới hạn 20 lượt chấm/phút và hạn mức Gemini.
+  - Nên dùng **tài khoản học viên test riêng** (không dùng tài khoản của người tham gia thực nghiệm) để không làm lệch thống kê KPI.
+- **Theo dõi tiến độ:** Mọi script trong `perf/browser/` đều in log tiến độ `[HH:MM:SS] [i/20] ...` trực tiếp ra `stderr` khi đang chạy; bảng báo cáo Markdown xuất ra `stdout` và lưu vào `REPORT_MD` / `REPORT_JSON`.
 
-## Cách chạy
+## Cách chạy (PowerShell 1 dòng từ thư mục gốc repo)
 
-### 1. Đo chỉ tiêu Bản cam kết — 5 API thường dùng (chỉ đọc, 1 VU × 20 lần)
-
-#### Cách A: Chạy bằng Docker (không cần cài `k6`, khuyên dùng)
-
-Yêu cầu Docker Desktop đang chạy. Thực thi từ **thư mục gốc repo**:
+### 1. Website — 5 API thường dùng (`p95 ≤ 1s`, 20 lần × 1 VU)
 
 ```powershell
-docker run --rm -i `
-  -v "${PWD}:/work" -w /work `
-  grafana/k6 run `
-  -e BASE_URL=https://www.lingualoop.tech/api/v1 `
-  -e PERF_EMAIL=student-perf@example.com `
-  -e PERF_PASSWORD='***' `
-  -e REPORT_MD=docs/test/reports/perf-core-5-apis.md `
-  perf/k6/core-5-apis.js
+docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6 run -e BASE_URL=https://www.lingualoop.tech/api/v1 -e PERF_EMAIL='student@example.com' -e PERF_PASSWORD='***' -e REPORT_MD=docs/test/reports/perf/website/perf-core-5-apis-after.md perf/k6/core-5-apis.js
 ```
 
-> **Lưu ý khi chạy bằng Docker trỏ về backend local trên Windows/macOS:** thay `localhost` thành `host.docker.internal` (ví dụ `-e BASE_URL=http://host.docker.internal:8080/api/v1`).
+### 2. Website — LCP trang chủ & trang đăng nhập (`≤ 2,5s`, Chromium không cache × 5 lần)
 
-#### Cách B: Cài `k6` trực tiếp trên máy
-
-Cài bằng `winget` (Windows):
+Cài Playwright 1 lần trong `e2e/` (`cd e2e; npm init -y; npm i -D @playwright/test; npx playwright install chromium`), sau đó chạy từ thư mục gốc repo:
 
 ```powershell
-winget install k6 --source winget
+$env:SITE_URL="https://www.lingualoop.tech"; $env:REPORT_MD="docs/test/reports/perf/website/perf-lcp.md"; node perf/browser/lcp-pages.js
 ```
 
-Đóng mở lại terminal, rồi chạy từ **thư mục gốc repo**:
+### 3. Tải API lõi tầng TC2.5 (chỉ chạy local / staging riêng)
+
+Bật PostgreSQL và backend local ở cổng `8080` trước (dùng `clean` nếu vừa đổi nhánh):
 
 ```powershell
-k6 run `
-  -e BASE_URL=https://www.lingualoop.tech/api/v1 `
-  -e PERF_EMAIL=student-perf@example.com `
-  -e PERF_PASSWORD='***' `
-  -e REPORT_MD=docs/test/reports/perf-core-5-apis.md `
-  perf/k6/core-5-apis.js
+docker compose -f backend/compose.yaml up -d
+cd backend; .\mvnw.cmd clean spring-boot:run "-Dspring-boot.run.profiles=dev"
 ```
 
-### 2. Đo chỉ tiêu Bản cam kết — LCP trang chủ & đăng nhập (Chromium, không cache)
-
-Yêu cầu Node.js và Playwright (xem `e2e/README.md` để cài `@playwright/test` và Chromium):
+Mở terminal khác tại thư mục gốc repo rồi chạy k6 (dùng tài khoản học viên **tồn tại trong DB local**):
 
 ```powershell
-$env:SITE_URL="https://www.lingualoop.tech"
-$env:REPORT_MD="docs/test/reports/perf-lcp.md"
-node perf/browser/lcp-pages.js
+# Tải đăng nhập BCrypt đồng thời (10 VU, p95 <= 1,5s)
+docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6 run -e BASE_URL=http://host.docker.internal:8080/api/v1 -e PERF_EMAIL='hocvien.demo2@example.com' -e PERF_PASSWORD='***' -e REPORT_MD=docs/test/reports/perf/load/perf-auth-login-local.md perf/k6/auth-login.js
+
+# Tải đường ghi DB Dictation (10 VU, p95 <= 1s)
+docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6 run -e BASE_URL=http://host.docker.internal:8080/api/v1 -e PERF_EMAIL='hocvien.demo2@example.com' -e PERF_PASSWORD='***' -e REPORT_MD=docs/test/reports/perf/load/perf-dictation-attempt-local.md perf/k6/dictation-attempt.js
 ```
 
-Các biến tùy chọn: `LCP_RUNS` (mặc định `5`), `LCP_THRESHOLD_MS` (mặc định `2500`), `REPORT_JSON`.
+### 4. Hiệu năng & Độ tin cậy AI (đo tuần tự từ trình duyệt Chromium, mặc định `AI_RUNS=20`)
 
-### 3. Kiểm thử tải tầng phi chức năng (chỉ chạy local / staging riêng)
-
-Dùng `host.docker.internal:8080` nếu chạy k6 qua Docker, hoặc `localhost:8080` nếu cài k6 trực tiếp:
+> **Chuẩn bị trước khi chạy:**
+> - Tài khoản học viên đo AI cần **đủ credit AI** và đã **đồng ý quyền xử lý giọng nói/AI**.
+> - Các kịch bản cần audio (`ai-shadowing-scoring.js`, `ai-shadowing-feedback.js`, `ai-tutor-start.js`) tự dùng `perf/fixtures/sample-speech.wav` có sẵn trong repo (hoặc truyền `PERF_AUDIO_PATH` để dùng tệp `.wav` 16kHz mono riêng).
+> - Khi đổi từ kịch bản này sang kịch bản khác trong cùng cửa sổ PowerShell, nên xóa các biến tạm cũ (`Remove-Item Env:AI_RUNS, Env:HEADLESS, Env:PERF_ATTEMPTS_JSON, Env:PG_CONTAINER -ErrorAction SilentlyContinue`).
 
 ```powershell
-# Tải đăng nhập BCrypt đồng thời (mặc định PERF_VUS=10)
-docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6 run `
-  -e BASE_URL=http://host.docker.internal:8080/api/v1 `
-  -e PERF_EMAIL=student-perf@example.com `
-  -e PERF_PASSWORD='***' `
-  -e REPORT_MD=docs/test/reports/perf-auth-login.md `
-  perf/k6/auth-login.js
+# AI #1 & KPI-02: Chấm phát âm Shadowing (p95 <= 15s; xuất JSON để tái sử dụng 20 attemptId cho AI #3)
+$env:SITE_URL="https://www.lingualoop.tech"; $env:PERF_EMAIL="student@example.com"; $env:PERF_PASSWORD="***"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-shadowing-scoring.md"; $env:REPORT_JSON="docs/test/reports/perf/ai/perf-ai-shadowing-scoring.json"; node perf/browser/ai-shadowing-scoring.js
 
-# Tải đường ghi DB Dictation (mặc định PERF_VUS=10; tự tìm bài/câu mở khóa hoặc truyền PERF_LESSON_ID & PERF_SENTENCE_ID)
-docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6 run `
-  -e BASE_URL=http://host.docker.internal:8080/api/v1 `
-  -e PERF_EMAIL=student-perf@example.com `
-  -e PERF_PASSWORD='***' `
-  -e REPORT_MD=docs/test/reports/perf-dictation-attempt.md `
-  perf/k6/dictation-attempt.js
+# AI #2: Thực hành với AI theo bài - chat chữ (p95 <= 15s)
+$env:SITE_URL="https://www.lingualoop.tech"; $env:PERF_EMAIL="student@example.com"; $env:PERF_PASSWORD="***"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-lesson-chat.md"; $env:REPORT_JSON="docs/test/reports/perf/ai/perf-ai-lesson-chat.json"; node perf/browser/ai-lesson-chat.js
+
+# AI #3: Nhận xét AI cho lượt đọc qua SSE (p95 <= 15s, không cache; tái sử dụng attemptIds từ bước AI #1)
+$env:SITE_URL="https://www.lingualoop.tech"; $env:PERF_EMAIL="student@example.com"; $env:PERF_PASSWORD="***"; $env:PERF_ATTEMPTS_JSON="docs/test/reports/perf/ai/perf-ai-shadowing-scoring.json"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-shadowing-feedback.md"; $env:REPORT_JSON="docs/test/reports/perf/ai/perf-ai-shadowing-feedback.json"; node perf/browser/ai-shadowing-feedback.js
+
+# AI #4: Phiên gia sư AI theo câu bắt đầu nói (>= 95% trong <= 15s, mở /student/shadowing/:id?sentence=...)
+$env:SITE_URL="https://www.lingualoop.tech"; $env:PERF_EMAIL="student@example.com"; $env:PERF_PASSWORD="***"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-tutor-start.md"; $env:REPORT_JSON="docs/test/reports/perf/ai/perf-ai-tutor-start.json"; node perf/browser/ai-tutor-start.js
+
+# AI #5: Gợi ý bản dịch 20 câu khi soạn bài (tài khoản giáo viên; p95 <= 3 phút & >= 95% câu có dịch)
+$env:SITE_URL="https://www.lingualoop.tech"; $env:PERF_TEACHER_EMAIL="teacher@example.com"; $env:PERF_TEACHER_PASSWORD="***"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-lesson-translate.md"; $env:REPORT_JSON="docs/test/reports/perf/ai/perf-ai-lesson-translate.json"; node perf/browser/ai-lesson-translate.js
+
+# AI #6 (cách 1): Tổng hợp tỉ lệ lỗi AI <= 2% từ toàn bộ file docs/test/reports/perf/ai/perf-ai-*.json
+$env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-error-rate.md"; node perf/browser/ai-error-rate-report.js
+
+# AI #6 (cách 2): Tổng hợp kèm log backend ai_usage_logs (từ container Postgres hoặc CSV xuất từ VPS qua AI_LOGS_CSV)
+$env:PG_CONTAINER="backend-postgres-1"; $env:REPORT_MD="docs/test/reports/perf/ai/perf-ai-error-rate.md"; node perf/browser/ai-error-rate-report.js
 ```
+
+> **Mẹo chạy thử & quan sát:**
+> - Truyền `$env:AI_RUNS="2"` để chạy thử nhanh 2 lượt kiểm tra tài khoản/credit trước khi bỏ biến này để đo đủ 20 lượt.
+> - Riêng `ai-tutor-start.js`, có thể thêm `$env:HEADLESS="false"` nếu muốn hiện cửa sổ Chromium xem trực tiếp thao tác mở phiên gia sư.

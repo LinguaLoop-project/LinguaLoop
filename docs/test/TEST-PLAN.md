@@ -94,12 +94,12 @@
 | 5 API thường dùng | Danh sách bài học (`/lessons`), thống kê (`/stats/overview`), kế hoạch ôn tập (`/review/daily-plan`), gói dịch vụ (`/subscriptions/plans`), từ đã lưu (`/vocab/saved-words`) | p95 ≤ 1 giây; lỗi < 1% | 20 lần gọi mỗi API (`perf/k6/core-5-apis.js`) |
 | Chịu tải đăng nhập (local/staging) | `POST /api/v1/auth/login` (CPU-bound BCrypt) | p95 ≤ 1,5 giây; lỗi < 1% | 10 VU đồng thời (`perf/k6/auth-login.js`) |
 | Chịu tải ghi DB nghe chép (local/staging) | `GET prompt` + `POST /dictation/sentences/{id}/attempts` | p95 ≤ 1 giây; lỗi < 1% | 10 VU đồng thời (`perf/k6/dictation-attempt.js`) |
-| Chấm phát âm Shadowing (AI) | Từ lúc gửi bản ghi đến lúc nhận điểm | p95 ≤ 15 giây (KPI-02 log hệ thống ≤ 5 giây) | Đo từ trình duyệt, tuần tự ≥ 20 lượt (không chạy tải đồng thời do Azure Speech F0) |
-| Thực hành với AI theo bài (chat chữ) | Từ lúc gửi câu hỏi đến lúc nhận đủ câu trả lời | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt |
-| Nhận xét AI cho lượt đọc | Từ lúc yêu cầu đến lúc nhận đủ nhận xét | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt |
-| Phiên gia sư AI theo câu | Tỉ lệ phiên nói câu đầu tiên trong 15 giây từ lúc tạo phiên | ≥ 95% | Đo từ trình duyệt, tuần tự ≥ 20 phiên |
-| Gợi ý bản dịch khi soạn bài | Thời gian tạo gợi ý 20 câu & tỉ lệ câu có gợi ý | p95 ≤ 3 phút; ≥ 95% câu có gợi ý | Đo từ trình duyệt, tuần tự ≥ 20 lượt |
-| Độ tin cậy AI | Tỉ lệ yêu cầu AI lỗi hoặc quá thời gian chờ | ≤ 2% | Log backend trên tổng yêu cầu AI giai đoạn thực nghiệm |
+| Chấm phát âm Shadowing (AI) | Từ lúc gửi bản ghi đến lúc nhận điểm | p95 ≤ 15 giây (KPI-02 log hệ thống ≤ 5 giây) | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-shadowing-scoring.js`) |
+| Thực hành với AI theo bài (chat chữ) | Từ lúc gửi câu hỏi đến lúc nhận đủ câu trả lời | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-lesson-chat.js`) |
+| Nhận xét AI cho lượt đọc | Từ lúc yêu cầu đến lúc nhận đủ nhận xét (SSE) | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt không cache (`perf/browser/ai-shadowing-feedback.js`) |
+| Phiên gia sư AI theo câu | Tỉ lệ phiên nói câu đầu tiên trong 15 giây từ lúc tạo phiên | ≥ 95% | Đo từ trình duyệt, tuần tự ≥ 20 phiên (`perf/browser/ai-tutor-start.js`) |
+| Gợi ý bản dịch khi soạn bài | Thời gian tạo gợi ý 20 câu & tỉ lệ câu có gợi ý | p95 ≤ 3 phút; ≥ 95% câu có gợi ý | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-lesson-translate.js`) |
+| Độ tin cậy AI | Tỉ lệ yêu cầu AI lỗi hoặc quá thời gian chờ | ≤ 2% | Tổng hợp từ `ai_usage_logs` & kết quả đo AI (`perf/browser/ai-error-rate-report.js`) |
 | Uptime môi trường staging | `/actuator/health` | ≥ 99% | Better Stack kiểm tra mỗi 3 phút |
 
 ## 7. Quản lý lỗi
