@@ -1215,6 +1215,18 @@
 - **Commit:** cae4d6cd
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-106
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** TEST
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Xây dựng bộ kiểm thử E2E / UI Playwright phủ trọn 12 Use Case tiêu biểu trong `SRS_SDD_LingualLoop.docx` (Mục 1.3.9) và luồng tối thiểu trong `TESTING-CONVENTION.md`, sắp xếp thư mục theo 4 nhóm vai trò (`auth`, `student`, `teacher`, `admin`), cập nhật hướng dẫn chạy, đồng bộ truy vết AC và loại trừ `e2e/node_modules/` khỏi bộ đếm tầng test trong `generate.py`
+- **Vị trí code do AI sinh (`file:hàm`):** `e2e/playwright.config.ts`, `e2e/fixtures/auth.ts`, `e2e/tests/{auth,student,teacher,admin}/*.spec.ts` (9 file, 25 test case), `e2e/README.md`, `tools/test-report/generate.py` (`layers`), `docs/test/traceability/{AI,DI,GA,HT,PR,SH,TK,XL}-*.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn phạm vi đủ 9 file (12/12 UC tiêu biểu), yêu cầu sắp xếp lại thư mục theo nhóm vai trò, kiểm thử thực tế bằng Playwright UI Mode và rà soát đối chiếu rubric TC2.5.
+- **Commit:** dc4da2c5
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
