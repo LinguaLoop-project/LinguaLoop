@@ -79,12 +79,24 @@ jobs:
       - name: Checkout mã nguồn
         uses: actions/checkout@v4
 
+      # Không dùng cache: maven của setup-java: khóa đó do job 1 (mvn clean compile) lưu trước nên thiếu
+      # maven-surefire-plugin/jacoco, khiến job 3 lần nào cũng tải từ Maven Central và dễ dính 429.
+      # Fallback về maven-lint- giúp lần chạy đầu kế thừa luôn plugin của mvn verify đã cache ở job 2.
       - name: Cài JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-          cache: maven
+
+      - name: Cache thư viện Maven của job Test
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-test-${{ runner.os }}-${{ hashFiles('backend/pom.xml') }}
+          restore-keys: |
+            maven-test-${{ runner.os }}-
+            maven-lint-${{ runner.os }}-
+            setup-java-${{ runner.os }}-maven-
 
       # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
       # wrapper từ Maven Central và hỏng khi bị chặn (429).
@@ -189,12 +201,24 @@ jobs:
       - name: Checkout mã nguồn
         uses: actions/checkout@v4
 
+      # Không dùng cache: maven của setup-java: khóa đó do job 1 (mvn clean compile) lưu trước nên thiếu
+      # maven-surefire-plugin/jacoco, khiến job 3 lần nào cũng tải từ Maven Central và dễ dính 429.
+      # Fallback về maven-lint- giúp lần chạy đầu kế thừa luôn plugin của mvn verify đã cache ở job 2.
       - name: Cài JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-          cache: maven
+
+      - name: Cache thư viện Maven của job Test
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-test-${{ runner.os }}-${{ hashFiles('backend/pom.xml') }}
+          restore-keys: |
+            maven-test-${{ runner.os }}-
+            maven-lint-${{ runner.os }}-
+            setup-java-${{ runner.os }}-maven-
 
       # cache: maven của setup-java chỉ giữ ~/.m2/repository; thiếu bước này mỗi job tải lại bản cài Maven của
       # wrapper từ Maven Central và hỏng khi bị chặn (429).
