@@ -16,7 +16,7 @@ Tổng hợp: 24 AC, 19 đã có test, 2 một phần, 3 thiếu.
 | AC-PR-08 | Hủy chọn gói trước khi thanh toán giữ nguyên gói Free | UC-PR-02 | D | `e2e/tests/student/pr-nang-cap-pro.spec.ts` | Đã có |
 | AC-PR-09 | Chặn nâng cấp trùng lặp khi tài khoản đã có gói Pro còn hạn | UC-PR-02 | A | ProPaymentApiIntegrationTest.checkout_proStudentCannotUpgradeAgain_AC_PR_09 | Đã có |
 | AC-PR-10 | Từ chối khi chọn kỳ hạn gói không tồn tại | UC-PR-02 | A | ProPaymentApiIntegrationTest.checkout_planNotOnSaleOrUnknownIsRejected_AC_PR_10 | Đã có |
-| AC-PR-11 | Thông báo lỗi khi mất kết nối lúc tạo đơn nâng cấp | UC-PR-02 | A | `e2e/tests/student/pr-nang-cap-pro.spec.ts` | Đã có |
+| AC-PR-11 | Thông báo lỗi khi mất kết nối lúc tạo đơn nâng cấp | UC-PR-02 | A | `e2e/tests/student/pr-nang-cap-pro.spec.ts` (UI, giả lập lỗi 503) | Đã có |
 | AC-PR-12 | Thanh toán VNPAY thành công kích hoạt gói Pro ngay lập tức | UC-PR-03 | D | ProPaymentApiIntegrationTest.ipnSuccess_activatesProWithPlanCredits_AC_PR_12 | Đã có |
 | AC-PR-13 | Chống cộng trùng thời hạn khi nhận cả Return URL và IPN nhiều lần | UC-PR-03 | B | ProPaymentApiIntegrationTest.repeatedIpnAndReturn_activateOnlyOnce_AC_PR_13; ProPaymentApiIntegrationTest.concurrentIpnAndReturn_activateOnlyOnce_AC_PR_13 | Đã có |
 | AC-PR-14 | Hủy thanh toán trên cổng VNPAY giữ nguyên gói hiện tại | UC-PR-03 | A | ProPaymentApiIntegrationTest.canceledOnVnpay_keepsCurrentPlan_AC_PR_14 | Đã có |

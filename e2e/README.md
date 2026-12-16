@@ -11,6 +11,7 @@ e2e/
   playwright.config.ts                      # cấu hình Playwright (testDir: ./tests)
   fixtures/
     auth.ts                                 # tạo học viên test qua API + Mailpit, đăng nhập UI, lấy bài/bộ mẫu
+    mockApi.ts                              # helper tạo ApiResponse/ErrorResponse khớp cấu trúc backend cho mock dịch vụ ngoài & lỗi mạng
   tests/
     auth/                                   # Nhóm Tài khoản & Xác thực
       tk-xac-thuc.spec.ts                   # UC-TK-01, 02, 05, 06, 08 (5 test)
@@ -37,7 +38,7 @@ Tổng cộng: **9 file · 25 test case** (gồm ca dương, ca âm và ca biên
 
 1. **Docker (PostgreSQL `5432` + Mailpit `1025` / `8025`):**
    ```powershell
-   docker compose -f backend/docker-compose.yml up -d
+   docker compose -f backend/compose.yaml up -d
    ```
 2. **Backend Spring Boot** đang lắng nghe tại `http://localhost:8080`:
    ```powershell
@@ -52,7 +53,7 @@ Tổng cộng: **9 file · 25 test case** (gồm ca dương, ca âm và ca biên
    cd e2e; npm install; npx playwright install chromium
    ```
 
-> **Lưu ý:** Không cần cấu hình khóa thật cho Azure Speech, Gemini, VNPAY hay YouTube. Các dịch vụ bên thứ ba đều được giả lập bằng `page.route(...)` để chạy ổn định và không tốn hạn mức. Tài khoản học viên test được tạo mới tự động qua API và xác thực email qua Mailpit (`http://localhost:8025`).
+> **Lưu ý:** Các luồng nghiệp vụ nội bộ (`tk`, `di`, `ga`, `xl`, học từ vựng `ht`, kiểm chữ ký giả mạo `AC-PR-17`, kiểm quyền bài Pro) chạy trực tiếp qua **backend Spring Boot + PostgreSQL + Mailpit thật** (tài khoản học viên, bộ từ tạm được tạo mới tự động và dọn/khôi phục trong `finally`). Chỉ các điểm phụ thuộc dịch vụ bên ngoài (Azure Speech, Gemini, VNPAY callback, YouTube) hoặc ca mô phỏng lỗi `500`/`503` dùng `page.route(...)` thông qua `fixtures/mockApi.ts` đúng chuẩn `ApiResponse`/`ErrorResponse` của backend để chạy ổn định và không tốn hạn mức.
 
 ---
 

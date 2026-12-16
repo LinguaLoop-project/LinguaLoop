@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { API_BASE, findPublishedLesson, loginViaUi, provisionVerifiedStudent } from "../../fixtures/auth";
+import { fulfillApiError, fulfillApiOk } from "../../fixtures/mockApi";
 
 test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, UC-AI-02)", () => {
   test("thực hành với AI chế độ chat chữ: bắt đầu, xin gợi ý, trả lời và kết thúc nhận tổng kết (AC-AI-01, AC-AI-02, AC-AI-03, AC-AI-05, dương)", async ({
@@ -14,45 +15,38 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
     const expiresAt = new Date(Date.now() + 15 * 60_000).toISOString();
     const baseBalance = { balance: 95, resetsAt: null, kind: "free" };
 
-    // Giả lập các API Gemini để không đốt quota thật và đảm bảo ổn định 100%
+    // Giả lập các điểm gọi Gemini để không đốt hạn mức AI thật và đảm bảo kết quả ổn định
     await page.route(`**/api/v1/lessons/${lesson.id}/ai-chat/sessions`, async (route) => {
       if (route.request().method() === "POST") {
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: JSON.stringify({
-            code: "SUCCESS",
-            data: {
-              expired: false,
-              credit: { charged: 5, balance: baseBalance },
-              session: {
-                id: sessionId,
-                mode: "text",
-                style: "qa",
-                status: "active",
-                startedAt: now,
-                endedAt: null,
-                expiresAt,
-                answered: 0,
-                maxQuestions: 8,
-                awaitingSummary: false,
-                summary: null,
-                messages: [
-                  {
-                    id: 1,
-                    role: "tutor",
-                    text: "What is the main tip mentioned at the beginning of the lesson?",
-                    feedback: null,
-                    better: null,
-                    hint: null,
-                    voice: false,
-                    at: now,
-                    clip: { n: 1, startMs: 0, endMs: 4000 },
-                  },
-                ],
+        await fulfillApiOk(route, {
+          expired: false,
+          credit: { charged: 5, balance: baseBalance },
+          session: {
+            id: sessionId,
+            mode: "text",
+            style: "qa",
+            status: "active",
+            startedAt: now,
+            endedAt: null,
+            expiresAt,
+            answered: 0,
+            maxQuestions: 8,
+            awaitingSummary: false,
+            summary: null,
+            messages: [
+              {
+                id: 1,
+                role: "tutor",
+                text: "What is the main tip mentioned at the beginning of the lesson?",
+                feedback: null,
+                better: null,
+                hint: null,
+                voice: false,
+                at: now,
+                clip: { n: 1, startMs: 0, endMs: 4000 },
               },
-            },
-          }),
+            ],
+          },
         });
         return;
       }
@@ -60,121 +54,103 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
     });
 
     await page.route(`**/api/v1/lessons/${lesson.id}/ai-chat/sessions/${sessionId}/hint`, async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          code: "SUCCESS",
-          data: { hint: "Start with: The speaker suggests preparing key points beforehand.", cached: false },
-        }),
+      await fulfillApiOk(route, {
+        hint: "Start with: The speaker suggests preparing key points beforehand.",
+        cached: false,
       });
     });
 
     await page.route(`**/api/v1/lessons/${lesson.id}/ai-chat/sessions/${sessionId}/answers`, async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          code: "SUCCESS",
-          data: {
-            expired: false,
-            credit: { charged: 0, balance: baseBalance },
-            session: {
-              id: sessionId,
-              mode: "text",
-              style: "qa",
-              status: "active",
-              startedAt: now,
-              endedAt: null,
-              expiresAt,
-              answered: 1,
-              maxQuestions: 8,
-              awaitingSummary: false,
-              summary: null,
-              messages: [
-                {
-                  id: 1,
-                  role: "tutor",
-                  text: "What is the main tip mentioned at the beginning of the lesson?",
-                  feedback: null,
-                  better: null,
-                  hint: "Start with: The speaker suggests preparing key points beforehand.",
-                  voice: false,
-                  at: now,
-                },
-                {
-                  id: 2,
-                  role: "student",
-                  text: "The speaker suggests preparing clear points before the meeting.",
-                  feedback: "Ý trả lời đúng trọng tâm và ngữ pháp rõ ràng.",
-                  better: "The speaker recommends preparing key points ahead of the meeting.",
-                  hint: null,
-                  voice: false,
-                  at: now,
-                },
-                {
-                  id: 3,
-                  role: "tutor",
-                  text: "How would you apply this tip in your own daily study?",
-                  feedback: null,
-                  better: null,
-                  hint: null,
-                  voice: false,
-                  at: now,
-                },
-              ],
+      await fulfillApiOk(route, {
+        expired: false,
+        credit: { charged: 0, balance: baseBalance },
+        session: {
+          id: sessionId,
+          mode: "text",
+          style: "qa",
+          status: "active",
+          startedAt: now,
+          endedAt: null,
+          expiresAt,
+          answered: 1,
+          maxQuestions: 8,
+          awaitingSummary: false,
+          summary: null,
+          messages: [
+            {
+              id: 1,
+              role: "tutor",
+              text: "What is the main tip mentioned at the beginning of the lesson?",
+              feedback: null,
+              better: null,
+              hint: "Start with: The speaker suggests preparing key points beforehand.",
+              voice: false,
+              at: now,
             },
-          },
-        }),
+            {
+              id: 2,
+              role: "student",
+              text: "The speaker suggests preparing clear points before the meeting.",
+              feedback: "Ý trả lời đúng trọng tâm và ngữ pháp rõ ràng.",
+              better: "The speaker recommends preparing key points ahead of the meeting.",
+              hint: null,
+              voice: false,
+              at: now,
+            },
+            {
+              id: 3,
+              role: "tutor",
+              text: "How would you apply this tip in your own daily study?",
+              feedback: null,
+              better: null,
+              hint: null,
+              voice: false,
+              at: now,
+            },
+          ],
+        },
       });
     });
 
     await page.route(`**/api/v1/lessons/${lesson.id}/ai-chat/sessions/${sessionId}/finish`, async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          code: "SUCCESS",
-          data: {
-            expired: false,
-            credit: { charged: 0, balance: baseBalance },
-            session: {
-              id: sessionId,
-              mode: "text",
-              style: "qa",
-              status: "completed",
-              startedAt: now,
-              endedAt: new Date().toISOString(),
-              expiresAt,
-              answered: 1,
-              maxQuestions: 8,
-              awaitingSummary: false,
-              summary: "Bạn nắm tốt ý chính của bài học và diễn đạt rõ ràng.",
-              messages: [
-                {
-                  id: 1,
-                  role: "tutor",
-                  text: "What is the main tip mentioned at the beginning of the lesson?",
-                  feedback: null,
-                  better: null,
-                  hint: null,
-                  voice: false,
-                  at: now,
-                },
-                {
-                  id: 2,
-                  role: "student",
-                  text: "The speaker suggests preparing clear points before the meeting.",
-                  feedback: "Ý trả lời đúng trọng tâm và ngữ pháp rõ ràng.",
-                  better: null,
-                  hint: null,
-                  voice: false,
-                  at: now,
-                },
-              ],
+      await fulfillApiOk(route, {
+        expired: false,
+        credit: { charged: 0, balance: baseBalance },
+        session: {
+          id: sessionId,
+          mode: "text",
+          style: "qa",
+          status: "completed",
+          startedAt: now,
+          endedAt: new Date().toISOString(),
+          expiresAt,
+          answered: 1,
+          maxQuestions: 8,
+          awaitingSummary: false,
+          summary: "Bạn nắm tốt ý chính của bài học và diễn đạt rõ ràng.",
+          messages: [
+            {
+              id: 1,
+              role: "tutor",
+              text: "What is the main tip mentioned at the beginning of the lesson?",
+              feedback: null,
+              better: null,
+              hint: null,
+              voice: false,
+              at: now,
             },
-          },
-        }),
+            {
+              id: 2,
+              role: "student",
+              text: "The speaker suggests preparing clear points before the meeting.",
+              feedback: "Ý trả lời đúng trọng tâm và ngữ pháp rõ ràng.",
+              better: null,
+              hint: null,
+              voice: false,
+              at: now,
+            },
+          ],
+        },
       });
     });
 
@@ -215,7 +191,7 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
 
     await loginViaUi(page, student.email, student.password, /\/student/);
 
-    // 1. Bài học gói Pro với học viên Free (AC-AI-09)
+    // 1. Bài học gói Pro với học viên Free (chạy thật qua backend, AC-AI-09)
     await page.goto(`/student/lessons/${proLesson.id}/ai`);
     await expect(page.getByText(/Bài này dành cho gói Pro/i)).toBeVisible();
     await expect(page.getByRole("button", { name: /Mở với Pro/i })).toBeVisible();
@@ -223,11 +199,7 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
     // 2. Không đủ credit khi mở phiên chat AI (AC-AI-07)
     await page.route(`**/api/v1/lessons/${freeLesson.id}/ai-chat/sessions`, async (route) => {
       if (route.request().method() === "POST") {
-        await route.fulfill({
-          status: 402,
-          contentType: "application/json",
-          body: JSON.stringify({ code: "QUOTA_EXCEEDED", message: "Not enough credits" }),
-        });
+        await fulfillApiError(route, 402, "QUOTA_EXCEEDED", "Not enough credits");
         return;
       }
       await route.continue();
@@ -245,7 +217,7 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
     const student = await provisionVerifiedStudent(request);
     const lesson = await findPublishedLesson(request, student.accessToken, { pro: false });
 
-    // Lấy câu đầu tiên của bài học để mở đúng câu đã có lượt đọc (?sentence=...)
+    // Lấy câu đầu tiên của bài học thật từ backend để mở đúng câu đã có lượt đọc (?sentence=...)
     const sentencesRes = await request.get(`${API_BASE}/lessons/${lesson.id}/sentences`, {
       headers: { Authorization: `Bearer ${student.accessToken}` },
     });
@@ -255,61 +227,53 @@ test.describe("Thực hành với AI theo bài và Gia sư theo câu (UC-AI-01, 
     expect(firstSentenceId).toBeTruthy();
 
     await page.route(`**/api/v1/lessons/${lesson.id}/shadowing-attempts/latest`, async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          code: "SUCCESS",
-          data: [
+      await fulfillApiOk(route, [
+        {
+          attemptId: 880001,
+          sentenceId: firstSentenceId,
+          score: 58,
+          bestScore: 58,
+          attemptCount: 1,
+          accuracy: 60,
+          fluency: 62,
+          completeness: 90,
+          prosody: 55,
+          words: [
             {
-              attemptId: 880001,
-              sentenceId: firstSentenceId,
-              score: 58,
-              bestScore: 58,
-              attemptCount: 1,
-              accuracy: 60,
-              fluency: 62,
-              completeness: 90,
-              prosody: 55,
-              words: [
-                {
-                  position: 0,
-                  word: "Hello",
-                  accuracy: 52,
-                  errorType: "Mispronunciation",
-                  phonemes: [],
-                },
-              ],
-              aiFeedback: null,
+              position: 0,
+              word: "Hello",
+              accuracy: 52,
+              outcome: "mispronounced",
+              phonemes: [],
             },
           ],
-        }),
-      });
+          aiFeedback: null,
+        },
+      ]);
     });
 
-    // Giả lập hết credit khi bấm tạo phiên gia sư theo câu (AC-AI-21)
+    // Giả lập hết hạn mức gia sư khi bấm tạo phiên gia sư Live API (AC-AI-21)
     await page.route("**/api/v1/tutor/sessions", async (route) => {
-      await route.fulfill({
-        status: 402,
-        contentType: "application/json",
-        body: JSON.stringify({ code: "QUOTA_EXCEEDED", message: "Not enough credits" }),
-      });
+      await fulfillApiError(route, 402, "QUOTA_EXCEEDED", "Not enough credits");
     });
 
     await loginViaUi(page, student.email, student.password, /\/student/);
     await page.goto(`/student/shadowing/${lesson.id}?sentence=${encodeURIComponent(firstSentenceId)}`);
     await expect(page.getByRole("heading", { name: /Nghe, đọc theo, xem lỗi/i })).toBeVisible();
 
-    // Kiểm tra công tắc Chế độ gia sư (AC-AI-22)
-    const tutorSwitch = page.getByRole("switch").first();
-    if (await tutorSwitch.isVisible()) {
-      await tutorSwitch.click();
-    }
+    // Kiểm tra chặt công tắc Chế độ gia sư (bắt buộc hiển thị và đổi trạng thái aria-checked, AC-AI-22)
+    const tutorSwitch = page.getByRole("switch", { name: /Gia sư/i });
+    await expect(tutorSwitch).toBeVisible();
+    const initialChecked = (await tutorSwitch.getAttribute("aria-checked")) === "true";
+    await tutorSwitch.click();
+    await expect(tutorSwitch).toHaveAttribute("aria-checked", String(!initialChecked));
 
-    // Kiểm tra nút Hỏi gia sư hiển thị ở câu đã đọc và bấm tạo phiên bị từ chối khi thiếu credit (AC-AI-21)
+    // Bấm Hỏi gia sư và assert đúng thông báo hết phiên trong vùng Gia sư (không khớp nhầm nút Pro ở thanh điều hướng)
     const askTutorBtn = page.getByRole("button", { name: /Hỏi gia sư/i }).first();
     await expect(askTutorBtn).toBeVisible();
     await askTutorBtn.click();
-    await expect(page.getByText(/credit|nâng cấp|Pro/i).first()).toBeVisible({ timeout: 10_000 });
+
+    const tutorRegion = page.getByRole("region", { name: "Gia sư" });
+    await expect(tutorRegion.getByText(/Hết phiên gia sư hôm nay/i)).toBeVisible({ timeout: 10_000 });
   });
 });

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { findPublishedDeck, loginViaUi, provisionVerifiedStudent } from "../../fixtures/auth";
+import { fulfillApiError, fulfillApiOk } from "../../fixtures/mockApi";
 
 test.describe("Học bộ từ vựng và Luyện tập hôm nay (UC-HT-02, UC-HT-05)", () => {
   test("mở bộ từ vựng miễn phí, học thẻ bằng Flashcard và đổi sang cách học Đoán (AC-HT-02, AC-HT-11, AC-HT-12, AC-HT-14, dương)", async ({
@@ -11,7 +12,7 @@ test.describe("Học bộ từ vựng và Luyện tập hôm nay (UC-HT-02, UC-H
 
     await loginViaUi(page, student.email, student.password, /\/student/);
 
-    // Vào trang chi tiết bộ từ vựng và bắt đầu học phần 1
+    // Vào trang chi tiết bộ từ vựng và bắt đầu học phần 1 (100% backend thật)
     await page.goto(`/student/vocab/${freeDeck.id}`);
     await expect(page.getByRole("heading", { name: freeDeck.name })).toBeVisible();
     await page.goto(`/student/vocab/${freeDeck.id}/parts/1`);
@@ -42,23 +43,12 @@ test.describe("Học bộ từ vựng và Luyện tập hôm nay (UC-HT-02, UC-H
 
     // Ca âm: phần học của bộ Pro bị khóa với tài khoản Free (403 -> hiện nút mở khóa Pro, AC-HT-15)
     await page.route("**/api/v1/vocab/decks/pro-locked-deck/parts/1", async (route) => {
-      await route.fulfill({
-        status: 403,
-        contentType: "application/json",
-        body: JSON.stringify({ code: "DECK_PRO_REQUIRED", message: "Pro deck required" }),
-      });
+      await fulfillApiError(route, 403, "DECK_PRO_REQUIRED", "Pro deck required");
     });
     await page.goto("/student/vocab/pro-locked-deck/parts/1");
     await expect(page.getByRole("button", { name: /Mở khoá|Mở khóa|Pro/i }).first()).toBeVisible();
 
-    // Ca âm: bộ từ không tồn tại (AC-HT-08)
-    await page.route("**/api/v1/vocab/decks/00000000-0000-0000-0000-000000000000", async (route) => {
-      await route.fulfill({
-        status: 404,
-        contentType: "application/json",
-        body: JSON.stringify({ code: "VOCAB_DECK_NOT_FOUND", message: "Deck not found" }),
-      });
-    });
+    // Ca âm: bộ từ không tồn tại (chạy thật qua backend trả 404, AC-HT-08)
     await page.goto("/student/vocab/00000000-0000-0000-0000-000000000000");
     await expect(page.getByRole("heading", { name: /Không tìm thấy nội dung/i })).toBeVisible();
     await expect(page.getByRole("link", { name: /Về Từ vựng/i })).toBeVisible();
@@ -72,49 +62,38 @@ test.describe("Học bộ từ vựng và Luyện tập hôm nay (UC-HT-02, UC-H
 
     await loginViaUi(page, student.email, student.password, /\/student/);
 
-    // 1. Mở trang Hôm nay -> kiểm tra có khối Luyện tập hôm nay và đi vào phiên
+    // 1. Mở trang Hôm nay -> kiểm tra có khối Luyện tập hôm nay và đi vào phiên thật (AC-HT-36)
     await expect(page.getByRole("heading", { name: /Luyện tập hôm nay/i }).first()).toBeVisible();
     await page.goto("/student/review/daily");
     await expect(page.getByRole("heading", { name: /Luyện tập hôm nay/i })).toBeVisible();
 
-    // 2. Ca biên: giả lập không còn thẻ hay câu nào đến hạn (AC-HT-40)
+    // 2. Ca biên: giả lập trạng thái không còn thẻ hay câu nào đến hạn (AC-HT-40)
     await page.route("**/api/v1/review/daily-plan*", async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          code: "SUCCESS",
-          data: {
-            dailyMinutes: 15,
-            cardsQuota: 20,
-            cardsReviewedToday: 20,
-            cardsDue: 0,
-            cardsInPlan: 0,
-            cardsMore: 0,
-            nextCardDueAt: null,
-            cards: [],
-            cardSources: { due: 0, newWords: 0, reinforce: 0 },
-            sentences: [],
-            sentencesReviewedToday: 0,
-            sentencesQuota: 4,
-            sentenceGuide: null,
-            suggestions: null,
-          },
-        }),
+      await fulfillApiOk(route, {
+        dailyMinutes: 15,
+        cardsQuota: 20,
+        cardsReviewedToday: 20,
+        cardsDue: 0,
+        cardsInPlan: 0,
+        cardsMore: 0,
+        nextCardDueAt: null,
+        cards: [],
+        cardSources: { due: 0, newWords: 0, reinforce: 0 },
+        sentences: [],
+        sentencesReviewedToday: 0,
+        sentencesQuota: 4,
+        sentenceGuide: null,
+        suggestions: null,
       });
     });
     await page.goto("/student/review/daily");
     await expect(page.getByText(/Hôm nay bạn đã ôn xong/i)).toBeVisible();
     await expect(page.getByRole("link", { name: /Học từ mới/i })).toBeVisible();
 
-    // 3. Ca âm: giả lập lỗi tải phiên ôn tập (AC-HT-41)
+    // 3. Ca âm: giả lập lỗi máy chủ 500 khi tải phiên ôn tập (AC-HT-41)
     await page.unroute("**/api/v1/review/daily-plan*");
     await page.route("**/api/v1/review/daily-plan*", async (route) => {
-      await route.fulfill({
-        status: 500,
-        contentType: "application/json",
-        body: JSON.stringify({ code: "INTERNAL_ERROR", message: "Server error" }),
-      });
+      await fulfillApiError(route, 500, "INTERNAL_ERROR", "Server error");
     });
     await page.goto("/student/review/daily");
     await expect(page.getByRole("button", { name: /Thử lại/i })).toBeVisible();

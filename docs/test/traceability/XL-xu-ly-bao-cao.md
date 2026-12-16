@@ -43,8 +43,8 @@ Tổng hợp: 62 AC, 22 đã có test, 22 một phần, 18 thiếu.
 | AC-XL-35 | Thiếu hoặc quá dài lý do | UC-XL-03 | A | `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-36 | Hủy từ chối | UC-XL-03 |  |  | Thiếu |
 | AC-XL-37 | Mất kết nối khi lưu | UC-XL-03 |  |  | Thiếu |
-| AC-XL-38 | Gỡ bộ thẻ và đóng báo cáo Phản cảm | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_offensiveCard_unpublishesDeckAndClosesReport_AC_XL_38 (chưa test giao diện) | Một phần |
-| AC-XL-39 | Gỡ bài học đóng mọi báo cáo Phản cảm của bài | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_lesson_closesAllOffensiveButKeepsErrorReports_AC_XL_39; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
+| AC-XL-38 | Gỡ bộ thẻ và đóng báo cáo Phản cảm | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_offensiveCard_unpublishesDeckAndClosesReport_AC_XL_38; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
+| AC-XL-39 | Gỡ bài học đóng mọi báo cáo Phản cảm của bài | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_lesson_closesAllOffensiveButKeepsErrorReports_AC_XL_39 (chưa test giao diện) | Một phần |
 | AC-XL-40 | Gỡ nội dung đóng cả báo cáo trùng | UC-XL-04 |  |  | Thiếu |
 | AC-XL-41 | Gỡ nội dung khi báo cáo lỗi quá 30 ngày | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_contentErrorOnlyAfterThirtyDays_AC_XL_41_AC_XL_43 (chưa test giao diện) | Một phần |
 | AC-XL-42 | Bộ thẻ đã không còn xuất bản | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_draftDeck_onlyMarksAndBlocksTeacherPublish_AC_XL_42 (chưa test giao diện) | Một phần |
