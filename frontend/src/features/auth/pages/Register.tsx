@@ -1,6 +1,6 @@
 import { useState, useId } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
@@ -9,8 +9,9 @@ import {
 } from "../validations/authSchemas";
 import { authService } from "../services/authService";
 import { applyFieldErrors, errorMessage, toApiError } from "../errors";
-import { getPwScore, isPwValid } from "../passwordStrength";
+import { getPasswordChecks, getPwScore, isPwValid } from "../passwordStrength";
 import PasswordStrengthMeter from "../components/PasswordStrengthMeter";
+import LegalDocumentDialog, { type LegalDoc } from "../components/LegalDocumentDialog";
 import Button from "@/components/common/Button";
 import FormAlert from "@/components/common/FormAlert";
 import Checkbox from "@/components/common/Checkbox";
@@ -25,13 +26,15 @@ export const Register = () => {
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
   const [emailTaken, setEmailTaken] = useState(false);
-  const [passwordInput, setPasswordInput] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
 
   const {
     register,
     handleSubmit,
     setError,
     getValues,
+    control,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: yupResolver(registerSchema),
@@ -39,13 +42,17 @@ export const Register = () => {
       displayName: "",
       email: "",
       password: "",
+      confirmPassword: "",
       acceptTerms: false,
     },
     mode: "onTouched",
   });
 
+  const passwordInput = useWatch({ control, name: "password" }) ?? "";
+  const confirmPasswordInput = useWatch({ control, name: "confirmPassword" }) ?? "";
   const pwScore = getPwScore(passwordInput);
   const pwValid = isPwValid(passwordInput);
+  const pwChecks = getPasswordChecks(passwordInput, confirmPasswordInput);
 
   const onSubmit = async (data: RegisterFormData) => {
     setSubmitting(true);
@@ -168,6 +175,8 @@ export const Register = () => {
           placeholder={t("register.passwordPlaceholder")}
           showLabel={t("register.showPassword")}
           hideLabel={t("register.hidePassword")}
+          visible={showPassword}
+          onVisibleChange={setShowPassword}
           error={errors.password?.message}
           below={<PasswordStrengthMeter score={pwScore} />}
           hint={
@@ -180,10 +189,38 @@ export const Register = () => {
               t("register.passwordHint")
             )
           }
-          {...register("password", {
-            onChange: (e: React.ChangeEvent<HTMLInputElement>) => setPasswordInput(e.target.value),
-          })}
+          {...register("password")}
         />
+
+        {/* Confirm password */}
+        <PasswordField
+          id={`${formId}-confirmPassword`}
+          label={t("register.confirmPassword")}
+          autoComplete="new-password"
+          placeholder={t("register.confirmPasswordPlaceholder")}
+          showLabel={t("register.showPassword")}
+          hideLabel={t("register.hidePassword")}
+          visible={showPassword}
+          onVisibleChange={setShowPassword}
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
+
+        {(passwordInput.length > 0 || confirmPasswordInput.length > 0) && (
+          <ul className="grid grid-cols-1 gap-1.5 rounded-md border border-border bg-bg-elevated px-3.5 py-3 text-xs sm:grid-cols-3">
+            {pwChecks.map((item) => (
+              <li
+                key={item.key}
+                className={`flex items-center gap-1.5 transition-colors ${
+                  item.met ? "font-medium text-success" : "text-text-subtle"
+                }`}
+              >
+                <Icon name={item.met ? "circle-check" : "circle-dot"} className="shrink-0 text-sm" />
+                <span>{t(item.labelKey)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Accept terms */}
         <div className="flex flex-col gap-1">
@@ -195,6 +232,7 @@ export const Register = () => {
           <p className="text-[13px] pl-7 text-text-muted">
             <button
               type="button"
+              onClick={() => setLegalDoc("terms")}
               className="font-semibold text-primary-text hover:underline cursor-pointer bg-transparent border-0"
             >
               {t("register.readTerms")}
@@ -202,6 +240,7 @@ export const Register = () => {
             {" · "}
             <button
               type="button"
+              onClick={() => setLegalDoc("privacy")}
               className="font-semibold text-primary-text hover:underline cursor-pointer bg-transparent border-0"
             >
               {t("register.readPolicy")}
@@ -243,6 +282,7 @@ export const Register = () => {
           </Link>
         </p>
       </form>
+      <LegalDocumentDialog doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </section>
   );
 };

@@ -4,8 +4,17 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { applyFieldErrors, errorMessage, toApiError, useAuthStore, DAILY_MINUTES } from "@/features/auth";
-import type { ApiError, DailyMinutes } from "@/features/auth";
+import {
+  applyFieldErrors,
+  errorMessage,
+  LegalDocumentDialog,
+  toApiError,
+  useAuthStore,
+  DAILY_MINUTES,
+  type ApiError,
+  type DailyMinutes,
+  type LegalDoc,
+} from "@/features/auth";
 import { isLanguage, setLanguage, type Language } from "@/i18n";
 import { toast } from "@/stores/toastStore";
 import { userApi } from "../api";
@@ -41,6 +50,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
   const schema = useMemo(() => buildLearningProfileSchema(requireTerms), [requireTerms]);
 
   const [formError, setFormError] = useState<ApiError | null>(null);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
 
   const {
     register,
@@ -254,11 +264,19 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
             {...register("acceptTerms")}
           />
           <p className="pl-7 text-[13px] text-text-muted">
-            <button type="button" className="cursor-pointer border-0 bg-transparent font-semibold text-primary-text hover:underline">
+            <button
+              type="button"
+              onClick={() => setLegalDoc("terms")}
+              className="cursor-pointer border-0 bg-transparent font-semibold text-primary-text hover:underline"
+            >
               {t("learningProfile.readTerms")}
             </button>
             {" · "}
-            <button type="button" className="cursor-pointer border-0 bg-transparent font-semibold text-primary-text hover:underline">
+            <button
+              type="button"
+              onClick={() => setLegalDoc("privacy")}
+              className="cursor-pointer border-0 bg-transparent font-semibold text-primary-text hover:underline"
+            >
               {t("learningProfile.readPolicy")}
             </button>
           </p>
@@ -277,6 +295,7 @@ export default function LearningProfileForm({ mode }: LearningProfileFormProps) 
           {isSubmitting ? t("learningProfile.saving") : t(onboarding ? "onboarding.submit" : "settings.learning.submit")}
         </Button>
       </div>
+      <LegalDocumentDialog doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </form>
   );
 }

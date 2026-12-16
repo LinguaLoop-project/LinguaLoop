@@ -121,6 +121,33 @@ class RegisterIntegrationTest {
     }
 
     @Test
+    void register_whitespaceOnlyPassword_isRejected_AC_TK_02() throws Exception {
+        // BUG-015 #152: 8 dấu cách không được chấp nhận làm mật khẩu
+        register(uniqueEmail(), "        ", "Minh", true)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[?(@.field=='password')].code").value("NotBlank"));
+
+        verify(authMailSender, never()).sendVerifyEmail(any(), any(), any());
+    }
+
+    @Test
+    void register_passwordWithoutLetterOrDigit_isRejected_AC_TK_02() throws Exception {
+        // BR-TK-02: mật khẩu phải gồm cả chữ cái lẫn chữ số
+        register(uniqueEmail(), "abcdefgh", "Minh", true)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[?(@.field=='password')].code").value("LetterAndDigit"));
+
+        register(uniqueEmail(), "12345678", "Minh", true)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[?(@.field=='password')].code").value("LetterAndDigit"));
+
+        verify(authMailSender, never()).sendVerifyEmail(any(), any(), any());
+    }
+
+    @Test
     void register_termsNotAccepted_returns400AndCreatesNothing_AC_TK_03() throws Exception {
         String email = uniqueEmail();
 

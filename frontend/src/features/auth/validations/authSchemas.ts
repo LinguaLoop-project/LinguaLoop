@@ -1,5 +1,6 @@
 import * as yup from "yup";
 import i18n from "@/i18n";
+import { hasLetterAndDigit } from "../passwordStrength";
 
 // Message là hàm để dịch lúc validate, theo ngôn ngữ đang chọn, không cố định lúc nạp module
 const msg = (key: string) => () => i18n.t(`auth:validation.${key}`);
@@ -35,9 +36,17 @@ export const registerSchema = yup.object().shape({
   password: yup
     .string()
     .required(msg("passwordCreate"))
+    // BUG-015 #152: từ chối mật khẩu chỉ gồm khoảng trắng (vẫn cho phép passphrase có dấu cách ở giữa)
+    .test("not-blank", msg("passwordBlank"), (value) => !value || value.trim().length > 0)
     .min(8, msg("passwordMin"))
+    // BR-TK-02: đồng nhất yêu cầu gồm cả chữ và số ở Đăng ký, Đặt lại và Đổi mật khẩu
+    .test("letter-and-digit", msg("passwordMix"), (value) => !value || hasLetterAndDigit(value))
     // BCrypt chỉ nhận 72 byte (backend kiểm @MaxBytes), ký tự có dấu chiếm 2-3 byte nên không đếm theo ký tự
     .test("max-bytes", msg("passwordMaxBytes"), (value) => !value || new TextEncoder().encode(value).length <= 72),
+  confirmPassword: yup
+    .string()
+    .required(msg("confirmPasswordRequired"))
+    .oneOf([yup.ref("password")], msg("passwordMismatch")),
   acceptTerms: yup
     .boolean()
     .oneOf([true], msg("termsRequired"))
@@ -63,7 +72,9 @@ export const resetPasswordSchema = yup.object().shape({
   newPassword: yup
     .string()
     .required(msg("newPasswordRequired"))
+    .test("not-blank", msg("passwordBlank"), (value) => !value || value.trim().length > 0)
     .min(8, msg("passwordMin"))
+    .test("letter-and-digit", msg("passwordMix"), (value) => !value || hasLetterAndDigit(value))
     // BCrypt chỉ nhận 72 byte (backend kiểm @MaxBytes), giống registerSchema
     .test("max-bytes", msg("passwordMaxBytes"), (value) => !value || new TextEncoder().encode(value).length <= 72),
   confirmPassword: yup

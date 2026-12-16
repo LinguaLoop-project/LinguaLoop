@@ -224,7 +224,34 @@ class PasswordIntegrationTest {
         changePassword(a.accessToken(), "{\"currentPassword\":\"%s\"}".formatted(PASSWORD))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
-                .andExpect(jsonPath("$.errors[0].code").value("NotNull"));
+                .andExpect(jsonPath("$.errors[0].code").value("NotBlank"));
+    }
+
+    @Test
+    void changePassword_whitespaceOnlyNewPassword_isValidationError_AC_TK_45() throws Exception {
+        // BUG-015 #152: 8 dấu cách không được chấp nhận làm mật khẩu mới
+        Login a = login(verifiedUser());
+
+        changePassword(a.accessToken(), body(PASSWORD, "        "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
+                .andExpect(jsonPath("$.errors[0].code").value("NotBlank"));
+    }
+
+    @Test
+    void changePassword_newPasswordWithoutLetterOrDigit_isValidationError_AC_TK_45() throws Exception {
+        // BR-TK-02: mật khẩu mới phải gồm cả chữ cái lẫn chữ số
+        Login a = login(verifiedUser());
+
+        changePassword(a.accessToken(), body(PASSWORD, "abcdefgh"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
+                .andExpect(jsonPath("$.errors[0].code").value("LetterAndDigit"));
+
+        changePassword(a.accessToken(), body(PASSWORD, "12345678"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("newPassword"))
+                .andExpect(jsonPath("$.errors[0].code").value("LetterAndDigit"));
     }
 
     @Test
