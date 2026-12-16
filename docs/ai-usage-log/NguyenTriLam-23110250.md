@@ -1203,6 +1203,18 @@
 - **Commit:** 1ff9261
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-104
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** CODE_MODIFICATION
+- **Prompt chính / yêu cầu:** Phân tích kết quả đo hiệu năng 5 API thường dùng (`GET /review/daily-plan` p95 > 27s, timeout 60s), tối ưu truy vấn SQL ở `VocabReviewRepository` và `LessonRepository`, loại bỏ gọi trùng trong `DailyReviewServiceImpl` và thêm migration chỉ mục Flyway (Issue #138, PR #139)
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/src/main/java/com/lingualoop/backend/vocab/repository/VocabReviewRepository.java` (`countDue`, `findDue`, `findNextDueAt`, `countScheduledBetween`, `countReinforce`, `findReinforce`, `VISIBLE`), `backend/src/main/java/com/lingualoop/backend/lesson/repository/LessonRepository.java` (`findCompletedLessonIds`, `findUnpracticedDictationLesson`, `findUnpracticedShadowingLesson`), `backend/src/main/java/com/lingualoop/backend/review/DailyReviewServiceImpl.java` (`plan`, `cardFrame`, `suggestionsFor`, `sentenceGuide`, `PlanCache`), `backend/src/main/resources/db/migration/V20261216_0930__perf_daily_plan_indexes.sql`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên trực tiếp chạy k6 đo trước tối ưu trên `www.lingualoop.tech` và `api.lingualoop.tech` để khoanh vùng điểm nghẽn, chạy kiểm chứng lại trên local (`GET /review/daily-plan` p95 58,9 ms, Dictation 10 VU p95 52,3 ms, 0% lỗi), yêu cầu tách nhánh riêng `fix/daily-plan-perf` và rà soát Issue #138 / PR #139. Chưa sửa thủ công mã Java/SQL AI sinh.
+- **Commit:** cae4d6cd
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
