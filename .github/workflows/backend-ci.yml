@@ -163,6 +163,7 @@ jobs:
         if: env.SONAR_TOKEN != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_GATE_WAIT: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
         run: |
           chmod +x backend/mvnw
           cd backend
@@ -170,9 +171,10 @@ jobs:
           # (property sonar.coverage.jacoco.xmlReportPaths trong pom) để hiện coverage.
           # Tên đầy đủ vì cùng lý do với SpotBugs ở trên.
           # qualitygate.wait: chờ SonarCloud chấm Quality Gate, gate Failed thì job đỏ
-          # (quá 300 giây chưa có kết quả cũng tính là đỏ).
+          # (quá 300 giây chưa có kết quả cũng tính là đỏ). Chỉ chờ ở PR và main:
+          # gói SonarCloud miễn phí không cho đọc gate của nhánh khác main (vd develop).
           ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
+            -Dsonar.qualitygate.wait="$SONAR_GATE_WAIT" -Dsonar.qualitygate.timeout=300
 
       - name: Cảnh báo khi bỏ qua SonarCloud
         if: env.SONAR_TOKEN == ''
