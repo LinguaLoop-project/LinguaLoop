@@ -61,6 +61,7 @@ Mỗi lỗi gắn thêm một nhãn `severity:blocker|critical|major|minor` và 
 | BUG-011 | Gợi ý bản dịch báo lỗi nhưng vẫn trừ credit | Critical | Đã sửa | P1 | Kế | AC-BH-74, AC-BH-91, AC-BH-108 | #79 | LessonManageApiIntegrationTest.suggest_failsAfterTranslation_chargesNothing_AC_BH_74; SentenceTranslatorTest.stops_before_the_total_timeout_and_keeps_the_translated_part_AC_BH_108; errors.test.ts "BUG-011 #79 · AC-BH-91" | 2026-11-26 | — |
 | BUG-012 | Học viên vẫn thấy chủ đề chưa có bài học đã xuất bản | Major | Mới | P2 | Lâm | AC-CD-05 | #78 | — | 2026-11-25 | — |
 | BUG-013 | Tạo bài từ YouTube hiện thông báo thành công giả thay vì báo chưa triển khai | Minor | Đóng | P2 | Lâm | N/A | #130 | — (chưa có test hồi quy) | 2026-12-09 | 2026-12-09 |
+| BUG-014 | API GET /review/daily-plan phản hồi chậm (p95 > 27s) và có thể timeout 60s | Major | Đóng | P1 | Lâm | N/A (p95 ≤ 1s; UC-HT-05) | #138 | DailyReviewApiIntegrationTest; perf/k6/core-5-apis.js (p95 51,1s → 803,5ms) | 2026-12-16 | 2026-12-16 |
 
 <!-- Mẫu một dòng (đổi XXX thành số thứ tự, ví dụ BUG-001). Giữ nguyên thứ tự 4 cột đầu vì script báo cáo đọc theo vị trí:
 | BUG-XXX | Đăng nhập sai 5 lần không khóa | Critical | Đóng | P1 | Kế | AC-TK-13 | #123 | LoginIntegrationTest.login_fifthWrongPassword_locksAccountFor15Minutes_AC_TK_13 | 2026-11-01 | 2026-11-02 |

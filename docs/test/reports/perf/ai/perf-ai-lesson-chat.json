@@ -1,0 +1,217 @@
+{
+  "feature": "lesson_chat",
+  "title": "Thực hành với AI theo bài — chat chữ (20 lượt tuần tự)",
+  "measuredAt": "2026-12-16T08:03:19.405Z",
+  "siteUrl": "https://www.lingualoop.tech",
+  "apiBase": "https://www.lingualoop.tech/api/v1",
+  "passed": true,
+  "stats": {
+    "total": 20,
+    "okCount": 20,
+    "failCount": 0,
+    "errorRate": 0,
+    "p50Ms": 4778.25,
+    "p95Ms": 11504.3,
+    "avgMs": 5715.21,
+    "minMs": 2277.6,
+    "maxMs": 18007.7
+  },
+  "checks": [
+    {
+      "label": "Thời gian phản hồi chat chữ AI (p95)",
+      "threshold": "≤ 15.00 s (15000 ms)",
+      "actual": "11.50 s (11504.3 ms)",
+      "passed": true
+    },
+    {
+      "label": "Tỉ lệ lỗi / quá thời gian chờ",
+      "threshold": "≤ 2.00%",
+      "actual": "0.00% (0/20)",
+      "passed": true
+    }
+  ],
+  "lessonId": "455a3041-7c05-47f9-9320-4b1d0371d139",
+  "sessionCount": 3,
+  "samples": [
+    {
+      "run": 1,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 6925.2,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 2,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 5804.2,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 3,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 2427,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 4,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 3080.8,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 5,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 5869.3,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 6,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 2902.6,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 7,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 8676.6,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 8,
+      "sessionNo": 1,
+      "ok": true,
+      "status": 200,
+      "durationMs": 11504.3,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 9,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 3661,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 10,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 4004.5,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 11,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 2277.6,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 12,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 4650.4,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 13,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 3646.9,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 14,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 8362.6,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 15,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 7029,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 16,
+      "sessionNo": 2,
+      "ok": true,
+      "status": 200,
+      "durationMs": 18007.7,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 17,
+      "sessionNo": 3,
+      "ok": true,
+      "status": 200,
+      "durationMs": 4906.1,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 18,
+      "sessionNo": 3,
+      "ok": true,
+      "status": 200,
+      "durationMs": 2751.5,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 19,
+      "sessionNo": 3,
+      "ok": true,
+      "status": 200,
+      "durationMs": 2499.7,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 20,
+      "sessionNo": 3,
+      "ok": true,
+      "status": 200,
+      "durationMs": 5317.2,
+      "timedOut": false,
+      "error": null
+    }
+  ]
+}

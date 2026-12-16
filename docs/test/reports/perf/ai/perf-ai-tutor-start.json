@@ -1,0 +1,219 @@
+{
+  "feature": "tutor_session",
+  "title": "Phiên gia sư AI theo câu bắt đầu nói (20 phiên tuần tự, Gemini Live)",
+  "measuredAt": "2026-12-16T08:41:51.492Z",
+  "siteUrl": "https://www.lingualoop.tech",
+  "apiBase": "https://www.lingualoop.tech/api/v1",
+  "passed": true,
+  "stats": {
+    "total": 20,
+    "okCount": 20,
+    "failCount": 0,
+    "errorRate": 0,
+    "p50Ms": 3811.5,
+    "p95Ms": 4569,
+    "avgMs": 4014.2,
+    "minMs": 3240,
+    "maxMs": 8054
+  },
+  "checks": [
+    {
+      "label": "Tỉ lệ phiên gia sư bắt đầu nói trong ≤ 15.00 s",
+      "threshold": "≥ 95.00%",
+      "actual": "100.00% (20/20)",
+      "passed": true
+    },
+    {
+      "label": "Thời gian bắt đầu nói p95 (báo cáo bổ sung)",
+      "threshold": "≤ 15.00 s",
+      "actual": "4.57 s (4569.0 ms)",
+      "passed": true
+    }
+  ],
+  "lessonId": "455a3041-7c05-47f9-9320-4b1d0371d139",
+  "withinCount": 20,
+  "withinRate": 1,
+  "startLimitMs": 15000,
+  "samples": [
+    {
+      "run": 1,
+      "sessionId": "aa3c0fb3-c6c5-409c-ac0d-793ae2e03fa4",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 8054,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 2,
+      "sessionId": "f2c1cad3-a7c4-4ef5-9856-7f1a6a374f94",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3821,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 3,
+      "sessionId": "aa3e1385-f8ba-4a20-aa21-3e74d6f7cfaf",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3831,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 4,
+      "sessionId": "55a6e141-7327-439d-9c24-b74577587ca7",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 4569,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 5,
+      "sessionId": "5fd7e157-661b-4ce6-b498-3bd62dc40f5b",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3332,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 6,
+      "sessionId": "2274cd70-d3d7-4a52-8403-126c1cd55a1e",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 4364,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 7,
+      "sessionId": "656ad6ad-4b3c-41c8-9c6a-73c8958b65f7",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3489,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 8,
+      "sessionId": "d06bf3fc-8a3c-4d50-abf8-60db00720516",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3863,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 9,
+      "sessionId": "f0e785fe-c299-4b3d-b09a-b3d3d10819b7",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3799,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 10,
+      "sessionId": "2a49dd2a-a955-4338-9f5a-e5073b20913f",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3708,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 11,
+      "sessionId": "3f4c3d13-d7a9-4e4b-8628-c0eb1d7c1a91",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3634,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 12,
+      "sessionId": "3bd8753b-b9d2-454e-9d4a-624dc757137b",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 4018,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 13,
+      "sessionId": "fbc27a64-d4ae-497d-ab93-b9730b9dbcf7",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3849,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 14,
+      "sessionId": "82b32c01-da6e-4b94-a507-b462461622a6",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3633,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 15,
+      "sessionId": "771994fa-d2fc-40f2-abc8-590ff2a3b401",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3267,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 16,
+      "sessionId": "9b8b17a7-d305-4118-87c8-e88c2553021d",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3802,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 17,
+      "sessionId": "6afb3c78-12e7-42c5-80a7-b5a44fc7cab9",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3931,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 18,
+      "sessionId": "505b2e22-c3a1-4033-96b5-46ac70d583f3",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3763,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 19,
+      "sessionId": "195b3f88-a105-4bbd-9062-a23eef71e578",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 4317,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "run": 20,
+      "sessionId": "7f14990d-dd31-4328-929a-438c4eb8cb38",
+      "ok": true,
+      "withinLimit": true,
+      "durationMs": 3240,
+      "timedOut": false,
+      "error": null
+    }
+  ]
+}
