@@ -8,6 +8,7 @@ import { usePlayer } from "@/features/dictation/usePlayer";
 import { useSkipSentence } from "../hooks";
 import type { PlanSentence, SentenceOutcome } from "../types";
 import DictationReviewStep from "./DictationReviewStep";
+import ReviewShortcutsPopover from "./ReviewShortcutsPopover";
 import ShadowingReviewStep from "./ShadowingReviewStep";
 import type { StepOutcome } from "./stepTypes";
 
@@ -64,9 +65,12 @@ export default function SentenceReviewFlow({ sentences, index, onFinished }: Sen
             {sentence.lessonTitle}
           </Link>
         </div>
-        <span className="rounded-full bg-bg-elevated px-2.5 py-0.5 text-xs font-semibold tabular-nums text-text-muted">
-          {index + 1}/{sentences.length}
-        </span>
+        <div className="flex items-center gap-2">
+          <ReviewShortcutsPopover mode={sentence.mode} />
+          <span className="rounded-full bg-bg-elevated px-2.5 py-0.5 text-xs font-semibold tabular-nums text-text-muted">
+            {index + 1}/{sentences.length}
+          </span>
+        </div>
       </div>
 
       <div className={`grid grid-cols-1 items-start gap-5 ${hideVideo ? "" : "lg:grid-cols-[minmax(320px,5fr)_minmax(0,7fr)]"}`}>

@@ -113,14 +113,21 @@
   },
   "shortcuts": {
     "label": "Phím tắt",
-    "listen": "Nghe / nghe lại",
+    "open": "Phím tắt",
+    "ctrlKey": "Ctrl (nhả ra)",
+    "listen": "Phát / phát lại",
     "listenModel": "Nghe mẫu",
     "submit": "Kiểm tra",
+    "submitOrNext": "Kiểm tra · câu tiếp",
+    "newline": "Xuống dòng",
     "retry": "Thử lại",
+    "retryResult": "Thử lại (màn kết quả)",
     "next": "Câu tiếp theo",
     "skip": "Bỏ qua",
+    "skipOrNext": "Bỏ qua · câu tiếp",
     "record": "Đọc theo",
     "recordAgain": "Đọc lại",
+    "recordToggle": "Đọc theo · dừng và chấm",
     "stop": "Dừng và chấm"
   },
   "errors": {
