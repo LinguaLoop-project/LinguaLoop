@@ -1275,6 +1275,18 @@
 - **Commit:** 319afaff, 7d225aa7
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-110
+
+- **Ngày:** 2026-12-17
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Giải quyết Issue `#140` (cấu hình `realtimeInputConfig.automaticActivityDetection` với `END_SENSITIVITY_LOW` và `silenceDurationMs = 2000` trong `GeminiLiveTokenIssuer.liveConfig` để gia sư AI không cắt ngang khi học viên ngừng ~1,5 giây suy nghĩ hoặc nói liền 2 câu) và Issue `#141` (hiển thị nút Lưu / Thêm vào bộ ngay trên bản gọn `WordDictionarySection` cho câu Shadowing đã chấm, gắn `WordSourceProvider` vào `WordDetail`, thêm dấu hiệu bấm được và gợi ý ở câu chưa chấm); cập nhật SRS `BR-AI-06`, `UC-AI-01/02`, `BR-SH-25`, `UC-SH-01/02`
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/.../tutor/GeminiLiveTokenIssuer.java` (`liveConfig`), `GeminiLiveTokenIssuerTest.java`; `frontend/src/features/dictionary/{utils.ts,utils.test.ts,index.ts}`, `frontend/src/features/shadowing/components/{WordDictionarySection.tsx,SentenceWords.tsx,ShadowingPractice.tsx}`, `frontend/src/i18n/locales/{vi,en}/pages.json`; `docs/srs/AI-thuc-hanh-voi-ai/{quy-tac-nghiep-vu,usecase}.md`, `docs/srs/SH-shadowing/{quy-tac-nghiep-vu,usecase}.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên đối chiếu phản hồi khảo sát người dùng vòng 1 (`#140`, `#141`), kiểm tra SDK `google-genai 1.78.0` để chọn ngưỡng 2000 ms + `END_SENSITIVITY_LOW` và đảm bảo lưu từ từ câu đã chấm tuân thủ `BR-HT-01` (lưu theo từ gốc `lemma`) và `BR-HT-03` (gắn `sentenceId`).
+- **Commit:** 3b049391
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
