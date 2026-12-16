@@ -1,0 +1,19 @@
+{
+  "name": "lingualoop-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E / UI test suite for LinguaLoop",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test tests/auth",
+    "test:student": "playwright test tests/student",
+    "test:teacher": "playwright test tests/teacher",
+    "test:admin": "playwright test tests/admin",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

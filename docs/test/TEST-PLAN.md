@@ -38,7 +38,7 @@
 | Integration | Service + repository + PostgreSQL thật | Spring Boot Test, Testcontainers (PostgreSQL) | `*IntegrationTest.java` | Có |
 | API | Hợp đồng endpoint, mã lỗi, phân quyền | MockMvc / Spring Boot Test, WireMock cho dịch vụ ngoài | `*/controller/*IntegrationTest.java` | Có một phần |
 | Frontend unit | Hàm tiện ích, store, hook | Vitest | `frontend/src/**/*.test.ts` | Có, độ phủ thấp |
-| E2E / UI | Luồng người dùng trên trình duyệt | Playwright | `e2e/` | **[Cần bổ sung]** |
+| E2E / UI | Luồng người dùng trên trình duyệt | Playwright | `e2e/` | Có (9 file, 25 test case phủ 12 UC tiêu biểu) |
 | Phi chức năng | Bảo mật, hiệu năng | `SecurityIntegrationTest`, k6 hoặc JMeter | `backend/src/test/.../security`, `perf/` | Bảo mật: có. Hiệu năng: **[Cần bổ sung]** |
 | Tích hợp dịch vụ ngoài | Gọi Azure, Gemini thật | JUnit (`*ExternalTest`) | `backend/src/test/**` | Có, chạy tay, không thuộc CI |
 
