@@ -411,10 +411,11 @@
 					<effort>Max</effort>
 					<!-- Low: báo cả cảnh báo mức thấp -> thấy được nhiều vấn đề nhất. -->
 					<threshold>Low</threshold>
-					<!-- false: SpotBugs tìm thấy lỗi thì VẪN không chặn build.
-					     Giai đoạn đầu dùng SpotBugs như công cụ tham khảo; khi đã
-					     dọn hết cảnh báo thì đổi thành true để nó thành cổng chặn. -->
-					<failOnError>false</failOnError>
+					<!-- true + failThreshold High: có cảnh báo mức High thì build đỏ
+					     (tương ứng Blocker/Critical trong rubric). Cảnh báo Medium/Low
+					     vẫn ghi vào báo cáo để dọn dần nhưng không chặn. -->
+					<failOnError>true</failOnError>
+					<failThreshold>High</failThreshold>
 					<xmlOutput>true</xmlOutput>
 				</configuration>
 			</plugin>

@@ -145,7 +145,7 @@ jobs:
           chmod +x backend/mvnw
           cd backend
           # spotbugs:check đọc file .class nên phải compile trước.
-          # Plugin cấu hình failOnError=false trong pom -> chỉ báo cáo, không chặn build.
+          # Pom đặt failOnError=true, failThreshold=High -> có cảnh báo mức High thì job đỏ.
           # Gọi bằng tên đầy đủ (groupId:artifactId:goal, phiên bản lấy từ pom): tên ngắn "spotbugs" khiến Maven tải
           # maven-metadata.xml của từng nhóm plugin từ Maven Central để dò nhóm, và hỏng khi bị chặn (429).
           ./mvnw -B compile com.github.spotbugs:spotbugs-maven-plugin:check
@@ -169,7 +169,10 @@ jobs:
           # Chạy verify trước để có báo cáo JaCoCo XML; Sonar đọc file đó
           # (property sonar.coverage.jacoco.xmlReportPaths trong pom) để hiện coverage.
           # Tên đầy đủ vì cùng lý do với SpotBugs ở trên.
-          ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          # qualitygate.wait: chờ SonarCloud chấm Quality Gate, gate Failed thì job đỏ
+          # (quá 300 giây chưa có kết quả cũng tính là đỏ).
+          ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
 
       - name: Cảnh báo khi bỏ qua SonarCloud
         if: env.SONAR_TOKEN == ''
@@ -285,8 +288,9 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           format: table
-          # exit-code 0 = CHỈ CẢNH BÁO, chưa chặn build.
-          exit-code: "0"
+          # exit-code 1: có CVE HIGH/CRITICAL đã có bản vá thì job đỏ.
+          # Bước SARIF bên dưới có if: always() nên báo cáo vẫn được xuất.
+          exit-code: "1"
 
       - name: Trivy — xuất báo cáo SARIF
         if: always()

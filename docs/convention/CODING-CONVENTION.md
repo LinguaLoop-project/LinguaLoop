@@ -107,8 +107,9 @@ Tách theo tác nhân trong cùng feature:
 
 ### 2.7 Static analysis
 
-- SpotBugs chạy ở job lint, hiện `failOnError=false` (chỉ cảnh báo, chưa chặn build) — vẫn phải đọc report và dọn dần, không để tích tồn warning.
-- SonarCloud chạy khi có `SONAR_TOKEN` — code mới không được hạ Quality Gate (thêm code smell/duplication mới coi như lỗi cần sửa trước khi merge).
+- SpotBugs chạy ở job lint với `failOnError=true`, `failThreshold=High`: cảnh báo mức High chặn build; Medium/Low chỉ ghi vào report nhưng vẫn phải đọc và dọn dần, không để tích tồn warning.
+- SonarCloud (backend và frontend, hai project riêng) chạy khi có `SONAR_TOKEN` với `sonar.qualitygate.wait=true`: Quality Gate Failed thì job đỏ, PR không merge được.
+- Trivy (job bảo mật) chặn build khi có CVE mức HIGH/CRITICAL đã có bản vá trong dependency backend hoặc frontend.
 
 ## 3. Frontend (React 19 + TypeScript + Vite + Tailwind 4)
 
