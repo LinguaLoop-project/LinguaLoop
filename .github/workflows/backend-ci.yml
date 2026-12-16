@@ -145,7 +145,7 @@ jobs:
           chmod +x backend/mvnw
           cd backend
           # spotbugs:check đọc file .class nên phải compile trước.
-          # Plugin cấu hình failOnError=false trong pom -> chỉ báo cáo, không chặn build.
+          # Pom đặt failOnError=true, failThreshold=High -> có cảnh báo mức High thì job đỏ.
           # Gọi bằng tên đầy đủ (groupId:artifactId:goal, phiên bản lấy từ pom): tên ngắn "spotbugs" khiến Maven tải
           # maven-metadata.xml của từng nhóm plugin từ Maven Central để dò nhóm, và hỏng khi bị chặn (429).
           ./mvnw -B compile com.github.spotbugs:spotbugs-maven-plugin:check
@@ -163,13 +163,18 @@ jobs:
         if: env.SONAR_TOKEN != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_GATE_WAIT: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
         run: |
           chmod +x backend/mvnw
           cd backend
           # Chạy verify trước để có báo cáo JaCoCo XML; Sonar đọc file đó
           # (property sonar.coverage.jacoco.xmlReportPaths trong pom) để hiện coverage.
           # Tên đầy đủ vì cùng lý do với SpotBugs ở trên.
-          ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          # qualitygate.wait: chờ SonarCloud chấm Quality Gate, gate Failed thì job đỏ
+          # (quá 300 giây chưa có kết quả cũng tính là đỏ). Chỉ chờ ở PR và main:
+          # gói SonarCloud miễn phí không cho đọc gate của nhánh khác main (vd develop).
+          ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.qualitygate.wait="$SONAR_GATE_WAIT" -Dsonar.qualitygate.timeout=300
 
       - name: Cảnh báo khi bỏ qua SonarCloud
         if: env.SONAR_TOKEN == ''
@@ -297,8 +302,9 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           format: table
-          # exit-code 0 = CHỈ CẢNH BÁO, chưa chặn build.
-          exit-code: "0"
+          # exit-code 1: có CVE HIGH/CRITICAL đã có bản vá thì job đỏ.
+          # Bước SARIF bên dưới có if: always() nên báo cáo vẫn được xuất.
+          exit-code: "1"
 
       - name: Trivy — xuất báo cáo SARIF
         if: always()
@@ -382,7 +388,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   # ===========================================================================
-  # JOB 6 — TRIỂN KHAI STAGING
+  # JOB 6 — TRIỂN KHAI PRODUCTION
   # Chỉ chạy khi push vào main. PR không bao giờ deploy: PR từ fork có thể
   # chứa mã lạ, và secrets không nên lộ cho fork.
   # Backend chạy bằng docker compose trên VPS (/opt/lingualoop). Job SSH vào
@@ -391,20 +397,20 @@ jobs:
   # tag ảnh. Script kiểm tag, ghi IMAGE_TAG vào .env rồi pull + up backend.
   # ===========================================================================
   deploy:
-    name: "6 · Triển khai staging"
+    name: "6 · Triển khai production"
     runs-on: ubuntu-latest
     needs: docker
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     # Hai lần merge liền nhau không deploy chồng lên nhau; lần sau chờ lần trước.
     concurrency:
-      group: deploy-staging
+      group: deploy-production
       cancel-in-progress: false
     environment:
-      name: staging
-      url: ${{ vars.STAGING_URL }}
+      name: backend-production
+      url: ${{ vars.PRODUCTION_URL }}
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
-      STAGING_URL: ${{ vars.STAGING_URL }}
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
     steps:
       - name: Cảnh báo khi chưa cấu hình VPS
         if: env.VPS_HOST == ''
@@ -429,23 +435,23 @@ jobs:
           ssh -o BatchMode=yes -o ConnectTimeout=20 "$VPS_USER@$VPS_HOST" "$TAG"
 
       - name: Kiểm tra /actuator/health
-        if: env.VPS_HOST != '' && env.STAGING_URL != ''
+        if: env.VPS_HOST != '' && env.PRODUCTION_URL != ''
         run: |
           # Container mới cần thời gian khởi động (Flyway, Hibernate).
           # Poll tối đa 20 lần x 15s = 5 phút rồi mới kết luận thất bại.
           for i in $(seq 1 20); do
-            body=$(curl -sS --max-time 10 "$STAGING_URL/actuator/health" || true)
+            body=$(curl -sS --max-time 10 "$PRODUCTION_URL/actuator/health" || true)
             echo "Lần $i: $body"
             # Actuator trả {"status":"UP"} khi ứng dụng sẵn sàng nhận request.
             if echo "$body" | grep -q '"status":"UP"'; then
-              echo "Staging đã UP."
+              echo "Production đã UP."
               exit 0
             fi
             sleep 15
           done
-          echo "::error::Staging không UP sau 5 phút."
+          echo "::error::Production không UP sau 5 phút."
           exit 1
 
-      - name: Cảnh báo khi thiếu STAGING_URL
-        if: env.VPS_HOST != '' && env.STAGING_URL == ''
-        run: echo "::notice::Đã deploy lên VPS nhưng bỏ qua health check vì chưa có variable STAGING_URL."
+      - name: Cảnh báo khi thiếu PRODUCTION_URL
+        if: env.VPS_HOST != '' && env.PRODUCTION_URL == ''
+        run: echo "::notice::Đã deploy lên VPS nhưng bỏ qua health check vì chưa có variable PRODUCTION_URL."

@@ -125,6 +125,8 @@ app:
     max-duration: 15m
     translate-batch-size: 20
     translate-timeout: 30s
+    # Tổng thời gian một lần gợi ý dịch, nhỏ hơn thời gian client chờ (3 phút) để không trừ credit cho kết quả client không nhận
+    translate-total-timeout: 2m
     thinking-level: ${GEMINI_THINKING_LEVEL:low}
   shadowing:
     # Hạn mức lượt chấm phát âm của mỗi người (BR-SH-24), tính chung shadowing và Phiên gia sư

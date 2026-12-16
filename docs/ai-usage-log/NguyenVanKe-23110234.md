@@ -755,6 +755,18 @@
 - **Commit:** a37d7dc, e4da7eb
 - **Lỗi liên quan:** NONE
 
+### AI-KE-066
+
+- **Ngày:** 2026-12-13
+- **Công cụ AI / model:** Claude Code (Opus 5.5)
+- **Phạm vi (`Scope`):** LESSON
+- **Loại công việc (`Task Type`):** DEBUGGING
+- **Prompt chính / yêu cầu:** Sửa #79 (BUG-011): gợi ý bản dịch báo lỗi nhưng vẫn trừ credit (phạm vi phụ: FRONTEND, TESTING)
+- **Vị trí code do AI sinh (`file:hàm`):** `lesson/service/LessonSuggestionServiceImpl.java:suggest`, `:charge`; `lesson/transcript/SentenceTranslator.java:translate`; `config/LessonImportProperties.java` (`translateTotalTimeout`); `src/features/lesson/manage/errors.ts:suggestErrorMessage`; `src/features/lesson/manage/components/SuggestDialog.tsx:SuggestDialog`; `src/features/lesson/manage/components/LessonWorkspace.tsx:LessonWorkspace`; test `LessonManageApiIntegrationTest.suggest_failsAfterTranslation_chargesNothing_AC_BH_74`, `SentenceTranslatorTest.stops_before_the_total_timeout_and_keeps_the_translated_part_AC_BH_108`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Kế viết sẵn `src/features/lesson/manage/errors.test.ts`; chốt trừ credit là bước cuối và chỉ trả phần đã dịch khi vượt giới hạn thời gian.
+- **Commit:** 6a01e65
+- **Lỗi liên quan:** AI-ERR-KE-005
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
@@ -825,18 +837,18 @@ Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit 
 
 ### AI-ERR-KE-005
 
-- **Liên kết bản ghi AI:** AI-KE-050, AI-KE-047
+- **Liên kết bản ghi AI:** AI-KE-050, AI-KE-047, AI-KE-066
 - **Loại lỗi (`Error Type`):** LOGIC_ERROR
 - **Ngày phát hiện:** 2026-11-26
-- **Đầu ra sai/thiếu sót và bối cảnh:** Khi nối gợi ý bản dịch (UC-BH-10) vào ví credit, AI gọi `credits.charge(...)` ngay sau khi Gemini dịch xong. Lệnh trừ chạy trong giao dịch riêng của `CreditServiceImpl.charge` và commit trước khi tạo IPA, dựng response và gửi về client. Bản dịch gợi ý không được lưu ở server, chỉ nằm trong response. Vì vậy request không về tới client (client hết thời gian chờ, mất kết nối, lỗi 500 sau khi đã trừ) thì giáo viên mất credit mà không nhận được bản dịch nào. AI cũng không giới hạn tổng thời gian dịch ở backend so với `SUGGEST_TIMEOUT_MS` (3 phút) của frontend: mỗi lô 20 câu có thể mất tới khoảng 61 giây, bài trên khoảng 60 câu có thể vượt timeout của client. Timeout còn hiện câu "Mất kết nối, chưa lưu được", khiến giáo viên bấm "Thử lại" và bị trừ lần hai. Vi phạm BR-BH-14 ("Lỗi do hệ thống thì không trừ credit"), AC-BH-74, AC-BH-91.
+- **Đầu ra sai/thiếu sót và bối cảnh:** Khi nối gợi ý bản dịch (UC-BH-10) vào ví credit, AI gọi `credits.charge(...)` ngay sau khi Gemini dịch xong. Lệnh trừ chạy trong giao dịch riêng của `CreditServiceImpl.charge` và commit trước khi tạo IPA, dựng response và gửi về client. Bản dịch gợi ý không được lưu ở server, chỉ nằm trong response. Vì vậy request không về tới client (client hết thời gian chờ, mất kết nối, lỗi 500 sau khi đã trừ) thì giáo viên mất credit mà không nhận được bản dịch nào. AI cũng không giới hạn tổng thời gian dịch ở backend so với `SUGGEST_TIMEOUT_MS` (3 phút) của frontend: mỗi lô 20 câu có thể mất tới khoảng 61 giây, bài trên khoảng 60 câu có thể vượt timeout của client. Timeout còn hiện câu "Mất kết nối, chưa lưu được", khiến giáo viên bấm "Thử lại" và bị trừ lần hai. Vi phạm BR-BH-20 ("Lỗi do hệ thống thì không trừ credit"), AC-BH-74, AC-BH-91.
 - **Vị trí (`file:hàm`):** `lesson/service/LessonSuggestionServiceImpl.java:translate`, `:suggest`; `credit/service/CreditServiceImpl.java:charge`; `src/features/lesson/manage/api.ts:SUGGEST_TIMEOUT_MS`; `src/features/lesson/manage/errors.ts:errorMessage`
 - **Nguyên nhân phân tích:** AI coi việc dịch xong là đã giao kết quả cho giáo viên, nên đặt bước trừ credit ngay sau lời gọi AI theo mẫu của tạo bài từ YouTube. Ở tạo bài, `TeacherLessonImportServiceImpl.create` lưu bài Nháp trước rồi mới trừ, nên mất response thì bài vẫn còn. Gợi ý dịch không có bước lưu tương đương, AI không nhận ra khác biệt này. AI cũng đặt timeout ở frontend (dcb98f8) mà không đối chiếu với thời gian tối đa của các lô dịch ở backend.
-- **Cách phát hiện / bằng chứng:** Kế chạy thử gợi ý dịch thì thấy báo lỗi nhưng số dư vẫn giảm. Tái hiện ngày 2026-11-26: tạm hạ `SUGGEST_TIMEOUT_MS` xuống 3 giây, gợi ý dịch cho bài 53 câu. Giao diện báo "Mất kết nối, chưa lưu được. Hãy thử lại.", không câu nào được điền. Backend vẫn chạy hết 3 lô Gemini rồi ghi `ai_usage_logs` dòng `success`, 2139 token vào, 2542 token ra, `credits_charged` 53, lúc 09:36:21Z (6 ms sau lô cuối). Ghi BUG-004 (#79).
-- **Cách sửa:** Chưa sửa. Hướng sửa: `suggest` dịch, tạo IPA và dựng response trước, `charge` là bước cuối; thêm giới hạn tổng thời gian dịch nhỏ hơn timeout của client; thông báo riêng cho timeout của gợi ý dịch.
+- **Cách phát hiện / bằng chứng:** Kế chạy thử gợi ý dịch thì thấy báo lỗi nhưng số dư vẫn giảm. Tái hiện ngày 2026-11-26: tạm hạ `SUGGEST_TIMEOUT_MS` xuống 3 giây, gợi ý dịch cho bài 53 câu. Giao diện báo "Mất kết nối, chưa lưu được. Hãy thử lại.", không câu nào được điền. Backend vẫn chạy hết 3 lô Gemini rồi ghi `ai_usage_logs` dòng `success`, 2139 token vào, 2542 token ra, `credits_charged` 53, lúc 09:36:21Z (6 ms sau lô cuối). Ghi BUG-011 (#79).
+- **Cách sửa:** `suggest` dịch, tạo IPA và dựng response trước, `charge` là bước cuối. `SentenceTranslator.translate` dừng trước lô có thể vượt `translate-total-timeout` (2 phút, nhỏ hơn 3 phút của client), giữ phần đã dịch, trả `AI_FAILED`. Frontend dùng `suggestErrorMessage` cho timeout của gợi ý dịch, không cho đóng hộp thoại và khóa các câu đang chờ.
 - **Commit gây ra lỗi (đưa đầu ra AI vào code):** dcb98f8, b28a11e
-- **Commit sửa (bắt buộc, khác commit trên):** Chưa có (chưa tính vào mốc ≥ 5 lỗi cho tới khi có commit sửa)
-- **Kiểm chứng sau sửa:** Chưa có.
-- **Trạng thái (`Error Status`):** INVESTIGATING
+- **Commit sửa (bắt buộc, khác commit trên):** 6a01e65
+- **Kiểm chứng sau sửa:** `LessonManageApiIntegrationTest.suggest_failsAfterTranslation_chargesNothing_AC_BH_74` fail trên code cũ (`expected: 100 but was: 99`), pass sau khi sửa; `SentenceTranslatorTest.stops_before_the_total_timeout_and_keeps_the_translated_part_AC_BH_108` và `errors.test.ts` pass.
+- **Trạng thái (`Error Status`):** VERIFIED
 
 ## 3. Bằng chứng bổ sung (nếu cần)
 
