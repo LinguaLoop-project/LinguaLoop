@@ -2,18 +2,18 @@
 
 > Nguồn AC: `docs/srs/XL-xu-ly-bao-cao/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 62 AC, 14 đã có test, 27 một phần, 21 thiếu.
+Tổng hợp: 62 AC, 22 đã có test, 22 một phần, 18 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
-| AC-XL-01 | Giáo viên chỉ thấy báo cáo lỗi nội dung của mình | UC-XL-01 | D, A | ReportReviewApiIntegrationTest.list_teacher_seesOnlyOwnContentErrorsWaitingTeacher_AC_XL_01 (chưa test giao diện) | Một phần |
-| AC-XL-02 | Quản trị viên thấy mọi báo cáo | UC-XL-01 |  |  | Thiếu |
+| AC-XL-01 | Giáo viên chỉ thấy báo cáo lỗi nội dung của mình | UC-XL-01 | D, A | ReportReviewApiIntegrationTest.list_teacher_seesOnlyOwnContentErrorsWaitingTeacher_AC_XL_01; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
+| AC-XL-02 | Quản trị viên thấy mọi báo cáo | UC-XL-01 | D | `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-03 | Lọc theo lý do và trạng thái | UC-XL-01 |  |  | Thiếu |
 | AC-XL-04 | Tìm theo tên bài học hoặc bộ thẻ | UC-XL-01 |  |  | Thiếu |
 | AC-XL-05 | Sắp xếp chờ lâu nhất | UC-XL-01 |  |  | Thiếu |
 | AC-XL-06 | Phân trang danh sách báo cáo | UC-XL-01 |  |  | Thiếu |
 | AC-XL-07 | Gộp báo cáo trùng và xem chi tiết cả nhóm | UC-XL-01 | D | ReportReviewApiIntegrationTest.list_groupsDuplicatesAndDetailShowsSnapshot_AC_XL_07; `frontend/src/features/report/reportForm.test.ts` | Đã có |
-| AC-XL-08 | Chỉ Quản trị viên thấy tên người báo | UC-XL-01 | D, A | ReportReviewApiIntegrationTest.detail_onlyAdminSeesReporterNameAndStats_AC_XL_08_AC_XL_10 (chưa test giao diện) | Một phần |
+| AC-XL-08 | Chỉ Quản trị viên thấy tên người báo | UC-XL-01 | D, A | ReportReviewApiIntegrationTest.detail_onlyAdminSeesReporterNameAndStats_AC_XL_08_AC_XL_10; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-09 | Quản trị viên lọc theo giáo viên chủ | UC-XL-01 | D | ReportReviewApiIntegrationTest.list_adminFiltersByOwner_andListsOwners_AC_XL_09 | Đã có |
 | AC-XL-10 | Quản trị viên phát hiện và lọc theo học viên đã báo | UC-XL-01 | D | ReportReviewApiIntegrationTest.detail_onlyAdminSeesReporterNameAndStats_AC_XL_08_AC_XL_10; ReportReviewApiIntegrationTest.list_adminFrequentRejectedFilter_needsFiveRejected_AC_XL_10; `frontend/src/features/report/reportForm.test.ts` | Đã có |
 | AC-XL-11 | Nhãn và bộ lọc "Quá hạn" | UC-XL-01 | D | ReportReviewApiIntegrationTest.list_overdueAfterSevenDays_AC_XL_11; `frontend/src/features/report/reportForm.test.ts` | Đã có |
@@ -22,7 +22,7 @@ Tổng hợp: 62 AC, 14 đã có test, 27 một phần, 21 thiếu.
 | AC-XL-14 | Xem nội dung bị báo | UC-XL-01 | D | ReportReviewApiIntegrationTest.detail_cardIncludesImageForPreview_sentenceHasNone_AC_XL_14 (chưa test giao diện xem nội dung bị báo và quay lại chi tiết báo cáo) | Một phần |
 | AC-XL-15 | Báo cáo lỗi không có giáo viên xử lý | UC-XL-01 | D | ReportReviewApiIntegrationTest.list_adminNoHandlerFilter_includesLockedTeachersReports_AC_XL_15; `frontend/src/features/report/reportForm.test.ts` (chưa test hai thao tác ở trang chi tiết và luồng giao nội dung cho giáo viên) | Một phần |
 | AC-XL-16 | Bài học chứa nội dung bị báo đã bị xóa | UC-XL-01 |  |  | Thiếu |
-| AC-XL-17 | Sửa theo báo cáo thành công | UC-XL-02 | D | ReportReviewApiIntegrationTest.resolve_afterFixingField_closesWholeGroup_AC_XL_17_AC_XL_18 (chưa test giao diện) | Một phần |
+| AC-XL-17 | Sửa theo báo cáo thành công | UC-XL-02 | D | ReportReviewApiIntegrationTest.resolve_afterFixingField_closesWholeGroup_AC_XL_17_AC_XL_18; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-18 | Xử lý cả các báo cáo trùng | UC-XL-02 | D | ReportReviewApiIntegrationTest.resolve_afterFixingField_closesWholeGroup_AC_XL_17_AC_XL_18 (chưa test giao diện) | Một phần |
 | AC-XL-19 | Áp dụng bản sửa đề xuất | UC-XL-02 | D | ReportReviewApiIntegrationTest.applyFix_sentence_writesChosenFieldWithoutAudit_thenResolves_AC_XL_19; ReportReviewApiIntegrationTest.applyFix_card_validatesLikeCardEdit_AC_XL_19; ReportReviewApiIntegrationTest.applyFix_subtitleEn_regeneratesIpa_AC_XL_19_AC_BH_35 | Đã có |
 | AC-XL-20 | Chọn một trong nhiều bản sửa của nhóm báo cáo trùng | UC-XL-02 | D | ReportReviewApiIntegrationTest.applyFix_choosesOneFixOfDuplicateGroup_AC_XL_20 | Đã có |
@@ -40,18 +40,18 @@ Tổng hợp: 62 AC, 14 đã có test, 27 một phần, 21 thiếu.
 | AC-XL-32 | Từ chối tất cả báo cáo của một học viên | UC-XL-03 | D | ReportReviewApiIntegrationTest.rejectAll_byReporter_onlyThatStudentsOpenReports_AC_XL_32; `frontend/src/features/report/reportForm.test.ts` | Đã có |
 | AC-XL-33 | Báo cáo không thuộc quyền | UC-XL-03 | A | ReportReviewApiIntegrationTest.reject_byAdmin_offensiveOrNoHandler_butNotActiveTeachersError_AC_XL_30_31_33 (chưa test giao diện) | Một phần |
 | AC-XL-34 | Báo cáo đã được xử lý | UC-XL-03 |  |  | Thiếu |
-| AC-XL-35 | Thiếu hoặc quá dài lý do | UC-XL-03 |  |  | Thiếu |
+| AC-XL-35 | Thiếu hoặc quá dài lý do | UC-XL-03 | A | `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-36 | Hủy từ chối | UC-XL-03 |  |  | Thiếu |
 | AC-XL-37 | Mất kết nối khi lưu | UC-XL-03 |  |  | Thiếu |
-| AC-XL-38 | Gỡ bộ thẻ và đóng báo cáo Phản cảm | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_offensiveCard_unpublishesDeckAndClosesReport_AC_XL_38 (chưa test giao diện) | Một phần |
+| AC-XL-38 | Gỡ bộ thẻ và đóng báo cáo Phản cảm | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_offensiveCard_unpublishesDeckAndClosesReport_AC_XL_38; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-39 | Gỡ bài học đóng mọi báo cáo Phản cảm của bài | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_lesson_closesAllOffensiveButKeepsErrorReports_AC_XL_39 (chưa test giao diện) | Một phần |
 | AC-XL-40 | Gỡ nội dung đóng cả báo cáo trùng | UC-XL-04 |  |  | Thiếu |
 | AC-XL-41 | Gỡ nội dung khi báo cáo lỗi quá 30 ngày | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_contentErrorOnlyAfterThirtyDays_AC_XL_41_AC_XL_43 (chưa test giao diện) | Một phần |
 | AC-XL-42 | Bộ thẻ đã không còn xuất bản | UC-XL-04 | D | ReportModerationApiIntegrationTest.takedown_draftDeck_onlyMarksAndBlocksTeacherPublish_AC_XL_42 (chưa test giao diện) | Một phần |
 | AC-XL-43 | Báo cáo không được gỡ | UC-XL-04 | A | ReportModerationApiIntegrationTest.takedown_contentErrorOnlyAfterThirtyDays_AC_XL_41_AC_XL_43; ReportModerationApiIntegrationTest.takedown_closedOrMissingReason_isRejected_AC_XL_43_AC_XL_46 (chưa test giao diện) | Một phần |
 | AC-XL-44 | Báo cáo đã được xử lý | UC-XL-04 |  |  | Thiếu |
-| AC-XL-45 | Hủy gỡ | UC-XL-04 |  |  | Thiếu |
-| AC-XL-46 | Thiếu hoặc quá dài lý do gỡ | UC-XL-04 | A | ReportModerationApiIntegrationTest.takedown_closedOrMissingReason_isRejected_AC_XL_43_AC_XL_46 (chưa test giao diện) | Một phần |
+| AC-XL-45 | Hủy gỡ | UC-XL-04 | D | `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
+| AC-XL-46 | Thiếu hoặc quá dài lý do gỡ | UC-XL-04 | A | ReportModerationApiIntegrationTest.takedown_closedOrMissingReason_isRejected_AC_XL_43_AC_XL_46; `e2e/tests/admin/xl-kiem-duyet-bao-cao.spec.ts` | Đã có |
 | AC-XL-47 | Mất kết nối khi lưu | UC-XL-04 |  |  | Thiếu |
 | AC-XL-48 | Duyệt xuất bản lại | UC-XL-05 | D | ReportModerationApiIntegrationTest.republish_requiresFixThenApprovalOnce_AC_BT_74_75_AC_XL_48 (chưa test giao diện) | Một phần |
 | AC-XL-49 | So sánh nội dung lúc gỡ và hiện tại | UC-XL-05 | D | ReportModerationApiIntegrationTest.republish_requiresFixThenApprovalOnce_AC_BT_74_75_AC_XL_48; ReportModerationApiIntegrationTest.republish_deletedCardCountsAsFixed_andDetailShowsDeleted_AC_XL_49; `frontend/src/features/report/reportForm.test.ts` (chưa test nhãn Đã xóa và nút xem toàn bộ bài như học viên) | Một phần |

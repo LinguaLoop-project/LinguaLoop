@@ -337,7 +337,10 @@ def layers(root: str) -> dict[str, int]:
     integ = [n for n in names if n.endswith("IntegrationTest.java")]
     api = [f for f in java if f.endswith("IntegrationTest.java") and os.sep + "controller" + os.sep in f]
     fe = glob.glob(os.path.join(root, "frontend", "src", "**", "*.test.ts*"), recursive=True)
-    e2e = glob.glob(os.path.join(root, "e2e", "**", "*.spec.ts"), recursive=True)
+    e2e = [
+        f for f in glob.glob(os.path.join(root, "e2e", "**", "*.spec.ts"), recursive=True)
+        if os.sep + "node_modules" + os.sep not in f
+    ]
     perf = [f for f in glob.glob(os.path.join(root, "perf", "**", "*"), recursive=True)
             if f.endswith((".js", ".jmx", ".ts"))]
     sec = [n for n in names if "Security" in n]
