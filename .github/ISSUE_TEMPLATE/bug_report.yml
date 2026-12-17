@@ -26,7 +26,7 @@ body:
     id: priority
     attributes:
       label: Ưu tiên
-      description: P1 sửa ngay, P2 sửa trong tuần, P3 sửa trước tuần 12
+      description: P1 sửa ngay, P2 sửa trong tuần, P3 sửa trước tuần 14
       options:
         - P1
         - P2
