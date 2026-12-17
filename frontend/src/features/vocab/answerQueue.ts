@@ -1,4 +1,5 @@
 import { isAxiosError } from "axios";
+import { queryClient } from "@/api/queryClient";
 import { vocabApi } from "./api";
 import type { AnswerInput } from "./types";
 
@@ -25,15 +26,29 @@ const notify = () => listeners.forEach((listener) => listener());
 /** Lỗi tạm thời đáng thử lại: mất mạng hoặc server lỗi; còn 4xx (khoá Pro, phiên hết hạn ...) thì bỏ câu đó. */
 const isRetryable = (error: unknown) => isAxiosError(error) && (!error.response || error.response.status >= 500);
 
+/**
+ * Câu trả lời đã ghi thì tiến độ bộ (trang Từ vựng, trang bộ, Bộ của tôi) đã cũ. Làm mới ở đây, không ở trang học, vì
+ * câu cuối có thể gửi xong sau khi học viên đã rời trang. Kế hoạch ôn chỉ đánh dấu cũ (không tải lại ngay) để không đổi
+ * hàng thẻ của phiên ôn đang mở.
+ */
+function refreshProgress() {
+  for (const queryKey of [["vocab", "decks"], ["vocab", "deck"], ["vocab", "my-decks"]]) {
+    void queryClient.invalidateQueries({ queryKey });
+  }
+  void queryClient.invalidateQueries({ queryKey: ["review"], refetchType: "none" });
+}
+
 async function flush(): Promise<void> {
   if (flushing) return;
   flushing = true;
+  let sent = false;
   try {
     while (queue.length > 0) {
       const next = queue[0];
       try {
         await vocabApi.sendAnswer(next.sessionId, next.input);
         queue.shift();
+        sent = true;
       } catch (error) {
         if (isRetryable(error)) break;
         queue.shift();
@@ -42,6 +57,7 @@ async function flush(): Promise<void> {
     }
   } finally {
     flushing = false;
+    if (sent) refreshProgress();
     notify();
     schedule();
   }

@@ -12,6 +12,11 @@ export function homePathFor(user: Pick<MeResponse, "role" | "onboarded">): strin
   }
 }
 
+/** Người dùng học trên app (học viên); giáo viên và quản trị viên chỉ quản lý. Chưa có hồ sơ người dùng thì coi như học viên. */
+export function isLearner(user: Pick<MeResponse, "role"> | null | undefined): boolean {
+  return !user || user.role === "student";
+}
+
 /**
  * Trả về "/onboarding" khi học viên chưa thiết lập hồ sơ học tập mà đang ở trang khác (BR-TK-12); ngược lại trả `null`.
  * Giáo viên và quản trị viên không bị ép thiết lập.

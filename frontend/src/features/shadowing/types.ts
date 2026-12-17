@@ -43,6 +43,9 @@ export interface AttemptResponse {
   prosody: number | null;
   recognizedText: string;
   words: WordResult[];
+  /** Thống kê của câu tính cả lượt này, từ server; null khi server không đọc được. */
+  bestScore: number | null;
+  attemptCount: number | null;
 }
 
 export interface LatestAttempt {

@@ -180,6 +180,7 @@
   "errors": {
     "network": "Mất kết nối, chưa lưu được. Hãy thử lại.",
     "generic": "Có lỗi xảy ra, hãy thử lại.",
+    "YOUTUBE_UNAVAILABLE": "YouTube chưa phản hồi (kết nối tới YouTube chậm hoặc YouTube đang gặp sự cố) dù hệ thống đã tự thử lại. Chưa trừ credit, hãy thử lại sau ít phút.",
     "LESSON_NOT_FOUND": "Không tìm thấy bài học (có thể đã bị xóa).",
     "FORBIDDEN": "Bạn không có quyền với bài học này.",
     "LESSON_ALREADY_PUBLISHED": "Bài đã được xuất bản.",

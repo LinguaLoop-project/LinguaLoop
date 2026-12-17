@@ -27,6 +27,9 @@ import lombok.extern.slf4j.Slf4j;
 public class YouTubeVideoLookup {
 
     private static final Set<String> VIEWABLE = Set.of("public", "unlisted");
+    /** Lần gọi đầu sau lúc rảnh hay hỏng vì kết nối (hết giờ, 5xx, 429): thử lại trước khi báo lỗi cho giáo viên. */
+    static final int MAX_RETRIES = 2;
+    static final long[] BACKOFF_MS = {300, 800};
 
     private final YouTubeDataClient client;
     private final LessonImportProperties properties;
@@ -40,17 +43,45 @@ public class YouTubeVideoLookup {
             log.error("YouTube Data API chưa cấu hình (YOUTUBE_API_KEY trống)");
             throw new BusinessException(ErrorCode.YOUTUBE_UNAVAILABLE);
         }
-        YouTubeVideoListResponse response;
-        try {
-            response = client.videos(properties.youtubeApiKey(), YouTubeDataClient.PARTS, videoId);
-        } catch (FeignException e) {
-            log.error("YouTube Data API lỗi cho video {} (mã {}): {}", videoId, e.status(), e.getMessage());
-            throw new BusinessException(ErrorCode.YOUTUBE_UNAVAILABLE);
-        }
+        YouTubeVideoListResponse response = call(videoId);
         if (response == null || response.items() == null || response.items().isEmpty()) {
             throw new BusinessException(ErrorCode.YOUTUBE_VIDEO_UNAVAILABLE); // đã gỡ hoặc riêng tư
         }
         return check(videoId, response.items().get(0));
+    }
+
+    private YouTubeVideoListResponse call(String videoId) {
+        for (int attempt = 0; ; attempt++) {
+            try {
+                return client.videos(properties.youtubeApiKey(), YouTubeDataClient.PARTS, videoId);
+            } catch (FeignException e) {
+                if (isTransient(e) && attempt < MAX_RETRIES) {
+                    log.warn("YouTube Data API tạm lỗi cho video {} (mã {}), thử lại lần {}", videoId, e.status(),
+                            attempt + 1);
+                    pause(BACKOFF_MS[attempt]);
+                    continue;
+                }
+                // 400/403 thường là khóa API sai hoặc hết hạn mức ngày: ghi rõ để người vận hành biết sửa gì
+                log.error("YouTube Data API lỗi cho video {} (mã {}){}: {}", videoId, e.status(),
+                        e.status() == 403 ? ", kiểm tra YOUTUBE_API_KEY hoặc hạn mức ngày" : "", e.getMessage());
+                throw new BusinessException(ErrorCode.YOUTUBE_UNAVAILABLE);
+            }
+        }
+    }
+
+    /** Lỗi kết nối, hết giờ (mã âm), 429 và 5xx là tạm thời; 4xx khác gọi lại vẫn hỏng. */
+    private static boolean isTransient(FeignException e) {
+        int status = e.status();
+        return status < 0 || status == 429 || status >= 500;
+    }
+
+    private static void pause(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new BusinessException(ErrorCode.YOUTUBE_UNAVAILABLE);
+        }
     }
 
     private YouTubeVideoInfo check(String videoId, Item item) {

@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { TEACHER_STATS_KEY } from "@/features/stats";
 import { CREDIT_QUERY_KEY } from "@/features/subscription/hooks/useCredit";
 import { lessonManageApi } from "./api";
 import type { CreateLessonInput, LessonListFilter, ManageRole, NewSentence, SentenceEdit, UpdateLessonInput } from "./types";
@@ -58,7 +59,11 @@ function useLessonMutation<TVars, TResult>(mutationFn: (vars: TVars) => Promise<
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: lessonManageKeys.all }),
+    // Trang thống kê hiện trạng thái bài: không làm mới thì vẫn ghi "Nháp" sau khi xuất bản.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: TEACHER_STATS_KEY });
+      return queryClient.invalidateQueries({ queryKey: lessonManageKeys.all });
+    },
   });
 }
 

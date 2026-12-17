@@ -19,8 +19,9 @@ import com.lingualoop.backend.stats.repository.TeacherContentStatsRepository.Con
 import lombok.RequiredArgsConstructor;
 
 /**
- * Kiểm quyền xem (BR-TN-01) rồi lấy số liệu từ {@link TeacherContentStatsReader}. Số báo cáo đang mở không qua bộ nhớ
- * đệm để khớp ngay với danh sách "Báo cáo nội dung" mà tổng quan dẫn tới (UC-TN-01 nhánh 4b).
+ * Kiểm quyền xem (BR-TN-01) rồi lấy số liệu từ {@link TeacherContentStatsReader}. Số báo cáo đang mở và số bài, bộ
+ * theo trạng thái không qua bộ nhớ đệm: khớp ngay với danh sách "Báo cáo nội dung" (UC-TN-01 nhánh 4b) và với trạng
+ * thái vừa xuất bản hoặc gỡ.
  */
 @Service
 @RequiredArgsConstructor
@@ -38,7 +39,7 @@ class TeacherContentStatsServiceImpl implements TeacherContentStatsService {
     @Override
     public TeacherOverviewView overview(UUID teacherId, StatsPeriod period) {
         long openReports = reports.listForTeacher(teacherId, OPEN_REPORTS, 0).totalElements();
-        return reader.overview(teacherId, period).withOpenReports(openReports);
+        return reader.overview(teacherId, period).withLive(reader.contentCounts(teacherId), openReports);
     }
 
     @Override

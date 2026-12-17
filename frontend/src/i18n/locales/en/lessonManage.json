@@ -181,6 +181,7 @@
   "errors": {
     "network": "Connection lost, nothing was saved. Try again.",
     "generic": "Something went wrong, try again.",
+    "YOUTUBE_UNAVAILABLE": "YouTube did not respond (a slow connection to YouTube or a YouTube outage), even after automatic retries. No credit was charged; please try again in a few minutes.",
     "LESSON_NOT_FOUND": "Lesson not found (it may have been deleted).",
     "FORBIDDEN": "You do not have permission for this lesson.",
     "LESSON_ALREADY_PUBLISHED": "This lesson is already published.",
