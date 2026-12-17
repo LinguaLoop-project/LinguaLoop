@@ -4,10 +4,10 @@
 
 | Mục | Nội dung |
 |---|---|
-| Phiên bản | 1.0 (chốt trước bảo vệ) |
+| Phiên bản | 1.0  |
 | Người phụ trách | Nguyễn Trí Lâm (23110250) và Nguyễn Văn Kế (23110234) |
-| Cập nhật lần cuối | 2026-12-17 (Tuần 12) |
-| Báo cáo kiểm thử mới nhất | [BAO-CAO-2026-12-17.md](reports/BAO-CAO-2026-12-17.md) |
+| Cập nhật lần cuối | 2026-12-17 (Tuần 14) |
+| Báo cáo kiểm thử | Số liệu tổng hợp tại mục 10; báo cáo hiệu năng tại [docs/test/reports/perf/](reports/README.md) |
 
 ## 1. Mục tiêu kiểm thử
 
@@ -122,7 +122,7 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 |---|---|---|
 | Blocker / Critical | Mất dữ liệu, lỗ hổng bảo mật, không đăng nhập được, sập luồng chính | Sửa trong vòng 2 ngày; bắt buộc 0 lỗi mở trước khi bảo vệ |
 | Major | Một chức năng chính hoạt động sai nhưng có cách tránh | Sửa trong tuần phát hiện |
-| Minor | Sai giao diện, thông báo, chính tả, trải nghiệm nhỏ | Sửa trước mốc chốt Tuần 12 |
+| Minor | Sai giao diện, thông báo, chính tả, trải nghiệm nhỏ | Sửa trước mốc chốt Tuần 14 (trước bảo vệ) |
 
 **Vòng đời lỗi:** `Mới → Đã xác nhận → Đang sửa → Đã sửa → Đã kiểm lại → Đóng`.
 **Điều kiện đóng lỗi:** Bản sửa đã gộp vào `main`, có **test hồi quy** tái hiện lỗi và pass trên CI, đã kiểm tra lại và cập nhật ngày đóng trong [BUG-REGISTER.md](BUG-REGISTER.md).
@@ -141,12 +141,12 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 | Hạng mục | Người phụ trách | Mốc hoàn thành | Trạng thái |
 |---|---|---|---|
 | Thiết lập khung kiểm thử, CI/CD, SonarCloud, bug tracker & `generate.py` | Kế & Lâm | Tuần 6–10 | Hoàn tất |
-| Mở rộng coverage frontend (`features/**`, `stores/**`, `hooks/**`) và đặt cổng 70% | Kế & Lâm | Tuần 10–11 | Hoàn tất |
-| Chuẩn hóa tên/vị trí test theo `TESTING-CONVENTION.md` & đồng bộ truy vết 18 module | Kế & Lâm | Tuần 11 | Hoàn tất |
-| Triển khai bộ kiểm thử hiệu năng (`perf/`: k6 + LCP + AI) & tối ưu `BUG-014` (`daily-plan`) | Lâm | Tuần 12 | Hoàn tất |
-| Triển khai 9 file / 25 ca E2E Playwright (`e2e/`) & tích hợp CI (`.github/workflows/e2e.yml`) | Lâm | Tuần 12 | Hoàn tất |
-| Xử lý, kiểm hồi quy và đóng toàn bộ 17 lỗi đã phát hiện (`BUG-001`–`BUG-017`) | Kế & Lâm | Tuần 12 | Hoàn tất |
-| Chốt kế hoạch kiểm thử (`TEST-PLAN.md` v1.0) và xuất báo cáo kiểm thử cuối kỳ | Lâm & Kế | Tuần 12 (17/12/2026) | Hoàn tất |
+| Mở rộng coverage frontend (`features/**`, `stores/**`, `hooks/**`), đặt cổng 70% & kết nối SonarCloud | Kế & Lâm | Tuần 10–13 | Hoàn tất |
+| Chuẩn hóa tên/vị trí test theo `TESTING-CONVENTION.md`, bật lint CI & đồng bộ truy vết 18 module | Kế & Lâm | Tuần 13 | Hoàn tất |
+| Triển khai bộ kiểm thử hiệu năng (`perf/`: k6 + LCP + AI) & tối ưu `BUG-014` (`daily-plan`) | Lâm | Tuần 14 | Hoàn tất |
+| Triển khai 9 file / 25 ca E2E Playwright (`e2e/`) & tích hợp CI (`.github/workflows/e2e.yml`) | Lâm | Tuần 14 | Hoàn tất |
+| Xử lý, kiểm hồi quy và đóng toàn bộ 17 lỗi đã phát hiện (`BUG-001`–`BUG-017`) | Kế & Lâm | Tuần 14 | Hoàn tất |
+| Chốt kế hoạch kiểm thử (`TEST-PLAN.md` v1.0) và tổng hợp số liệu kiểm thử cuối kỳ | Lâm & Kế | Tuần 14 (17/12/2026) | Hoàn tất |
 
 ## 9. Rủi ro và biện pháp giảm thiểu
 
@@ -162,11 +162,11 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 | Số liệu | Giá trị chốt | Minh chứng |
 |---|---|---|
 | Kiểm thử Backend (CI Linux `main`) | **2.002** test (**0** lỗi, **0** thất bại, **4** `*ExternalTest` bỏ qua chủ đích) | GitHub Actions `CI/CD` |
-| Coverage dòng / nhánh Backend (JaCoCo) | **93,8%** dòng (`10.294` dòng) / **83,3%** nhánh (cổng 70%) | Artifact `jacoco-report` & [BAO-CAO-2026-12-17.md](reports/BAO-CAO-2026-12-17.md) |
+| Coverage dòng / nhánh Backend (JaCoCo) | **93,8%** dòng (`10.294` dòng) / **83,3%** nhánh (cổng 70%) | GitHub Actions `CI/CD` — artifact `jacoco-report` |
 | Kiểm thử Frontend (Vitest) | **100** file / **1.019** test (**100%** pass) | GitHub Actions `Frontend CI/CD` |
-| Coverage dòng / nhánh Frontend (Vitest) | **82,9%** dòng / **78,3%** nhánh (cổng 70%) | Artifact `coverage-report` & [BAO-CAO-2026-12-17.md](reports/BAO-CAO-2026-12-17.md) |
+| Coverage dòng / nhánh Frontend (Vitest) | **82,9%** dòng / **78,3%** nhánh (cổng 70%) | GitHub Actions `Frontend CI/CD` — artifact `coverage-report` |
 | Kiểm thử E2E / UI (Playwright Chromium) | **9** file / **25** test case (**100%** pass trên CI `main`) | GitHub Actions `E2E Tests (Playwright)` |
 | Kiểm thử Phi chức năng | **2** file bảo mật + **12** kịch bản hiệu năng (`perf/`) | `docs/test/reports/perf/` |
-| Tỉ lệ test tự động hóa | **96,2%** (`717` AC tự động / `28` AC thủ công) | [BAO-CAO-2026-12-17.md](reports/BAO-CAO-2026-12-17.md) |
+| Tỉ lệ test tự động hóa | **96,2%** (`717` AC tự động / `28` AC thủ công) | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) & `generate.py report` |
 | Truy vết AC → test | **915** AC trên **18** module; **1.272/1.272** tham chiếu hợp lệ (`0` lỗi); **237** AC có ca âm, **87** AC có ca biên | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) |
 | Sổ đăng ký lỗi | **17/17** lỗi đã đóng (**0** lỗi mở, **0** Critical/Blocker) | [BUG-REGISTER.md](BUG-REGISTER.md) |

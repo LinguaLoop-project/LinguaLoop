@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | 1 | Có kế hoạch kiểm thử rõ ràng | `docs/test/TEST-PLAN.md` (phiên bản 1.0, đã bỏ bản mẫu `TEST-PLAN-EXAMPLE.md`) | Giữ cập nhật khi đổi phạm vi hoặc công cụ | Lâm & Kế |
 | 2 | ≥ 4 tầng test: unit, integration, API, E2E/UI, phi chức năng | Backend: `*Test`, `*IntegrationTest`. Frontend: `*.test.ts`. E2E: `e2e/tests/**/*.spec.ts`. Hiệu năng: `perf/*`. Bảo mật: `SecurityIntegrationTest` | Báo cáo mục 2.3 đếm file theo tầng (5/5 tầng) | Lâm & Kế |
-| 3 | Coverage dòng của module cốt lõi ≥ 70%, có báo cáo | `backend/target/site/jacoco/index.html`, artifact `jacoco-report` & `coverage-report` trên CI, báo cáo `docs/test/reports/BAO-CAO-2026-12-17.md` | `./mvnw verify` (cổng JaCoCo 0.70; đạt **93,8%**) & `npm run test:coverage` (cổng Vitest 70%; đạt **82,9%**) | Lâm & Kế |
+| 3 | Coverage dòng của module cốt lõi ≥ 70%, có báo cáo | `backend/target/site/jacoco/index.html`, artifact `jacoco-report` & `coverage-report` trên CI, bảng số liệu mục 10 trong `docs/test/TEST-PLAN.md` | `./mvnw verify` (cổng JaCoCo 0.70; đạt **93,8%**) & `npm run test:coverage` (cổng Vitest 70%; đạt **82,9%**) | Lâm & Kế |
 | 4 | Tỉ lệ test case tự động hóa ≥ 70% | Cột trạng thái trong `docs/test/traceability/*.md` & `docs/test/TRACEABILITY-AC-TEST.md` | Báo cáo mục 1 (đạt ≥ 96% tự động) | Lâm & Kế |
 | 5 | 100% test pass ở lần chạy CI cuối | Ảnh chụp hoặc link lần chạy GitHub Actions cuối (`CI/CD`, `Frontend CI/CD`, `E2E Tests (Playwright)`) | `python tools/test-report/generate.py report --ci-status pass` sau khi xem CI | Lâm & Kế |
 | 6 | 0 defect Critical/Blocker còn tồn tại lúc bảo vệ | `docs/test/BUG-REGISTER.md` | Báo cáo mục 1 đếm lỗi mở (`0 mở / 17 lỗi đã ghi`, 0 Critical/Blocker) | Lâm & Kế |

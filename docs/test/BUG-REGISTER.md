@@ -19,7 +19,7 @@
 |---|---|
 | P1 | Sửa ngay, chặn việc khác |
 | P2 | Sửa trong tuần |
-| P3 | Sửa khi có thời gian, trước tuần 12 |
+| P3 | Sửa khi có thời gian, trước tuần 14 |
 
 ## Nơi lưu từng thông tin
 

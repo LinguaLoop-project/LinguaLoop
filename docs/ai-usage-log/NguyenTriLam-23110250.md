@@ -1293,8 +1293,8 @@
 - **Công cụ AI / model:** Other: Google Antigravity (Gemini)
 - **Phạm vi (`Scope`):** DOCS
 - **Loại công việc (`Task Type`):** DOCUMENTATION
-- **Prompt chính / yêu cầu:** Xóa bản mẫu `docs/test/TEST-PLAN-EXAMPLE.md`, hoàn thiện bản chính thức `docs/test/TEST-PLAN.md` (v1.0) với đầy đủ phạm vi, 5 tầng kiểm thử, môi trường/dữ liệu, tiêu chí vào/ra, phân công và số liệu chốt; đóng toàn bộ 7 bug đã merge trong `BUG-REGISTER.md` (17/17 lỗi đã đóng), cập nhật `RUBRIC-CHECKLIST.md` và xuất báo cáo kiểm thử cuối `docs/test/reports/BAO-CAO-2026-12-17.md`
-- **Vị trí code do AI sinh (`file:hàm`):** `docs/test/TEST-PLAN.md`, `docs/test/BUG-REGISTER.md`, `docs/test/RUBRIC-CHECKLIST.md`, `docs/test/reports/BAO-CAO-2026-12-17.md` (và gỡ `docs/test/TEST-PLAN-EXAMPLE.md`)
+- **Prompt chính / yêu cầu:** Xóa bản mẫu `docs/test/TEST-PLAN-EXAMPLE.md`, hoàn thiện bản chính thức `docs/test/TEST-PLAN.md` (v1.0, mốc Tuần 14 — 17/12/2026) với đầy đủ phạm vi, 5 tầng kiểm thử, môi trường/dữ liệu, tiêu chí vào/ra, phân công và số liệu chốt; đóng toàn bộ 7 bug đã merge trong `BUG-REGISTER.md` (17/17 lỗi đã đóng), cập nhật `RUBRIC-CHECKLIST.md` và gỡ hai file báo cáo sinh tự động `BAO-CAO-2026-12-16.md`, `BAO-CAO-2026-12-17.md` (báo cáo kiểm thử chính thức trình bày bằng file `.docx`)
+- **Vị trí code do AI sinh (`file:hàm`):** `docs/test/TEST-PLAN.md`, `docs/test/BUG-REGISTER.md`, `docs/test/RUBRIC-CHECKLIST.md`, `.github/ISSUE_TEMPLATE/bug_report.yml` (và gỡ `docs/test/TEST-PLAN-EXAMPLE.md`, `docs/test/reports/BAO-CAO-2026-12-16.md`, `docs/test/reports/BAO-CAO-2026-12-17.md`)
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên kiểm tra thực tế trạng thái merge của toàn bộ PR #147, #148, #155, #156, #158 trên `main`, quyết định bỏ file mẫu `TEST-PLAN-EXAMPLE.md` và chốt bộ tài liệu kiểm thử cuối kỳ từ số liệu chạy CI thật (`2.002` test backend / `93,8%` JaCoCo, `1.019` test frontend / `82,9%` Vitest, `25/25` E2E Playwright).
 - **Commit:** f4c5c523
 - **Lỗi liên quan:** NONE
