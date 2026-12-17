@@ -5,7 +5,7 @@ import Badge from "@/components/common/Badge";
 import { buttonClasses } from "@/components/common/buttonStyles";
 import Icon from "@/components/common/Icon";
 import Mascot from "@/components/common/Mascot";
-import { homePathFor, useAuth } from "@/features/auth";
+import { homePathFor, isLearner, useAuth } from "@/features/auth";
 import DailyGoalSimulator from "../components/DailyGoalSimulator";
 import FeatureBento from "../components/FeatureBento";
 import HeroPreview from "../components/HeroPreview";
@@ -45,6 +45,9 @@ export default function LandingPage() {
   }, [hash]);
 
   const authedHome = user ? homePathFor(user) : "/student";
+  // Giáo viên, quản trị viên: mọi nút chính ghi "Vào trang quản lý" thay vì lời mời học
+  const staff = isAuthenticated && !isLearner(user);
+  const authedCta = (learnerLabel: string) => (staff ? t("hero.ctaStaff") : learnerLabel);
   const primaryHref = isAuthenticated ? authedHome : "/auth/register";
   // Học viên mở thẳng bài vừa bấm; khách được mời đăng ký trước
   const lessonHref = (lessonId: string) =>
@@ -91,7 +94,7 @@ export default function LandingPage() {
             <div className="mt-6 flex w-full flex-col gap-2.5 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link to={primaryHref} className={buttonClasses({ variant: "primary", size: "lg" })}>
                 <Icon name="sparkles" />
-                {isAuthenticated ? t("hero.ctaContinue") : t("hero.ctaStart")}
+                {isAuthenticated ? authedCta(t("hero.ctaContinue")) : t("hero.ctaStart")}
               </Link>
               <a href="#loop" className={buttonClasses({ variant: "secondary", size: "lg" })}>
                 <Icon name="circle-play" />
@@ -284,7 +287,7 @@ export default function LandingPage() {
 
               <div className="mt-2">
                 <Link to={primaryHref} className={buttonClasses({ variant: "secondary", fullWidth: true })}>
-                  {isAuthenticated ? t("pricing.free.ctaAuthed") : t("pricing.free.cta")}
+                  {isAuthenticated ? authedCta(t("pricing.free.ctaAuthed")) : t("pricing.free.cta")}
                 </Link>
               </div>
             </SpotlightCard>
@@ -321,7 +324,7 @@ export default function LandingPage() {
               <div className="mt-2">
                 <Link to={proHref} className={buttonClasses({ variant: "primary", fullWidth: true })}>
                   <Icon name="crown" />
-                  {isAuthenticated ? t("pricing.pro.ctaAuthed") : t("pricing.pro.cta")}
+                  {isAuthenticated ? authedCta(t("pricing.pro.ctaAuthed")) : t("pricing.pro.cta")}
                 </Link>
               </div>
             </SpotlightCard>
@@ -395,7 +398,7 @@ export default function LandingPage() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link to={primaryHref} className={buttonClasses({ variant: "primary", size: "lg" })}>
               <Icon name="sparkles" />
-              {isAuthenticated ? t("finalCta.primaryAuthed") : t("finalCta.primaryGuest")}
+              {isAuthenticated ? authedCta(t("finalCta.primaryAuthed")) : t("finalCta.primaryGuest")}
             </Link>
             {!isAuthenticated && (
               <Link to="/auth/login" className={buttonClasses({ variant: "secondary", size: "lg" })}>

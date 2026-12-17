@@ -53,11 +53,9 @@ class TeacherContentStatsReader {
     @Cacheable(TeacherContentStatsService.CACHE_OVERVIEW)
     public TeacherOverviewView overview(UUID teacherId, StatsPeriod period) {
         StatsWindow w = StatsWindow.of(period, clock);
-        TeacherContentStatsRepository.ContentCounts c = repository.contentCounts(teacherId);
         Map<String, Map<LocalDate, Long>> raw = repository.overviewDaily(teacherId, w.from(), w.to());
         return new TeacherOverviewView(clock.instant(), period,
-                new TeacherOverviewView.ContentCounts(c.publishedLessons(), c.draftLessons(), c.publishedDecks(),
-                        c.draftDecks()),
+                contentCounts(teacherId),
                 Metric.of(repository.practiceAttempts(teacherId, w.from(), w.to()),
                         repository.practiceAttempts(teacherId, w.previousFrom(), w.from())),
                 repository.learners(teacherId, w.from(), w.to()), 0,
@@ -71,6 +69,14 @@ class TeacherContentStatsReader {
                         .map(r -> new TeacherOverviewView.TopDeck(r.id(), r.name(), r.learners(), r.reviews(),
                                 pct(r.correct(), r.reviews())))
                         .toList());
+    }
+
+    /** Số bài và bộ theo trạng thái là số hiện tại (BR-TN-03): không cache để xuất bản xong là thấy ngay. */
+    @Transactional(readOnly = true)
+    public TeacherOverviewView.ContentCounts contentCounts(UUID teacherId) {
+        TeacherContentStatsRepository.ContentCounts c = repository.contentCounts(teacherId);
+        return new TeacherOverviewView.ContentCounts(c.publishedLessons(), c.draftLessons(), c.publishedDecks(),
+                c.draftDecks());
     }
 
     @Transactional(readOnly = true)

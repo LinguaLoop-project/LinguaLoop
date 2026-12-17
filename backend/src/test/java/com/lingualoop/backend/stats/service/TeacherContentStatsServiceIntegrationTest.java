@@ -193,6 +193,22 @@ class TeacherContentStatsServiceIntegrationTest {
         assertThat(cached.openReports()).isEqualTo(1);
     }
 
+    @Test
+    void overview_cachedButContentCountsFollowPublishRightAway_BR_TN_03() {
+        clock.fixAt(Instant.parse("2033-09-16T05:00:00Z"));
+        UUID teacher = user("teacher");
+        UUID draft = lessonOf(lesson(teacher, "draft", 1).get(0));
+        TeacherOverviewView first = stats.overview(teacher, StatsPeriod.D30);
+        jdbc.update("UPDATE lessons SET status = 'published' WHERE id = ?", draft);
+
+        TeacherOverviewView cached = stats.overview(teacher, StatsPeriod.D30);
+
+        assertThat(cached.computedAt()).isEqualTo(first.computedAt());
+        assertThat(first.content().draftLessons()).isEqualTo(1);
+        assertThat(cached.content().draftLessons()).isZero();
+        assertThat(cached.content().publishedLessons()).isEqualTo(1);
+    }
+
     // ---------------------------------------------------------------- UC-TN-02
 
     @Test

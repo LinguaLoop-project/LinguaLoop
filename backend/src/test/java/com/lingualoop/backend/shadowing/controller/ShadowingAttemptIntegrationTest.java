@@ -194,6 +194,19 @@ class ShadowingAttemptIntegrationTest {
     }
 
     @Test
+    void assess_returnsSentenceAttemptCountAndBestScore_AC_SH_15() throws Exception {
+        UUID user = newUser();
+        Sentence s = sentence(lesson("read-count", false), 0, "Hello world");
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
+        post(user, s.getId(), WavTestData.valid(1_000)).andExpect(status().isOk());
+
+        post(user, s.getId(), WavTestData.valid(1_000))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.attemptCount").value(3))
+                .andExpect(jsonPath("$.data.bestScore").value(72.0));
+    }
+
+    @Test
     void assess_azureFailure_savesNothing_AC_SH_14() throws Exception {
         UUID user = newUser();
         Sentence s = sentence(lesson("azure-down", false), 0, "Hello world");

@@ -575,7 +575,7 @@ function DictationWorkspace({ lesson }: { lesson: DictationLesson }) {
               )}
             </div>
           </div>
-          <SentenceList sentences={sentences} currentIndex={index} onSelect={pickSentence} />
+          <SentenceList sentences={sentences} currentIndex={index} onSelect={pickSentence} redo={redo} />
         </div>
       )}
       <ReviewPromptDialog prompt={reviewPrompt} setReview={setReview} onClose={() => setReviewPrompt(null)} />

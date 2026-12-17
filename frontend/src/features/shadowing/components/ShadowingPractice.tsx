@@ -112,6 +112,13 @@ export default function ShadowingPractice({ lesson, sentences, latest }: Shadowi
   const { stop: stopMic } = recorder;
 
   const [records, setRecords] = useState(() => recordsFromLatest(latest));
+  // Giữ nhận xét AI vào kết quả của câu: chuyển câu rồi quay lại vẫn thấy, không phải tải lại trang
+  const saveAiFeedback = useCallback((attemptId: number, content: string) => {
+    setRecords((prev) => {
+      const entry = Object.entries(prev).find(([, r]) => r.attemptId === attemptId);
+      return entry ? { ...prev, [entry[0]]: { ...entry[1], aiFeedback: content } } : prev;
+    });
+  }, []);
   const [searchParams] = useSearchParams();
   const [index, setIndex] = useState(() => {
     // Mở từ trang Câu cần ôn hoặc Ghi chú: nhảy thẳng tới câu (?sentence=<id>)
@@ -696,6 +703,7 @@ export default function ShadowingPractice({ lesson, sentences, latest }: Shadowi
                       key={record.attemptId}
                       attemptId={record.attemptId}
                       saved={record.aiFeedback}
+                      onSaved={saveAiFeedback}
                       onUpgrade={() => setShowUpgradeModal(true, "ai_feedback")}
                       onSelectWord={(word) => {
                         const target = record.words.find((w) => w.word.toLowerCase() === word.toLowerCase());

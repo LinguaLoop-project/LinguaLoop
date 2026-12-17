@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homePathFor, onboardingRedirectFor } from "./navigation";
+import { homePathFor, isLearner, onboardingRedirectFor } from "./navigation";
 
 describe("onboardingRedirectFor (BR-TK-12, AC-TK-46)", () => {
   it("đưa học viên chưa lập hồ sơ về /onboarding từ mọi trang khác", () => {
@@ -23,5 +23,14 @@ describe("homePathFor", () => {
   it("học viên mới vào onboarding trước, sau đó mới vào trang chủ học viên", () => {
     expect(homePathFor({ role: "student", onboarded: false })).toBe("/onboarding");
     expect(homePathFor({ role: "student", onboarded: true })).toBe("/student");
+  });
+});
+
+describe("isLearner (nút chính trang chủ, UC-TK-02)", () => {
+  it("học viên và khách là người học; giáo viên, quản trị viên thì không", () => {
+    expect(isLearner({ role: "student" })).toBe(true);
+    expect(isLearner(null)).toBe(true);
+    expect(isLearner({ role: "teacher" })).toBe(false);
+    expect(isLearner({ role: "admin" })).toBe(false);
   });
 });

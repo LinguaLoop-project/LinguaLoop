@@ -23,7 +23,7 @@ export { getPwScore, isPwValid } from "./passwordStrength";
 export { isGoogleConfigured } from "./googleConfig";
 
 // Navigation
-export { homePathFor, onboardingRedirectFor, resolvePostLoginPath } from "./navigation";
+export { homePathFor, isLearner, onboardingRedirectFor, resolvePostLoginPath } from "./navigation";
 export type { FromLocation } from "./navigation";
 
 // Errors

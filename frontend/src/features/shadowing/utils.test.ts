@@ -282,6 +282,14 @@ describe("recordFromAttempt", () => {
     const first = recordFromAttempt(undefined, attempt);
     expect(recordFromAttempt(first, { ...attempt, score: 95 })).toMatchObject({ best: 95, count: 2 });
   });
+
+  it("server gửi số lượt và điểm cao nhất thì dùng số đó (bước ôn câu chưa biết các lượt cũ)", () => {
+    expect(recordFromAttempt(undefined, { ...attempt, attemptCount: 5, bestScore: 88 })).toMatchObject({
+      score: 70,
+      best: 88,
+      count: 5,
+    });
+  });
 });
 
 describe("maskText", () => {
