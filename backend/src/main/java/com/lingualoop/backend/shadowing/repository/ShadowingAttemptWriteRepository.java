@@ -88,7 +88,8 @@ public class ShadowingAttemptWriteRepository {
     }
 
     public long insertAttempt(AttemptRow attempt, List<WordRow> words) {
-        Long attemptId = jdbc.execute((ConnectionCallback<Long>) conn -> {
+        long[] attemptId = new long[1];
+        jdbc.execute((ConnectionCallback<Void>) conn -> {
             long id;
             try (PreparedStatement ps = conn.prepareStatement(INSERT_ATTEMPT_SQL)) {
                 ps.setObject(1, attempt.userId());
@@ -111,19 +112,17 @@ public class ShadowingAttemptWriteRepository {
                     id = rs.getLong(1);
                 }
             }
+            attemptId[0] = id;
 
             if (words.isEmpty()) {
-                return id;
+                return null;
             }
 
             Map<Integer, Long> wordIdByPosition = insertWords(conn, id, words);
             insertPhonemes(conn, words, wordIdByPosition);
-            return id;
+            return null;
         });
-        if (attemptId == null) {
-            throw new IllegalStateException("Không lưu được lượt shadowing");
-        }
-        return attemptId;
+        return attemptId[0];
     }
 
     private static Map<Integer, Long> insertWords(java.sql.Connection conn, long attemptId, List<WordRow> words)
