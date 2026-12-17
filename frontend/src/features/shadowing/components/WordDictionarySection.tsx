@@ -4,11 +4,12 @@ import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import Skeleton from "@/components/common/Skeleton";
 import {
+  MeaningActions,
   PronunciationButtons,
   WordCard,
-  displayGroups,
   isWordNotFound,
   mainPronunciation,
+  saveableEntry,
   type WordView,
 } from "@/features/dictionary";
 import type { IpaAccent } from "../utils";
@@ -19,7 +20,8 @@ const MAX_GROUPS = 3;
 
 function Compact({ view, accent }: { view: WordView; accent: IpaAccent }) {
   const { t } = useTranslation("dictionary");
-  const groups = displayGroups(view).slice(0, MAX_GROUPS);
+  const { headword: saveHeadword, groups: allGroups } = saveableEntry(view);
+  const groups = allGroups.slice(0, MAX_GROUPS);
   const { lemma } = view;
 
   return (
@@ -41,12 +43,15 @@ function Compact({ view, accent }: { view: WordView; accent: IpaAccent }) {
             const first = group.meanings[0];
             return (
               <li key={`${group.pos ?? "none"}-${i}`} className="flex flex-col gap-1">
-                <p className="leading-snug">
-                  <span className="mr-2 inline-block rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">
-                    {group.pos ? t(`pos.${group.pos}`, { defaultValue: group.pos }) : t("word.otherPos")}
-                  </span>
-                  <span className="font-semibold text-text">{first?.translationVi}</span>
-                </p>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <p className="leading-snug">
+                    <span className="mr-2 inline-block rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">
+                      {group.pos ? t(`pos.${group.pos}`, { defaultValue: group.pos }) : t("word.otherPos")}
+                    </span>
+                    <span className="font-semibold text-text">{first?.translationVi}</span>
+                  </p>
+                  {saveHeadword && first && <MeaningActions headword={saveHeadword} meaningNo={first.no} />}
+                </div>
                 {first?.exampleEn && (
                   <p className="border-l-2 border-border-strong pl-2.5 text-[13px] leading-normal">
                     <span className="italic text-info">{first.exampleEn}</span>

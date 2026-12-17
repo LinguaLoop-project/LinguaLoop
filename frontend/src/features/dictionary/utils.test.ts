@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MeaningGroup, Pronunciation, WordView } from "./types";
-import { accentOrder, displayGroups, mainPronunciation, normalizeWord } from "./utils";
+import { accentOrder, displayGroups, mainPronunciation, normalizeWord, saveableEntry } from "./utils";
 
 const pron = (ipaUs: string | null, ipaUk: string | null = null): Pronunciation => ({
   ipaUs,
@@ -68,5 +68,26 @@ describe("normalizeWord", () => {
   it("chữ chỉ có dấu câu thì rỗng nên không tra", () => {
     expect(normalizeWord("-")).toBe("");
     expect(normalizeWord("...")).toBe("");
+  });
+});
+
+describe("saveableEntry", () => {
+  it("từ gốc không có lemma trả về chính từ đó và các nhóm nghĩa của nó", () => {
+    const groups = [group("noun", pron("/bʊk/"))];
+    const w = view({ headword: "book", groups });
+    expect(saveableEntry(w)).toEqual({ headword: "book", groups });
+  });
+
+  it("dạng chia có lemma mang nghĩa thì trả về headword và nghĩa của lemma để lưu được (BR-HT-01, #141)", () => {
+    const own = [group("verb", pron("/went/"))];
+    const lemmaGroups = [group("verb", pron("/ɡoʊ/"))];
+    const w = view({ headword: "went", groups: own, lemma: view({ headword: "go", groups: lemmaGroups }) });
+    expect(saveableEntry(w)).toEqual({ headword: "go", groups: lemmaGroups });
+  });
+
+  it("dạng chia có lemma nhưng lemma không có nghĩa thì không cho lưu và vẫn giữ nghĩa hiển thị", () => {
+    const own = [group("noun", pron("/a/"))];
+    const w = view({ headword: "running", groups: own, lemma: view({ headword: "run", groups: [] }) });
+    expect(saveableEntry(w)).toEqual({ headword: null, groups: own });
   });
 });

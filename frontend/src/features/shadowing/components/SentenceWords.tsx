@@ -39,9 +39,12 @@ export default function SentenceWords({ text, words, ipa, lit, selected, onSelec
               key={d.key}
               className={`${WORD_BASE} text-text ${isLit ? "border-fn-shadowing bg-fn-shadowing-soft" : "border-transparent"}`}
             >
-              {/* Chưa chấm: bấm vào từ để tra từ điển trước khi đọc (sau khi chấm, bấm từ mở chi tiết chấm điểm) */}
+              {/* Chưa chấm: gạch chân chấm nhẹ làm dấu hiệu bấm được để tra nghĩa và lưu từ (#141) */}
               <span className="font-display practice-sentence font-bold leading-tight tracking-tight">
-                <LookupWord word={d.text} />
+                <LookupWord
+                  word={d.text}
+                  className="underline decoration-dotted decoration-border-strong/80 underline-offset-[5px] hover:decoration-primary-text"
+                />
               </span>
               {ipaLine}
             </span>

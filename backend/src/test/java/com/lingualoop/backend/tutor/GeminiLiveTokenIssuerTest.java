@@ -6,6 +6,7 @@ import java.time.Duration;
 
 import org.junit.jupiter.api.Test;
 
+import com.google.genai.types.EndSensitivity;
 import com.lingualoop.backend.config.GeminiLiveProperties;
 import com.lingualoop.backend.config.GeminiProperties;
 
@@ -30,5 +31,21 @@ class GeminiLiveTokenIssuerTest {
 
         var hints = config.inputAudioTranscription().orElseThrow().languageHints().orElseThrow();
         assertThat(hints.languageCodes().orElseThrow()).containsExactly("en-US", "vi-VN");
+    }
+
+    @Test
+    void liveConfig_voiceActivityDetection_waitsThroughThinkingPausesAndConsecutiveSentences() {
+        var issuer = new GeminiLiveTokenIssuer(new GeminiProperties("key", "text-model", null, Duration.ofSeconds(7)),
+                new GeminiLiveProperties("live-model", ""), java.time.Clock.systemUTC());
+
+        var config = issuer.liveConfig(
+                new LiveTokenIssuer.LiveSpec("prompt", GeminiLiveTokenIssuer.tools(), Duration.ofMinutes(1), false));
+
+        var vad = config.realtimeInputConfig().orElseThrow().automaticActivityDetection().orElseThrow();
+        assertThat(vad.endOfSpeechSensitivity().orElseThrow().knownEnum())
+                .isEqualTo(EndSensitivity.Known.END_SENSITIVITY_LOW);
+        assertThat(vad.silenceDurationMs().orElseThrow())
+                .isEqualTo(GeminiLiveTokenIssuer.END_OF_SPEECH_SILENCE_MS)
+                .isGreaterThanOrEqualTo(1_500);
     }
 }

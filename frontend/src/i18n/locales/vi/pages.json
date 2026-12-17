@@ -471,7 +471,8 @@
       "word": {
         "omitted": "bị bỏ sót",
         "inserted": "thừa",
-        "clickHint": "Bấm vào một từ để xem từng âm",
+        "clickHint": "Bấm vào một từ để xem từng âm và lưu từ",
+        "tapToLookup": "Bấm vào một từ để tra nghĩa và lưu từ",
         "speak": "Nghe phát âm “{{word}}”",
         "listen": "Nghe mẫu từ",
         "insertedHint": "Từ thừa: Azure nghe thấy “{{word}}” mà câu mẫu không có",

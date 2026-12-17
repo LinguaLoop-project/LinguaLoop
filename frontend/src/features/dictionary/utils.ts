@@ -41,6 +41,20 @@ export const mainPronunciation = (word: WordView): Pronunciation => word.groups[
 export const displayGroups = (word: WordView): MeaningGroup[] =>
   word.groups.length > 0 ? word.groups : (word.lemma?.groups ?? []);
 
+/**
+ * Mục từ và danh sách nhóm nghĩa có thể lưu ở chế độ hiển thị gọn (BR-HT-01, #141):
+ * - Từ có từ gốc (`lemma`) mang nghĩa -> ưu tiên nghĩa của từ gốc để người học lưu được ngay 1 chạm.
+ * - Từ không có `lemma` -> dùng chính từ đó và các nhóm nghĩa của nó.
+ */
+export function saveableEntry(word: WordView): { headword: string | null; groups: MeaningGroup[] } {
+  if (word.lemma) {
+    return word.lemma.groups.length > 0
+      ? { headword: word.lemma.headword, groups: word.lemma.groups }
+      : { headword: null, groups: displayGroups(word) };
+  }
+  return { headword: word.headword, groups: word.groups };
+}
+
 export const samePronunciation = (a: Pronunciation, b: Pronunciation) =>
   a.ipaUk === b.ipaUk && a.ipaUs === b.ipaUs && a.audioUk === b.audioUk && a.audioUs === b.audioUs;
 

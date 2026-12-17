@@ -620,19 +620,26 @@ export default function ShadowingPractice({ lesson, sentences, latest }: Shadowi
                 {settings.vi && sentence.textVi && (
                   <p className="mb-2 mt-1 text-center text-sm text-text-muted">{sentence.textVi}</p>
                 )}
+                {!record && (
+                  <p className="mt-1 text-center text-xs text-text-subtle">
+                    {t(`${K}.word.tapToLookup`)}
+                  </p>
+                )}
 
-                {/* Ngay dưới câu để bấm từ nào thấy chi tiết từng âm ngay, không phải kéo xuống dưới phần nhận xét */}
+                {/* Ngay dưới câu để bấm từ nào thấy chi tiết từng âm và lưu từ ngay (#141, BR-HT-03) */}
                 {record && selectedWord && (
                   <div className="mt-3">
-                    <WordDetail
-                      key={`${selectedWord.position}-${selectedWord.word}`}
-                      word={selectedWord}
-                      ipa={selectedIpa}
-                      ipaAccent={shownIpaAccent}
-                      accent={settings.accent}
-                      onClose={() => setSelected(null)}
-                      onUpgrade={() => setShowUpgradeModal(true, "pro")}
-                    />
+                    <WordSourceProvider sentenceId={sentence.id}>
+                      <WordDetail
+                        key={`${selectedWord.position}-${selectedWord.word}`}
+                        word={selectedWord}
+                        ipa={selectedIpa}
+                        ipaAccent={shownIpaAccent}
+                        accent={settings.accent}
+                        onClose={() => setSelected(null)}
+                        onUpgrade={() => setShowUpgradeModal(true, "pro")}
+                      />
+                    </WordSourceProvider>
                   </div>
                 )}
 
