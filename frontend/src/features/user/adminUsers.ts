@@ -75,7 +75,9 @@ export function selectionSummary(items: TransferItem[]): { lessons: number; deck
 
 /** Giáo viên đang giữ các mục, để loại khỏi danh sách giáo viên nhận (BR-QT-06). */
 export function ownerIdsOf(items: TransferItem[]): string[] {
-  return [...new Set(items.map((item) => item.ownerId).filter((id): id is string => id !== null))].sort();
+  return [...new Set(items.map((item) => item.ownerId).filter((id): id is string => id !== null))].sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export function selectionKey(item: Pick<TransferItem, "type" | "id">): string {

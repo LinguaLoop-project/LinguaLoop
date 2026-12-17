@@ -3,7 +3,7 @@ import { useAuth, resolvePostLoginPath, type FromLocation } from "@/features/aut
 import { Navigate, useLocation } from "react-router-dom";
 import LoadingScreen from "@/components/common/LoadingScreen";
 
-export type GuestGuardProps = PropsWithChildren & {};
+export type GuestGuardProps = PropsWithChildren;
 const GuestGuard = ({ children }: GuestGuardProps) => {
   const { isAuthenticated, initialized, user } = useAuth();
   const location = useLocation();
