@@ -1239,6 +1239,18 @@
 - **Commit:** dc4da2c5
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-107
+
+- **Ngày:** 2026-12-16
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** CI_CD
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Tạo workflow GitHub Actions riêng chạy bộ kiểm thử E2E Playwright (Chromium) trên runner sạch với PostgreSQL 17, Mailpit, backend Spring Boot và frontend Vite kèm script seed dữ liệu mẫu tối thiểu
+- **Vị trí code do AI sinh (`file:hàm`):** `.github/workflows/e2e.yml`, `e2e/scripts/seed-ci.sql`, `e2e/README.md`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên quyết định chỉ đưa tầng E2E vào CI (tách workflow riêng kích hoạt theo `push main` / `paths: e2e/**` / `workflow_dispatch`) và giữ tầng perf chạy thủ công theo mốc để tránh tiêu tốn quota AI thật và tránh số đo nhiễu trên runner chia sẻ.
+- **Commit:** ca51dd9d
+- **Lỗi liên quan:** NONE
+
 ### AI-LAM-108
 
 - **Ngày:** 2026-12-17
@@ -1249,7 +1261,7 @@
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../common/validation/{LetterAndDigit,LetterAndDigitValidator}.java`, `LetterAndDigitValidatorTest.java`, `backend/.../auth/dto/request/{RegisterRequest,ChangePasswordRequest,ResetPasswordRequest}.java`, `SmtpAuthMailSender.java`, `messages_{vi,en}.properties`, `SmtpAuthMailSenderTest.java`, `{Register,Password,ResetPassword}IntegrationTest.java`; `frontend/src/features/auth/{components/LegalDocumentDialog.tsx,pages/Register.tsx,validations/authSchemas.ts,passwordStrength.ts,errors.ts,authI18n.test.ts}`, `frontend/src/features/user/{components/LearningProfileForm.tsx,components/PasswordForm.tsx,validations.ts,passwordChecks.ts,passwordChecks.test.ts}`, `frontend/src/i18n/locales/{vi,en}/auth.json`, `frontend/sonar-project.properties`; `e2e/tests/auth/tk-xac-thuc.spec.ts`; `docs/srs/TK-tai-khoan-xac-thuc/{quy-tac-nghiep-vu,usecase}.md`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên rà soát lỗi thực nghiệm từ người dùng thử, quyết định siết chặt đồng bộ `BR-TK-02` (≥ 8 ký tự, chữ + số, không toàn khoảng trắng) + thêm ô xác nhận mật khẩu ở trang Đăng ký và tách riêng nhóm Auth/Email thành PR #148 độc lập khỏi PR #147 và PR giao diện/phím tắt.
 - **Commit:** 2736aa6a
-- **Lỗi liên quan:** NONE
+
 
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 

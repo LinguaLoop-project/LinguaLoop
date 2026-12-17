@@ -26,7 +26,7 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [AI-thuc-hanh-voi-ai](traceability/AI-thuc-hanh-voi-ai.md) | 37 | 17 | 19 | 1 | 0 | 0 | 46% | 100% |
 | [BC-bao-cao-noi-dung](traceability/BC-bao-cao-noi-dung.md) | 9 | 4 | 3 | 2 | 0 | 0 | 44% | 100% |
-| [BH-quan-ly-bai-hoc](traceability/BH-quan-ly-bai-hoc.md) | 108 | 72 | 3 | 29 | 0 | 4 | 67% | 100% |
+| [BH-quan-ly-bai-hoc](traceability/BH-quan-ly-bai-hoc.md) | 108 | 73 | 3 | 28 | 0 | 4 | 68% | 100% |
 | [BT-quan-ly-bo-the](traceability/BT-quan-ly-bo-the.md) | 81 | 54 | 20 | 7 | 0 | 0 | 67% | 100% |
 | [CD-quan-ly-chu-de-danh-muc](traceability/CD-quan-ly-chu-de-danh-muc.md) | 28 | 16 | 8 | 0 | 4 | 0 | 57% | 85.7% |
 | [DI-dictation-cau-da-luu](traceability/DI-dictation-cau-da-luu.md) | 45 | 10 | 12 | 23 | 0 | 0 | 22% | 100% |
@@ -42,4 +42,4 @@ Hai tỉ lệ ở cột cuối đo hai việc khác nhau:
 | [TK-tai-khoan-xac-thuc](traceability/TK-tai-khoan-xac-thuc.md) | 85 | 48 | 23 | 12 | 2 | 0 | 56% | 97.3% |
 | [TN-xem-thong-ke-noi-dung](traceability/TN-xem-thong-ke-noi-dung.md) | 24 | 0 | 19 | 5 | 0 | 0 | 0% | 100% |
 | [XL-xu-ly-bao-cao](traceability/XL-xu-ly-bao-cao.md) | 62 | 22 | 22 | 18 | 0 | 0 | 35% | 100% |
-| **Tổng** | **915** | **450** | **266** | **167** | **28** | **4** | **49%** | **96.2%** |
+| **Tổng** | **915** | **451** | **266** | **166** | **28** | **4** | **49%** | **96.2%** |
