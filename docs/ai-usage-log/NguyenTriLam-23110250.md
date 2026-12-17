@@ -1287,6 +1287,18 @@
 - **Commit:** 3b049391
 - **Lỗi liên quan:** NONE
 
+### AI-LAM-112
+
+- **Ngày:** 2026-12-17
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** BACKEND
+- **Loại công việc (`Task Type`):** OPTIMIZATION
+- **Prompt chính / yêu cầu:** Tối ưu độ trễ luồng chấm phát âm Shadowing (`POST /api/v1/sentences/{sentenceId}/shadowing-attempts`) để đưa `p95` đo từ trình duyệt xuống dưới ngưỡng cam kết mới (`≤ 5 giây`): chuyển `AzurePronunciationScoringService` sang Azure Pronunciation Assessment Short Audio REST API dùng `HttpClient` giữ kết nối (keep-alive), thay thế chuỗi chèn tuần tự Hibernate `IDENTITY` bằng ghi hàng loạt 3 câu SQL tĩnh `unnest` (`ShadowingAttemptWriteRepository`), và bổ sung bộ nhớ đệm 44 âm vị tĩnh (`PhonemeCatalog`); đồng bộ `AI_P95_LIMIT_MS = 5000` trong `perf/browser/ai-shadowing-scoring.js`
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/.../shadowing/azure/AzurePronunciationScoringService.java`, `AzurePronunciationScoringServiceTest.java`, `backend/.../shadowing/repository/ShadowingAttemptWriteRepository.java`, `backend/.../shadowing/service/{PhonemeCatalog.java,ShadowingAttemptRecorder.java,PronunciationHints.java,ShadowingAttemptServiceImpl.java}`, `perf/browser/ai-shadowing-scoring.js`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên đối chiếu Bản cam kết mới (12/12/2026, ngưỡng Shadowing `p95 ≤ 5 giây`), đo thực tế Azure REST API trên `sample-speech.wav` (giảm từ `4,5–8,8 s` xuống `1,18–2,05 s`), kiểm chứng 133/133 test phân hệ Shadowing + `AzurePronunciationScoringExternalTest` + SpotBugs + `generate.py check/lint`.
+- **Commit:** 0743f953
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
