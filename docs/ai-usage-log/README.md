@@ -144,7 +144,7 @@ Không chuyển sang `VERIFIED` chỉ vì đã sửa code. Cần ghi test hoặc
 - **Kiểm tra hash có thật:** trước khi lưu, chạy `git cat-file -e <hash>^{commit}` (không in gì nghĩa là hash tồn tại) hoặc `git show --stat <hash>`.
 - **Không ghi:** hash minh họa như thể là thật, hash của commit chưa tồn tại, hoặc hash của người khác mà chưa kiểm tra bằng `git show`.
 
-- **Kiểm chứng:** bản ghi AI không có trường kiểm chứng. Việc kiểm chứng (build, test, lint, thử tay, review) ghi ở mục "Cách kiểm tra" của PR chứa commit, theo `.github/pull_request_template.md`; từ hash trong log tra được PR trên GitHub. Các bản ghi chuyển từ log cũ có phần kiểm chứng trong `docs/AI-USAGE-LOG.md`.
+- **Kiểm chứng:** bản ghi AI không có trường kiểm chứng. Việc kiểm chứng (build, test, lint, thử tay, review) ghi ở mục "Cách kiểm tra" của PR chứa commit, theo `.github/pull_request_template.md`; từ hash trong log tra được PR trên GitHub. Các bản ghi chuyển từ log cũ (`docs/AI-USAGE-LOG.md`, đã xóa) có phần kiểm chứng trong lịch sử git của tệp đó.
 
 ## 6. Yêu cầu tối thiểu cho mỗi bản ghi AI
 
