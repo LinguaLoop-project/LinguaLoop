@@ -1,7 +1,7 @@
 {
   "metric": "Độ chính xác nhận xét AI cho lượt đọc",
   "threshold": 0.8,
-  "frozen": false,
+  "frozen": true,
   "recordedBy": "Giọng máy Microsoft David/Zira (System.Speech), 16 kHz mono",
   "ratedBy": "Nguyễn Trí Lâm",
   "guide": "Điền sentenceId, ghi âm có một lỗi phát âm chính và mô tả lỗi đó trong mainError.description TRƯỚC khi chạy collect. Sau collect, đọc ai.content và điền ratings.namesMainError, ratings.suggestsFix (true hoặc false).",

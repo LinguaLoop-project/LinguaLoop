@@ -1,6 +1,6 @@
 # Báo cáo độ chính xác AI: Nhận xét AI cho lượt đọc trên bộ mẫu
 
-- **Thời điểm tính (UTC):** 2026-12-17T12:52:04.677Z
+- **Thời điểm tính (UTC):** 2026-12-17T15:25:49.843Z
 - **Nguồn số liệu:** Nhận xét AI thật (SSE ai-feedback/stream), người đánh giá đối chiếu với lỗi chính ghi sẵn
 - **Bộ mẫu:** `perf/accuracy/datasets/shadowing-feedback.json`
 - **Người đánh giá:** Nguyễn Trí Lâm

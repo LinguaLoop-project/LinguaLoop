@@ -53,9 +53,9 @@ Kết quả đo ngày 17/12/2026: 30/30 nhận xét trùng nhãn (100%), 0 mục
 
 ## Cách tạo bộ ghi âm giọng máy (Shadowing và nhận xét lượt đọc)
 
-Hai bộ này dùng giọng Windows (Microsoft David và Zira, `System.Speech`) thay cho người đọc. Từ bị đọc sai là một từ gần âm nói thay cho từ gốc (bảng `PAIRS` trong `make-tts-samples.py`, ví dụ "long" thành "lung", "stress" thành "dress"). Nhãn có ngay khi tạo: từ bị thay là `incorrect`, các từ còn lại `correct`.
+Hai bộ này dùng giọng Windows (Microsoft David và Zira, `System.Speech`) thay cho người đọc. Từ bị đọc sai là một từ khác, khác nhiều âm, nói thay cho từ gốc (bảng `PAIRS` trong `make-tts-samples.py`, ví dụ "long" thành "lung", "stress" thành "dress"). Nhãn có ngay khi tạo: từ bị thay là `incorrect`, các từ còn lại `correct`.
 
-Lần thử đầu dùng lỗi thay âm đầu (`th` thành `d`, `r` thành `l`), nhưng Azure nhận dạng lại đúng từ gốc và chấm 80 đến 97 điểm, nên hệ thống không có lỗi nào để nhận xét (3/3 mục thử không bị báo). Vì vậy bộ mẫu được đổi sang lỗi từ gần âm trước khi đóng băng; thay đổi này ghi lại để báo cáo trung thực.
+Lần thử đầu dùng lỗi thay âm đầu (`th` thành `d`, `r` thành `l`), nhưng Azure nhận dạng lại đúng từ gốc và chấm 80 đến 97 điểm, nên hệ thống không có lỗi nào để nhận xét (3/3 mục thử không bị báo). Lần thứ hai dùng cặp từ gần như đồng âm (ví dụ "live" và "leave") nhưng Azure cũng bỏ sót. Vì vậy bảng `PAIRS` được siết lại thành các cặp khác nhau nhiều âm (ví dụ "hawks" và "hooks", "birds" và "beds") trước khi đóng băng; các thay đổi này ghi lại để báo cáo trung thực.
 
 1. Xuất lời thoại kèm `sentenceId` của 3 bài: `export-lesson-transcript.js` (tạo `transcripts/<lessonId>.json`).
 2. Chạy `python perf/accuracy/make-tts-samples.py` trên Windows. Script chọn câu 6 đến 12 từ, tạo 60 tệp WAV (PCM 16 kHz mono) vào `audio/` và ghi `datasets/shadowing.json` (15 câu đọc đúng, 15 câu có một từ sai; hai bộ không trùng câu) và `datasets/shadowing-feedback.json` (30 câu, mỗi câu một lỗi và mô tả trong `mainError`). Kết quả cố định theo hạt giống ngẫu nhiên, chạy lại cho cùng bộ. Các tệp `audio/*.wav` không commit (đã gitignore): tạo lại bằng lệnh này. Script từ chối chạy khi bộ mẫu đã đóng băng hoặc đã có kết quả AI, vì sẽ ghi đè chúng (đặt `ACC_FORCE=1` để ép).

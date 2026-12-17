@@ -1311,6 +1311,18 @@
 - **Commit:** 0743f953
 - **Lỗi liên quan:** AI-ERR-LAM-012
 
+### AI-LAM-113
+
+- **Ngày:** 2026-12-17
+- **Công cụ AI / model:** Anthropic Claude Sonnet 5.5 (Claude Code)
+- **Phạm vi (`Scope`):** TESTING
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Xây dựng bộ đo độ chính xác AI khớp Bản cam kết (`perf/accuracy/`) gồm 4 bộ mẫu cố định (Shadowing, thực hành theo bài, nhận xét lượt đọc, gợi ý bản dịch), kịch bản thu thập và chấm điểm, bộ ghi âm giọng máy tạo bằng TTS; chạy đo trên môi trường chạy thật, viết báo cáo kết quả kèm phân tích 10 mục nhận xét chưa đạt, bổ sung mục 6.4 vào `docs/test/TEST-PLAN.md`; đo lại p95 Shadowing sau PR #160
+- **Vị trí code do AI sinh (`file:hàm`):** `perf/accuracy/{shadowing-accuracy,feedback-accuracy,lesson-chat-accuracy,translation-accuracy,export-lesson-transcript,fill-translation-ids}.js`, `perf/accuracy/lib/common.js`, `perf/accuracy/lib/tts.ps1`, `perf/accuracy/make-tts-samples.py` (`mutate`, `with_error`, bảng `PAIRS`), `perf/accuracy/README.md`, `docs/test/reports/perf/ai/perf-ai-accuracy-*.{md,json}`, `docs/test/TEST-PLAN.md` (mục 6.4, mục 10)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên đối chiếu bộ đo với Bản cam kết, chạy các lần đo trên môi trường chạy thật, trực tiếp trả lời câu hỏi của gia sư AI và gán nhãn bộ thực hành theo bài, đưa bộ 30 bản dịch cho người ngoài nhóm chấm, duyệt việc đổi loại lỗi giả lập ba lần khi Azure bỏ sót lỗi, và quyết định giữ nguyên kết quả nhận xét lượt đọc 66,67% (chưa đạt) thay vì điều chỉnh nhãn. Điểm 30 nhận xét lượt đọc do AI chấm sơ bộ theo tiêu chí trong README; sinh viên đã rà soát cả 30 mục và giữ nguyên kết quả.
+- **Commit:** 7f5db17f
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).
