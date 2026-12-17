@@ -1,5 +1,6 @@
 import * as yup from "yup";
 import i18n from "@/i18n";
+import { hasLetterAndDigit } from "@/features/auth/passwordStrength";
 
 // Message là hàm để dịch lúc validate, theo ngôn ngữ đang chọn
 const msg = (key: string) => () => i18n.t(`auth:validation.${key}`);
@@ -16,8 +17,10 @@ export function buildPasswordSchema(hasPassword: boolean) {
     newPassword: yup
       .string()
       .required(msg("newPasswordRequired"))
+      .test("not-blank", msg("passwordBlank"), (value) => !value || value.trim().length > 0)
       .min(8, msg("passwordMin"))
-      .max(72, msg("passwordMax")),
+      .test("letter-and-digit", msg("passwordMix"), (value) => !value || hasLetterAndDigit(value))
+      .test("max-bytes", msg("passwordMaxBytes"), (value) => !value || new TextEncoder().encode(value).length <= 72),
     confirmPassword: yup
       .string()
       .required(msg("confirmPasswordRequired"))

@@ -99,6 +99,8 @@ export function fieldErrorMessage(fe: FieldError): string {
       return i18n.t("auth:fieldErrors.emailFormat");
     case "MaxBytes":
       return i18n.t("auth:fieldErrors.maxBytes", { label, max: fe.params.value });
+    case "LetterAndDigit":
+      return i18n.t("auth:fieldErrors.letterAndDigit", { label });
     case "AssertTrue":
       return i18n.t("auth:fieldErrors.acceptTerms");
     case "Allowed":
