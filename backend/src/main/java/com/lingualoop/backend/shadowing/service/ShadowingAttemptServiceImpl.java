@@ -31,7 +31,6 @@ import com.lingualoop.backend.shadowing.entity.AiFeedback;
 import com.lingualoop.backend.shadowing.repository.AiFeedbackRepository;
 import com.lingualoop.backend.shadowing.repository.AttemptPhonemeRepository;
 import com.lingualoop.backend.shadowing.repository.AttemptWordRepository;
-import com.lingualoop.backend.shadowing.repository.PhonemeRepository;
 import com.lingualoop.backend.shadowing.repository.ShadowingAttemptRepository;
 import com.lingualoop.backend.shadowing.repository.ShadowingAttemptRepository.LatestHead;
 
@@ -54,7 +53,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
     private final ShadowingAttemptRepository repository;
     private final AttemptWordRepository wordRepository;
     private final PronunciationHints hints;
-    private final PhonemeRepository phonemeRepository;
+    private final PhonemeCatalog phonemeCatalog;
     private final AttemptPhonemeRepository attemptPhonemeRepository;
     private final AiFeedbackRepository aiFeedbackRepository;
 
@@ -117,8 +116,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
         List<Long> attemptIds = heads.stream().map(LatestHead::getAttemptId).toList();
 
         // Ký hiệu âm theo id, và mọi âm của bài để tra mẹo, video một lần (bấm âm nào cũng có)
-        Map<Short, String> symbolById = new HashMap<>();
-        phonemeRepository.findAll().forEach(p -> symbolById.put(p.getId(), p.getSymbol()));
+        Map<Short, String> symbolById = phonemeCatalog.symbolById();
         Map<Long, List<AttemptPhoneme>> phonemesByWord = new HashMap<>();
         Set<String> symbols = new HashSet<>();
         List<AttemptPhoneme> storedPhonemes = attemptPhonemeRepository.findByAttemptIds(attemptIds);
