@@ -1,0 +1,11 @@
+{
+  "feature": "accuracy_translation",
+  "title": "Gợi ý bản dịch trên bộ mẫu",
+  "measuredAt": "2026-12-17T13:18:08.475Z",
+  "partial": false,
+  "numerator": 30,
+  "denominator": 30,
+  "rate": 1,
+  "threshold": 0.9,
+  "passed": true
+}

@@ -1,0 +1,314 @@
+{
+  "metric": "Độ chính xác gợi ý bản dịch",
+  "threshold": 0.9,
+  "frozen": true,
+  "ratedBy": "Nguyễn Hoàng Nhã Phương (người ngoài nhóm), chấm ngày 17/12/2026 trên phiếu PhieuCham_GoiYBanDich",
+  "guide": "Tạo một bài học của giáo viên có đúng 30 câu này, điền sentenceId của từng câu và textEn. Sau collect, người ngoài nhóm đọc ai.textVi và điền rating: good, minor hoặc wrong.",
+  "items": [
+    {
+      "id": "TR-01",
+      "sentenceId": "f5839afb-eb89-46ac-9274-f07252da52d9",
+      "textEn": "Nice to meet you.",
+      "ai": {
+        "textVi": "Rất vui được gặp bạn.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-02",
+      "sentenceId": "59e56bf3-86de-43e4-80f2-de95fe799640",
+      "textEn": "Could you tell me where the station is?",
+      "ai": {
+        "textVi": "Bạn có thể cho tôi biết nhà ga ở đâu không?",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-03",
+      "sentenceId": "1568d5ac-92d3-4419-b069-236f1f7c2163",
+      "textEn": "I'm sorry, I didn't catch your name.",
+      "ai": {
+        "textVi": "Xin lỗi, tôi chưa nghe rõ tên bạn.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-04",
+      "sentenceId": "a7d2b661-20d1-4119-b3ff-9b01afb0a301",
+      "textEn": "We have been waiting for the bus for twenty minutes.",
+      "ai": {
+        "textVi": "Chúng tôi đã đợi xe buýt được hai mươi phút rồi.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-05",
+      "sentenceId": "64c08cb1-2a1c-45e6-8a1b-ea128914d3c6",
+      "textEn": "She usually gets up at six o'clock every morning.",
+      "ai": {
+        "textVi": "Cô ấy thường thức dậy lúc sáu giờ mỗi sáng.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-06",
+      "sentenceId": "50160e91-f70c-4589-be29-c601ad30056d",
+      "textEn": "I'll have the chicken soup and a glass of water, please.",
+      "ai": {
+        "textVi": "Cho tôi một bát súp gà và một ly nước lọc nhé.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-07",
+      "sentenceId": "0768111c-536f-43c1-8e36-fa58d40760c4",
+      "textEn": "The meeting has been moved to Thursday afternoon.",
+      "ai": {
+        "textVi": "Cuộc họp đã được dời sang chiều thứ Năm.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-08",
+      "sentenceId": "51878112-ebb9-4235-81af-91017e8f6ba1",
+      "textEn": "If it rains tomorrow, we will stay at home.",
+      "ai": {
+        "textVi": "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-09",
+      "sentenceId": "595fb0a9-193e-45a0-92ec-504ec3a12970",
+      "textEn": "I wish I had more time to practice speaking English.",
+      "ai": {
+        "textVi": "Ước gì tôi có nhiều thời gian hơn để luyện nói tiếng Anh.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-10",
+      "sentenceId": "5b2afcca-2b7c-4a32-98f9-9febf53ba55e",
+      "textEn": "He gave up smoking two years ago.",
+      "ai": {
+        "textVi": "Anh ấy đã bỏ thuốc lá từ hai năm trước.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-11",
+      "sentenceId": "62e7346a-e61b-4a05-9491-05770be2f3cd",
+      "textEn": "Please turn off your phones before the film starts.",
+      "ai": {
+        "textVi": "Vui lòng tắt điện thoại trước khi phim bắt đầu.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-12",
+      "sentenceId": "84dc999f-1098-415f-bc8d-dbd2fdc450ac",
+      "textEn": "It costs about fifteen dollars, including tax.",
+      "ai": {
+        "textVi": "Nó có giá khoảng mười lăm đô la, đã bao gồm thuế.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-13",
+      "sentenceId": "4d72e815-0fd5-45df-b1ff-50a63a9c2533",
+      "textEn": "My sister was born on the third of March, 1998.",
+      "ai": {
+        "textVi": "Chị gái tôi sinh ngày ba tháng Ba năm 1998.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good",
+      "ratingNote": "Có thể viết gọn là \"ngày 3 tháng 3\"."
+    },
+    {
+      "id": "TR-14",
+      "sentenceId": "77d3955b-2ce4-44fc-883b-aa474fe7108d",
+      "textEn": "That's a piece of cake!",
+      "ai": {
+        "textVi": "Chuyện đó dễ như ăn bánh ấy mà!",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-15",
+      "sentenceId": "1da8bfda-2e2b-47fb-85b0-16cd88be1f01",
+      "textEn": "Don't worry, it's not the end of the world.",
+      "ai": {
+        "textVi": "Đừng lo, đó không phải là ngày tận thế đâu.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "minor",
+      "ratingNote": "Dịch sát thành ngữ nên hơi cứng. Gợi ý: Đừng lo, chuyện chưa đến mức tồi tệ nhất đâu / chưa phải là hết cách đâu."
+    },
+    {
+      "id": "TR-16",
+      "sentenceId": "a5d57183-d0f7-4ca8-b38e-dcaa444040c1",
+      "textEn": "He didn't pass the exam because he hadn't studied enough.",
+      "ai": {
+        "textVi": "Anh ấy đã không vượt qua kỳ thi vì anh ấy đã không học bài đầy đủ.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "minor",
+      "ratingNote": "Hơi lặp từ và dịch sát cấu trúc. Gợi ý: Anh ấy đã thi trượt vì ôn bài chưa đủ / chưa kỹ."
+    },
+    {
+      "id": "TR-17",
+      "sentenceId": "704cbdfe-5bf5-4175-80aa-aa23fb3e081f",
+      "textEn": "The more you practice, the better you get.",
+      "ai": {
+        "textVi": "Bạn càng luyện tập nhiều thì bạn càng giỏi.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-18",
+      "sentenceId": "ad04b833-f53e-46db-b64a-3ce530f390e3",
+      "textEn": "Could you speak a little more slowly, please?",
+      "ai": {
+        "textVi": "Bạn có thể nói chậm lại một chút được không?",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-19",
+      "sentenceId": "d1d24074-c6be-4378-86ae-6e0c60738c4d",
+      "textEn": "I used to live in a small town near the sea.",
+      "ai": {
+        "textVi": "Tôi từng sống ở một thị trấn nhỏ gần biển.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-20",
+      "sentenceId": "2ac69a43-c357-43a3-b171-fabaebd8aa2c",
+      "textEn": "Neither of my parents speaks English.",
+      "ai": {
+        "textVi": "Cả bố và mẹ tôi đều không nói được tiếng Anh.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-21",
+      "sentenceId": "18beec46-c3b5-4cb9-8dec-662d1f6d9e15",
+      "textEn": "The museum is open from nine to five, except on Mondays.",
+      "ai": {
+        "textVi": "Bảo tàng mở cửa từ chín giờ sáng đến năm giờ chiều, trừ thứ Hai.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-22",
+      "sentenceId": "2a8b335c-5fd7-4734-9d54-338aeede13ac",
+      "textEn": "She told me that she would call me back later.",
+      "ai": {
+        "textVi": "Cô ấy bảo tôi rằng cô ấy sẽ gọi lại cho tôi sau.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-23",
+      "sentenceId": "c8931126-6b8e-4ce8-8fd8-9b14a598ecb8",
+      "textEn": "Thanks for your help; I couldn't have done it without you.",
+      "ai": {
+        "textVi": "Cảm ơn sự giúp đỡ của bạn; tôi đã không thể làm được nếu không có bạn.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-24",
+      "sentenceId": "28607f68-1b27-4d6d-b2ea-e47e5df5ac1e",
+      "textEn": "It took me three hours to finish the report.",
+      "ai": {
+        "textVi": "Tôi đã mất ba tiếng đồng hồ để hoàn thành bản báo cáo.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-25",
+      "sentenceId": "8efd36ef-a974-4f6f-9404-4595d70cb59c",
+      "textEn": "Learning a language takes patience and regular practice.",
+      "ai": {
+        "textVi": "Học một ngôn ngữ cần sự kiên nhẫn và luyện tập thường xuyên.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-26",
+      "sentenceId": "20ff78c9-968d-4ce2-96b8-bec7b20b16b1",
+      "textEn": "He's got a lot on his plate at the moment.",
+      "ai": {
+        "textVi": "Anh ấy đang có rất nhiều việc phải làm vào lúc này.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-27",
+      "sentenceId": "413affa7-69b9-4101-af5d-9a509f126b3e",
+      "textEn": "Our flight was delayed because of the heavy fog.",
+      "ai": {
+        "textVi": "Chuyến bay của chúng tôi đã bị hoãn vì sương mù dày đặc.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-28",
+      "sentenceId": "8403f1b1-e037-4fad-ba75-41000fb61baa",
+      "textEn": "I'm looking forward to seeing you next week.",
+      "ai": {
+        "textVi": "Tôi rất mong được gặp bạn vào tuần tới.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-29",
+      "sentenceId": "0ceddbaf-87fb-4e64-aea9-13ec5d323d55",
+      "textEn": "Not only did he apologize, but he also offered to pay for the damage.",
+      "ai": {
+        "textVi": "Anh ấy không những xin lỗi mà còn đề nghị bồi thường thiệt hại.",
+        "collectedAt": "2026-12-17T09:21:35.946Z"
+      },
+      "rating": "good"
+    },
+    {
+      "id": "TR-30",
+      "sentenceId": "6e9bda78-99a6-4762-ac4c-c327924c4281",
+      "textEn": "Despite the traffic, we arrived on time.",
+      "ai": {
+        "textVi": "Mặc dù bị kẹt xe, chúng tôi vẫn đến đúng giờ.",
+        "collectedAt": "2026-12-17T09:21:35.947Z"
+      },
+      "rating": "good"
+    }
+  ],
+  "reviewedBy": "Nhóm duyệt 17/12/2026",
+  "lessonId": "17e75423-675b-4304-9d73-f60fe471571d"
+}

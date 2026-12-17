@@ -106,13 +106,32 @@ Hệ thống triển khai đủ **5 tầng kiểm thử** (vượt ngưỡng ≥
 | 5 API thường dùng | `/lessons`, `/stats/overview`, `/review/daily-plan`, `/subscriptions/plans`, `/vocab/saved-words` | p95 ≤ 1 giây; lỗi < 1% | 20 lần gọi mỗi API (`perf/k6/core-5-apis.js`) | [perf-core-5-apis-after.md](reports/perf/website/perf-core-5-apis-after.md) |
 | Chịu tải đăng nhập (local/staging) | `POST /api/v1/auth/login` (CPU-bound BCrypt) | p95 ≤ 1,5 giây; lỗi < 1% | 10 VU đồng thời (`perf/k6/auth-login.js`) | [perf-auth-login-local.md](reports/perf/load/perf-auth-login-local.md) |
 | Chịu tải ghi DB nghe chép (local/staging) | `GET prompt` + `POST /dictation/sentences/{id}/attempts` | p95 ≤ 1 giây; lỗi < 1% | 10 VU đồng thời (`perf/k6/dictation-attempt.js`) | [perf-dictation-attempt-local.md](reports/perf/load/perf-dictation-attempt-local.md) |
-| Chấm phát âm Shadowing (AI) | Từ lúc gửi bản ghi đến lúc nhận điểm | p95 ≤ 15 giây (KPI-02 log backend ≤ 5 giây) | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-shadowing-scoring.js`) | [perf-ai-shadowing-scoring.md](reports/perf/ai/perf-ai-shadowing-scoring.md) |
+| Chấm phát âm Shadowing (AI) | Từ lúc gửi bản ghi đến lúc nhận điểm | p95 ≤ 5 giây (KPI-02 log backend ≤ 1 phút) | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-shadowing-scoring.js`) | [perf-ai-shadowing-scoring.md](reports/perf/ai/perf-ai-shadowing-scoring.md) |
 | Thực hành với AI theo bài (chat chữ) | Từ lúc gửi câu hỏi đến lúc nhận đủ câu trả lời | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-lesson-chat.js`) | [perf-ai-lesson-chat.md](reports/perf/ai/perf-ai-lesson-chat.md) |
 | Nhận xét AI cho lượt đọc | Từ lúc yêu cầu đến lúc nhận đủ nhận xét (SSE) | p95 ≤ 15 giây | Đo từ trình duyệt, tuần tự ≥ 20 lượt không cache (`perf/browser/ai-shadowing-feedback.js`) | [perf-ai-shadowing-feedback.md](reports/perf/ai/perf-ai-shadowing-feedback.md) |
 | Phiên gia sư AI theo câu | Tỉ lệ phiên nói câu đầu tiên trong 15 giây từ lúc tạo phiên | ≥ 95% | Đo từ trình duyệt, tuần tự ≥ 20 phiên (`perf/browser/ai-tutor-start.js`) | [perf-ai-tutor-start.md](reports/perf/ai/perf-ai-tutor-start.md) |
 | Gợi ý bản dịch khi soạn bài | Thời gian tạo gợi ý 20 câu & tỉ lệ câu có gợi ý | p95 ≤ 3 phút; ≥ 95% câu có gợi ý | Đo từ trình duyệt, tuần tự ≥ 20 lượt (`perf/browser/ai-lesson-translate.js`) | [perf-ai-lesson-translate.md](reports/perf/ai/perf-ai-lesson-translate.md) |
 | Độ tin cậy AI | Tỉ lệ yêu cầu AI lỗi hoặc quá thời gian chờ | ≤ 2% | Tổng hợp từ `ai_usage_logs` & kết quả đo AI (`perf/browser/ai-error-rate-report.js`) | [perf-ai-error-rate.md](reports/perf/ai/perf-ai-error-rate.md) |
 | Uptime môi trường triển khai | `/actuator/health` | ≥ 99% | Better Stack kiểm tra mỗi 3 phút | Bảng giám sát Better Stack |
+
+### 6.4. Độ chính xác của AI trên bộ mẫu cố định (khớp Bản cam kết)
+
+Mỗi chỉ tiêu dùng một bộ 30 mục cố định trong `perf/accuracy/datasets/`, gọi AI thật trên production rồi đối chiếu với nhãn ghi trước (`perf/accuracy/`, hướng dẫn ở [README](../../perf/accuracy/README.md)).
+
+| Hạng mục | Ngưỡng đạt | Kết quả (17/12/2026) | Báo cáo minh chứng |
+|---|---|---|---|
+| Chấm phát âm Shadowing, 30 bản ghi | ≥ 80% | **97,60%** (244/250 từ), đạt. Phát hiện từ đọc sai 11/15 (73,3%), báo nhầm 2/235 (0,85%) | [perf-ai-accuracy-shadowing.md](reports/perf/ai/perf-ai-accuracy-shadowing.md) |
+| Thực hành với AI theo bài, 30 cặp hỏi đáp | ≥ 80% | **100%** (30/30), đạt | [perf-ai-accuracy-lesson-chat.md](reports/perf/ai/perf-ai-accuracy-lesson-chat.md) |
+| Nhận xét AI cho lượt đọc, 30 bản ghi | ≥ 80% | **66,67%** (20/30), **chưa đạt** | [perf-ai-accuracy-shadowing-feedback.md](reports/perf/ai/perf-ai-accuracy-shadowing-feedback.md) |
+| Gợi ý bản dịch, 30 câu | ≥ 90% | **100%** (30/30 dùng được: 28 dùng ngay, 2 sửa nhỏ, 0 sai nghĩa), đạt; tính riêng "dùng ngay" là 93,3% (28/30), vẫn đạt. Người chấm ngoài nhóm | [perf-ai-accuracy-translation.md](reports/perf/ai/perf-ai-accuracy-translation.md) |
+
+**Điều kiện và giới hạn của kết quả**
+
+- **Bộ ghi âm là giọng máy.** Hai bộ Shadowing và nhận xét dùng giọng Microsoft David và Zira; từ bị đọc sai là một từ gần âm nói thay cho từ gốc. Lần thử đầu dùng lỗi thay âm đầu (`th` thành `d`) nhưng Azure bỏ qua, nên bộ mẫu được đổi sang lỗi từ gần âm trước khi đóng băng. Kết quả vì vậy chỉ chứng minh cho loại lỗi rõ, chưa đại diện cho lỗi phát âm tự nhiên của người học.
+- **Shadowing:** 94% số từ vốn đọc đúng nên độ chính xác chung dễ cao; khả năng phát hiện từ đọc sai (73,3%) phản ánh sát hơn. Bốn từ bị bỏ sót đều khác từ gốc ít âm (such/search, very/berry, usually/unusually, sometimes/summertime).
+- **Thực hành theo bài:** người đo trả lời trực tiếp câu hỏi AI vừa hỏi và gán nhãn đúng/sai theo lời thoại trước khi xem nhận xét (bộ cặp hỏi đáp soạn sẵn không dùng được vì AI tự sinh câu hỏi). Phần lớn câu hỏi của AI có dạng chọn một trong hai nên phép đo khá dễ.
+- **Nhận xét lượt đọc, 10 mục không đạt:** 2 mục AI không nêu từ sai vì Azure không chấm thấp từ đó; 5 mục nêu đúng từ nhưng mô tả sai âm khác biệt do dữ liệu âm vị Azure trả về; 3 mục thiếu gợi ý cụ thể (bảng mẹo khẩu hình chưa có âm đó). AI chỉ dựa trên điểm Azure, không bịa thêm. Cấu hình Azure đã bật phát hiện từ thay thế (`miscue`) và trường `recognizedText` trùng câu mẫu (28/30) nên không bổ sung được thông tin. Hướng cải thiện: bổ sung mẹo khẩu hình cho âm còn thiếu, yêu cầu mô tả lỗi nêu âm cụ thể, và đo lại bằng giọng người thật. Phân tích từng mục: [perf-ai-accuracy-shadowing-feedback-analysis.md](reports/perf/ai/perf-ai-accuracy-shadowing-feedback-analysis.md).
+- **Người chấm:** Nguyễn Trí Lâm
 
 ## 7. Quản lý lỗi
 
@@ -166,7 +185,7 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 | Kiểm thử Frontend (Vitest) | **100** file / **1.019** test (**100%** pass) | GitHub Actions `Frontend CI/CD` |
 | Coverage dòng / nhánh Frontend (Vitest) | **82,9%** dòng / **78,3%** nhánh (cổng 70%) | GitHub Actions `Frontend CI/CD` — artifact `coverage-report` |
 | Kiểm thử E2E / UI (Playwright Chromium) | **9** file / **25** test case (**100%** pass trên CI `main`) | GitHub Actions `E2E Tests (Playwright)` |
-| Kiểm thử Phi chức năng | **2** file bảo mật + **12** kịch bản hiệu năng (`perf/`) | `docs/test/reports/perf/` |
+| Kiểm thử Phi chức năng | **2** file bảo mật + **12** kịch bản hiệu năng (`perf/`) + **4/4** bộ đo độ chính xác AI (Shadowing 97,60%, thực hành theo bài 100%, bản dịch 100%, nhận xét lượt đọc 66,67% chưa đạt) | `docs/test/reports/perf/` (mục 6.4) |
 | Tỉ lệ test tự động hóa | **96,2%** (`717` AC tự động / `28` AC thủ công) | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) & `generate.py report` |
 | Truy vết AC → test | **915** AC trên **18** module; **1.272/1.272** tham chiếu hợp lệ (`0` lỗi); **237** AC có ca âm, **87** AC có ca biên | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) |
 | Sổ đăng ký lỗi | **17/17** lỗi đã đóng (**0** lỗi mở, **0** Critical/Blocker) | [BUG-REGISTER.md](BUG-REGISTER.md) |

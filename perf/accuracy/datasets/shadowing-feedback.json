@@ -1,0 +1,2284 @@
+{
+  "metric": "Độ chính xác nhận xét AI cho lượt đọc",
+  "threshold": 0.8,
+  "frozen": false,
+  "recordedBy": "Giọng máy Microsoft David/Zira (System.Speech), 16 kHz mono",
+  "ratedBy": "Nguyễn Trí Lâm",
+  "guide": "Điền sentenceId, ghi âm có một lỗi phát âm chính và mô tả lỗi đó trong mainError.description TRƯỚC khi chạy collect. Sau collect, đọc ai.content và điền ratings.namesMainError, ratings.suggestsFix (true hoặc false).",
+  "items": [
+    {
+      "id": "FB-01",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "8c20e16a-c5ce-5293-bcbb-58abb3c2380c",
+      "referenceText": "It's common to have roommates in the US.",
+      "audioFile": "fb-01.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "It's coming to have roommates in the US.",
+      "mainError": {
+        "word": "common",
+        "description": "Từ \"common\" bị đọc thành \"coming\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 392,
+        "recognizedText": "It's common to have roommates in the US.",
+        "words": [
+          {
+            "position": 0,
+            "word": "it's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "common",
+            "accuracy": 35,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 2,
+            "word": "to",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "roommates",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "the",
+            "accuracy": 67,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "us",
+            "accuracy": 9,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đã đọc rất tốt các từ quan trọng như roommates và have, tuy nhiên điểm tổng vẫn giữ nguyên 60 như lượt trước do lỗi ở các từ nội dung.\",\"strengths\":[\"Bạn phát âm từ roommates rất chuẩn xác.\",\"Bạn giữ nhịp điệu khá tốt với các từ như have và in.\"],\"issues\":[{\"words\":[\"common\"],\"phonemes\":[\"ɑ\",\"m\",\"ə\"],\"problem\":\"Từ common phát âm chưa rõ âm /ɑ/ và /m/.\",\"tips\":[{\"phoneme\":\"ɑ\",\"text\":\"Giống \\\"a\\\" tiếng Việt kéo dài, miệng mở rộng, lưỡi thấp và lùi về sau (car, father, hot).\"},{\"phoneme\":\"m\",\"text\":\"Hai môi khép hẳn, hơi thoát qua mũi; ở cuối từ (time, come) phải khép môi.\"}]},{\"words\":[\"us\"],\"phonemes\":[\"ʌ\",\"s\"],\"problem\":\"Từ us phát âm chưa chính xác các âm /ʌ/ và /s/.\",\"tips\":[{\"phoneme\":\"ʌ\",\"text\":\"Giống \\\"ă\\\" tiếng Việt: miệng mở vừa, môi thả lỏng, đọc dứt khoát; phân biệt với /ɑ/ (cut khác cart) và /æ/ (cup khác cap).\"},{\"phoneme\":\"s\",\"text\":\"Ở cuối từ phải bật rõ hơi \\\"xì\\\" nhẹ, đừng nuốt mất âm cuối.\"}]}],\"omitted\":[],\"next\":{\"action\":\"ask_tutor\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:20.524Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-02",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "7f17d0d9-aa74-503f-a108-3e7916fbbc03",
+      "referenceText": "We're like a big family, you know",
+      "audioFile": "fb-02.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "We're like a big formally, you know",
+      "mainError": {
+        "word": "family",
+        "description": "Từ \"family\" bị đọc thành \"formally\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 393,
+        "recognizedText": "We're like a big family, you know?",
+        "words": [
+          {
+            "position": 0,
+            "word": "we're",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "like",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "big",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "family",
+            "accuracy": 6,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 5,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "know",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và giữ vững phong độ so với lượt trước. Từ big được bạn phát âm rất chuẩn xác.\",\"strengths\":[\"Bạn phát âm từ big rất rõ ràng và chính xác.\",\"Bạn giữ nhịp điệu câu rất tốt và tự nhiên.\"],\"issues\":[{\"words\":[\"family\"],\"phonemes\":[\"f\",\"æ\",\"m\"],\"problem\":\"Từ family phát âm chưa chính xác, đặc biệt là âm /ə/ ở cuối nghe giống /ɪ/.\",\"tips\":[{\"phoneme\":\"f\",\"text\":\"Răng cửa trên chạm nhẹ môi dưới rồi đẩy hơi ra, không rung dây thanh; đừng đọc thành /v/ và ở cuối từ (laugh, life) đừng bỏ âm.\"},{\"phoneme\":\"æ\",\"text\":\"Mở miệng rộng, hạ hàm dưới, âm nằm giữa \\\"e\\\" và \\\"a\\\" tiếng Việt.\"}]}],\"omitted\":[],\"next\":{\"action\":\"ask_tutor\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:27.520Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-03",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "b3efa156-b255-5d3c-8503-ca86482b95d0",
+      "referenceText": "Some apartments are in really tall buildings.",
+      "audioFile": "fb-03.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Some departments are in really tall buildings.",
+      "mainError": {
+        "word": "apartments",
+        "description": "Từ \"apartments\" bị đọc thành \"departments\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 394,
+        "recognizedText": "Some apartments are in really tall buildings.",
+        "words": [
+          {
+            "position": 0,
+            "word": "some",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "apartments",
+            "accuracy": 63,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "are",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "really",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "tall",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "buildings",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt với điểm số 94, đặc biệt là từ tall được phát âm hoàn hảo. So với lượt trước, kết quả của bạn giữ vững phong độ ổn định.\",\"strengths\":[\"Bạn phát âm từ tall rất chính xác và rõ ràng.\",\"Nhịp điệu câu của bạn rất trôi chảy và tự nhiên.\"],\"issues\":[{\"words\":[\"apartments\"],\"phonemes\":[\"p\"],\"problem\":\"Từ apartments có âm /p/ chưa rõ nét, bạn cần chú ý bật hơi âm này mạnh hơn.\",\"tips\":[{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"}]}],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:34.498Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-04",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "c68c99a0-3f27-5598-aab8-4f0e3d4c2e8e",
+      "referenceText": "Well, I've always been into computers",
+      "audioFile": "fb-04.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Well, I've always been into commuters",
+      "mainError": {
+        "word": "computers",
+        "description": "Từ \"computers\" bị đọc thành \"commuters\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 395,
+        "recognizedText": "Well, I've always been into computers.",
+        "words": [
+          {
+            "position": 0,
+            "word": "well",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "i've",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "always",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "been",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "into",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "computers",
+            "accuracy": 42,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt các từ đầu câu, tuy nhiên từ computers vẫn chưa cải thiện so với lượt trước.\",\"strengths\":[\"Bạn phát âm các từ well, i've, always, been và into rất chính xác.\",\"Tốc độ đọc và ngữ điệu của bạn khá tự nhiên.\"],\"issues\":[{\"words\":[\"computers\"],\"phonemes\":[\"m\",\"p\"],\"problem\":\"Từ computers bị đọc sai âm /m/ và /p/ khiến máy không nhận diện rõ.\",\"tips\":[{\"phoneme\":\"m\",\"text\":\"Hai môi khép hẳn, hơi thoát qua mũi; ở cuối từ (time, come) phải khép môi.\"},{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"}]}],\"omitted\":[],\"next\":{\"action\":\"ask_tutor\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:42.622Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-05",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "178c26f9-0758-5cb5-8d64-848870a250ca",
+      "referenceText": "Every year, hundreds of  millions of birds migrate through Texas.",
+      "audioFile": "fb-05.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Every beer, hundreds of  millions of birds migrate through Texas.",
+      "mainError": {
+        "word": "year",
+        "description": "Từ \"year\" bị đọc thành \"beer\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 396,
+        "recognizedText": "Every year, hundreds of millions of birds migrate through Texas.",
+        "words": [
+          {
+            "position": 0,
+            "word": "every",
+            "accuracy": 61,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "year",
+            "accuracy": 36,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 2,
+            "word": "hundreds",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "of",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "millions",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "of",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "birds",
+            "accuracy": 69,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "migrate",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "through",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "texas",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và đầy đủ, đặc biệt là từ hundreds và through. Điểm tổng vẫn giữ ổn định ở mức 80 so với lượt trước.\",\"strengths\":[\"Bạn phát âm từ hundreds và through rất chính xác.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"year\"],\"phonemes\":[\"j\"],\"problem\":\"Từ year cần chú ý âm /j/ đầu từ để phát âm rõ ràng hơn.\",\"tips\":[{\"phoneme\":\"j\",\"text\":\"Mặt lưỡi nâng gần ngạc cứng rồi lướt nhanh sang nguyên âm sau; đừng nhầm với \\\"j\\\" của jam (là /dʒ/).\"}]},{\"words\":[\"every\"],\"phonemes\":[\"i\"],\"problem\":\"Từ every cần nhấn rõ âm /i/ ở cuối từ.\",\"tips\":[{\"phoneme\":\"i\",\"text\":\"Âm /i/ dài và căng, kéo môi sang hai bên như đang cười: sheep khác ship.\"}]},{\"words\":[\"birds\"],\"phonemes\":[\"z\"],\"problem\":\"Từ birds cần bật rõ âm /z/ ở cuối từ.\",\"tips\":[{\"phoneme\":\"z\",\"text\":\"Âm /z/ phải rung dây thanh như tiếng ong \\\"zzz\\\", đừng đọc thành /s/ hay \\\"d\\\".\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"year\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:50.228Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-06",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "054a90e6-1cf0-5dc3-82be-5ca6d0a6783a",
+      "referenceText": "Let's talk about the different types of homes.",
+      "audioFile": "fb-06.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Let's talk about the different types of hams.",
+      "mainError": {
+        "word": "homes",
+        "description": "Từ \"homes\" bị đọc thành \"hams\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 397,
+        "recognizedText": "Let's talk about the different types of homes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "let's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "talk",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "about",
+            "accuracy": 70,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "different",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "types",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "of",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "homes",
+            "accuracy": 3,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc câu rất trôi chảy và tự tin. Điểm cộng lớn là bạn đã phát âm rất chuẩn các từ như let's và talk.\",\"strengths\":[\"Bạn phát âm từ let's và talk rất chính xác.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"homes\"],\"phonemes\":[\"h\",\"oʊ\"],\"problem\":\"Từ homes bị đọc sai âm đầu /h/ và âm nguyên âm /oʊ/.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"oʊ\",\"text\":\"Bắt đầu gần \\\"ô\\\" rồi tròn môi dần về /ʊ/, giống \\\"âu\\\" nhưng tròn môi hơn; đừng đọc thành \\\"ô\\\" đơn (coat khác caught).\"}]},{\"words\":[\"about\"],\"phonemes\":[\"t\"],\"problem\":\"Âm cuối /t/ trong từ about chưa rõ ràng.\",\"tips\":[{\"phoneme\":\"t\",\"text\":\"Ở cuối từ phải chạm đầu lưỡi lên lợi trên rồi bật nhẹ, đừng bỏ mất âm cuối.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"homes\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:42:57.148Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-07",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "d0fc1f85-f607-5950-afbe-3e0ba34846a1",
+      "referenceText": "Also, they're usually part of a community of townhouses.",
+      "audioFile": "fb-07.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Also, they're unusually part of a community of townhouses.",
+      "mainError": {
+        "word": "usually",
+        "description": "Từ \"usually\" bị đọc thành \"unusually\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 398,
+        "recognizedText": "Also, they're a usually part of a community of townhouses.",
+        "words": [
+          {
+            "position": 0,
+            "word": "also",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "they're",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "a",
+            "accuracy": 63,
+            "outcome": "inserted"
+          },
+          {
+            "position": 3,
+            "word": "usually",
+            "accuracy": 66,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "part",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "of",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "community",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "of",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "townhouses",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, điểm số cao và ổn định. So với lượt trước, từ they're đã có sự tiến bộ rõ rệt.\",\"strengths\":[\"Bạn phát âm từ community rất chuẩn xác.\",\"Khả năng duy trì nhịp điệu của cả câu rất tốt.\"],\"issues\":[{\"words\":[\"usually\"],\"phonemes\":[\"ju\"],\"problem\":\"Từ usually phát âm âm /ju/ chưa rõ ràng.\",\"tips\":[]},{\"words\":[\"townhouses\"],\"phonemes\":[\"s\"],\"problem\":\"Từ townhouses có âm /s/ ở cuối cần bật hơi rõ hơn.\",\"tips\":[{\"phoneme\":\"s\",\"text\":\"Ở cuối từ phải bật rõ hơi \\\"xì\\\" nhẹ, đừng nuốt mất âm cuối.\"}]}],\"omitted\":[],\"next\":{\"action\":\"retry\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:04.553Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-08",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "2d8d193d-9fd9-56fb-803e-29d55587762a",
+      "referenceText": "Yeah, bosses can be a handful sometimes",
+      "audioFile": "fb-08.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Yeah, bosses can be a handful summertime",
+      "mainError": {
+        "word": "sometimes",
+        "description": "Từ \"sometimes\" bị đọc thành \"summertime\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 399,
+        "recognizedText": "Yeah, bosses can be a handful sometimes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "yeah",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "bosses",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "can",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "be",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "handful",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "sometimes",
+            "accuracy": 4,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc câu này rất tốt, đặc biệt là các từ đầu câu đều đạt điểm rất cao. So với lượt trước, từ sometimes cần chú ý hơn để cải thiện điểm tổng.\",\"strengths\":[\"Bạn phát âm từ yeah và bosses rất chuẩn xác.\",\"Các từ can, be, a và handful được đọc rất rõ ràng và trôi chảy.\"],\"issues\":[{\"words\":[\"sometimes\"],\"phonemes\":[\"m\",\"z\"],\"problem\":\"Từ sometimes bị đọc sai các âm /m/ và /z/ khiến máy không nhận diện được.\",\"tips\":[{\"phoneme\":\"m\",\"text\":\"Hai môi khép hẳn, hơi thoát qua mũi; ở cuối từ (time, come) phải khép môi.\"},{\"phoneme\":\"z\",\"text\":\"Âm /z/ phải rung dây thanh như tiếng ong \\\"zzz\\\", đừng đọc thành /s/ hay \\\"d\\\".\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"sometimes\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:11.159Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-09",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "681c4972-80db-5d94-a440-b6caba1244ef",
+      "referenceText": "I hope I can buy a house in the future.",
+      "audioFile": "fb-09.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "I hope I can buy a horse in the future.",
+      "mainError": {
+        "word": "house",
+        "description": "Từ \"house\" bị đọc thành \"horse\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 400,
+        "recognizedText": "I hope I can buy a house in the future.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "hope",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "can",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "buy",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "house",
+            "accuracy": 1,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 7,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "future",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt và trôi chảy, đặc biệt là từ hope và can đạt điểm tuyệt đối. So với các từ khác, từ house cần chú ý hơn để cải thiện điểm tổng.\",\"strengths\":[\"Bạn phát âm từ hope và can rất chuẩn xác.\",\"Nhịp điệu và độ trôi chảy của bạn trong câu này rất ấn tượng.\"],\"issues\":[{\"words\":[\"house\"],\"phonemes\":[\"h\",\"aʊ\",\"s\"],\"problem\":\"Từ house bị sai âm /aʊ/ và /s/, hãy chú ý nghe lại cách phát âm chuẩn của từ này.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"aʊ\",\"text\":\"Trượt từ \\\"a\\\" sang /ʊ/, môi tròn dần, giống \\\"ao\\\" tiếng Việt.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"house\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:17.799Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-10",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "820e90c6-1ef8-55d4-9b81-e4af44e2c794",
+      "referenceText": "Hawks hop thermals  to save energy.",
+      "audioFile": "fb-10.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Hooks hop thermals  to save energy.",
+      "mainError": {
+        "word": "Hawks",
+        "description": "Từ \"Hawks\" bị đọc thành \"Hooks\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 401,
+        "recognizedText": "Hawks hop thermals to save energy.",
+        "words": [
+          {
+            "position": 0,
+            "word": "hawks",
+            "accuracy": 54,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 1,
+            "word": "hop",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "thermals",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "to",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "save",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "energy",
+            "accuracy": 36,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đã có tiến bộ đáng kể so với lượt trước, đặc biệt là từ hawks tăng từ 12 lên 54 điểm. Hãy chú ý hơn vào các âm trong từ energy để cải thiện điểm số nhé.\",\"strengths\":[\"Bạn phát âm từ hop rất chuẩn xác và rõ ràng.\",\"Từ thermals, save và to được bạn đọc rất tốt.\"],\"issues\":[{\"words\":[\"energy\"],\"phonemes\":[\"n\",\"ɝ\"],\"problem\":\"Từ energy có âm /n/ và /ɝ/ chưa rõ, bạn cần đọc nhấn mạnh hơn vào các âm này.\",\"tips\":[{\"phoneme\":\"n\",\"text\":\"Đầu lưỡi chạm lợi trên, hơi thoát qua mũi; ở cuối từ (nine, sun) đừng đọc thành /ŋ/ (\\\"ng\\\").\"},{\"phoneme\":\"ɝ\",\"text\":\"Giống \\\"ơ\\\" tiếng Việt nhưng uốn lưỡi về phía sau ngay từ đầu âm, không chạm vòm miệng; gặp ở ir, er, ur (bird, her, turn).\"}]},{\"words\":[\"hawks\"],\"phonemes\":[\"h\",\"ɔ\"],\"problem\":\"Từ hawks cần cải thiện âm /h/ và /ɔ/ để nghe tự nhiên hơn.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"ɔ\",\"text\":\"Giống \\\"o\\\" tiếng Việt kéo dài, môi tròn, lưỡi lùi về sau (saw, thought); không thêm âm lướt phía sau.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"energy\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:24.627Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-11",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "ccae5423-2ab7-5665-aacb-d8db65050cce",
+      "referenceText": "Speaking of RollTech, what's the company culture like there",
+      "audioFile": "fb-11.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Speaking of RollTech, what's the company couture like there",
+      "mainError": {
+        "word": "culture",
+        "description": "Từ \"culture\" bị đọc thành \"couture\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 402,
+        "recognizedText": "Speaking of Rolltech, what's the company culture like there?",
+        "words": [
+          {
+            "position": 0,
+            "word": "speaking",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "of",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "rolltech",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "what's",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "company",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "culture",
+            "accuracy": 4,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 7,
+            "word": "like",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "there",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt hầu hết các từ trong câu. Rất đáng khen khi bạn phát âm từ speaking và rolltech cực kỳ chuẩn xác.\",\"strengths\":[\"Bạn phát âm từ speaking rất rõ ràng và chính xác.\",\"Bạn giữ nhịp điệu câu rất tốt với điểm trôi chảy cao.\"],\"issues\":[{\"words\":[\"culture\"],\"phonemes\":[\"k\",\"ʌ\",\"l\",\"tʃ\",\"ɚ\"],\"problem\":\"Từ culture bị đọc sai âm, bạn hãy chú ý phát âm lại các âm trong từ này.\",\"tips\":[{\"phoneme\":\"k\",\"text\":\"Cuống lưỡi chạm ngạc mềm rồi bật hơi rõ; ở cuối từ (book, like) đừng nuốt âm như \\\"c\\\" cuối tiếng Việt.\"},{\"phoneme\":\"ʌ\",\"text\":\"Giống \\\"ă\\\" tiếng Việt: miệng mở vừa, môi thả lỏng, đọc dứt khoát; phân biệt với /ɑ/ (cut khác cart) và /æ/ (cup khác cap).\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"culture\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:32.100Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-12",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "24393648-467e-5f33-81f7-56beac640daa",
+      "referenceText": "Okay, now let's talk about other types of homes.",
+      "audioFile": "fb-12.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Okay, now let's talk about other types of hams.",
+      "mainError": {
+        "word": "homes",
+        "description": "Từ \"homes\" bị đọc thành \"hams\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 403,
+        "recognizedText": "Okay, now let's talk about other types of homes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "okay",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "now",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "let's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "talk",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "about",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "other",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "types",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "of",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "homes",
+            "accuracy": 2,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và chính xác hầu hết các từ. Điểm số của bạn giữ vững so với lượt trước.\",\"strengths\":[\"Bạn phát âm từ now và let's rất chuẩn xác.\",\"Tốc độ đọc của bạn rất tự nhiên và mạch lạc.\"],\"issues\":[{\"words\":[\"homes\"],\"phonemes\":[\"h\",\"oʊ\"],\"problem\":\"Từ homes bị đọc sai âm /h/ và /oʊ/ nên máy không nhận diện được.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"oʊ\",\"text\":\"Bắt đầu gần \\\"ô\\\" rồi tròn môi dần về /ʊ/, giống \\\"âu\\\" nhưng tròn môi hơn; đừng đọc thành \\\"ô\\\" đơn (coat khác caught).\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"homes\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:39.788Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-13",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "3b1fe92b-c4d3-551c-8848-96cd91c0faa6",
+      "referenceText": "but in some other countries, people often buy apartments.",
+      "audioFile": "fb-13.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "but in some other countries, purple often buy apartments.",
+      "mainError": {
+        "word": "people",
+        "description": "Từ \"people\" bị đọc thành \"purple\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 404,
+        "recognizedText": "But in some other countries, people often buy apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "but",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "some",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "other",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "countries",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "people",
+            "accuracy": 22,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 6,
+            "word": "often",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "buy",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "apartments",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, đặc biệt là các từ như but và some đều đạt điểm tuyệt đối.\",\"strengths\":[\"Bạn phát âm các từ như but, some và buy rất chuẩn xác.\",\"Tốc độ đọc của bạn khá trôi chảy và tự nhiên.\"],\"issues\":[{\"words\":[\"people\"],\"phonemes\":[\"p\",\"i\"],\"problem\":\"Từ people bị đọc sai âm /p/ và /i/ khiến máy khó nhận diện.\",\"tips\":[{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"},{\"phoneme\":\"i\",\"text\":\"Âm /i/ dài và căng, kéo môi sang hai bên như đang cười: sheep khác ship.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"people\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:43:54.141Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-14",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "a17f7cfb-6088-51f3-becc-f7448fe4a025",
+      "referenceText": "We have flexible hours, and they encourage creativity",
+      "audioFile": "fb-14.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "We have flexible hours, and they encourage creature",
+      "mainError": {
+        "word": "creativity",
+        "description": "Từ \"creativity\" bị đọc thành \"creature\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 405,
+        "recognizedText": "We have flexible hours and they encourage creativity.",
+        "words": [
+          {
+            "position": 0,
+            "word": "we",
+            "accuracy": 88,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "flexible",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "hours",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "they",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "encourage",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "creativity",
+            "accuracy": 1,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc khá tốt hầu hết các từ trong câu, đặc biệt từ have và hours phát âm rất chuẩn. Cần chú ý hơn ở từ cuối câu để cải thiện điểm số.\",\"strengths\":[\"Bạn phát âm rất tốt các từ như have và hours.\",\"Nhịp điệu câu khá ổn định và tự nhiên.\"],\"issues\":[{\"words\":[\"creativity\"],\"phonemes\":[\"i\",\"eɪ\",\"t\"],\"problem\":\"Từ creativity bị đọc sai gần như toàn bộ các âm, cần nghe lại mẫu để điều chỉnh.\",\"tips\":[{\"phoneme\":\"i\",\"text\":\"Âm /i/ dài và căng, kéo môi sang hai bên như đang cười: sheep khác ship.\"},{\"phoneme\":\"eɪ\",\"text\":\"Trượt từ /ɛ/ sang /ɪ/, giống \\\"ây\\\" tiếng Việt; phải có đủ phần trượt, đừng đọc thành \\\"e\\\" đơn (late khác let).\"}]},{\"words\":[\"flexible\"],\"phonemes\":[\"ə\"],\"problem\":\"Từ flexible có âm /ə/ nghe chưa rõ, đang bị nhầm thành âm /ɪ/.\",\"tips\":[{\"phoneme\":\"ə\",\"text\":\"Âm yếu và ngắn nhất, giống \\\"ơ\\\" rất nhẹ, miệng thả lỏng; chỉ ở âm tiết không nhấn (about, support), đừng đọc rõ như nguyên âm đầy đủ.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"creativity\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:01.818Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-15",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "552a9a8b-2ca6-567c-8ba8-cc2288943850",
+      "referenceText": "It's also really expensive to rent an apartment in California.",
+      "audioFile": "fb-15.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "It's also really expansive to rent an apartment in California.",
+      "mainError": {
+        "word": "expensive",
+        "description": "Từ \"expensive\" bị đọc thành \"expansive\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 406,
+        "recognizedText": "It's also really expensive to rent an apartment in California.",
+        "words": [
+          {
+            "position": 0,
+            "word": "it's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "also",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "really",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "expensive",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "to",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "rent",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "an",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "apartment",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "in",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "california",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đã đọc rất tốt và đạt điểm cao, đặc biệt là từ rent đã tiến bộ vượt bậc từ 65 lên 100 điểm so với lượt trước.\",\"strengths\":[\"Bạn phát âm các từ rất rõ ràng và chuẩn xác.\",\"Tốc độ đọc của bạn trôi chảy và tự nhiên.\"],\"issues\":[],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:08.872Z"
+      },
+      "ratings": {
+        "namesMainError": false,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-16",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "1c0ac558-5edb-55d7-a8cb-dab1216b4dcf",
+      "referenceText": "I'm lucky to have a supportive team",
+      "audioFile": "fb-16.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "I'm lucky to have a supportive tame",
+      "mainError": {
+        "word": "team",
+        "description": "Từ \"team\" bị đọc thành \"tame\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 407,
+        "recognizedText": "I'm lucky to have a supportive team.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i'm",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "lucky",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "to",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "supportive",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "team",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn phát âm rất tốt, câu đọc trôi chảy và tự nhiên. Điểm số 97 là một kết quả tuyệt vời.\",\"strengths\":[\"Bạn phát âm các từ vựng rất rõ ràng và chuẩn xác.\",\"Nhịp điệu và độ trôi chảy của bạn trong câu này rất ấn tượng.\"],\"issues\":[],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:15.439Z"
+      },
+      "ratings": {
+        "namesMainError": false,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-17",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "3f389360-9fd2-5263-9864-a963d26aa2b1",
+      "referenceText": "Now how birds sense this  magnetism is still a mystery.",
+      "audioFile": "fb-17.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Now how birds sense this  magnetism is still a misery.",
+      "mainError": {
+        "word": "mystery",
+        "description": "Từ \"mystery\" bị đọc thành \"misery\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 408,
+        "recognizedText": "Now, how birds sense this magnetism is still a mystery.",
+        "words": [
+          {
+            "position": 0,
+            "word": "now",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "how",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "birds",
+            "accuracy": 37,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 3,
+            "word": "sense",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "this",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "magnetism",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "is",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "still",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "mystery",
+            "accuracy": 5,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc câu rất trôi chảy và phát âm tốt hầu hết các từ. Bạn đã làm rất tốt với từ now và still.\",\"strengths\":[\"Bạn phát âm rất chuẩn các từ như now và still.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"mystery\"],\"phonemes\":[\"s\",\"t\",\"ə\"],\"problem\":\"Từ mystery cần chú ý phát âm rõ các âm /s/, /t/ và /ə/ để từ nghe chính xác hơn.\",\"tips\":[{\"phoneme\":\"s\",\"text\":\"Ở cuối từ phải bật rõ hơi \\\"xì\\\" nhẹ, đừng nuốt mất âm cuối.\"},{\"phoneme\":\"t\",\"text\":\"Ở cuối từ phải chạm đầu lưỡi lên lợi trên rồi bật nhẹ, đừng bỏ mất âm cuối.\"}]},{\"words\":[\"birds\"],\"phonemes\":[\"z\"],\"problem\":\"Từ birds chưa rõ âm cuối /z/, hãy chú ý bật âm này để từ hoàn chỉnh hơn.\",\"tips\":[{\"phoneme\":\"z\",\"text\":\"Âm /z/ phải rung dây thanh như tiếng ong \\\"zzz\\\", đừng đọc thành /s/ hay \\\"d\\\".\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"mystery\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:22.369Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-18",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "6801b77e-6622-5b30-bd0f-4e393211fd78",
+      "referenceText": "I spend most of my day coding and debugging",
+      "audioFile": "fb-18.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "I spend most of my day cooking and debugging",
+      "mainError": {
+        "word": "coding",
+        "description": "Từ \"coding\" bị đọc thành \"cooking\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 409,
+        "recognizedText": "I spend most of my day coding and debugging.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "spend",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "most",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "of",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "my",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "day",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "coding",
+            "accuracy": 4,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 7,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "debugging",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và phát âm hầu hết các từ chính xác. Từ coding là điểm duy nhất cần cải thiện để bài nói hoàn hảo hơn.\",\"strengths\":[\"Bạn phát âm rất tốt các từ như spend và debugging.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"coding\"],\"phonemes\":[\"oʊ\",\"d\",\"ɪ\"],\"problem\":\"Từ coding chưa rõ âm /oʊ/, /d/ và /ɪ/ nên hệ thống chưa nhận diện được.\",\"tips\":[{\"phoneme\":\"oʊ\",\"text\":\"Bắt đầu gần \\\"ô\\\" rồi tròn môi dần về /ʊ/, giống \\\"âu\\\" nhưng tròn môi hơn; đừng đọc thành \\\"ô\\\" đơn (coat khác caught).\"},{\"phoneme\":\"d\",\"text\":\"Ở cuối từ phải chạm đầu lưỡi lên lợi trên và rung dây thanh, đừng đọc thành /t/ hay bỏ mất.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"coding\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:29.458Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-19",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "3be59f3d-e692-5045-8e40-7ac672edd556",
+      "referenceText": "In big cities, people often live in apartments.",
+      "audioFile": "fb-19.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "In big cities, purple often live in apartments.",
+      "mainError": {
+        "word": "people",
+        "description": "Từ \"people\" bị đọc thành \"purple\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 410,
+        "recognizedText": "In big cities, people often live in apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "big",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "cities",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "people",
+            "accuracy": 21,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 4,
+            "word": "often",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "live",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "in",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "apartments",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc khá trôi chảy và phát âm tốt hầu hết các từ. So với các từ khác, từ people cần chú ý hơn để cải thiện điểm số.\",\"strengths\":[\"Bạn phát âm rất chuẩn các từ như cities và apartments.\",\"Tốc độ đọc và ngữ điệu của bạn khá tự nhiên.\"],\"issues\":[{\"words\":[\"people\"],\"phonemes\":[\"p\",\"i\"],\"problem\":\"Từ people chưa rõ âm /p/ và /i/.\",\"tips\":[{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"},{\"phoneme\":\"i\",\"text\":\"Âm /i/ dài và căng, kéo môi sang hai bên như đang cười: sheep khác ship.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"people\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:36.584Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-20",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "ad20d419-ce56-57ae-af87-d944ef681dd7",
+      "referenceText": "How do you handle all the stress",
+      "audioFile": "fb-20.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "How do you candle all the stress",
+      "mainError": {
+        "word": "handle",
+        "description": "Từ \"handle\" bị đọc thành \"candle\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 411,
+        "recognizedText": "How do you handle all the stress?",
+        "words": [
+          {
+            "position": 0,
+            "word": "how",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "do",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "you",
+            "accuracy": 78,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "handle",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "all",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "stress",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, đặc biệt là từ stress được phát âm cực kỳ chuẩn xác.\",\"strengths\":[\"Bạn phát âm từ all rất rõ ràng và chính xác.\",\"Từ stress được bạn thể hiện với độ chuẩn xác rất cao.\"],\"issues\":[{\"words\":[\"handle\"],\"phonemes\":[\"h\",\"æ\"],\"problem\":\"Từ handle có âm /æ/ chưa rõ, bạn hãy chú ý mở rộng khẩu hình hơn cho âm này.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"æ\",\"text\":\"Mở miệng rộng, hạ hàm dưới, âm nằm giữa \\\"e\\\" và \\\"a\\\" tiếng Việt.\"}]}],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:43.019Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-21",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "8b09e56d-ac43-57da-9515-2690962ad2dc",
+      "referenceText": "Making these long journeys  is dangerous.",
+      "audioFile": "fb-21.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Making these long journeys  is danger us.",
+      "mainError": {
+        "word": "dangerous",
+        "description": "Từ \"dangerous\" bị đọc thành \"danger us\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 412,
+        "recognizedText": "Making these long journeys is dangerous.",
+        "words": [
+          {
+            "position": 0,
+            "word": "making",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "these",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "long",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "journeys",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "is",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "dangerous",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, điểm số giữ vững phong độ so với lượt trước. Đặc biệt từ long đã cải thiện điểm số lên mức tuyệt đối.\",\"strengths\":[\"Bạn phát âm từ long rất chính xác và rõ ràng.\",\"Các từ these và journeys được đọc rất tự nhiên.\"],\"issues\":[{\"words\":[\"dangerous\"],\"phonemes\":[\"ə\"],\"problem\":\"Từ dangerous có âm /ə/ chưa rõ nét, bạn hãy chú ý nhấn đúng vào âm này.\",\"tips\":[{\"phoneme\":\"ə\",\"text\":\"Âm yếu và ngắn nhất, giống \\\"ơ\\\" rất nhẹ, miệng thả lỏng; chỉ ở âm tiết không nhấn (about, support), đừng đọc rõ như nguyên âm đầy đủ.\"}]}],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:50.220Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-22",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "dab78b58-b845-5821-9ec2-0d4414993967",
+      "referenceText": "Houses and apartments are the most common types of homes.",
+      "audioFile": "fb-22.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Houses and departments are the most common types of homes.",
+      "mainError": {
+        "word": "apartments",
+        "description": "Từ \"apartments\" bị đọc thành \"departments\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 413,
+        "recognizedText": "Houses and apartments are the most common types of homes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "houses",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "and",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "apartments",
+            "accuracy": 88,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "are",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "most",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "common",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "types",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "of",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "homes",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt với điểm số ấn tượng, đặc biệt là sự trôi chảy và đầy đủ của câu.\",\"strengths\":[\"Bạn phát âm các từ như most, common và types rất chính xác.\",\"Nhịp điệu của cả câu được duy trì rất tự nhiên.\"],\"issues\":[{\"words\":[\"apartments\"],\"phonemes\":[\"ə\",\"p\"],\"problem\":\"Từ apartments cần chú ý phát âm rõ hơn âm /ə/ và /p/ để từ nghe chuẩn xác hơn.\",\"tips\":[{\"phoneme\":\"ə\",\"text\":\"Âm yếu và ngắn nhất, giống \\\"ơ\\\" rất nhẹ, miệng thả lỏng; chỉ ở âm tiết không nhấn (about, support), đừng đọc rõ như nguyên âm đầy đủ.\"},{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"}]},{\"words\":[\"houses\"],\"phonemes\":[\"s\"],\"problem\":\"Từ houses có âm /s/ ở cuối nhưng bạn đang đọc nghe giống âm /z/.\",\"tips\":[{\"phoneme\":\"s\",\"text\":\"Ở cuối từ phải bật rõ hơi \\\"xì\\\" nhẹ, đừng nuốt mất âm cuối.\"}]}],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:44:58.599Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-23",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "10a4a2e3-388e-5633-8fad-ba06b39b4ace",
+      "referenceText": "It can be challenging, but I enjoy solving problems",
+      "audioFile": "fb-23.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "It can be challenging, but I annoy solving problems",
+      "mainError": {
+        "word": "enjoy",
+        "description": "Từ \"enjoy\" bị đọc thành \"annoy\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 414,
+        "recognizedText": "It can be challenging, but I enjoy solving problems.",
+        "words": [
+          {
+            "position": 0,
+            "word": "it",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "can",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "be",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "challenging",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "but",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "enjoy",
+            "accuracy": 11,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 7,
+            "word": "solving",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "problems",
+            "accuracy": 79,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, đặc biệt là các từ như challenging và solving. So với lượt trước, bạn đã duy trì sự trôi chảy rất ấn tượng.\",\"strengths\":[\"Bạn phát âm rất rõ ràng và chính xác các từ khó như challenging và solving.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"enjoy\"],\"phonemes\":[\"n\",\"dʒ\"],\"problem\":\"Từ enjoy phát âm chưa chính xác các âm /n/ và /dʒ/.\",\"tips\":[{\"phoneme\":\"n\",\"text\":\"Đầu lưỡi chạm lợi trên, hơi thoát qua mũi; ở cuối từ (nine, sun) đừng đọc thành /ŋ/ (\\\"ng\\\").\"},{\"phoneme\":\"dʒ\",\"text\":\"Bắt đầu như /d/ rồi chuyển sang /ʒ/, môi chu và rung dây thanh; đừng đọc thành \\\"gi\\\" hay \\\"d\\\" tiếng Việt.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"enjoy\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:06.714Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-24",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "a7f69482-c808-5970-9f98-da8860d99404",
+      "referenceText": "I was just looking at my Texas  Coastal Birding Trail map.",
+      "audioFile": "fb-24.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "I was just looking at my Texas  Coastal Birding Trial map.",
+      "mainError": {
+        "word": "Trail",
+        "description": "Từ \"Trail\" bị đọc thành \"Trial\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 415,
+        "recognizedText": "I was just looking at my Texas Coastal Birding Trail map.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "was",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "just",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "looking",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "at",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "my",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "texas",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "coastal",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "birding",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "trail",
+            "accuracy": 33,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 10,
+            "word": "map",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đã có sự tiến bộ vượt bậc so với lượt trước, đặc biệt là từ birding đã tăng từ 2 lên 100 điểm.\",\"strengths\":[\"Bạn phát âm rất rõ ràng và trôi chảy các từ quan trọng như looking, birding và map.\",\"Khả năng kiểm soát âm của bạn đã cải thiện đáng kể so với lần tập trước.\"],\"issues\":[{\"words\":[\"trail\"],\"phonemes\":[\"ɹ\",\"eɪ\"],\"problem\":\"Từ trail bị đọc sai âm /ɹ/ và /eɪ/ khiến từ chưa rõ ràng.\",\"tips\":[{\"phoneme\":\"ɹ\",\"text\":\"Cong lưỡi lùi vào trong, không chạm vòm miệng và không rung lưỡi như \\\"r\\\" tiếng Việt.\"},{\"phoneme\":\"eɪ\",\"text\":\"Trượt từ /ɛ/ sang /ɪ/, giống \\\"ây\\\" tiếng Việt; phải có đủ phần trượt, đừng đọc thành \\\"e\\\" đơn (late khác let).\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"trail\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:16.166Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-25",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "c8b181f6-0889-50c6-8d60-dd38ff026bb4",
+      "referenceText": "So today, I'm gonna talk about homes.",
+      "audioFile": "fb-25.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "So today, I'm gonna talk about hams.",
+      "mainError": {
+        "word": "homes",
+        "description": "Từ \"homes\" bị đọc thành \"hams\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 416,
+        "recognizedText": "So today I'm gonna talk about homes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "so",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "today",
+            "accuracy": 70,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "i'm",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "gonna",
+            "accuracy": 61,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "talk",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "about",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "homes",
+            "accuracy": 1,
+            "outcome": "mispronounced"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và tự tin, đặc biệt từ so được phát âm hoàn hảo. So với lượt trước, bạn cần tập trung hơn vào từ homes để cải thiện điểm số.\",\"strengths\":[\"Bạn phát âm từ so rất chính xác và rõ ràng.\",\"Tốc độ đọc của bạn rất tốt và tự nhiên.\"],\"issues\":[{\"words\":[\"homes\"],\"phonemes\":[\"h\",\"oʊ\"],\"problem\":\"Từ homes bị đọc sai âm /h/ và /oʊ/ khiến máy không nhận diện được từ.\",\"tips\":[{\"phoneme\":\"h\",\"text\":\"Miệng mở sẵn theo nguyên âm sau rồi đẩy hơi nhẹ từ họng ra, nhẹ hơn \\\"h\\\" tiếng Việt.\"},{\"phoneme\":\"oʊ\",\"text\":\"Bắt đầu gần \\\"ô\\\" rồi tròn môi dần về /ʊ/, giống \\\"âu\\\" nhưng tròn môi hơn; đừng đọc thành \\\"ô\\\" đơn (coat khác caught).\"}]},{\"words\":[\"gonna\"],\"phonemes\":[\"n\",\"ə\"],\"problem\":\"Từ gonna có các âm /n/ và /ə/ chưa rõ nét.\",\"tips\":[{\"phoneme\":\"n\",\"text\":\"Đầu lưỡi chạm lợi trên, hơi thoát qua mũi; ở cuối từ (nine, sun) đừng đọc thành /ŋ/ (\\\"ng\\\").\"},{\"phoneme\":\"ə\",\"text\":\"Âm yếu và ngắn nhất, giống \\\"ơ\\\" rất nhẹ, miệng thả lỏng; chỉ ở âm tiết không nhấn (about, support), đừng đọc rõ như nguyên âm đầy đủ.\"}]},{\"words\":[\"today\"],\"phonemes\":[\"eɪ\"],\"problem\":\"Âm /eɪ/ trong từ today cần được phát âm rõ ràng hơn.\",\"tips\":[{\"phoneme\":\"eɪ\",\"text\":\"Trượt từ /ɛ/ sang /ɪ/, giống \\\"ây\\\" tiếng Việt; phải có đủ phần trượt, đừng đọc thành \\\"e\\\" đơn (late khác let).\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"homes\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:24.679Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-26",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "7a551811-6083-59fb-82ba-dd10b1b66a6a",
+      "referenceText": "In the US, people usually rent apartments",
+      "audioFile": "fb-26.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "In the US, purple usually rent apartments",
+      "mainError": {
+        "word": "people",
+        "description": "Từ \"people\" bị đọc thành \"purple\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 417,
+        "recognizedText": "In the US, people usually rent apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "in",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "the",
+            "accuracy": 85,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "us",
+            "accuracy": 88,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "people",
+            "accuracy": 24,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 4,
+            "word": "usually",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "rent",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "apartments",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc khá trôi chảy và phát âm đúng hầu hết các từ. Từ rent được bạn đọc rất chính xác.\",\"strengths\":[\"Bạn phát âm từ rent rất chuẩn xác.\",\"Tốc độ đọc của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"people\"],\"phonemes\":[\"p\",\"ə\"],\"problem\":\"Từ people phát âm chưa rõ âm /p/ và /i/.\",\"tips\":[{\"phoneme\":\"p\",\"text\":\"Ở cuối từ (stop, map) vẫn phải khép môi rồi bật nhẹ hơi, đừng bỏ âm.\"},{\"phoneme\":\"ə\",\"text\":\"Âm yếu và ngắn nhất, giống \\\"ơ\\\" rất nhẹ, miệng thả lỏng; chỉ ở âm tiết không nhấn (about, support), đừng đọc rõ như nguyên âm đầy đủ.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"people\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:31.964Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-27",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "29b3cf13-cc66-5f7a-af1c-7fae4de1ed33",
+      "referenceText": "Songbirds depend on cooler evening temperatures to prevent overheating.",
+      "audioFile": "fb-27.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Songbirds depend on color evening temperatures to prevent overheating.",
+      "mainError": {
+        "word": "cooler",
+        "description": "Từ \"cooler\" bị đọc thành \"color\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 418,
+        "recognizedText": "Songbirds depend on cooler evening temperatures to prevent overheating.",
+        "words": [
+          {
+            "position": 0,
+            "word": "songbirds",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "depend",
+            "accuracy": 68,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "on",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "cooler",
+            "accuracy": 43,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 4,
+            "word": "evening",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "temperatures",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "to",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "prevent",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "overheating",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất trôi chảy và phát âm tốt hầu hết các từ, đặc biệt là từ overheating đạt điểm rất cao.\",\"strengths\":[\"Bạn phát âm từ songbirds và prevent rất chuẩn xác.\",\"Nhịp điệu câu của bạn rất tự nhiên và trôi chảy.\"],\"issues\":[{\"words\":[\"cooler\"],\"phonemes\":[\"u\"],\"problem\":\"Từ cooler có âm /u/ chưa rõ, bạn cần chú ý phát âm âm này chuẩn hơn.\",\"tips\":[{\"phoneme\":\"u\",\"text\":\"Giống \\\"u\\\" tiếng Việt kéo dài, môi tròn và chu ra nhiều, lưỡi nâng cao về sau.\"}]},{\"words\":[\"depend\"],\"phonemes\":[\"d\"],\"problem\":\"Âm /d/ trong từ depend chưa được rõ ràng.\",\"tips\":[{\"phoneme\":\"d\",\"text\":\"Ở cuối từ phải chạm đầu lưỡi lên lợi trên và rung dây thanh, đừng đọc thành /t/ hay bỏ mất.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"cooler\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:39.031Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    },
+    {
+      "id": "FB-28",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "dca67caa-9372-5bfd-901b-1a25a655d4ad",
+      "referenceText": "These houses are usually bigger than apartments.",
+      "audioFile": "fb-28.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "These houses are unusually bigger than apartments.",
+      "mainError": {
+        "word": "usually",
+        "description": "Từ \"usually\" bị đọc thành \"unusually\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 419,
+        "recognizedText": "These houses are are usually bigger than apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "these",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "houses",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "are",
+            "accuracy": 97,
+            "outcome": "inserted"
+          },
+          {
+            "position": 3,
+            "word": "are",
+            "accuracy": 61,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "usually",
+            "accuracy": 79,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "bigger",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "than",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "apartments",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn phát âm rất tốt và trôi chảy. Tuy nhiên so với lượt trước, điểm số có giảm nhẹ ở từ usually và are.\",\"strengths\":[\"Bạn phát âm từ houses và bigger rất chính xác.\",\"Từ than và apartments được đọc rất rõ ràng.\"],\"issues\":[{\"words\":[\"usually\"],\"phonemes\":[\"ju\"],\"problem\":\"Từ usually có âm /ju/ chưa chuẩn xác.\",\"tips\":[]},{\"words\":[\"are\"],\"phonemes\":[],\"problem\":\"Từ are có âm /ɑ/ cần được đọc rõ hơn.\",\"tips\":[]}],\"omitted\":[],\"next\":{\"action\":\"retry\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:46.325Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-29",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "8f0b6845-e770-56bb-a902-c94878971172",
+      "referenceText": "We've got Steve, the office clown",
+      "audioFile": "fb-29.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "We've got Steve, the officer clown",
+      "mainError": {
+        "word": "office",
+        "description": "Từ \"office\" bị đọc thành \"officer\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 420,
+        "recognizedText": "We've got Steve the office clown.",
+        "words": [
+          {
+            "position": 0,
+            "word": "we've",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "got",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "steve",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "the",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "office",
+            "accuracy": 79,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "clown",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, điểm số 92 là một kết quả tuyệt vời. Bạn phát âm các từ quan trọng như Steve và clown rất chuẩn xác.\",\"strengths\":[\"Bạn phát âm từ Steve và clown rất rõ ràng và chính xác.\",\"Tốc độ đọc của bạn rất trôi chảy và tự nhiên.\"],\"issues\":[{\"words\":[\"office\"],\"phonemes\":[\"s\"],\"problem\":\"Từ office có âm /s/ ở cuối chưa được bật rõ, hãy chú ý nhấn nhẹ âm này.\",\"tips\":[{\"phoneme\":\"s\",\"text\":\"Ở cuối từ phải bật rõ hơi \\\"xì\\\" nhẹ, đừng nuốt mất âm cuối.\"}]}],\"omitted\":[],\"next\":{\"action\":\"keep_going\",\"word\":null}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:45:53.424Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": false
+      }
+    },
+    {
+      "id": "FB-30",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "9bcef6ab-d82e-5266-9bd9-4cec7961bfd2",
+      "referenceText": "Less than half the birds that  start out make it back.",
+      "audioFile": "fb-30.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Less than half the beds that  start out make it back.",
+      "mainError": {
+        "word": "birds",
+        "description": "Từ \"birds\" bị đọc thành \"beds\" (đọc thành từ khác gần âm)"
+      },
+      "ai": {
+        "attemptId": 421,
+        "recognizedText": "Less than half the birds that start out make it back.",
+        "words": [
+          {
+            "position": 0,
+            "word": "less",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "than",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "half",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "birds",
+            "accuracy": 13,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 5,
+            "word": "that",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "start",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "out",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "make",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "it",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "back",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "content": "{\"v\":2,\"summary\":\"Bạn đọc rất tốt, hầu hết các từ đều đạt điểm cao. Chỉ cần chú ý thêm từ birds để câu hoàn thiện hơn.\",\"strengths\":[\"Bạn phát âm các từ less, than, half rất chuẩn xác.\",\"Tốc độ đọc và ngữ điệu của bạn rất tự nhiên.\"],\"issues\":[{\"words\":[\"birds\"],\"phonemes\":[\"ɝ\",\"d\"],\"problem\":\"Từ birds phát âm chưa rõ âm /ɝ/ và âm cuối /d/.\",\"tips\":[{\"phoneme\":\"ɝ\",\"text\":\"Giống \\\"ơ\\\" tiếng Việt nhưng uốn lưỡi về phía sau ngay từ đầu âm, không chạm vòm miệng; gặp ở ir, er, ur (bird, her, turn).\"},{\"phoneme\":\"d\",\"text\":\"Ở cuối từ phải chạm đầu lưỡi lên lợi trên và rung dây thanh, đừng đọc thành /t/ hay bỏ mất.\"}]}],\"omitted\":[],\"next\":{\"action\":\"listen_word\",\"word\":\"birds\"}}",
+        "cached": false,
+        "collectedAt": "2026-12-17T12:46:00.309Z"
+      },
+      "ratings": {
+        "namesMainError": true,
+        "suggestsFix": true
+      }
+    }
+  ]
+}

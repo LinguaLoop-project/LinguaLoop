@@ -1,0 +1,21 @@
+{
+  "feature": "accuracy_shadowing",
+  "title": "Chấm phát âm Shadowing trên bộ mẫu",
+  "measuredAt": "2026-12-17T12:46:55.030Z",
+  "partial": false,
+  "numerator": 244,
+  "denominator": 250,
+  "rate": 0.976,
+  "threshold": 0.8,
+  "passed": true,
+  "sentenceCount": 30,
+  "wordPassScore": 60,
+  "detection": {
+    "mispronouncedWords": 15,
+    "caught": 11,
+    "recall": 0.7333333333333333,
+    "correctWords": 235,
+    "falseAlarms": 2,
+    "falseAlarmRate": 0.00851063829787234
+  }
+}

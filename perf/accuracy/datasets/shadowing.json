@@ -1,0 +1,3342 @@
+{
+  "metric": "Độ chính xác chấm phát âm Shadowing",
+  "threshold": 0.8,
+  "frozen": true,
+  "labelledBy": "Tạo cùng lúc với bản ghi: từ bị thay có nhãn incorrect, các từ còn lại correct",
+  "recordedBy": "Giọng máy Microsoft David/Zira (System.Speech), 16 kHz mono",
+  "guide": "Mỗi mục là một câu có sẵn trên hệ thống. Điền sentenceId, ghi âm vào perf/accuracy/audio/ (WAV PCM 16 kHz mono), liệt kê từng từ của câu trong words và gán label correct hoặc incorrect TRƯỚC khi chạy collect. Cố ý đọc sai một số từ.",
+  "items": [
+    {
+      "id": "SH-01",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "ed7a6fdf-01ce-5234-8f11-4c897ffce0d2",
+      "referenceText": "I might just take you up on that offer",
+      "audioFile": "sh-01.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "I might just take you up on that offer",
+      "words": [
+        {
+          "position": 0,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "might",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "just",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "take",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "up",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "on",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "that",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "offer",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 362,
+        "score": 96.94,
+        "recognizedText": "I might just take you up on that offer.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "might",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "just",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "take",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "up",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "on",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "that",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "offer",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:32.987Z"
+      }
+    },
+    {
+      "id": "SH-02",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "210c0428-d6c9-52d4-a72d-138e690ec8f8",
+      "referenceText": "When I was a kid, I loved playing in my backyard.",
+      "audioFile": "sh-02.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "When I was a kid, I loved playing in my backyard.",
+      "words": [
+        {
+          "position": 0,
+          "word": "When",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "was",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "a",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "kid",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "loved",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "playing",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "my",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "backyard",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 363,
+        "score": 94.6,
+        "recognizedText": "When I was a kid, I loved playing in my backyard.",
+        "words": [
+          {
+            "position": 0,
+            "word": "when",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "was",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "kid",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "loved",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "playing",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "in",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "my",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "backyard",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:38.296Z"
+      }
+    },
+    {
+      "id": "SH-03",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "417992c7-8033-55ca-84bc-0cd16045606c",
+      "referenceText": "Oh, you know, it's the usual grind",
+      "audioFile": "sh-03.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Oh, you know, it's the usual grind",
+      "words": [
+        {
+          "position": 0,
+          "word": "Oh",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "know",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "it's",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "usual",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "grind",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 364,
+        "score": 91.94,
+        "recognizedText": "Oh, you know, it's the usual grind.",
+        "words": [
+          {
+            "position": 0,
+            "word": "oh",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "know",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "it's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "usual",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "grind",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:43.075Z"
+      }
+    },
+    {
+      "id": "SH-04",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "1488910e-a105-5366-9b95-f9008a4b7ae6",
+      "referenceText": "Best of luck with the website revamp",
+      "audioFile": "sh-04.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Best of luck with the website revamp",
+      "words": [
+        {
+          "position": 0,
+          "word": "Best",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "of",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "luck",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "with",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "website",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "revamp",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 365,
+        "score": 97.08,
+        "recognizedText": "Best of luck with the website revamp.",
+        "words": [
+          {
+            "position": 0,
+            "word": "best",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "of",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "luck",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "with",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "website",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "revamp",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:47.930Z"
+      }
+    },
+    {
+      "id": "SH-05",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "3a010aa6-41b3-581a-86ad-d484fe484eec",
+      "referenceText": "Some people live in condos, which are similar to apartments.",
+      "audioFile": "sh-05.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Some people live in condos, which are similar to departments.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Some",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "people",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "live",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "condos",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "which",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "are",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "similar",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "to",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "apartments",
+          "label": "incorrect"
+        }
+      ],
+      "ai": {
+        "attemptId": 366,
+        "score": 81.52,
+        "recognizedText": "Some people live in condos, which are similar to apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "some",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "people",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "live",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "condos",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "which",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "are",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "similar",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "to",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "apartments",
+            "accuracy": 12,
+            "outcome": "mispronounced"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:53.505Z"
+      }
+    },
+    {
+      "id": "SH-06",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "ac6ef743-b0c7-5b44-b341-9f4ab8fe1b2d",
+      "referenceText": "Website revamps can be a beast",
+      "audioFile": "sh-06.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Website revamps can be a beast",
+      "words": [
+        {
+          "position": 0,
+          "word": "Website",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "revamps",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "can",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "be",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "a",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "beast",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 367,
+        "score": 97.1,
+        "recognizedText": "Website revamps can be a beast.",
+        "words": [
+          {
+            "position": 0,
+            "word": "website",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "revamps",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "can",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "be",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "a",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "beast",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:39:58.180Z"
+      }
+    },
+    {
+      "id": "SH-07",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "bfd65fb1-0af8-5e12-861b-881eaeb29841",
+      "referenceText": "So birds have developed  different adaptations to help them navigate.",
+      "audioFile": "sh-07.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "So birds have developed  difficult adaptations to help them navigate.",
+      "words": [
+        {
+          "position": 0,
+          "word": "So",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "birds",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "have",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "developed",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "different",
+          "label": "incorrect"
+        },
+        {
+          "position": 5,
+          "word": "adaptations",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "to",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "help",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "them",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "navigate",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 368,
+        "score": 79.45,
+        "recognizedText": "So birds have developed different adaptations to help them navigate.",
+        "words": [
+          {
+            "position": 0,
+            "word": "so",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "birds",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "developed",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "different",
+            "accuracy": 6,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 5,
+            "word": "adaptations",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "to",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "help",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "them",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "navigate",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:03.837Z"
+      }
+    },
+    {
+      "id": "SH-08",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "fbed8bcd-5847-59f8-8772-9ec14b6ba23c",
+      "referenceText": "So, what's on your plate at RollTech",
+      "audioFile": "sh-08.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "So, what's on your plate at RollTech",
+      "words": [
+        {
+          "position": 0,
+          "word": "So",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "what's",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "on",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "your",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "plate",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "at",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "RollTech",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 369,
+        "score": 95.2,
+        "recognizedText": "So what's on your plate at Rolltech?",
+        "words": [
+          {
+            "position": 0,
+            "word": "so",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "what's",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "on",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "your",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "plate",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "at",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "rolltech",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:08.663Z"
+      }
+    },
+    {
+      "id": "SH-09",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "6bbe0660-759b-55e3-a8a3-35637eb4f3da",
+      "referenceText": "How do they stay on course and manage such long flights?",
+      "audioFile": "sh-09.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "How do they stay on course and manage search long flights?",
+      "words": [
+        {
+          "position": 0,
+          "word": "How",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "do",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "they",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "stay",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "on",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "course",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "manage",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "such",
+          "label": "incorrect"
+        },
+        {
+          "position": 9,
+          "word": "long",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "flights",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 370,
+        "score": 90.62,
+        "recognizedText": "How do they stay on course and manage such long flights?",
+        "words": [
+          {
+            "position": 0,
+            "word": "how",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "do",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "they",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "stay",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "on",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "course",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "manage",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "such",
+            "accuracy": 79,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "long",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "flights",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:13.578Z"
+      }
+    },
+    {
+      "id": "SH-10",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "088b57fc-3a37-50e6-9a0d-1c574807aee3",
+      "referenceText": "Townhouses are similar to normal houses, but they're often smaller and cheaper.",
+      "audioFile": "sh-10.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Townhouses are similar to normal houses, but they're often smaller and cheaper.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Townhouses",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "are",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "similar",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "to",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "normal",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "houses",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "but",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "they're",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "often",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "smaller",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 11,
+          "word": "cheaper",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 371,
+        "score": 95.9,
+        "recognizedText": "Townhouses are similar to normal houses, but they're often smaller and cheaper.",
+        "words": [
+          {
+            "position": 0,
+            "word": "townhouses",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "are",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "similar",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "to",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "normal",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "houses",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "but",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "they're",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "often",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "smaller",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 11,
+            "word": "cheaper",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:19.291Z"
+      }
+    },
+    {
+      "id": "SH-11",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "a6097dc2-644e-5a89-b44a-b93335308fbd",
+      "referenceText": "Any exciting projects you're working on currently",
+      "audioFile": "sh-11.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Any exciting projects you're walking on currently",
+      "words": [
+        {
+          "position": 0,
+          "word": "Any",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "exciting",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "projects",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "you're",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "working",
+          "label": "incorrect"
+        },
+        {
+          "position": 5,
+          "word": "on",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "currently",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 372,
+        "score": 80.2,
+        "recognizedText": "Any exciting projects you're working on currently?",
+        "words": [
+          {
+            "position": 0,
+            "word": "any",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "exciting",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "projects",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "you're",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "working",
+            "accuracy": 48,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 5,
+            "word": "on",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "currently",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:24.631Z"
+      }
+    },
+    {
+      "id": "SH-12",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "a5bb83bc-98c9-5416-8ec7-7e5c49dc2fd8",
+      "referenceText": "Okay, now let's talk about the price of houses and apartments.",
+      "audioFile": "sh-12.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Okay, now let's talk about the bride of houses and apartments.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Okay",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "now",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "let's",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "talk",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "about",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "price",
+          "label": "incorrect"
+        },
+        {
+          "position": 7,
+          "word": "of",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "houses",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "apartments",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 373,
+        "score": 79.66,
+        "recognizedText": "Okay, now let's talk about the price of houses and apartments.",
+        "words": [
+          {
+            "position": 0,
+            "word": "okay",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "now",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "let's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "talk",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "about",
+            "accuracy": 85,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "the",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "price",
+            "accuracy": 2,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 7,
+            "word": "of",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "houses",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "apartments",
+            "accuracy": 91,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:29.787Z"
+      }
+    },
+    {
+      "id": "SH-13",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "5cf757ab-05d9-5fb1-91de-3131f0f3901a",
+      "referenceText": "It was great catching up with you",
+      "audioFile": "sh-13.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "It was late catching up with you",
+      "words": [
+        {
+          "position": 0,
+          "word": "It",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "was",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "great",
+          "label": "incorrect"
+        },
+        {
+          "position": 3,
+          "word": "catching",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "up",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "with",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "you",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 374,
+        "score": 74.24,
+        "recognizedText": "It was great catching up with you.",
+        "words": [
+          {
+            "position": 0,
+            "word": "it",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "was",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "great",
+            "accuracy": 11,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 3,
+            "word": "catching",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "up",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "with",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:34.544Z"
+      }
+    },
+    {
+      "id": "SH-14",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "01c0075f-854e-51bc-b865-82195d1bef08",
+      "referenceText": "People from all over the world gather at these prime birdwatching areas.",
+      "audioFile": "sh-14.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "People from all over the world gather at these prime birdwatching areas.",
+      "words": [
+        {
+          "position": 0,
+          "word": "People",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "from",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "all",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "over",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "world",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "gather",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "at",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "these",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "prime",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "birdwatching",
+          "label": "correct"
+        },
+        {
+          "position": 11,
+          "word": "areas",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 375,
+        "score": 97.18,
+        "recognizedText": "People from all over the world gather at these prime birdwatching areas.",
+        "words": [
+          {
+            "position": 0,
+            "word": "people",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "from",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "all",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "over",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "world",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "gather",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "at",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "these",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "prime",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "birdwatching",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 11,
+            "word": "areas",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:39.960Z"
+      }
+    },
+    {
+      "id": "SH-15",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "090b6ce7-ed37-542c-a9d1-e0faaf72975f",
+      "referenceText": "Once at the top, they glide to the next thermal.",
+      "audioFile": "sh-15.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Wins at the top, they glide to the next thermal.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Once",
+          "label": "incorrect"
+        },
+        {
+          "position": 1,
+          "word": "at",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "top",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "they",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "glide",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "to",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "next",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "thermal",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 376,
+        "score": 81.54,
+        "recognizedText": "Once at the top, they glide to the next thermal.",
+        "words": [
+          {
+            "position": 0,
+            "word": "once",
+            "accuracy": 48,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 1,
+            "word": "at",
+            "accuracy": 85,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "top",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "they",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "glide",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "to",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "the",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "next",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "thermal",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:45.093Z"
+      }
+    },
+    {
+      "id": "SH-16",
+      "lessonId": "c604d93d-4231-5b4d-b801-b549cec576ba",
+      "sentenceId": "badf9f2e-f2cb-516c-9f54-c4d091c2bcbb",
+      "referenceText": "and end up in the same place each year.",
+      "audioFile": "sh-16.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "and end up in the same place each beer.",
+      "words": [
+        {
+          "position": 0,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "end",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "up",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "same",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "place",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "each",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "year",
+          "label": "incorrect"
+        }
+      ],
+      "ai": {
+        "attemptId": 377,
+        "score": 81.58,
+        "recognizedText": "And end up in the same place each year.",
+        "words": [
+          {
+            "position": 0,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "end",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "up",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "same",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "place",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "each",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "year",
+            "accuracy": 8,
+            "outcome": "mispronounced"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:49.862Z"
+      }
+    },
+    {
+      "id": "SH-17",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "47759981-b024-566d-a223-0884ce2b0eb7",
+      "referenceText": "He's always cracking jokes, lightening the mood",
+      "audioFile": "sh-17.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "He's always cracking jokes, lightening the mood",
+      "words": [
+        {
+          "position": 0,
+          "word": "He's",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "always",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "cracking",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "jokes",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "lightening",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "mood",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 378,
+        "score": 93.34,
+        "recognizedText": "He's always cracking jokes, lightening the mood.",
+        "words": [
+          {
+            "position": 0,
+            "word": "he's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "always",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "cracking",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "jokes",
+            "accuracy": 85,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "lightening",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "mood",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:40:55.089Z"
+      }
+    },
+    {
+      "id": "SH-18",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "089bb646-376b-54b9-b02c-92c13df724d3",
+      "referenceText": "But he's fair, and he knows the ropes",
+      "audioFile": "sh-18.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "But he's fair, and he knows the robes",
+      "words": [
+        {
+          "position": 0,
+          "word": "But",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "he's",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "fair",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "he",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "knows",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "ropes",
+          "label": "incorrect"
+        }
+      ],
+      "ai": {
+        "attemptId": 379,
+        "score": 80.82,
+        "recognizedText": "But he's fair and he knows the ropes.",
+        "words": [
+          {
+            "position": 0,
+            "word": "but",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "he's",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "fair",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "he",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "knows",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "the",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "ropes",
+            "accuracy": 41,
+            "outcome": "mispronounced"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:00.120Z"
+      }
+    },
+    {
+      "id": "SH-19",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "948df421-f46a-5dd6-88bc-4693d7f67185",
+      "referenceText": "Apartments are very common in big cities.",
+      "audioFile": "sh-19.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Apartments are berry common in big cities.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Apartments",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "are",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "very",
+          "label": "incorrect"
+        },
+        {
+          "position": 3,
+          "word": "common",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "big",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "cities",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 380,
+        "score": 97.2,
+        "recognizedText": "Apartments are very common in big cities.",
+        "words": [
+          {
+            "position": 0,
+            "word": "apartments",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "are",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "very",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "common",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "big",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "cities",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:05.045Z"
+      }
+    },
+    {
+      "id": "SH-20",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "9f03749f-a726-5665-8c3d-f87bbe083015",
+      "referenceText": "When I was younger, I shared an apartment with other roommates.",
+      "audioFile": "sh-20.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "When I was younger, I shared an apartment with other classmates.",
+      "words": [
+        {
+          "position": 0,
+          "word": "When",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "was",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "younger",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "shared",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "an",
+          "label": "correct"
+        },
+        {
+          "position": 7,
+          "word": "apartment",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "with",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "other",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "roommates",
+          "label": "incorrect"
+        }
+      ],
+      "ai": {
+        "attemptId": 381,
+        "score": 61.98,
+        "recognizedText": "When I was younger, I shared an apartment with other roommates.",
+        "words": [
+          {
+            "position": 0,
+            "word": "when",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "was",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "younger",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "shared",
+            "accuracy": 52,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 6,
+            "word": "an",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "apartment",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "with",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "other",
+            "accuracy": 43,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 10,
+            "word": "roommates",
+            "accuracy": 9,
+            "outcome": "mispronounced"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:10.754Z"
+      }
+    },
+    {
+      "id": "SH-21",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "da6227aa-9e8a-5342-8814-070c8ab90b91",
+      "referenceText": "What do you do at RollTech",
+      "audioFile": "sh-21.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "What do you do at RollTech",
+      "words": [
+        {
+          "position": 0,
+          "word": "What",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "do",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "do",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "at",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "RollTech",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 382,
+        "score": 96.82,
+        "recognizedText": "What do you do at Rolltech?",
+        "words": [
+          {
+            "position": 0,
+            "word": "what",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "do",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "do",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "at",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "rolltech",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:15.481Z"
+      }
+    },
+    {
+      "id": "SH-22",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "f141c04a-ff93-570e-949d-007baf3c8481",
+      "referenceText": "Keep rocking it at Blue Corp",
+      "audioFile": "sh-22.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Keep rocking it at Blue Corp",
+      "words": [
+        {
+          "position": 0,
+          "word": "Keep",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "rocking",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "it",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "at",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "Blue",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "Corp",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 383,
+        "score": 97.02,
+        "recognizedText": "Keep rocking it at Blue Corp.",
+        "words": [
+          {
+            "position": 0,
+            "word": "keep",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "rocking",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "it",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "at",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "blue",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "corp",
+            "accuracy": 94,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:20.098Z"
+      }
+    },
+    {
+      "id": "SH-23",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "b4af6cde-7917-5587-8b6f-d2309f947883",
+      "referenceText": "Have you ever had roommates before?",
+      "audioFile": "sh-23.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Have you ever had classmates before?",
+      "words": [
+        {
+          "position": 0,
+          "word": "Have",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "ever",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "had",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "roommates",
+          "label": "incorrect"
+        },
+        {
+          "position": 5,
+          "word": "before",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 384,
+        "score": 72.04,
+        "recognizedText": "Have you ever had roommates before?",
+        "words": [
+          {
+            "position": 0,
+            "word": "have",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "ever",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "had",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "roommates",
+            "accuracy": 33,
+            "outcome": "mispronounced"
+          },
+          {
+            "position": 5,
+            "word": "before",
+            "accuracy": 82,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:25.053Z"
+      }
+    },
+    {
+      "id": "SH-24",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "a86193e4-d5ad-51c5-a3dc-3f20afe26745",
+      "referenceText": "People that live in the countryside usually live in houses.",
+      "audioFile": "sh-24.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "People that live in the countryside unusually live in houses.",
+      "words": [
+        {
+          "position": 0,
+          "word": "People",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "that",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "live",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "the",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "countryside",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "usually",
+          "label": "incorrect"
+        },
+        {
+          "position": 7,
+          "word": "live",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "in",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "houses",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 385,
+        "score": 95.42,
+        "recognizedText": "People that live in the countryside in usually live in houses.",
+        "words": [
+          {
+            "position": 0,
+            "word": "people",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "that",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "live",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "the",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "countryside",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "in",
+            "accuracy": 46,
+            "outcome": "inserted"
+          },
+          {
+            "position": 7,
+            "word": "usually",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "live",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "in",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "houses",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:30.382Z"
+      }
+    },
+    {
+      "id": "SH-25",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "c9cd1428-8c16-5884-89b1-e550e388b8a0",
+      "referenceText": "They're usually smaller and cheaper than houses.",
+      "audioFile": "sh-25.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "They're unusually smaller and cheaper than houses.",
+      "words": [
+        {
+          "position": 0,
+          "word": "They're",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "usually",
+          "label": "incorrect"
+        },
+        {
+          "position": 2,
+          "word": "smaller",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "cheaper",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "than",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "houses",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 386,
+        "score": 95.34,
+        "recognizedText": "They're and usually smaller and cheaper than houses.",
+        "words": [
+          {
+            "position": 0,
+            "word": "they're",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "and",
+            "accuracy": 76,
+            "outcome": "inserted"
+          },
+          {
+            "position": 2,
+            "word": "usually",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "smaller",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "and",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "cheaper",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "than",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "houses",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:35.517Z"
+      }
+    },
+    {
+      "id": "SH-26",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "267d4015-5e19-5a2a-8f1b-8ae5eba296fa",
+      "referenceText": "I recently got a new boss too",
+      "audioFile": "sh-26.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "I recently got a new boss too",
+      "words": [
+        {
+          "position": 0,
+          "word": "I",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "recently",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "got",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "a",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "new",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "boss",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "too",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 387,
+        "score": 96.68,
+        "recognizedText": "I recently got a new boss too.",
+        "words": [
+          {
+            "position": 0,
+            "word": "i",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "recently",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "got",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "a",
+            "accuracy": 88,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "new",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "boss",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "too",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:40.245Z"
+      }
+    },
+    {
+      "id": "SH-27",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "369c9d16-2af0-5323-ab6f-4c8be4bda2a2",
+      "referenceText": "That sounds like a tough gig",
+      "audioFile": "sh-27.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "That sounds like a tough gig",
+      "words": [
+        {
+          "position": 0,
+          "word": "That",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "sounds",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "like",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "a",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "tough",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "gig",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 388,
+        "score": 97.14,
+        "recognizedText": "That sounds like a tough gig.",
+        "words": [
+          {
+            "position": 0,
+            "word": "that",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "sounds",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "like",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "a",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "tough",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "gig",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:44.932Z"
+      }
+    },
+    {
+      "id": "SH-28",
+      "lessonId": "f191cddc-c84e-5b9d-a887-9d922a273d4e",
+      "sentenceId": "3d1dd157-62d9-519d-a8ad-d15a2184abf6",
+      "referenceText": "Sometimes you have good roommates, and sometimes you have bad roommates.",
+      "audioFile": "sh-28.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Sometimes you have good roommates, and summertime you have bad roommates.",
+      "words": [
+        {
+          "position": 0,
+          "word": "Sometimes",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "have",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "good",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "roommates",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "and",
+          "label": "correct"
+        },
+        {
+          "position": 6,
+          "word": "sometimes",
+          "label": "incorrect"
+        },
+        {
+          "position": 7,
+          "word": "you",
+          "label": "correct"
+        },
+        {
+          "position": 8,
+          "word": "have",
+          "label": "correct"
+        },
+        {
+          "position": 9,
+          "word": "bad",
+          "label": "correct"
+        },
+        {
+          "position": 10,
+          "word": "roommates",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 389,
+        "score": 93.82,
+        "recognizedText": "Sometimes you have good roommates and sometimes you have bad roommates.",
+        "words": [
+          {
+            "position": 0,
+            "word": "sometimes",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "you",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "good",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "roommates",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "and",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 6,
+            "word": "sometimes",
+            "accuracy": 85,
+            "outcome": "correct"
+          },
+          {
+            "position": 7,
+            "word": "you",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 8,
+            "word": "have",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 9,
+            "word": "bad",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 10,
+            "word": "roommates",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:50.819Z"
+      }
+    },
+    {
+      "id": "SH-29",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "9c3cf11f-a046-5934-a7ec-e15a814b7b94",
+      "referenceText": "Then there's Lisa, our data whiz",
+      "audioFile": "sh-29.wav",
+      "voice": "Microsoft Zira Desktop",
+      "spokenText": "Then there's Lisa, our data whiz",
+      "words": [
+        {
+          "position": 0,
+          "word": "Then",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "there's",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "Lisa",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "our",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "data",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "whiz",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 390,
+        "score": 92.86,
+        "recognizedText": "Then there's Lisa, our data whiz.",
+        "words": [
+          {
+            "position": 0,
+            "word": "then",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "there's",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "lisa",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "our",
+            "accuracy": 80,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "data",
+            "accuracy": 97,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "whiz",
+            "accuracy": 97,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:41:55.702Z"
+      }
+    },
+    {
+      "id": "SH-30",
+      "lessonId": "902ae287-3b66-55d7-81e6-b5e1b923158a",
+      "sentenceId": "5eb2735d-7e33-5df4-9893-7daeaecefab4",
+      "referenceText": "Hey, Mike, long time no see",
+      "audioFile": "sh-30.wav",
+      "voice": "Microsoft David Desktop",
+      "spokenText": "Hey, Mike, long time no see",
+      "words": [
+        {
+          "position": 0,
+          "word": "Hey",
+          "label": "correct"
+        },
+        {
+          "position": 1,
+          "word": "Mike",
+          "label": "correct"
+        },
+        {
+          "position": 2,
+          "word": "long",
+          "label": "correct"
+        },
+        {
+          "position": 3,
+          "word": "time",
+          "label": "correct"
+        },
+        {
+          "position": 4,
+          "word": "no",
+          "label": "correct"
+        },
+        {
+          "position": 5,
+          "word": "see",
+          "label": "correct"
+        }
+      ],
+      "ai": {
+        "attemptId": 391,
+        "score": 93.48,
+        "recognizedText": "Hey, Mike, long time no see.",
+        "words": [
+          {
+            "position": 0,
+            "word": "hey",
+            "accuracy": 91,
+            "outcome": "correct"
+          },
+          {
+            "position": 1,
+            "word": "mike",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 2,
+            "word": "long",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 3,
+            "word": "time",
+            "accuracy": 94,
+            "outcome": "correct"
+          },
+          {
+            "position": 4,
+            "word": "no",
+            "accuracy": 100,
+            "outcome": "correct"
+          },
+          {
+            "position": 5,
+            "word": "see",
+            "accuracy": 100,
+            "outcome": "correct"
+          }
+        ],
+        "collectedAt": "2026-12-17T12:42:00.654Z"
+      }
+    }
+  ]
+}

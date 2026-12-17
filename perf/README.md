@@ -110,3 +110,5 @@ $env:PG_CONTAINER="backend-postgres-1"; $env:REPORT_MD="docs/test/reports/perf/a
 > **Mẹo chạy thử & quan sát:**
 > - Truyền `$env:AI_RUNS="2"` để chạy thử nhanh 2 lượt kiểm tra tài khoản/credit trước khi bỏ biến này để đo đủ 20 lượt.
 > - Riêng `ai-tutor-start.js`, có thể thêm `$env:HEADLESS="false"` nếu muốn hiện cửa sổ Chromium xem trực tiếp thao tác mở phiên gia sư.
+
+> **Độ chính xác AI (bộ mẫu 30 mục):** xem [accuracy/README.md](accuracy/README.md).
