@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { TEACHER_STATS_KEY } from "@/features/stats";
 import { deckManageApi } from "./deckManageApi";
 import type {
   CategoryOption,
@@ -78,7 +79,11 @@ function useDeckMutation<TVars, TResult>(mutationFn: (vars: TVars) => Promise<TR
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: deckManageKeys.all }),
+    // Trang thống kê hiện trạng thái bộ: làm mới để không giữ trạng thái cũ.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: TEACHER_STATS_KEY });
+      return queryClient.invalidateQueries({ queryKey: deckManageKeys.all });
+    },
   });
 }
 

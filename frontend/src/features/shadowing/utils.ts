@@ -57,14 +57,17 @@ export function recordFromAttempt(
     completeness: number;
     prosody: number | null;
     words: WordResult[];
+    bestScore?: number | null;
+    attemptCount?: number | null;
   },
 ): SentenceRecord {
+  // Ưu tiên số của server: màn hình chưa biết các lượt cũ (bước ôn câu) vẫn hiện đúng "Lần đọc thứ" và điểm cao nhất
   return {
     aiFeedback: null,
     attemptId: a.attemptId,
     score: a.score,
-    best: Math.max(prev?.best ?? 0, a.score),
-    count: (prev?.count ?? 0) + 1,
+    best: a.bestScore ?? Math.max(prev?.best ?? 0, a.score),
+    count: a.attemptCount ?? (prev?.count ?? 0) + 1,
     accuracy: a.accuracy,
     fluency: a.fluency,
     completeness: a.completeness,

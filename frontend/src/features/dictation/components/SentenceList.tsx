@@ -4,16 +4,18 @@ import Badge from "@/components/common/Badge";
 import Icon from "@/components/common/Icon";
 import ProgressBar from "@/components/common/ProgressBar";
 import type { DictationSentence } from "../types";
-import { LEVEL_CHIP, SCORE_BADGE, scoreTone } from "../utils";
+import { LEVEL_CHIP, listedText, SCORE_BADGE, scoreTone } from "../utils";
 
 export interface SentenceListProps {
   sentences: DictationSentence[];
   currentIndex: number;
   onSelect: (index: number) => void;
+  /** Các câu đang được làm lại: che chữ gốc cho tới khi nộp lượt mới. */
+  redo: ReadonlySet<string>;
 }
 
 /** Danh sách câu bên phải (`renderList` của mockup): tiến độ, điểm từng câu, chữ gốc nếu đã làm. */
-export default function SentenceList({ sentences, currentIndex, onSelect }: SentenceListProps) {
+export default function SentenceList({ sentences, currentIndex, onSelect, redo }: SentenceListProps) {
   const { t } = useTranslation("dictation");
   const total = sentences.length;
   const done = sentences.filter((s) => s.latest).length;
@@ -47,6 +49,7 @@ export default function SentenceList({ sentences, currentIndex, onSelect }: Sent
       <ol ref={listRef} className="relative -mr-1 flex min-h-[120px] flex-col gap-2 overflow-y-auto pr-1 max-[1099px]:max-h-[360px]">
         {sentences.map((s, i) => {
           const current = i === currentIndex;
+          const text = listedText(s, redo);
           const tone = s.latest ? scoreTone(s.latest.score) : null;
           return (
             <li key={s.id}>
@@ -88,8 +91,8 @@ export default function SentenceList({ sentences, currentIndex, onSelect }: Sent
                     current && <span className="text-xs font-semibold text-fn-dictation">{t("list.doing")}</span>
                   )}
                 </span>
-                {s.text ? (
-                  <span className="break-words text-[13px] leading-normal text-text">{s.text}</span>
+                {text ? (
+                  <span className="break-words text-[13px] leading-normal text-text">{text}</span>
                 ) : (
                   <span
                     role="img"

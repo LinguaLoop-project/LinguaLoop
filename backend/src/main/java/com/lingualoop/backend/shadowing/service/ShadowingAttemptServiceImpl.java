@@ -31,7 +31,6 @@ import com.lingualoop.backend.shadowing.entity.AiFeedback;
 import com.lingualoop.backend.shadowing.repository.AiFeedbackRepository;
 import com.lingualoop.backend.shadowing.repository.AttemptPhonemeRepository;
 import com.lingualoop.backend.shadowing.repository.AttemptWordRepository;
-import com.lingualoop.backend.shadowing.repository.PhonemeRepository;
 import com.lingualoop.backend.shadowing.repository.ShadowingAttemptRepository;
 import com.lingualoop.backend.shadowing.repository.ShadowingAttemptRepository.LatestHead;
 
@@ -54,7 +53,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
     private final ShadowingAttemptRepository repository;
     private final AttemptWordRepository wordRepository;
     private final PronunciationHints hints;
-    private final PhonemeRepository phonemeRepository;
+    private final PhonemeCatalog phonemeCatalog;
     private final AttemptPhonemeRepository attemptPhonemeRepository;
     private final AiFeedbackRepository aiFeedbackRepository;
 
@@ -72,7 +71,8 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
         List<List<String>> targets = PhonemeTargets.forAssessment(sentence, assessment);
         long attemptId = recorder.save(userId, sentence.lessonId(), sentenceId, assessment, targets,
                 audio.durationMs());
-        return toResponse(userId, attemptId, sentence, assessment, targets);
+        LatestHead stats = repository.findHeadById(userId, attemptId).orElse(null);
+        return toResponse(userId, attemptId, sentence, assessment, targets, stats);
     }
 
     @Override
@@ -117,8 +117,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
         List<Long> attemptIds = heads.stream().map(LatestHead::getAttemptId).toList();
 
         // Ký hiệu âm theo id, và mọi âm của bài để tra mẹo, video một lần (bấm âm nào cũng có)
-        Map<Short, String> symbolById = new HashMap<>();
-        phonemeRepository.findAll().forEach(p -> symbolById.put(p.getId(), p.getSymbol()));
+        Map<Short, String> symbolById = phonemeCatalog.symbolById();
         Map<Long, List<AttemptPhoneme>> phonemesByWord = new HashMap<>();
         Set<String> symbols = new HashSet<>();
         List<AttemptPhoneme> storedPhonemes = attemptPhonemeRepository.findByAttemptIds(attemptIds);
@@ -187,7 +186,7 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
     }
 
     private ShadowingAttemptResponse toResponse(UUID userId, long attemptId, SentenceView sentence,
-            PronunciationAssessment a, List<List<String>> expectedByWord) {
+            PronunciationAssessment a, List<List<String>> expectedByWord, LatestHead stats) {
         // Ký hiệu trả về cùng hệ với IPA mẫu của câu (bảng phonemes); âm chưa chuyển được giữ nguyên ký hiệu Azure
         List<List<String>> symbols = a.words().stream()
                 .map(w -> AzurePhonemeMapper.toTableSymbols(
@@ -218,7 +217,9 @@ class ShadowingAttemptServiceImpl implements ShadowingAttemptService {
                     ShadowingAttemptRecorder.outcomeOf(word.errorType()), phonemes));
         }
         return new ShadowingAttemptResponse(attemptId, sentence.id(), a.overallScore(), a.accuracyScore(),
-                a.fluencyScore(), a.completenessScore(), a.prosodyScore(), a.recognizedText(), words);
+                a.fluencyScore(), a.completenessScore(), a.prosodyScore(), a.recognizedText(), words,
+                stats == null ? null : stats.getBestScore().doubleValue(),
+                stats == null ? null : stats.getAttemptCount());
     }
 
     /** Mẹo và video chỉ là phần thêm: lỗi ở đây không được làm mất kết quả đã lưu (và đã trừ lượt) của người học. */

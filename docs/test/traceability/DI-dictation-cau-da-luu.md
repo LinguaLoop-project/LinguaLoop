@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/DI-dictation-cau-da-luu/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 45 AC, 10 đã có test, 12 một phần, 23 thiếu.
+Tổng hợp: 45 AC, 10 đã có test, 13 một phần, 22 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -35,7 +35,7 @@ Tổng hợp: 45 AC, 10 đã có test, 12 một phần, 23 thiếu.
 | AC-DI-27 | Làm lại câu ở mức Easy đổi bộ ô trống mới | UC-DI-01 | D | BlankPickerTest.pick_avoidsRecentlyBlankedWordsWhenAlternativesExist_AC_DI_27, BlankPickerTest.pick_fallsBackToRecentWordsWhenNothingElse_AC_DI_27, BlankPickerTest.pick_ignoresInvalidRecentPositions_AC_DI_27 (chưa test giao diện) | Một phần |
 | AC-DI-28 | Hiển thị màn hoàn thành bài và cập nhật tiến độ bài học | UC-DI-01 | D | DictationLessonProgressIntegrationTest.submit_updatesTheLessonProgressSeenOnTheLessonPage_AC_DI_28 (chưa test giao diện) | Một phần |
 | AC-DI-29 | Gợi ý nâng mức độ khó khi điểm trung bình từ 80 | UC-DI-01 |  |  | Thiếu |
-| AC-DI-30 | Làm lại cả bài ở mức khó hơn từ màn hoàn thành | UC-DI-01 |  |  | Thiếu |
+| AC-DI-30 | Làm lại cả bài ở mức khó hơn từ màn hoàn thành | UC-DI-01 | D | `frontend/src/features/dictation/utils.test.ts` (listedText, firstUndoneIndex; chưa test giao diện) | Một phần |
 | AC-DI-31 | Màn hoàn thành khi mọi câu đều bỏ cuộc | UC-DI-01 |  |  | Thiếu |
 | AC-DI-32 | Xem danh sách lịch sử và mở lại kết quả lượt cũ | UC-DI-01 | D | DictationAttemptHistoryIntegrationTest.history_listsEveryAttemptNewestFirst_withRetryAndGaveUpFlags_AC_DI_32, DictationAttemptHistoryIntegrationTest.history_isEmptyForASentenceTheUserNeverDid_AC_DI_32, DictationAttemptHistoryIntegrationTest.attempt_returnsTheSameResultAsTheSubmitResponse_notOnlyTheLatest_AC_DI_32 (chưa test giao diện) | Một phần |
 | AC-DI-33 | Bảo mật lịch sử lượt làm riêng tư | UC-DI-01 | A | DictationAttemptHistoryIntegrationTest.attempt_isNotFoundForAnotherUsersAttemptOrAnotherSentence_AC_DI_33, DictationLatestAttemptIntegrationTest.latest_doesNotShowAnotherUsersAttempt_AC_DI_33 | Đã có |

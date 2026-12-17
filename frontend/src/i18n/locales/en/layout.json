@@ -32,7 +32,8 @@
     "register": "Sign up",
     "logout": "Sign out",
     "start": "Create free account",
-    "learnNow": "Open workspace"
+    "learnNow": "Open workspace",
+    "manageNow": "Open dashboard"
   },
   "student": {
     "sidebar": {

@@ -36,6 +36,10 @@ export function firstUndoneIndex(sentences: DictationSentence[], after: number, 
   return -1;
 }
 
+/** Chữ gốc được hiện trên danh sách câu: câu đang làm lại (`redo`) bị che như câu chưa làm để không lộ đáp án. */
+export const listedText = (sentence: DictationSentence, redo: ReadonlySet<string>): string | null =>
+  redo.has(sentence.id) ? null : sentence.text;
+
 const EMPTY: ReadonlySet<string> = new Set();
 
 /** Mức khó hơn kế tiếp; null khi đã là Hard. */

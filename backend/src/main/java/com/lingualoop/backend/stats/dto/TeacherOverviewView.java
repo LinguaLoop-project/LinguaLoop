@@ -30,8 +30,9 @@ public record TeacherOverviewView(
         topDecks = List.copyOf(topDecks);
     }
 
-    public TeacherOverviewView withOpenReports(long count) {
-        return new TeacherOverviewView(computedAt, period, content, practiceAttempts, learners, count, daily,
+    /** Thay số lượng nội dung và số báo cáo đang mở bằng số đọc ngay, không qua bộ nhớ đệm. */
+    public TeacherOverviewView withLive(ContentCounts liveContent, long count) {
+        return new TeacherOverviewView(computedAt, period, liveContent, practiceAttempts, learners, count, daily,
                 topLessons, topDecks);
     }
 

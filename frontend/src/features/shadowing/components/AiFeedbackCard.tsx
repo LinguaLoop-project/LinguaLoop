@@ -14,6 +14,8 @@ export interface AiFeedbackCardProps {
   attemptId: number;
   /** Nhận xét AI đã lưu của lượt này (mở lại bài), hiện sẵn không cần xin lại. */
   saved?: string | null;
+  /** AI viết xong: trang giữ nhận xét để chuyển câu rồi quay lại vẫn thấy, không cần tải lại trang. */
+  onSaved?: (attemptId: number, content: string) => void;
   /** Mở hộp mời nâng cấp Pro (gói Free hết lượt nhận xét trong ngày). */
   onUpgrade: () => void;
   /** Bấm một từ trong nhận xét: mở chi tiết từ đó (nghe mẫu, từng âm) ở lượt này. */
@@ -126,9 +128,16 @@ function StructuredBody({
  * Nhận xét AI cho lượt vừa chấm. Xin theo yêu cầu (bấm nút) vì mỗi lần tốn một lượt trong ngày; lượt đã có nhận xét
  * thì server trả lại bản cũ không trừ thêm. Đặt `key={attemptId}` ở nơi dùng để đọc lại câu thì thẻ về trạng thái đầu.
  */
-export default function AiFeedbackCard({ attemptId, saved, onUpgrade, onSelectWord, onAskTutor }: AiFeedbackCardProps) {
+export default function AiFeedbackCard({
+  attemptId,
+  saved,
+  onSaved,
+  onUpgrade,
+  onSelectWord,
+  onAskTutor,
+}: AiFeedbackCardProps) {
   const { t } = useTranslation("pages");
-  const { mutate, data, error, isPending, reset, text } = useAiFeedback();
+  const { mutate, data, error, isPending, reset, text } = useAiFeedback(onSaved);
   const code = error ? toApiError(error).code : null;
   const content = data?.content ?? saved ?? null;
   const structured = parseFeedback(content);

@@ -6,7 +6,7 @@ Tổng hợp: 24 AC, 0 đã có test, 19 một phần, 5 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
-| AC-TN-01 | Xem tổng quan nội dung của mình | UC-TN-01 | D | TeacherContentStatsServiceIntegrationTest.overview_countsOwnContentAndComparesWithPreviousPeriod_AC_TN_01 (chưa test giao diện) | Một phần |
+| AC-TN-01 | Xem tổng quan nội dung của mình | UC-TN-01 | D | TeacherContentStatsServiceIntegrationTest.overview_countsOwnContentAndComparesWithPreviousPeriod_AC_TN_01, TeacherContentStatsServiceIntegrationTest.overview_cachedButContentCountsFollowPublishRightAway_AC_TN_01 (chưa test giao diện) | Một phần |
 | AC-TN-02 | Đổi khoảng thời gian | UC-TN-01 | D | TeacherContentStatsServiceIntegrationTest.overview_periodLimitsAttempts_AC_TN_02 (chưa test giao diện) | Một phần |
 | AC-TN-03 | Danh sách xếp hạng | UC-TN-01 | D | TeacherContentStatsServiceIntegrationTest.overview_topLessonsAreFiveWithMostLearners_AC_TN_03, TeacherContentStatsServiceIntegrationTest.overview_learnersCountLessonOrDeckOnceAndTopDecks_BR_TN_02 (chưa test giao diện) | Một phần |
 | AC-TN-04 | Mở chi tiết từ danh sách | UC-TN-01 | D | Chỉ có ở giao diện, chưa có test | Thiếu |

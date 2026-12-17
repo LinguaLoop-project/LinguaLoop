@@ -6,7 +6,7 @@ import { buttonClasses } from "@/components/common/buttonStyles";
 import Icon from "@/components/common/Icon";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import Logo from "@/components/common/Logo";
-import { homePathFor, useAuth } from "@/features/auth";
+import { homePathFor, isLearner, useAuth } from "@/features/auth";
 import { useTheme } from "@/hooks/useTheme";
 
 interface NavEntry {
@@ -72,7 +72,8 @@ export default function Header() {
   const isGuestLanding = !isAuthenticated && pathname === "/";
   // Khách: nút chính mời đăng ký (khớp các nút "Bắt đầu miễn phí" trên trang chủ), nút phụ để người đã có tài khoản đăng nhập
   const primaryTo = isAuthenticated && user ? homePathFor(user) : "/auth/register";
-  const primaryLabel = isAuthenticated ? t("header.learnNow") : t("header.start");
+  // Giáo viên, quản trị viên không học trên app: nút chính đưa về trang quản lý của vai trò
+  const primaryLabel = !isAuthenticated ? t("header.start") : isLearner(user) ? t("header.learnNow") : t("header.manageNow");
 
   // Đổi trang thì đóng menu (điều chỉnh state ngay khi render, không cần effect).
   if (pathname !== prevPath) {

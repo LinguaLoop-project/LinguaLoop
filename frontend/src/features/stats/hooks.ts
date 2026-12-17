@@ -124,7 +124,8 @@ export function useAiUsageStats(period: StatsPeriod) {
 
 // ---------------------------------------------------------------- thống kê nội dung của giáo viên (UC-TN-01 đến 03)
 
-const TEACHER_STATS_KEY = ["teacher", "stats"] as const;
+/** Feature bài học và bộ thẻ làm mới khóa này sau khi đổi trạng thái để trang thống kê không giữ trạng thái cũ. */
+export const TEACHER_STATS_KEY = ["teacher", "stats"] as const;
 
 /** Backend tính lại mỗi giờ (BR-TN-06); `always` để mất mạng báo lỗi ngay kèm nút Tải lại (AC-TN-08). */
 const TEACHER_COMMON = { ...COMMON, networkMode: NETWORK_MODE } as const;

@@ -32,7 +32,8 @@
     "register": "Đăng ký",
     "logout": "Đăng xuất",
     "start": "Tạo tài khoản miễn phí",
-    "learnNow": "Vào học ngay"
+    "learnNow": "Vào học ngay",
+    "manageNow": "Vào trang quản lý"
   },
   "student": {
     "sidebar": {

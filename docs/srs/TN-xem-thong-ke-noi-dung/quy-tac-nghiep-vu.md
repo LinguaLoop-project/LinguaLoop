@@ -12,7 +12,7 @@
 | Mã | Quy tắc | Áp dụng trong |
 |---|---|---|
 | BR-TN-02 | Thống kê chỉ tính lượt của tài khoản học viên (lượt giáo viên, quản trị viên xem thử không tính); câu, thẻ và nhóm thẻ đã xóa không có trong bất kỳ chỉ số nào, kể cả tổng lượt. Các chỉ số tính theo bảng "Định nghĩa chỉ số" bên dưới. | UC-TN-01 (Bước 2), UC-TN-02 (Bước 2), UC-TN-03 (Bước 2, 3), AC-TN-01, 05, 09, 11, 16 |
-| BR-TN-06 | Số liệu được cập nhật mỗi giờ và luôn hiển thị thời điểm cập nhật gần nhất. Riêng số báo cáo đang mở luôn là số hiện tại để khớp với danh sách "Báo cáo nội dung". | UC-TN-01 (2), UC-TN-02 (2), UC-TN-03 (2), AC-TN-01 |
+| BR-TN-06 | Số liệu được cập nhật mỗi giờ và luôn hiển thị thời điểm cập nhật gần nhất. Riêng số báo cáo đang mở, số bài học và bộ thẻ theo trạng thái (Đã xuất bản, Nháp) và trạng thái của bài hoặc bộ đang xem luôn là số hiện tại: xuất bản hoặc gỡ xong là thống kê khớp ngay, không cần tải lại trang. | UC-TN-01 (2), UC-TN-02 (2), UC-TN-03 (2), AC-TN-01 |
 
 ## Giới hạn số
 

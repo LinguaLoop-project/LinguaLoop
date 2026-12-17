@@ -5,7 +5,8 @@ import java.util.UUID;
 
 /**
  * Kết quả chấm một Lượt shadowing. Ký hiệu âm vị theo bảng phonemes (ADR 0004), cùng hệ với IPA mẫu của câu; âm chưa
- * chuyển được giữ ký hiệu Azure.
+ * chuyển được giữ ký hiệu Azure. {@code bestScore} và {@code attemptCount} là thống kê của câu tính cả lượt này, đọc từ
+ * server để màn hình nào cũng hiện đúng "Lần đọc thứ" (kể cả bước shadowing của Câu cần ôn); null khi không đọc được.
  */
 public record ShadowingAttemptResponse(
         long attemptId,
@@ -16,7 +17,9 @@ public record ShadowingAttemptResponse(
         double completeness,
         Double prosody,
         String recognizedText,
-        List<WordResult> words) {
+        List<WordResult> words,
+        Double bestScore,
+        Long attemptCount) {
 
     /** {@code outcome}: correct, mispronounced, omitted hoặc inserted. */
     public record WordResult(int position, String word, double accuracy, String outcome, List<PhonemeResult> phonemes) {
