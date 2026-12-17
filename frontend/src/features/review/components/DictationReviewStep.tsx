@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
@@ -14,6 +14,8 @@ import ReviewPromptDialog from "@/features/practice/components/ReviewPromptDialo
 import { useSetReview } from "@/features/practice/hooks";
 import { reviewPromptKind, type ReviewPrompt } from "@/features/practice/reviewPrompt";
 import { useMarkReviewed } from "../hooks";
+import { attachReviewKeyboard, matchDictationReviewKey, type DictationReviewAction, type ReviewKeyboardHandlers } from "../hotkeys";
+import ReviewShortcutBar from "./ReviewShortcutBar";
 import type { StepProps } from "./stepTypes";
 
 /**
@@ -103,8 +105,45 @@ export default function DictationReviewStep({ sentence, player, onFinished }: St
     if (!submitAttempt.isPending) send({ gaveUp: true });
   };
 
+  const retry = () => {
+    setResult(null);
+    setTyped("");
+    setRevealed({});
+    setReplays(0);
+  };
+
   const finish = () =>
     onFinished(result && !result.gaveUp ? { score: result.score, skipped: false } : { score: null, skipped: true });
+
+  const skip = () => {
+    toast(t("skipped"), { icon: "skip-forward" });
+    onFinished({ score: null, skipped: true });
+  };
+
+  const keyboardRef = useRef<ReviewKeyboardHandlers<DictationReviewAction>>({
+    match: () => null,
+    onAction: () => undefined,
+  });
+  useEffect(() => {
+    keyboardRef.current = {
+      match: (event) =>
+        matchDictationReviewKey(event, {
+          hasResult: result !== null,
+          suspended: reviewPrompt !== null,
+          canPlay,
+          busy: submitAttempt.isPending,
+        }),
+      onAction: (action) => {
+        if (action === "next") finish();
+        else if (action === "retry") retry();
+        else if (action === "skip") skip();
+      },
+      onCtrlTap: () => {
+        if (!reviewPrompt) listen();
+      },
+    };
+  });
+  useEffect(() => attachReviewKeyboard(window, () => keyboardRef.current), []);
 
   if (result) {
     return (
@@ -130,12 +169,7 @@ export default function DictationReviewStep({ sentence, player, onFinished }: St
             variant="secondary"
             size="sm"
             leftIcon={<Icon name="rotate-ccw" />}
-            onClick={() => {
-              setResult(null);
-              setTyped("");
-              setRevealed({});
-              setReplays(0);
-            }}
+            onClick={retry}
           >
             {t("retry")}
           </Button>
@@ -144,6 +178,13 @@ export default function DictationReviewStep({ sentence, player, onFinished }: St
             {t("next")}
           </Button>
         </div>
+        <ReviewShortcutBar
+          items={[
+            { keys: ["Ctrl"], label: t("shortcuts.listen") },
+            { keys: ["R"], label: t("shortcuts.retry") },
+            { keys: ["Enter"], label: t("shortcuts.next") },
+          ]}
+        />
         <ReviewPromptDialog prompt={reviewPrompt} setReview={setReview} onClose={() => setReviewPrompt(null)} />
       </div>
     );
@@ -189,10 +230,17 @@ export default function DictationReviewStep({ sentence, player, onFinished }: St
       )}
 
       <div className="flex justify-end">
-        <Button variant="text" size="sm" onClick={() => onFinished({ score: null, skipped: true })}>
+        <Button variant="text" size="sm" onClick={skip}>
           {t("skip")}
         </Button>
       </div>
+      <ReviewShortcutBar
+        items={[
+          { keys: ["Ctrl"], label: t("shortcuts.listen") },
+          { keys: ["Enter"], label: t("shortcuts.submit") },
+          { keys: ["Alt", "→"], label: t("shortcuts.skip") },
+        ]}
+      />
     </div>
   );
 }

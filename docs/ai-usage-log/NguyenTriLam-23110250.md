@@ -1263,6 +1263,18 @@
 - **Commit:** 2736aa6a
 
 
+### AI-LAM-109
+
+- **Ngày:** 2026-12-17
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** FULLSTACK
+- **Loại công việc (`Task Type`):** CODE_GENERATION
+- **Prompt chính / yêu cầu:** Xử lý nhóm lỗi Thư viện bài học và giao diện (`#78` ẩn chủ đề trống với học viên, `#149` sửa giật hover mép dưới thẻ bài học/bộ từ, `#153` sửa tràn nút mobile ở trang Thư viện bài học) và bổ sung phím tắt bàn phím (`Ctrl`, `Enter`, `R`, `Space`, `Alt+→`) kèm thanh gợi ý và Popover hướng dẫn phím tắt cho bước Nghe chép và Shadowing trong Luyện tập hôm nay
+- **Vị trí code do AI sinh (`file:hàm`):** `backend/.../lesson/controller/TopicController.java`, `LessonQueryService.java`, `LessonQueryServiceImpl.java`, `AdminTopicApiIntegrationTest.java`, `LessonLibraryIntegrationTest.java`; `frontend/src/components/common/LoopiSay.tsx`, `frontend/src/features/lesson/{components/LessonCard.tsx,components/saved/SavedLessonCard.tsx,components/library/LibraryToolbar.tsx,pages/LessonLibraryPage.tsx}`, `frontend/src/features/vocab/components/DeckCard.tsx`, `frontend/src/features/review/{hotkeys.ts,hotkeys.test.ts,components/ReviewShortcutBar.tsx,components/ReviewShortcutsPopover.tsx,components/SentenceReviewFlow.tsx,components/DictationReviewStep.tsx,components/ShadowingReviewStep.tsx}`, `frontend/src/i18n/locales/{vi,en}/review.json`
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên kiểm tra thực tế lỗi hover thẻ, layout mobile và nhu cầu thao tác nhanh khi luyện câu hằng ngày, yêu cầu tách riêng nhóm Thư viện/UI/Phím tắt thành PR độc lập khỏi PR Auth/Email (#148) để dễ review và kiểm soát rủi ro.
+- **Commit:** 319afaff, 7d225aa7
+- **Lỗi liên quan:** NONE
+
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
 
 Lỗi trong file này do chủ file tự phát hiện. Mỗi lỗi cần commit sửa thật (xem `README.md` §4.5).

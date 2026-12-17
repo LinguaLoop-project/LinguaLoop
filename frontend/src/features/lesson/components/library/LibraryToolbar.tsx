@@ -17,10 +17,10 @@ export default function LibraryToolbar({ filters, onChange }: LibraryToolbarProp
   const p = "student.lessons.toolbar";
 
   return (
-    <div className="mb-4 flex flex-col gap-3">
-      <div className="flex flex-col flex-wrap items-stretch gap-3 sm:flex-row sm:items-center">
+    <div className="mb-4 flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col flex-wrap items-stretch gap-3 sm:flex-row sm:items-center">
         <SearchInput
-          className="w-full min-w-[220px] sm:flex-1"
+          className="w-full min-w-0 sm:min-w-[220px] sm:flex-1"
           id="lsSearch"
           placeholder={t(`${p}.searchPlaceholder`, "Tìm bài học theo tên…")}
           ariaLabel={t(`${p}.searchAria`, "Tìm bài học")}
@@ -28,7 +28,7 @@ export default function LibraryToolbar({ filters, onChange }: LibraryToolbarProp
           onChange={(v) => set("search", v)}
         />
 
-        <div className="max-w-full overflow-x-auto [scrollbar-width:none]">
+        <div className="w-full min-w-0 max-w-full overflow-x-auto [scrollbar-width:none] sm:w-auto">
           <SegmentedControl
             id="lsLevel"
             ariaLabel={t(`${p}.levels.label`, "Trình độ")}
@@ -43,7 +43,7 @@ export default function LibraryToolbar({ filters, onChange }: LibraryToolbarProp
           />
         </div>
 
-        <div className="max-w-full overflow-x-auto [scrollbar-width:none]">
+        <div className="w-full min-w-0 max-w-full overflow-x-auto [scrollbar-width:none] sm:w-auto">
           <SegmentedControl
             id="lsSort"
             ariaLabel={t(`${p}.sorts.label`, "Sắp xếp")}
@@ -58,8 +58,8 @@ export default function LibraryToolbar({ filters, onChange }: LibraryToolbarProp
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="max-w-full overflow-x-auto [scrollbar-width:none]">
+      <div className="flex min-w-0 flex-wrap items-center gap-3">
+        <div className="w-full min-w-0 max-w-full overflow-x-auto [scrollbar-width:none] sm:w-auto">
           <SegmentedControl
             id="lsState"
             ariaLabel={t(`${p}.states.label`, "Tiến độ")}

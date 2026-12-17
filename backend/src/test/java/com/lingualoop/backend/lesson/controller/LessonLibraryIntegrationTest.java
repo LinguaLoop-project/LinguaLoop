@@ -453,15 +453,18 @@ class LessonLibraryIntegrationTest {
     }
 
     @Test
-    void topics_withoutLessons_haveZeroCounts_AC_TC_06() throws Exception {
-        UUID topic = topic("empty");
+    void topics_withoutPublishedLessons_hiddenFromStudent_AC_CD_05() throws Exception {
+        UUID emptyTopic = topic("empty");
+        UUID draftOnlyTopic = topic("draft-only");
+        lesson(draftOnlyTopic, "still-draft", false, "draft", "A1", 0);
 
-        String json = as(newUser(), get("/api/v1/topics")).andExpect(status().isOk())
+        UUID student = newUser();
+        String json = as(student, get("/api/v1/topics")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        assertThat(json).contains("\"id\":\"" + topic + "\"");
-        as(newUser(), get("/api/v1/topics/" + topic))
-                .andExpect(jsonPath("$.data.topic.totalLessons").value(0))
-                .andExpect(jsonPath("$.data.topic.completedLessons").value(0));
+        assertThat(json).doesNotContain("\"id\":\"" + emptyTopic + "\"");
+        assertThat(json).doesNotContain("\"id\":\"" + draftOnlyTopic + "\"");
+        as(student, get("/api/v1/topics/" + emptyTopic)).andExpect(status().isNotFound());
+        as(student, get("/api/v1/topics/" + draftOnlyTopic)).andExpect(status().isNotFound());
     }
 
     @Test

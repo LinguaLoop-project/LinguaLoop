@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/common/Button";
 import Icon from "@/components/common/Icon";
@@ -14,6 +14,8 @@ import { useAssessAttempt } from "@/features/shadowing/hooks/useShadowing";
 import type { SentenceRecord } from "@/features/shadowing/types";
 import { recordFromAttempt } from "@/features/shadowing/utils";
 import { useMarkReviewed } from "../hooks";
+import { attachReviewKeyboard, matchShadowingReviewKey, type ReviewKeyboardHandlers, type ShadowingReviewAction } from "../hotkeys";
+import ReviewShortcutBar from "./ReviewShortcutBar";
 import type { StepProps } from "./stepTypes";
 
 type Phase = "idle" | "recording" | "scoring";
@@ -131,6 +133,43 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
   const recording = phase === "recording";
   const scoring = phase === "scoring";
 
+  const next = () => {
+    if (!record) return;
+    if (recording) cancelMic();
+    onFinished({ score: record.best, skipped: false });
+  };
+
+  const skip = () => {
+    toast(t("skipped"), { icon: "skip-forward" });
+    onFinished({ score: null, skipped: true });
+  };
+
+  const keyboardRef = useRef<ReviewKeyboardHandlers<ShadowingReviewAction>>({
+    match: () => null,
+    onAction: () => undefined,
+  });
+  useEffect(() => {
+    keyboardRef.current = {
+      match: (event) =>
+        matchShadowingReviewKey(event, {
+          hasRecord: record !== null,
+          recording,
+          scoring,
+          suspended: reviewPrompt !== null,
+          canPlay,
+        }),
+      onAction: (action) => {
+        if (action === "record") onMicClick();
+        else if (action === "next") next();
+        else if (action === "skip") skip();
+      },
+      onCtrlTap: () => {
+        if (!reviewPrompt && !recording && !scoring) listen();
+      },
+    };
+  });
+  useEffect(() => attachReviewKeyboard(window, () => keyboardRef.current), []);
+
   if (record) {
     return (
       <div className="flex flex-col gap-4">
@@ -156,10 +195,7 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
           record={record}
           isFinish={false}
           onListen={listen}
-          onNext={() => {
-            if (recording) cancelMic();
-            onFinished({ score: record.best, skipped: false });
-          }}
+          onNext={next}
           extraActions={
             <Button
               variant={recording ? "danger" : "secondary"}
@@ -172,6 +208,13 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
               {scoring ? t("shadowing.scoring") : recording ? t("shadowing.stop") : t("shadowing.recordAgain")}
             </Button>
           }
+        />
+        <ReviewShortcutBar
+          items={[
+            { keys: ["Ctrl"], label: t("shortcuts.listenModel") },
+            { keys: ["Space"], label: t(recording ? "shortcuts.stop" : "shortcuts.recordAgain") },
+            { keys: ["Enter"], label: t("shortcuts.next") },
+          ]}
         />
         <ReviewPromptDialog prompt={reviewPrompt} setReview={setReview} onClose={() => setReviewPrompt(null)} />
       </div>
@@ -218,14 +261,18 @@ export default function ShadowingReviewStep({ sentence, player, onFinished }: St
           variant="text"
           size="sm"
           disabled={recording || scoring}
-          onClick={() => {
-            toast(t("skipped"), { icon: "skip-forward" });
-            onFinished({ score: null, skipped: true });
-          }}
+          onClick={skip}
         >
           {t("skip")}
         </Button>
       </div>
+      <ReviewShortcutBar
+        items={[
+          { keys: ["Ctrl"], label: t("shortcuts.listenModel") },
+          { keys: ["Space"], label: t(recording ? "shortcuts.stop" : "shortcuts.record") },
+          { keys: ["Alt", "→"], label: t("shortcuts.skip") },
+        ]}
+      />
     </div>
   );
 }

@@ -118,6 +118,25 @@
     "stop": "Stop and score",
     "scoring": "Scoring…"
   },
+  "shortcuts": {
+    "label": "Shortcuts",
+    "open": "Keyboard shortcuts",
+    "ctrlKey": "Ctrl (release)",
+    "listen": "Play / replay",
+    "listenModel": "Listen to model",
+    "submit": "Check",
+    "submitOrNext": "Check · next sentence",
+    "newline": "New line",
+    "retry": "Try again",
+    "retryResult": "Try again (result screen)",
+    "next": "Next sentence",
+    "skip": "Skip",
+    "skipOrNext": "Skip · next sentence",
+    "record": "Read along",
+    "recordAgain": "Read again",
+    "recordToggle": "Read along · stop & score",
+    "stop": "Stop & score"
+  },
   "errors": {
     "network": "No connection. Check your network and try again.",
     "generic": "Something went wrong, please try again.",

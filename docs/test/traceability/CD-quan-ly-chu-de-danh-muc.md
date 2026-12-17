@@ -10,7 +10,7 @@ Tổng hợp: 28 AC, 16 đã có test, 8 một phần, 0 thiếu, 4 thủ công.
 | AC-CD-02 | Tìm kiếm và lọc | UC-CD-01 | D | AdminTopicApiIntegrationTest.list_searchIgnoresCaseAndFiltersByVisibility_AC_CD_02; `frontend/src/features/lesson/adminTopics.test.ts`, AdminTopicApiIntegrationTest.list_wildcardCharactersAreLiteral_AC_CD_02 | Đã có |
 | AC-CD-03 | Chưa có chủ đề | UC-CD-01 | B | `frontend/src/features/lesson/adminTopics.test.ts` (backend không dựng được hệ thống rỗng trên DB test dùng chung; chưa test giao diện thông báo và nút Thêm chủ đề) | Một phần |
 | AC-CD-04 | Không có chủ đề phù hợp | UC-CD-01 | A | AdminTopicApiIntegrationTest.list_noMatch_returnsEmpty_AC_CD_04; `frontend/src/features/lesson/adminTopics.test.ts` (chưa test giao diện nút Xóa bộ lọc) | Một phần |
-| AC-CD-05 | Thêm chủ đề thành công | UC-CD-02 | D | AdminTopicApiIntegrationTest.create_addsHiddenTopicAtEndAndLogs_AC_CD_05 | Đã có |
+| AC-CD-05 | Thêm chủ đề thành công | UC-CD-02 | D, A | AdminTopicApiIntegrationTest.create_addsHiddenTopicAtEndAndLogs_AC_CD_05; LessonLibraryIntegrationTest.topics_withoutPublishedLessons_hiddenFromStudent_AC_CD_05 | Đã có |
 | AC-CD-06 | Hủy thêm chủ đề | UC-CD-02 | A | Chưa có test tự động; kiểm tra thủ công trên AdminTopicPage | Thủ công |
 | AC-CD-07 | Thiếu hoặc sai thông tin | UC-CD-02 | B | AdminTopicApiIntegrationTest.create_blankOrTooLong_rejected_AC_CD_07; `frontend/src/components/common/nameField.test.ts` | Đã có |
 | AC-CD-08 | Tên chủ đề bị trùng | UC-CD-02 | A | AdminTopicApiIntegrationTest.create_duplicateNameIgnoringCase_rejected_AC_CD_08; `frontend/src/features/lesson/adminTopics.test.ts` | Đã có |

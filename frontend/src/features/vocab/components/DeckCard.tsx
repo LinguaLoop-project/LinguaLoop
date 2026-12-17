@@ -64,18 +64,19 @@ export function ContinueDeckCard({ deck }: { deck: DeckSummary }) {
   const href = deckUrl(deck.id);
 
   return (
-    <article
-      tabIndex={0}
-      aria-label={deck.name}
-      onClick={() => navigate(href)}
-      onKeyDown={(e) => {
-        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-          e.preventDefault();
-          navigate(href);
-        }
-      }}
-      className="group grid cursor-pointer grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-4 rounded-lg border border-border bg-surface p-3.5 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_65%,var(--border))] hover:shadow-[0_20px_45px_-15px_rgba(0,0,0,0.5),0_0_30px_color-mix(in_srgb,var(--primary)_40%,transparent)] focus-visible:outline-2 focus-visible:outline-primary"
-    >
+    <div className="group">
+      <article
+        tabIndex={0}
+        aria-label={deck.name}
+        onClick={() => navigate(href)}
+        onKeyDown={(e) => {
+          if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            navigate(href);
+          }
+        }}
+        className="grid cursor-pointer grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-4 rounded-lg border border-border bg-surface p-3.5 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:border-[color-mix(in_srgb,var(--primary)_65%,var(--border))] group-hover:shadow-[0_20px_45px_-15px_rgba(0,0,0,0.5),0_0_30px_color-mix(in_srgb,var(--primary)_40%,transparent)] focus-visible:outline-2 focus-visible:outline-primary"
+      >
       <div className="relative grid aspect-video w-full place-items-center overflow-hidden rounded-sm bg-[linear-gradient(135deg,var(--fn-vocab-soft),transparent)] text-fn-vocab">
         <Icon name="layers" className="h-7 w-7" />
         {deck.thumbnailUrl && (
@@ -130,7 +131,8 @@ export function ContinueDeckCard({ deck }: { deck: DeckSummary }) {
           <Icon name="arrow-right" className="h-4 w-4" />
         </Link>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -147,9 +149,10 @@ export default function DeckCard({ deck }: { deck: DeckSummary }) {
   const href = deckUrl(deck.id);
 
   return (
-    <article
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 hover:-translate-y-1.5 hover:border-[color-mix(in_srgb,var(--fn-vocab)_70%,var(--border))] hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-vocab)_38%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-vocab)_20%,transparent)] hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary"
-      tabIndex={0}
+    <div className="group h-full">
+      <article
+        className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:z-20 before:h-px before:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] before:opacity-0 before:transition-opacity before:duration-300 group-hover:-translate-y-1.5 group-hover:border-[color-mix(in_srgb,var(--fn-vocab)_70%,var(--border))] group-hover:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.55),0_0_32px_color-mix(in_srgb,var(--fn-vocab)_38%,transparent),0_0_72px_color-mix(in_srgb,var(--fn-vocab)_20%,transparent)] group-hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-primary"
+        tabIndex={0}
       aria-label={deck.name}
       data-deck={deck.id}
       onClick={() => navigate(href)}
@@ -199,7 +202,8 @@ export default function DeckCard({ deck }: { deck: DeckSummary }) {
           )}
         </div>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
 

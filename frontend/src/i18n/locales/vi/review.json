@@ -111,6 +111,25 @@
     "stop": "Dừng và chấm",
     "scoring": "Đang chấm…"
   },
+  "shortcuts": {
+    "label": "Phím tắt",
+    "open": "Phím tắt",
+    "ctrlKey": "Ctrl (nhả ra)",
+    "listen": "Phát / phát lại",
+    "listenModel": "Nghe mẫu",
+    "submit": "Kiểm tra",
+    "submitOrNext": "Kiểm tra · câu tiếp",
+    "newline": "Xuống dòng",
+    "retry": "Thử lại",
+    "retryResult": "Thử lại (màn kết quả)",
+    "next": "Câu tiếp theo",
+    "skip": "Bỏ qua",
+    "skipOrNext": "Bỏ qua · câu tiếp",
+    "record": "Đọc theo",
+    "recordAgain": "Đọc lại",
+    "recordToggle": "Đọc theo · dừng và chấm",
+    "stop": "Dừng và chấm"
+  },
   "errors": {
     "network": "Mất kết nối mạng. Kiểm tra mạng rồi thử lại.",
     "generic": "Có lỗi xảy ra, bạn thử lại nhé.",
