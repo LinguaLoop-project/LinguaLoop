@@ -194,7 +194,7 @@ class TeacherContentStatsServiceIntegrationTest {
     }
 
     @Test
-    void overview_cachedButContentCountsFollowPublishRightAway_BR_TN_03() {
+    void overview_cachedButContentCountsFollowPublishRightAway_AC_TN_01() {
         clock.fixAt(Instant.parse("2033-09-16T05:00:00Z"));
         UUID teacher = user("teacher");
         UUID draft = lessonOf(lesson(teacher, "draft", 1).get(0));

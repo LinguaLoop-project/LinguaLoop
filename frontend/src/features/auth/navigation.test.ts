@@ -26,7 +26,7 @@ describe("homePathFor", () => {
   });
 });
 
-describe("isLearner (nút chính trang chủ, UC-TK-02)", () => {
+describe("isLearner", () => {
   it("học viên và khách là người học; giáo viên, quản trị viên thì không", () => {
     expect(isLearner({ role: "student" })).toBe(true);
     expect(isLearner(null)).toBe(true);

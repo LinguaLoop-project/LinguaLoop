@@ -52,7 +52,7 @@ class YouTubeVideoLookupTest {
     }
 
     @Test
-    void fetch_firstCallTimesOut_retriesAndSucceeds() {
+    void fetch_firstCallTimesOut_retriesAndSucceeds_AC_BH_23() {
         when(client.videos(anyString(), anyString(), anyString())).thenThrow(timeout()).thenReturn(ok());
 
         YouTubeVideoInfo info = lookup.fetch(VIDEO);
@@ -62,14 +62,14 @@ class YouTubeVideoLookupTest {
     }
 
     @Test
-    void fetch_serverErrorThenOk_retries() {
+    void fetch_serverErrorThenOk_retries_AC_BH_23() {
         when(client.videos(anyString(), anyString(), anyString())).thenThrow(status(503)).thenReturn(ok());
 
         assertThat(lookup.fetch(VIDEO).videoId()).isEqualTo(VIDEO);
     }
 
     @Test
-    void fetch_keepsFailing_givesUpWithYoutubeUnavailable() {
+    void fetch_keepsFailing_givesUpWithYoutubeUnavailable_AC_BH_23() {
         when(client.videos(anyString(), anyString(), anyString())).thenThrow(timeout());
 
         assertThatThrownBy(() -> lookup.fetch(VIDEO)).isInstanceOf(BusinessException.class)
@@ -78,7 +78,7 @@ class YouTubeVideoLookupTest {
     }
 
     @Test
-    void fetch_forbiddenKeyOrQuota_doesNotRetry() {
+    void fetch_forbiddenKeyOrQuota_doesNotRetry_AC_BH_23() {
         when(client.videos(anyString(), anyString(), anyString())).thenThrow(status(403));
 
         assertThatThrownBy(() -> lookup.fetch(VIDEO)).isInstanceOf(BusinessException.class);
