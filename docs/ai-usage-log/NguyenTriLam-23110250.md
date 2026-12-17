@@ -1261,7 +1261,7 @@
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../common/validation/{LetterAndDigit,LetterAndDigitValidator}.java`, `LetterAndDigitValidatorTest.java`, `backend/.../auth/dto/request/{RegisterRequest,ChangePasswordRequest,ResetPasswordRequest}.java`, `SmtpAuthMailSender.java`, `messages_{vi,en}.properties`, `SmtpAuthMailSenderTest.java`, `{Register,Password,ResetPassword}IntegrationTest.java`; `frontend/src/features/auth/{components/LegalDocumentDialog.tsx,pages/Register.tsx,validations/authSchemas.ts,passwordStrength.ts,errors.ts,authI18n.test.ts}`, `frontend/src/features/user/{components/LearningProfileForm.tsx,components/PasswordForm.tsx,validations.ts,passwordChecks.ts,passwordChecks.test.ts}`, `frontend/src/i18n/locales/{vi,en}/auth.json`, `frontend/sonar-project.properties`; `e2e/tests/auth/tk-xac-thuc.spec.ts`; `docs/srs/TK-tai-khoan-xac-thuc/{quy-tac-nghiep-vu,usecase}.md`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên rà soát lỗi thực nghiệm từ người dùng thử, quyết định siết chặt đồng bộ `BR-TK-02` (≥ 8 ký tự, chữ + số, không toàn khoảng trắng) + thêm ô xác nhận mật khẩu ở trang Đăng ký và tách riêng nhóm Auth/Email thành PR #148 độc lập khỏi PR #147 và PR giao diện/phím tắt.
 - **Commit:** 2736aa6a
-
+- **Lỗi liên quan:** NONE
 
 ### AI-LAM-109
 
@@ -1285,6 +1285,18 @@
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../tutor/GeminiLiveTokenIssuer.java` (`liveConfig`), `GeminiLiveTokenIssuerTest.java`; `frontend/src/features/dictionary/{utils.ts,utils.test.ts,index.ts}`, `frontend/src/features/shadowing/components/{WordDictionarySection.tsx,SentenceWords.tsx,ShadowingPractice.tsx}`, `frontend/src/i18n/locales/{vi,en}/pages.json`; `docs/srs/AI-thuc-hanh-voi-ai/{quy-tac-nghiep-vu,usecase}.md`, `docs/srs/SH-shadowing/{quy-tac-nghiep-vu,usecase}.md`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên đối chiếu phản hồi khảo sát người dùng vòng 1 (`#140`, `#141`), kiểm tra SDK `google-genai 1.78.0` để chọn ngưỡng 2000 ms + `END_SENSITIVITY_LOW` và đảm bảo lưu từ từ câu đã chấm tuân thủ `BR-HT-01` (lưu theo từ gốc `lemma`) và `BR-HT-03` (gắn `sentenceId`).
 - **Commit:** 3b049391
+- **Lỗi liên quan:** NONE
+
+### AI-LAM-111
+
+- **Ngày:** 2026-12-17
+- **Công cụ AI / model:** Other: Google Antigravity (Gemini)
+- **Phạm vi (`Scope`):** DOCS
+- **Loại công việc (`Task Type`):** DOCUMENTATION
+- **Prompt chính / yêu cầu:** Xóa bản mẫu `docs/test/TEST-PLAN-EXAMPLE.md`, hoàn thiện bản chính thức `docs/test/TEST-PLAN.md` (v1.0) với đầy đủ phạm vi, 5 tầng kiểm thử, môi trường/dữ liệu, tiêu chí vào/ra, phân công và số liệu chốt; đóng toàn bộ 7 bug đã merge trong `BUG-REGISTER.md` (17/17 lỗi đã đóng), cập nhật `RUBRIC-CHECKLIST.md` và xuất báo cáo kiểm thử cuối `docs/test/reports/BAO-CAO-2026-12-17.md`
+- **Vị trí code do AI sinh (`file:hàm`):** `docs/test/TEST-PLAN.md`, `docs/test/BUG-REGISTER.md`, `docs/test/RUBRIC-CHECKLIST.md`, `docs/test/reports/BAO-CAO-2026-12-17.md` (và gỡ `docs/test/TEST-PLAN-EXAMPLE.md`)
+- **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên kiểm tra thực tế trạng thái merge của toàn bộ PR #147, #148, #155, #156, #158 trên `main`, quyết định bỏ file mẫu `TEST-PLAN-EXAMPLE.md` và chốt bộ tài liệu kiểm thử cuối kỳ từ số liệu chạy CI thật (`2.002` test backend / `93,8%` JaCoCo, `1.019` test frontend / `82,9%` Vitest, `25/25` E2E Playwright).
+- **Commit:** f4c5c523
 - **Lỗi liên quan:** NONE
 
 ## 2. Lỗi, đề xuất sai hoặc thiếu sót của AI đã được xác minh
