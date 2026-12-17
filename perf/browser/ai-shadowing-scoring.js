@@ -2,9 +2,9 @@
 /**
  * Kịch bản đo chỉ tiêu cam kết AI #1 & KPI-02 — Thời gian chấm phát âm Shadowing (UC-SH-01/02, F-09).
  *
- * Ngưỡng Bản cam kết (Mục 3, AI & Mục 2, KPI-02):
+ * Ngưỡng Bản cam kết mới (12/12/2026 — Mục 3, AI & Mục 2, KPI-02):
  * - Đo từ trình duyệt, tuần tự >= 20 lượt (cách nhau mặc định 3,5 giây để dưới giới hạn 20 lượt/phút và Azure F0)
- * - p95 <= 15 giây (15000 ms); báo cáo thêm đối chiếu mốc KPI-02 (<= 5 giây)
+ * - p95 <= 5 giây (5000 ms); KPI-02 log backend <= 1 phút
  * - Tỉ lệ lỗi / timeout <= 2%
  *
  * Biến môi trường:
@@ -37,8 +37,7 @@ const {
 const RUNS = Number(process.env.AI_RUNS || 20);
 const DELAY_MS = Number(process.env.AI_DELAY_MS || 3500);
 const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 30_000);
-const P95_LIMIT_MS = Number(process.env.AI_P95_LIMIT_MS || 15_000);
-const KPI02_LIMIT_MS = 5_000;
+const P95_LIMIT_MS = Number(process.env.AI_P95_LIMIT_MS || 5_000);
 const ERROR_LIMIT = Number(process.env.AI_ERROR_LIMIT || 0.02);
 
 async function main() {
@@ -113,12 +112,6 @@ async function main() {
       threshold: `≤ ${fmtPct(ERROR_LIMIT)}`,
       actual: `${fmtPct(stats.errorRate)} (${stats.failCount}/${stats.total})`,
       passed: stats.errorRate <= ERROR_LIMIT,
-    },
-    {
-      label: "Tham chiếu KPI-02 (mục tiêu ≤ 5 giây, log backend)",
-      threshold: `≤ ${fmtSec(KPI02_LIMIT_MS)} (tham chiếu)`,
-      actual: `${fmtSec(stats.p95Ms)} (đo từ trình duyệt, gồm RTT mạng)`,
-      passed: true,
     },
   ];
 

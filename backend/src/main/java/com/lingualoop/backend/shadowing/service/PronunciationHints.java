@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.lingualoop.backend.shadowing.dto.ShadowingAttemptResponse.MouthVideo;
 import com.lingualoop.backend.shadowing.entity.Phoneme;
-import com.lingualoop.backend.shadowing.repository.PhonemeRepository;
 import com.lingualoop.backend.subscription.service.SubscriptionQueryService;
 
 import lombok.RequiredArgsConstructor;
@@ -27,7 +26,7 @@ class PronunciationHints {
     record Hint(String tip, MouthVideo mouthVideo) {
     }
 
-    private final PhonemeRepository phonemes;
+    private final PhonemeCatalog phonemes;
     private final SubscriptionQueryService subscriptionQueryService;
     private final PhonemeTips tips;
 
@@ -37,10 +36,12 @@ class PronunciationHints {
         if (symbols.isEmpty()) {
             return Map.of();
         }
+        Map<String, Phoneme> catalog = phonemes.bySymbol();
         Map<String, Phoneme> bySymbol = new HashMap<>();
-        for (Phoneme p : phonemes.findAll()) {
-            if (symbols.contains(p.getSymbol())) {
-                bySymbol.put(p.getSymbol(), p);
+        for (String symbol : symbols) {
+            Phoneme p = catalog.get(symbol);
+            if (p != null) {
+                bySymbol.put(symbol, p);
             }
         }
         boolean locked = !subscriptionQueryService.isPro(userId);
