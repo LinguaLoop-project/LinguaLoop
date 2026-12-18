@@ -43,4 +43,4 @@ Không sửa đáp án sau khi đã có kết quả. Bộ nào chưa đạt thì
 
 ## Tài liệu ngoài repo
 
-Bản ghi âm và ảnh chụp màn hình: _TODO link Drive_.
+Bản ghi âm và ảnh chụp màn hình: [Google Drive](https://drive.google.com/drive/folders/1sdM6sCffw0st296FO6niGdjLzhLN-omR).
