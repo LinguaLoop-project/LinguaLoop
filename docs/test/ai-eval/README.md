@@ -34,7 +34,8 @@ Kết quả của một bộ = số dòng có `match = 1` chia cho tổng số d
 
 1. **Soạn bộ mẫu.** Điền `id`, `input`, `label`; để trống các cột còn lại.
    Riêng bộ `lesson-chat`: câu hỏi do AI tự đặt, nên người đo chép câu hỏi vào `input`, gõ câu trả lời và ghi `label` **trước khi** gửi cho AI.
-2. **Khóa đáp án.** Commit các tệp CSV lúc chỉ có đáp án. Commit này chứng minh đáp án có trước kết quả.
+   Riêng bộ `translation`: một câu tiếng Anh có nhiều cách dịch đúng, nên không ghi sẵn bản dịch mẫu; `label` để trống, người chấm dùng tiêu chí "AI đúng khi" ở bảng trên.
+2. **Khóa đáp án.** Commit các tệp CSV lúc chỉ có đáp án (bộ `translation`: chỉ có câu đầu vào). Commit này chứng minh đáp án, câu đầu vào và tiêu chí chấm có trước kết quả.
 3. **Cho AI làm.** Dùng trang https://www.lingualoop.tech, nhập từng mục, chép câu trả lời của AI vào `aiOutput`.
 4. **Chấm và báo cáo.** Điền `match` và `note`, tính tỉ lệ, so với ngưỡng. Ghi kết quả vào `reports/ai-eval-<ngày đo>.md` kèm tên người chấm và ngày đo.
 
