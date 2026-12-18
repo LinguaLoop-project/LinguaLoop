@@ -12,10 +12,10 @@ Tổng hợp: 44 AC, 27 đã có test, 4 một phần, 0 thiếu, 13 thủ công
 | AC-GA-04 | Sửa cấu hình thành công | UC-GA-02 | D | AdminCreditConfigApiIntegrationTest.update_savesNewValues_recordsEditorAndKeepsGrantedTrialBalances_AC_GA_04, AdminCreditConfigApiIntegrationTest.update_twiceWithTheReturnedVersion_succeeds_AC_GA_04 | Đã có |
 | AC-GA-05 | Sửa số credit mỗi đơn vị của một tính năng | UC-GA-02 | D | AdminCreditConfigApiIntegrationTest.update_creditsPerUse_changesShownPriceAndNextCharge_AC_GA_05 (giao diện chưa có test tự động) | Một phần |
 | AC-GA-06 | Không có thay đổi nào | UC-GA-02 | A | AdminCreditConfigApiIntegrationTest.update_withoutChanges_isRefused_AC_GA_06 | Đã có |
-| AC-GA-07 | Hủy sửa | UC-GA-02 | D | `e2e/tests/admin/ga-cau-hinh-credit.spec.ts` | Đã có |
+| AC-GA-07 | Hủy sửa | UC-GA-02 | D | `e2e/tests/admin/credit-config.spec.ts` | Đã có |
 | AC-GA-08 | Giá trị không hợp lệ | UC-GA-02 | A, B | AdminCreditConfigApiIntegrationTest.update_invalidValues_savesNothing_AC_GA_08; `frontend/src/features/credit/margin.test.ts`, AdminCreditConfigApiIntegrationTest.update_unknownOrDuplicateFeature_isBadRequest_AC_GA_08 | Đã có |
 | AC-GA-09 | Phí cổng thanh toán và biên lợi nhuận tối thiểu quá cao | UC-GA-02 | A | AdminCreditConfigApiIntegrationTest.update_feeAndMarginReach100Percent_isRefused_AC_GA_09 | Đã có |
-| AC-GA-10 | Không xác nhận | UC-GA-02 | D | `e2e/tests/admin/ga-cau-hinh-credit.spec.ts` | Đã có |
+| AC-GA-10 | Không xác nhận | UC-GA-02 | D | `e2e/tests/admin/credit-config.spec.ts` | Đã có |
 | AC-GA-11 | Mất kết nối khi lưu | UC-GA-02 | A | Chưa có test tự động; kiểm tra thủ công trên AdminCreditConfigPage | Thủ công |
 | AC-GA-12 | Cấu hình đã bị người khác sửa | UC-GA-02 | A | AdminCreditConfigApiIntegrationTest.update_afterAnotherAdminSaved_isRefusedAndKeepsTheirValue_AC_GA_12 | Đã có |
 | AC-GA-13 | Đổi cấu hình không làm đổi gói Pro đã tạo | UC-GA-02 | D | `frontend/src/features/credit/margin.test.ts` (biên 46,4% khi 1 credit = 26 đồng) | Đã có |
