@@ -16,18 +16,18 @@ e2e/
     seed-ci.sql                             # dữ liệu mẫu tối thiểu (1 bài Free, 1 bài Pro, 1 bộ từ Free) cho DB trắng trên CI
   tests/
     auth/                                   # Nhóm Tài khoản & Xác thực
-      tk-xac-thuc.spec.ts                   # UC-TK-01, 02, 05, 06, 08 (5 test)
+      auth.spec.ts                   # UC-TK-01, 02, 05, 06, 08 (5 test)
     student/                                # Nhóm Học viên
-      di-thuc-hanh-dictation.spec.ts        # UC-DI-01, 02 (3 test)
-      sh-thuc-hanh-shadowing.spec.ts        # UC-SH-01, 02 (3 test)
-      ht-hoc-the-va-on-tap.spec.ts          # UC-HT-02, 05 (3 test)
-      pr-nang-cap-pro.spec.ts               # UC-PR-01, 02, 03 (2 test)
-      ai-thuc-hanh-ai.spec.ts               # UC-AI-01, 02 (3 test)
+      dictation.spec.ts        # UC-DI-01, 02 (3 test)
+      shadowing.spec.ts        # UC-SH-01, 02 (3 test)
+      vocab-learn-review.spec.ts          # UC-HT-02, 05 (3 test)
+      pro-upgrade.spec.ts               # UC-PR-01, 02, 03 (2 test)
+      ai-practice.spec.ts               # UC-AI-01, 02 (3 test)
     teacher/                                # Nhóm Giáo viên
-      bh-tao-bai-youtube.spec.ts            # UC-BH-03 (2 test)
+      youtube-lesson.spec.ts            # UC-BH-03 (2 test)
     admin/                                  # Nhóm Kiểm duyệt (GV + Admin) & Quản trị
-      xl-kiem-duyet-bao-cao.spec.ts         # UC-XL-01, 02, 03, 04 (2 test)
-      ga-cau-hinh-credit.spec.ts            # UC-GA-01, 02 (2 test)
+      report-moderation.spec.ts         # UC-XL-01, 02, 03, 04 (2 test)
+      credit-config.spec.ts            # UC-GA-01, 02 (2 test)
 ```
 
 Tổng cộng: **9 file · 25 test case** (gồm ca dương, ca âm và ca biên, gắn mã `AC-...` trong từng tiêu đề test).
@@ -88,7 +88,7 @@ cd e2e; npm run test:admin
 ### Chạy 1 file cụ thể
 
 ```powershell
-cd e2e; npx playwright test tests/student/di-thuc-hanh-dictation.spec.ts
+cd e2e; npx playwright test tests/student/dictation.spec.ts
 ```
 
 ### Chạy có giao diện trình duyệt (dễ quan sát / trình diễn cho hội đồng)
