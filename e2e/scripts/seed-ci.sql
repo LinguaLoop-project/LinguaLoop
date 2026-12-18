@@ -5,7 +5,7 @@
 -- Script hoàn toàn idempotent (chạy lại nhiều lần không sinh trùng).
 -- =============================================================================
 
--- 1. Chủ đề bài học (dùng cho bài seed và dropdown "Chủ đề" trong bh-tao-bai-youtube.spec.ts)
+-- 1. Chủ đề bài học (dùng cho bài seed và dropdown "Chủ đề" trong youtube-lesson.spec.ts)
 INSERT INTO topics (id, name) VALUES
     ('11111111-1111-4111-8111-111111111101', 'Giao tiếp hàng ngày'),
     ('11111111-1111-4111-8111-111111111102', 'Công việc & Kinh doanh')
