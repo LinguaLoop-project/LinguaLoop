@@ -359,7 +359,7 @@ CI trên GitHub Actions (`backend-ci.yml`, `frontend-ci.yml`) chạy build, phâ
 - [docs/adr/](docs/adr/): các quyết định kiến trúc
 - [docs/test/](docs/test/): kế hoạch kiểm thử, ma trận truy vết AC → test, sổ lỗi
 - [docs/convention/](docs/convention/): quy ước code và cấu trúc dự án
-- [design/DESIGN.md](design/DESIGN.md): hệ thống thiết kế giao diện
+- [design/DESIGN.v2.md](design/DESIGN.v2.md): hệ thống thiết kế giao diện
 - [backend/seed/README.md](backend/seed/README.md): dữ liệu mẫu và script seed
 - [GLOSSARY.md](GLOSSARY.md): thuật ngữ
 

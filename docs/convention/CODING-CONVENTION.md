@@ -306,7 +306,7 @@ count++;
 ### 3.5 Styling & i18n
 
 - Dùng Tailwind utility class. Không viết CSS riêng trừ khi Tailwind không làm được.
-- Màu, font lấy từ token CSS variable trong [design/DESIGN.md](../../design/DESIGN.md). **Không hardcode màu** (`#7c3aed`, `bg-purple-600`).
+- Màu, font lấy từ token CSS variable trong [design/DESIGN.v2.md](../../design/DESIGN.v2.md). **Không hardcode màu** (`#7c3aed`, `bg-purple-600`).
 - Không hardcode chữ hiển thị. Mọi câu chữ qua `react-i18next` (`t('lesson.title')`), có đủ cả `vi` và `en`.
 
 ### 3.6 Quality Gate

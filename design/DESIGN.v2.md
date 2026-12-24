@@ -1,28 +1,24 @@
-# LinguaLoop — Design System v2 (BẢN NHÁP CHỜ DUYỆT)
+# LinguaLoop — Design System v2
 
-> **Trạng thái: nháp.** `design/DESIGN.md` (v1) vẫn là bản có hiệu lực cho tới khi file này được **Kế đồng ý** và đổi tên thay thế. Chưa có dòng code nào được sửa theo file này.
->
-> Cơ sở: các quyết định Q1–Q20 trong `docs/ux/UX-REDESIGN-INTERVIEW.md`. Thuật ngữ nằm ở `CONTEXT.md`.
->
-> Những chỗ gắn **[CẦN DUYỆT]** là đề xuất của người soạn, chưa được người dùng quyết định. Mục 14 liệt kê toàn bộ.
+> **Trạng thái: đã duyệt, đang áp dụng.** File này thay thế `design/DESIGN.md` (v1) làm chuẩn giao diện. Các giá trị mà file này ghi "giữ v1" vẫn tra trong v1.
 
 ---
 
 ## 0. Khác gì so với v1
 
-| Hạng mục | v1 | v2 | Lý do (quyết định) |
-|---|---|---|---|
-| Tinh thần | "Cosmic Violet": tối, sâu, phát sáng | **Vui, nhiều màu, có động lực**; tím vẫn là màu thương hiệu | Q6 |
-| Sáng/tối | Dark mặc định, light "đẹp ngang hàng" | **Theo hệ thống, hai chế độ ngang hàng** | Q11 |
-| Vật thể 3D thủy tinh | Bắt buộc, bản sắc thương hiệu | **Bỏ** | Q4 |
-| Lottie | Mascot và streak | **Bỏ**; mascot dùng SVG có sẵn | Q16 |
-| Parallax, glow "thở", spotlight | Có | **Bỏ** | Q4, Q16 |
-| Ảnh minh họa mỗi thẻ từ | Bắt buộc | **Tuỳ chọn**; không có ảnh thì hiện biểu tượng từ loại | Q4 |
-| Icon | Phosphor | **Lucide** | Q18 |
-| Motion | Motion/Framer, Lottie, confetti | **Chỉ CSS** + confetti nhẹ (CSS/canvas) | Q16, Q18 |
-| Màu | Một màu tím, màu trạng thái chỉ cho nghĩa học | Tím + **màu chức năng** | Q10 |
-| Mobile | Thanh điều hướng dưới đáy, tối ưu riêng | **Máy tính là chính**; mobile chỉ cần không vỡ | Q13 |
-| Giáo viên/admin | Cùng phong cách học viên | **Cùng token/component, gọn và đặc hơn** | Q7 |
+| Hạng mục | v1 | v2 |
+|---|---|---|
+| Tinh thần | "Cosmic Violet": tối, sâu, phát sáng | **Vui, nhiều màu, có động lực**; tím vẫn là màu thương hiệu |
+| Sáng/tối | Dark mặc định, light "đẹp ngang hàng" | **Theo hệ thống, hai chế độ ngang hàng** |
+| Vật thể 3D thủy tinh | Bắt buộc, bản sắc thương hiệu | **Bỏ** |
+| Lottie | Mascot và streak | **Bỏ**; mascot dùng SVG có sẵn |
+| Parallax, glow "thở", spotlight | Có | **Bỏ** |
+| Ảnh minh họa mỗi thẻ từ | Bắt buộc | **Tuỳ chọn**; không có ảnh thì hiện biểu tượng từ loại |
+| Icon | Phosphor | **Lucide** |
+| Motion | Motion/Framer, Lottie, confetti | **Chỉ CSS** + confetti nhẹ (CSS/canvas) |
+| Màu | Một màu tím, màu trạng thái chỉ cho nghĩa học | Tím + **màu chức năng** |
+| Mobile | Thanh điều hướng dưới đáy, tối ưu riêng | **Máy tính là chính**; mobile chỉ cần không vỡ |
+| Giáo viên/admin | Cùng phong cách học viên | **Cùng token/component, gọn và đặc hơn** |
 
 Giữ nguyên từ v1: logo, mascot Loopi (6 trạng thái), màu tím, token tên gọi, thang spacing, bo góc, quy tắc a11y, quy trình mục 13.
 
@@ -51,7 +47,7 @@ Giữ nguyên giá trị v1 (xem `design/DESIGN.md` §2) cho `--bg-*`, `--surfac
 | Token | Chế độ | v1 | v2 | Lý do |
 |---|---|---|---|---|
 | `--success` (chữ/icon trên nền sáng) | Light | `#059669` (3,8:1 ✗) | `#047857` (5,5:1 ✓) | v1 không đạt 4,5:1 |
-| `--danger` (chữ trên nền sáng) | Light | `#E11D48` (4,7:1, sát ngưỡng) | `#BE123C` (6,3:1) | Dư lượng an toàn **[CẦN DUYỆT]** |
+| `--danger` (chữ trên nền sáng) | Light | `#E11D48` (4,7:1, sát ngưỡng) | `#BE123C` (6,3:1) | Dư lượng an toàn |
 
 Lưu ý: `--primary` dark `#8B5CF6` trên `--surface` chỉ đạt 4,4:1. **Dùng làm nền/viền/icon, không dùng làm màu chữ**. Chữ tím trên nền tối dùng `--accent` (`#D8B4FE`) hoặc `#A78BFA` (6,9:1).
 
@@ -66,12 +62,12 @@ Mỗi chức năng học có **một** màu. Dùng cho: thanh bên (mục active
 | Nghe chép | `--fn-dictation` | `#60A5FA` (7,4:1) | `#1D4ED8` (6,7:1) |
 | Shadowing | `--fn-shadowing` | `#F472B6` (7,1:1) | `#BE185D` (6,0:1) |
 | Từ vựng, ôn thẻ | `--fn-vocab` | `#FB923C` (8,3:1) | `#C2410C` (5,2:1) |
-| Kiểm tra trình độ, điểm yếu | `--fn-assessment` | `#2DD4BF` (10,0:1) | `#0F766E` (5,5:1) |
+| Kiểm tra trình độ | `--fn-assessment` | `#2DD4BF` (10,0:1) | `#0F766E` (5,5:1) |
+| Video ngắn | `--fn-watch` | `#34D399` | `#047857` |
+| Điểm yếu | `--fn-weakness` | `#F87171` | `#DC2626` |
 | Thư viện bài học, chung | `--primary` | như thương hiệu | như thương hiệu |
 
 Mỗi token có kèm `--fn-*-soft` (nền nhạt, opacity 0,14 dark / 0,10 light) cho huy hiệu và nền nhấn.
-
-**[CẦN DUYỆT]** Việc gán màu cho "kiểm tra trình độ" và "điểm yếu" là đề xuất của người soạn; người dùng mới chỉ nêu ví dụ cho ba chức năng đầu.
 
 ### 2.3 Màu trạng thái và CEFR (phải tách khỏi màu chức năng)
 
@@ -81,13 +77,13 @@ Mỗi token có kèm `--fn-*-soft` (nền nhạt, opacity 0,14 dark / 0,10 light
 | Gợi ý | `--info` | Tooltip, gợi ý | Không dùng để phân biệt UK/US nữa (xem §7.4). |
 | CEFR | `--cefr-a` (success), `--cefr-b` (info), `--cefr-c` (accent-2) | Huy hiệu cấp độ | Giữ v1. Luôn kèm chữ "A1…C2". |
 
-**Va chạm cần tránh:** `--fn-dictation` (xanh dương) gần `--info` (xanh da trời), và `--fn-assessment` (xanh ngọc) gần `--success` (xanh lá). Quy tắc: không đặt hai màu cạnh nhau mà phân biệt chỉ bằng màu; luôn có nhãn chữ. **[CẦN DUYỆT]** nếu thấy chưa đủ rõ thì đổi `--fn-assessment` sang màu khác.
+**Va chạm cần tránh:** `--fn-dictation` (xanh dương) gần `--info` (xanh da trời), và `--fn-assessment` (xanh ngọc) gần `--success` (xanh lá). Quy tắc: không đặt hai màu cạnh nhau mà phân biệt chỉ bằng màu; luôn có nhãn chữ.
 
 ---
 
 ## 3. Typography
 
-Giữ font v1. **[CẦN DUYỆT]** Người dùng chưa xác nhận việc giữ font; tạm giữ vì đã cài và hỗ trợ tiếng Việt.
+Giữ font v1 vì đã cài và hỗ trợ tiếng Việt.
 
 | Vai trò | Font | Weight |
 |---|---|---|
@@ -159,7 +155,7 @@ Tuỳ chọn. Có ảnh thì tỉ lệ 4:3, bo `--radius-lg`. Không có ảnh t
 
 | Loại | Style |
 |---|---|
-| **Primary** | Nền `--btn-primary`, chữ trắng, `--radius-md`, cao 44px. **[CẦN DUYỆT]** Thêm "đáy" dày 3–4px màu `--primary-hover` (kiểu nút nổi của app game hoá); nhấn thì đáy nén xuống. Không gradient, không glow. |
+| **Primary** | Nền `--btn-primary`, chữ trắng, `--radius-md`, cao 44px. Có "đáy" dày 3–4px màu `--primary-hover` (kiểu nút nổi của app game hoá); nhấn thì đáy nén xuống. Không gradient, không glow. |
 | **Chức năng** | Như primary nhưng nền theo `--fn-*` của chức năng (ví dụ nút "Bắt đầu nghe chép" nền `--fn-dictation`). Chữ dùng token `--on-fn`: **tối (`#07050D`) ở chế độ tối, trắng ở chế độ sáng** (chữ trắng trên `#60A5FA` chỉ đạt khoảng 2,5:1). Phát hiện từ mockup v2. |
 | **Secondary** | Nền `--surface`, viền `--border-strong`, chữ `--text`. |
 | **Ghost** | Nền trong suốt, hover `--surface-hover`. |
@@ -261,8 +257,6 @@ Máy tính là chính. Mobile **dùng được, không vỡ**, không tối ưu 
 | 768–1023px | Thanh bên thu thành icon. |
 | < 768px | Thanh bên ẩn, mở bằng nút menu; nội dung 1 cột; bảng cuộn ngang. **Bỏ thanh điều hướng dưới đáy.** |
 
-**[CẦN DUYỆT]** Mốc 1024px thay cho 1280px của v1, và việc bỏ `StudentMobileNav`.
-
 ---
 
 ## 12. Nên / Không nên
@@ -279,7 +273,7 @@ Máy tính là chính. Mobile **dùng được, không vỡ**, không tối ưu 
 - Dùng hai class CSS cho cùng một việc (`.btn` và `.ll-btn`).
 - Tô màu chức năng lên mảng lớn hoặc dùng hơn một màu chức năng trên một khối.
 - Đặt chuyển động liên tục cạnh nội dung đang đọc/nghe.
-- Thêm XP, huy hiệu, bảng xếp hạng: **ngoài phạm vi**, cần đổi đặc tả (xem `docs/ux/UX-REDESIGN-INTERVIEW.md`).
+- Thêm XP, huy hiệu, bảng xếp hạng: **ngoài phạm vi**, cần đổi đặc tả.
 
 ---
 
@@ -291,30 +285,3 @@ Máy tính là chính. Mobile **dùng được, không vỡ**, không tối ưu 
 4. Chụp Playwright ở 1440px, cả hai chế độ, và đối chiếu §12.
 5. Dùng Tailwind + token; **không thêm class CSS tự viết** nếu Tailwind làm được.
 6. Giữ nguyên: i18n vi/en, phân quyền route, hợp đồng API, hành vi auth, phím tắt nghe chép.
-
----
-
-## 14. Danh sách chờ duyệt
-
-| # | Hạng mục | Người quyết |
-|---|---|---|
-| 1 | Giữ font Bricolage Grotesque + Be Vietnam Pro | Người dùng, Kế |
-| 2 | Gán màu chức năng cho "kiểm tra trình độ/điểm yếu" (xanh ngọc) và giá trị hex §2.2 | Người dùng |
-| 3 | Đổi `--danger` light sang `#BE123C`; mockup v2 cũng đổi `--warning` light `#D97706`→`#B45309` (5,0:1) và `--info` light `#0284C7`→`#0369A1` (5,9:1) | Người dùng |
-| 4 | Nút primary có "đáy dày" kiểu app game hoá | Người dùng |
-| 5 | Mốc responsive 1024px và bỏ `StudentMobileNav` | Người dùng, Kế |
-| 6 | Nút UK/US phân biệt bằng chữ, cùng màu | Người dùng |
-| 7 | Mockup `design/mockups-*` đang dùng sprite Phosphor và hiệu ứng cũ: cập nhật hay đánh dấu lỗi thời | Người dùng, Kế |
-| 8 | Kế đồng ý tổng thể trước đợt chuẩn hoá đầu tuần 6 | Kế |
-
-## 15. Kế hoạch di chuyển (chỉ để duyệt, chưa thực hiện)
-
-| Bước | Việc | Thời điểm |
-|---|---|---|
-| 1 | Duyệt file này, đổi tên thành `DESIGN.md` | Tuần 5 |
-| 2 | Cập nhật `@theme` và token trong `frontend/src/styles/index.css`; thêm `--fn-*` | Đầu tuần 6 |
-| 3 | Chuyển icon sang Lucide; thay `SvgSprites` và tên icon trong `PlaceholderPage` | Đầu tuần 6 |
-| 4 | Xây lại component chung (nút, thẻ, input, bảng, huy hiệu) bằng Tailwind + token; xoá class `.ll-*` trùng nghĩa | Đầu tuần 6 |
-| 5 | Áp cho khung chung (3 layout), thư viện bài, chi tiết bài, trang Hôm nay | Đầu tuần 6 |
-| 6 | Áp cho auth và Settings (phần của Kế) | Cùng tuần 6, sau khi Kế duyệt |
-| 7 | Chụp Playwright cả hai chế độ ở 1440px; chạy Lighthouse Accessibility | Cuối đợt |

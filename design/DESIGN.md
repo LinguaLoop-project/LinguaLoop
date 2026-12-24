@@ -1,6 +1,6 @@
 # LinguaLoop — Design System
 
-> File này là **nguồn chuẩn duy nhất** cho giao diện LinguaLoop. Mọi màn hình, component và animation phải tuân theo file này. Nếu một yêu cầu mâu thuẫn với file này, hãy hỏi lại trước khi làm.
+> **Đã được thay thế bởi [DESIGN.v2.md](DESIGN.v2.md).** File này chỉ còn dùng để tra các giá trị mà v2 ghi "giữ v1" (token màu nền, chữ, viền, thang cỡ chữ, spacing, bo góc, a11y). Chỗ nào khác nhau thì theo v2.
 
 ---
 

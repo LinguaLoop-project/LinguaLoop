@@ -30,4 +30,4 @@ npm run dev            # http://localhost:5173
 | `styles/` | Token màu và CSS chung |
 | `test/` | Tiện ích dùng chung cho test |
 
-Quy ước: [CODING-CONVENTION.md](../docs/convention/CODING-CONVENTION.md), [TESTING-CONVENTION.md](../docs/convention/TESTING-CONVENTION.md), giao diện theo [DESIGN.md](../design/DESIGN.md).
+Quy ước: [CODING-CONVENTION.md](../docs/convention/CODING-CONVENTION.md), [TESTING-CONVENTION.md](../docs/convention/TESTING-CONVENTION.md), giao diện theo [DESIGN.v2.md](../design/DESIGN.v2.md).
