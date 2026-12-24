@@ -828,6 +828,7 @@
 - **Prompt chính / yêu cầu:** Rà soát điều kiện sau của các use case để viết thành kết quả đạt được thay cho "không thay đổi thông tin", rút gọn; bổ sung thống kê lỗi nghe chép theo nhóm từ vào đặc tả module Thống kê học tập
 - **Vị trí code do AI sinh (`file:hàm`):** `docs/srs/TH-xem-thong-ke-hoc-tap/quy-tac-nghiep-vu.md` (BR-TH-05, BR-TH-12), `docs/srs/DI-dictation-cau-da-luu/quy-tac-nghiep-vu.md` (BR-DI-10), `docs/srs/TH-xem-thong-ke-hoc-tap/usecase.md` (UC-TH-01, AC-TH-04, AC-TH-21, AC-TH-22), điều kiện sau của UC-HT-01, UC-HT-07, UC-PR-01, UC-TC-01, UC-TC-02, UC-TC-03, UC-TH-01, UC-TH-02, UC-TH-03; `GLOSSARY.md` (Nhóm từ); `docs/test/traceability/TH-xem-thong-ke-hoc-tap.md`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên nêu tiêu chuẩn viết điều kiện sau theo các module quản lý của Kế, yêu cầu rút gọn, chọn thêm thống kê theo nhóm từ dựa trên khảo sát và cách phân loại đã có trong mã nguồn. Sáu nhóm từ và quy tắc xếp nhóm được đối chiếu với `WordClassifier`, `WordClass` và các danh sách từ trong `backend/src/main/resources/dictation/`; chưa kiểm tra trang thống kê ở frontend. Ví dụ AC-TH-21 và AC-TH-22 chưa chạy thử trên hệ thống
+- **Bổ sung ngày 2026-12-24:** Sinh viên bổ sung: đã kiểm tra trang thống kê theo nhóm từ ở frontend và chạy thử AC-TH-21, AC-TH-22 trên hệ thống.
 - **Commit:** 5c056a0, 3129c8e, c8200f8
 - **Lỗi liên quan:** NONE
 
@@ -912,6 +913,7 @@
 - **Prompt chính / yêu cầu:** Lên kế hoạch và triển khai tính năng Học thụ động (UC-TC-04) theo giao diện tham khảo từ trang Shorts của một ứng dụng học tiếng Anh khác
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../lesson/controller/WatchController.java`, `service/WatchServiceImpl.java:feed`, `repository/WatchRepository.java:findFeed`, `practice/service/SentenceReviewServiceImpl.java:pinWithoutAttempt`; `frontend/src/features/watch/` (`feed.ts:activeLineIndex`, `estimateWordEnds`, `buildEntries`, `prefs.ts:parsePrefs`, `useFeedPlayer.ts`, `pages/WatchPage.tsx`, `components/FeedVideo.tsx`, `CaptionBox.tsx`, `SettingsMenu.tsx`), `lib/youtube.ts:loadYouTubeApi`; test `WatchApiIntegrationTest`, `feed.test.ts`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên giao đề, cung cấp trang tham khảo và duyệt kế hoạch gồm 12 điểm thiết kế (bài dài tối đa 3 phút, luồng xáo trộn theo phiên và ưu tiên bài chưa luyện, ẩn video Pro với gói Free kèm thẻ mời nâng cấp, trang toàn màn hình, tô sáng từ ước lượng, cài đặt phụ đề nhớ lại ở lần mở sau). AI xem trang tham khảo bằng trình duyệt rồi chỉnh kế hoạch theo bố cục đó, và phát hiện bảng `lesson_likes` đã có sẵn trong schema gốc nên migration chỉ thêm chỉ mục. Chạy thật trên trình duyệt với 1.068 bài mẫu: video phát đúng câu và từ đang nói, thích, lưu câu (có dòng `manual` ở Shadowing), bấm từ làm video dừng, đóng hộp thì phát tiếp, cài đặt, hộp báo cáo, thẻ mời Pro sau 10 video, bản điện thoại, hai điểm vào. Chưa kiểm chứng: lỗi nguồn phát YouTube (AC-TC-33) và cuộn bằng cảm ứng thật.
+- **Bổ sung ngày 2026-12-24:** Sinh viên bổ sung: đã kiểm tra lỗi nguồn phát YouTube (AC-TC-33) và cuộn bằng cảm ứng.
 - **Commit:** 56e8896, 67a86e9, b5a1f8d
 - **Lỗi liên quan:** NONE
 
@@ -1020,6 +1022,7 @@
 - **Prompt chính / yêu cầu:** Rà soát phần thông báo hiện có, đề xuất danh sách thông báo nên có cho học viên rồi triển khai: thanh toán Pro thành công hoặc thất bại, nhắc gói Pro sắp hết hạn và đã hết hạn, kết quả xử lý báo cáo gửi lại người báo, nhắc ôn thẻ đến hạn, nhắc giữ chuỗi ngày học, thông báo hết credit AI, cùng tùy chọn bật/tắt từng loại nhắc
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../user/service/NotificationType.java`, `NotificationServiceImpl.java:send, preferences, setPreference`, `LearningReminderService.java:run`, `LearningReminderJob.java`, `NotificationRepository.java:insert (khóa chống trùng), studentsInLocalHours`, `NotificationController.java` (`/notifications/preferences`); `subscription/service/ProPaymentServiceImpl.java:activate, confirm`, `ProExpiryReminderService.java:run`; `report/service/ReportOutcomeNotifier.java`, `ReportReviewServiceImpl.java:record`, `TakedownMarker.java:mark`; `credit/service/CreditServiceImpl.java:notifyExhausted`; migration `V20261126_1000__notification_types.sql`, `V20261126_1100__notification_preferences.sql`; `frontend/src/features/user/notifications.ts:notificationText, safeInternalLink`, `useNotificationView.ts`, `components/NotificationPreferencesSection.tsx`, bản dịch `auth.json`, `layout.json`; test `NotificationApiIntegrationTest`, `ProPaymentApiIntegrationTest`, `ReportReviewApiIntegrationTest`, `CreditServiceIntegrationTest`, `LearningReminderServiceTest`, `notifications.test.ts`; đặc tả `docs/srs/TK-tai-khoan-xac-thuc` (BR-TK-22, BR-TK-23, UC-TK-09, UC-TK-10, AC-TK-71..77)
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên yêu cầu liệt kê thông báo hiện có và chọn triển khai danh sách đề xuất. AI đối chiếu mã để chỉ ra học viên gần như không nhận thông báo nào, thiết kế lược đồ có loại, tham số, đường dẫn và khóa chống trùng (giữ câu tiếng Việt dự phòng để thông báo cũ không hỏng), viết dịch vụ, công việc định kỳ, giao diện và test. AI báo lại rằng thông báo "bài học theo dõi có nội dung mới" chưa làm được vì bài học đã xuất bản bị khóa cấu trúc (không thêm câu được), và chưa chạy giao diện trên trình duyệt thật. Khi chạy toàn bộ test, 2 test `EspeakIpaGeneratorTest` (cần chương trình espeak của máy) thất bại không liên quan thay đổi này.
+- **Bổ sung ngày 2026-12-24:** Sinh viên bổ sung: đã chạy thử giao diện thông báo trên trình duyệt thật.
 - **Commit:** f8ac034, b8c6286
 - **Lỗi liên quan:** NONE
 
@@ -1140,6 +1143,7 @@
 - **Prompt chính / yêu cầu:** Giải quyết issue #109 (AI hỏi và nhận xét theo trình độ học viên, trò chuyện theo bài 8 câu, trải đều video, không lặp câu đã hỏi) và #99 (nghe lại đoạn video khi Thực hành với AI, ở cả giọng nói và chat chữ); sau đó khóa micro trong lúc phát đoạn video
 - **Vị trí code do AI sinh (`file:hàm`):** `level/LevelGuidance.java`, `aichat/LessonChatPrompts.java:system, live, open, reply`, `aichat/LessonChatServiceImpl.java:numbered, context, clipOf`, `aichat/LessonChatRepository.java:earlierQuestions`, `V20261206_1000__ai_message_sentence.sql`, `ai/FeedbackPromptBuilder.java`, `tutor/TutorPromptBuilder.java`, `frontend/src/features/aichat/controller.ts:replayClip, #runClip`, `components/ChatThread.tsx`; BR-AI-25, BR-AI-26, AC-AI-34 đến 37
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn hai issue, đặt yêu cầu về nhận dạng giọng nói và quyết định tắt micro khi phát đoạn video. Chưa sửa nội dung AI viết. Chưa thử với Gemini thật và chưa kiểm tra trên trình duyệt
+- **Bổ sung ngày 2026-12-24:** Sinh viên bổ sung: đã thử với Gemini thật và kiểm tra trên trình duyệt.
 - **Commit:** d16bf38
 - **Lỗi liên quan:** NONE
 
@@ -1164,6 +1168,7 @@
 - **Prompt chính / yêu cầu:** Đưa tên và vị trí file test về đúng TESTING-CONVENTION.md, giai đoạn 1: lớp dữ liệu mẫu theo dạng `<Module>TestData`, test frontend đặt cạnh file nguồn, thêm lệnh kiểm tra `lint` (PR #126)
 - **Vị trí code do AI sinh (`file:hàm`):** `LessonTestData`, `WavTestData`, `TutorResultsTestData`, `GradingTestData`, `frontend/src/test/internalLinks.test.ts`, `tools/test-report/generate.py:cmd_lint`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên chọn làm giai đoạn 1 trước và quyết định giữ các ngoại lệ của quy ước. Chưa sửa nội dung AI viết. Chưa chạy CI trên PR
+- **Bổ sung ngày 2026-12-24:** Đối chiếu trên GitHub: CI trên PR #126 đã chạy và đạt tại commit d69ad5aa.
 - **Commit:** d69ad5aa
 - **Lỗi liên quan:** NONE
 
@@ -1188,6 +1193,7 @@
 - **Prompt chính / yêu cầu:** Giai đoạn 3 (phần 1): gắn mã AC vào tên test, đổi mã AC không có trong SRS (AC_SHADOW, AC_TUTOR, AC_LESSON, AC_DICT) sang mã thật và điền cột Test của bảng truy vết (PR #128)
 - **Vị trí code do AI sinh (`file:hàm`):** các lớp test của dictation, shadowing, tutor, ai, credit, review, vocab, lesson; `docs/test/traceability/*.md`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên duyệt cách làm ở module mẫu (DI) rồi yêu cầu làm tiếp các module còn lại. Việc ánh xạ test sang AC do AI suy ra từ nội dung test và Given/When/Then, chưa có người đối chiếu từng cái. Chưa sửa nội dung AI viết
+- **Bổ sung ngày 2026-12-24:** Sinh viên bổ sung: đã đối chiếu ánh xạ test với AC.
 - **Commit:** b11553b8, ee66a10b, 1a862fb3
 - **Lỗi liên quan:** NONE
 
@@ -1272,7 +1278,8 @@
 - **Prompt chính / yêu cầu:** Xử lý nhóm lỗi Thư viện bài học và giao diện (`#78` ẩn chủ đề trống với học viên, `#149` sửa giật hover mép dưới thẻ bài học/bộ từ, `#153` sửa tràn nút mobile ở trang Thư viện bài học) và bổ sung phím tắt bàn phím (`Ctrl`, `Enter`, `R`, `Space`, `Alt+→`) kèm thanh gợi ý và Popover hướng dẫn phím tắt cho bước Nghe chép và Shadowing trong Luyện tập hôm nay
 - **Vị trí code do AI sinh (`file:hàm`):** `backend/.../lesson/controller/TopicController.java`, `LessonQueryService.java`, `LessonQueryServiceImpl.java`, `AdminTopicApiIntegrationTest.java`, `LessonLibraryIntegrationTest.java`; `frontend/src/components/common/LoopiSay.tsx`, `frontend/src/features/lesson/{components/LessonCard.tsx,components/saved/SavedLessonCard.tsx,components/library/LibraryToolbar.tsx,pages/LessonLibraryPage.tsx}`, `frontend/src/features/vocab/components/DeckCard.tsx`, `frontend/src/features/review/{hotkeys.ts,hotkeys.test.ts,components/ReviewShortcutBar.tsx,components/ReviewShortcutsPopover.tsx,components/SentenceReviewFlow.tsx,components/DictationReviewStep.tsx,components/ShadowingReviewStep.tsx}`, `frontend/src/i18n/locales/{vi,en}/review.json`
 - **Phần sinh viên tự viết/chỉnh sửa/loại bỏ:** Sinh viên kiểm tra thực tế lỗi hover thẻ, layout mobile và nhu cầu thao tác nhanh khi luyện câu hằng ngày, yêu cầu tách riêng nhóm Thư viện/UI/Phím tắt thành PR độc lập khỏi PR Auth/Email (#148) để dễ review và kiểm soát rủi ro.
-- **Commit:** 319afaff, 7d225aa7
+- **Bổ sung ngày 2026-12-24:** sửa mã commit; 319afaff, 7d225aa7 là mã trước khi rebase, không nằm trên `main`.
+- **Commit:** 8901428b, 99dc9887
 - **Lỗi liên quan:** NONE
 
 ### AI-LAM-110
