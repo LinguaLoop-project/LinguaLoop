@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Frontend LinguaLoop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ứng dụng web React 19 + TypeScript + Vite, giao diện cho học viên, giáo viên và quản trị viên.
 
-Currently, two official plugins are available:
+## Chạy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Cần Node.js 20 và backend đang chạy. Sao chép `.env.example` thành `.env` rồi điền biến cần dùng.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev            # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Lệnh | Việc |
+|---|---|
+| `npm run build` | Kiểm tra kiểu và đóng gói |
+| `npm run lint` | ESLint |
+| `npm test` | Test (Vitest) |
+| `npm run test:coverage` | Test kèm độ phủ, ngưỡng dòng 70% |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Cấu trúc `src/`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Thư mục | Nội dung |
+|---|---|
+| `app/` | Khai báo route và guard theo vai trò |
+| `features/<tên>/` | Mỗi chức năng một thư mục, tên trùng feature của backend khi có |
+| `api/` | HTTP client, token, xử lý lỗi |
+| `components/`, `hooks/`, `stores/`, `lib/` | Phần dùng chung |
+| `i18n/` | Bản dịch `vi` và `en` |
+| `styles/` | Token màu và CSS chung |
+| `test/` | Tiện ích dùng chung cho test |
 
-```
+Quy ước: [CODING-CONVENTION.md](../docs/convention/CODING-CONVENTION.md), [TESTING-CONVENTION.md](../docs/convention/TESTING-CONVENTION.md), giao diện theo [DESIGN.md](../design/DESIGN.md).
