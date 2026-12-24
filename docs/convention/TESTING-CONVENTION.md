@@ -31,7 +31,7 @@ perf/                                                        # test hiệu năng
 | Dữ liệu dùng chung | `<Module>TestData.java` | Đặt trong package test của module |
 | Hạ tầng test | `TestBackendApplication`, `TestcontainersConfiguration`, `MutableClock`, `TestClockConfiguration` | Cấu hình chạy test, không phải test hay dữ liệu mẫu; thêm lớp mới vào danh sách ở `tools/test-report/generate.py` (`BACKEND_TEST_INFRA`) |
 
-Package của lớp test **trùng package** của lớp được test.
+Package của lớp test **trùng package** của lớp được test. Riêng test tích hợp đặt tên theo chức năng được đặt ở gói gốc của module (`subscription/ProPaymentApiIntegrationTest`); test kiểm tra lược đồ đặt ở `schema/`.
 
 Lớp nào khởi động Spring hoặc dùng Testcontainers thì tên phải kết thúc bằng `IntegrationTest` (hoặc `ExternalTest`), kể cả khi chỉ kiểm tra một service hay repository. Ngoại lệ duy nhất là `BackendApplicationTests` do Spring Initializr sinh. CI chạy `generate.py lint` để kiểm tra.
 
@@ -56,9 +56,9 @@ Một test kiểm tra nhiều AC thì nối thêm: `..._AC_TK_11_AC_TK_12`. Nế
 - Một file test cho một file nguồn. Không gom test của nhiều file vào một file.
   - Ngoại lệ: test khai báo `i18n` (`i18n.test.ts`, `<tên>I18n.test.ts`) kiểm tra bộ khóa dịch của một namespace; test kiểm tra tĩnh toàn bộ mã nguồn (ví dụ `internalLinks.test.ts`) đặt ở `frontend/src/test/`; test của file không phải `.ts` đặt tên theo cả phần mở rộng (`index.css.test.ts`).
   - Chạy `python tools/test-report/generate.py lint` để kiểm tra tên và vị trí test theo mục này.
-- Mỗi feature có file `i18n.test.ts` kiểm tra khóa dịch `vi` và `en` khớp nhau (đã có ở dictation, practice, shadowing, tutor; làm tương tự cho feature mới).
+- Feature mới, hoặc feature được sửa khóa dịch, có file test (`i18n.test.ts` hoặc `<tên>I18n.test.ts`) kiểm tra khóa `vi` và `en` khớp nhau. Hiện 9/18 feature đã có; còn thiếu `aichat`, `audit`, `credit`, `dictionary`, `lesson`, `report`, `subscription`, `user`, `watch`.
 - Tiện ích dùng chung (mock axios, tạo dữ liệu mẫu, cấu hình môi trường test) đặt trong `frontend/src/test/`, không đặt rải trong từng feature.
-- Test E2E đặt ở `e2e/`, mỗi luồng một file `<luồng>.spec.ts`, đặt tên theo use case (`e2e/tk-dang-nhap.spec.ts`).
+- Test E2E đặt ở `e2e/tests/<vai trò>/` (`auth`, `student`, `teacher`, `admin`), mỗi nhóm luồng một file `<luồng>.spec.ts`, tên tiếng Anh (`e2e/tests/student/dictation.spec.ts`).
 
 ## 3. Frontend cần viết test gì
 
@@ -72,7 +72,7 @@ Một test kiểm tra nhiều AC thì nối thêm: `..._AC_TK_11_AC_TK_12`. Nế
 | `api.ts`, `services/*Service.ts` | **Bắt buộc** | Đường dẫn và tham số gửi đi, ánh xạ dữ liệu trả về, ánh xạ lỗi (401, 403, 409, 5xx, mất mạng). Giả lập axios |
 | `hooks/*.ts` có logic | Nên | Trạng thái qua các bước, hủy khi gỡ, lỗi. Dùng `renderHook` nếu đã cài thư viện test |
 | `errors.ts`, `navigation.ts` | Nên | Bảng ánh xạ mã lỗi → thông báo, quy tắc điều hướng sau đăng nhập |
-| `i18n.ts` / file dịch | **Bắt buộc** (1 test mỗi feature) | `vi` và `en` có cùng tập khóa |
+| `i18n.ts` / file dịch | **Bắt buộc** với feature mới hoặc khi sửa khóa dịch | `vi` và `en` có cùng tập khóa |
 | `types.ts`, `index.ts` chỉ xuất lại | Không | Không có logic |
 | Component và page (`*.tsx`) | Theo tầng E2E | Hiện chưa có jsdom. Kiểm thử luồng bằng E2E; chỉ viết test component khi đã cài thư viện test cho React |
 
@@ -80,14 +80,19 @@ Một test kiểm tra nhiều AC thì nối thêm: `..._AC_TK_11_AC_TK_12`. Nế
 
 Mỗi luồng gắn với AC trong SRS:
 
-| Luồng | AC chính |
-|---|---|
-| Đăng ký → xác thực email → đăng nhập | AC-TK-01, AC-TK-07, AC-TK-28 |
-| Đăng nhập sai và bị khóa tạm | AC-TK-11, AC-TK-13 |
-| Quên mật khẩu → đặt lại | AC-TK-33, AC-TK-35 |
-| Học một bài shadowing | [Điền AC-SH-*] |
-| Ôn thẻ từ vựng | [Điền AC-HT-*] |
-| Nâng cấp gói Pro | [Điền AC-PR-*] |
+| Luồng | Tệp trong `e2e/tests/` | AC chính |
+|---|---|---|
+| Đăng ký → xác thực email → đăng nhập | `auth/auth.spec.ts` | AC-TK-01, AC-TK-07, AC-TK-28 |
+| Đăng nhập sai và bị khóa tạm | `auth/auth.spec.ts` | AC-TK-11, AC-TK-13 |
+| Quên mật khẩu → đặt lại | `auth/auth.spec.ts` | AC-TK-33, AC-TK-35 |
+| Học một bài shadowing | `student/shadowing.spec.ts` | AC-SH-01, AC-SH-13, AC-SH-15 |
+| Nghe chép | `student/dictation.spec.ts` | AC-DI-01, AC-DI-13, AC-DI-18 |
+| Thực hành với AI theo bài | `student/ai-practice.spec.ts` | AC-AI-01, AC-AI-02, AC-AI-05 |
+| Ôn thẻ từ vựng | `student/vocab-learn-review.spec.ts` | AC-HT-02, AC-HT-03, AC-HT-11 |
+| Nâng cấp gói Pro | `student/pro-upgrade.spec.ts` | AC-PR-06, AC-PR-12, AC-PR-14 |
+| Giáo viên soạn bài từ YouTube | `teacher/youtube-lesson.spec.ts` | AC-BH-14, AC-BH-16, AC-BH-21 |
+| Cấu hình credit AI | `admin/credit-config.spec.ts` | AC-GA-01, AC-GA-04, AC-GA-08 |
+| Xử lý báo cáo nội dung | `admin/report-moderation.spec.ts` | AC-XL-01, AC-XL-17, AC-XL-38 |
 
 ### 3.3. Không cần test
 

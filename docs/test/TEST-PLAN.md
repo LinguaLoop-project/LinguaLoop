@@ -6,7 +6,7 @@
 |---|---|
 | Phiên bản | 1.0  |
 | Người phụ trách | Nguyễn Trí Lâm (23110250) và Nguyễn Văn Kế (23110234) |
-| Cập nhật lần cuối | 2026-12-17 (Tuần 14) |
+| Cập nhật lần cuối | 2026-12-24 (Tuần 15) |
 | Báo cáo kiểm thử | Số liệu tổng hợp tại mục 10; báo cáo hiệu năng tại [docs/test/reports/perf/](reports/README.md) |
 
 ## 1. Mục tiêu kiểm thử
@@ -40,8 +40,8 @@ Hệ thống triển khai đủ **5 tầng kiểm thử** (vượt ngưỡng ≥
 
 | Tầng | Mục đích | Công cụ | Vị trí | Hiện trạng |
 |---|---|---|---|---|
-| **1. Unit (Backend)** | Logic nghiệp vụ thuần (chấm điểm nghe chép, chuẩn hóa âm vị, tính điểm Shadowing, quy tắc SM-2, validation mật khẩu, VAD, email HTML...) | JUnit 5, Mockito | `backend/src/test/**/*Test.java` | Đã triển khai (**79** file) |
-| **1. Unit (Frontend)** | Hàm tiện ích, schema validation, store, hook, bộ điều khiển phiên AI/gia sư, phím tắt ôn tập, đối xứng i18n | Vitest (`environment: "node"`) | `frontend/src/**/*.test.ts` | Đã triển khai (**100** file, **1.019** test, coverage **82,9%**) |
+| **1. Unit (Backend)** | Logic nghiệp vụ thuần (chấm điểm nghe chép, chuẩn hóa âm vị, tính điểm Shadowing, quy tắc SM-2, validation mật khẩu, VAD, email HTML...) | JUnit 5, Mockito | `backend/src/test/**/*Test.java` | Đã triển khai (**80** file) |
+| **1. Unit (Frontend)** | Hàm tiện ích, schema validation, store, hook, bộ điều khiển phiên AI/gia sư, phím tắt ôn tập, đối xứng i18n | Vitest (`environment: "node"`) | `frontend/src/**/*.test.ts` | Đã triển khai (**102** file, **1.027** test, coverage **82,28%**) |
 | **2. Integration** | Service + Repository + Flyway migration + PostgreSQL 17 thật | Spring Boot Test, Testcontainers (PostgreSQL) | `backend/src/test/**/*IntegrationTest.java` | Đã triển khai (**92** file) |
 | **3. API** | Hợp đồng REST endpoint, mã lỗi `ApiResponse`, phân quyền `401/403/404`, giới hạn tốc độ & chữ ký thanh toán | MockMvc, Spring Boot Test, WireMock | `backend/src/test/**/controller/*IntegrationTest.java` | Đã triển khai (**54** file) |
 | **4. E2E / UI** | Luồng người dùng đầu-cuối trên trình duyệt thật phủ 12 UC tiêu biểu của cả 4 vai trò (Khách, Học viên, Giáo viên, Quản trị viên) | Playwright (Chromium), Mailpit | `e2e/tests/{auth,student,teacher,admin}/*.spec.ts` | Đã triển khai (**9** file, **25** test case), chạy tự động trên GitHub Actions (`.github/workflows/e2e.yml`) |
@@ -89,14 +89,14 @@ Hệ thống triển khai đủ **5 tầng kiểm thử** (vượt ngưỡng ≥
 
 | Chỉ tiêu | Ngưỡng cam kết | Cách đo | Trạng thái chốt (17/12/2026) |
 |---|---|---|---|
-| Coverage dòng module cốt lõi (backend) | ≥ 70% | JaCoCo (`pom.xml` đặt cổng `0.70`, loại `config`, `dto`, `entity`) | **Đạt — 93,8%** (nhánh **83,3%**) |
-| Coverage dòng logic cốt lõi (frontend) | ≥ 70% | Vitest (`vite.config.ts` đặt cổng `70%` cho `features/**`, `stores/**`, `hooks/**`) | **Đạt — 82,9%** (nhánh **78,3%**) |
+| Coverage dòng module cốt lõi (backend) | ≥ 70% | JaCoCo (`pom.xml` đặt cổng `0.70`, loại `config`, `dto`, `entity`) | **Đạt — 94,19%** |
+| Coverage dòng logic cốt lõi (frontend) | ≥ 70% | Vitest (`vite.config.ts` đặt cổng `70%` cho `features/**`, `stores/**`, `hooks/**`) | **Đạt — 82,28%** (nhánh **77,17%**) |
 | Số tầng kiểm thử triển khai | ≥ 4 tầng | Đếm tầng có bộ test tự động chạy thật | **Đạt — 5/5 tầng** |
-| Tỉ lệ test case tự động hóa | ≥ 70% | Bảng truy vết: số AC tự động / (tự động + thủ công) | **Đạt — 96,2%** |
+| Tỉ lệ test case tự động hóa | ≥ 70% | Bảng truy vết: số AC có test tự động (Đã có hoặc Một phần) / tổng số AC | **Đạt — 78,5%** (`718/915`). Nếu chỉ tính trên AC đã được kiểm, gồm cả thủ công: `718/746` = 96,2% |
 | Kết quả lần chạy CI cuối trên `main` | 100% test pass | GitHub Actions (`CI/CD`, `Frontend CI/CD`, `E2E Tests (Playwright)`) | **Đạt — 100% pass** |
-| Defect mức Critical/Blocker còn mở lúc bảo vệ | 0 | [BUG-REGISTER.md](BUG-REGISTER.md) & GitHub Issues | **Đạt — 0 lỗi mở** (17/17 lỗi đã đóng) |
-| Truy vết AC → test (0 tham chiếu hỏng) | 100% tham chiếu hợp lệ; ≥ 80% AC đã có hoặc đang phủ test | `generate.py check` & [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) | **1272/1272** tham chiếu hợp lệ (`717/915` AC = **78,4%** đã có/một phần; `451/915` = **49,3%** đầy đủ) |
-| Bao phủ ca âm và ca biên | Đầy đủ ở các module cốt lõi | Cột "Loại" trong `docs/test/traceability/*.md` | **Đạt** (**237** AC có ca âm, **87** AC có ca biên) |
+| Defect mức Critical/Blocker còn mở lúc bảo vệ | 0 | [BUG-REGISTER.md](BUG-REGISTER.md) & GitHub Issues | **Đạt — 0 lỗi mở** (19/19 lỗi đã đóng) |
+| Truy vết AC → test (0 tham chiếu hỏng) | 100% tham chiếu hợp lệ; ≥ 80% AC đã có hoặc đang phủ test | `generate.py check` & [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) | Tham chiếu: **đạt**, `1278/1278` hợp lệ. Độ phủ AC: **chưa đạt ngưỡng 80%**, `718/915` = **78,5%** đã có/một phần; `451/915` = **49,3%** đầy đủ |
+| Bao phủ ca âm và ca biên | Đầy đủ ở các module cốt lõi | Cột "Loại" trong `docs/test/traceability/*.md` | **Đạt** (ca âm đã phủ `324/365` AC, ca biên `143/147` AC; `134` AC chưa có test nên chưa gán loại) |
 
 ### 6.3. Chỉ tiêu hiệu năng và độ tin cậy (khớp Bản cam kết)
 
@@ -145,7 +145,7 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 | Chuẩn hóa tên/vị trí test theo `TESTING-CONVENTION.md`, bật lint CI & đồng bộ truy vết 18 module | Kế & Lâm | Tuần 13 | Hoàn tất |
 | Triển khai bộ kiểm thử hiệu năng (`perf/`: k6 + LCP + AI) & tối ưu `BUG-014` (`daily-plan`) | Lâm | Tuần 14 | Hoàn tất |
 | Triển khai 9 file / 25 ca E2E Playwright (`e2e/`) & tích hợp CI (`.github/workflows/e2e.yml`) | Lâm | Tuần 14 | Hoàn tất |
-| Xử lý, kiểm hồi quy và đóng toàn bộ 17 lỗi đã phát hiện (`BUG-001`–`BUG-017`) | Kế & Lâm | Tuần 14 | Hoàn tất |
+| Xử lý, kiểm hồi quy và đóng toàn bộ 19 lỗi đã phát hiện (`BUG-001`–`BUG-019`) | Kế & Lâm | Tuần 14 | Hoàn tất |
 | Chốt kế hoạch kiểm thử (`TEST-PLAN.md` v1.0) và tổng hợp số liệu kiểm thử cuối kỳ | Lâm & Kế | Tuần 14 (17/12/2026) | Hoàn tất |
 
 ## 9. Rủi ro và biện pháp giảm thiểu
@@ -153,7 +153,7 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 | Rủi ro | Ảnh hưởng | Biện pháp giảm thiểu |
 |---|---|---|
 | Test gọi dịch vụ ngoài (Azure Speech, Gemini, VNPAY) không ổn định | CI đỏ giả, tốn quota AI/API | Giả lập bằng WireMock/stub trên CI; tách `*ExternalTest` chạy tay; giữ bộ `perf/` chạy thủ công theo mốc |
-| Hạn mức Azure Speech bậc F0 / Gemini API bị rate-limit khi đo hiệu năng AI | Sai lệch độ trễ hoặc tăng tỉ lệ lỗi AI | Chạy kịch bản AI tuần tự có giãn cách và log chi tiết nguyên nhân từng lượt trong `docs/test/reports/perf/ai/` |
+| Azure Speech (bậc S0, trả phí) phát sinh chi phí khi bị gọi nhiều; Gemini API bị rate-limit khi đo hiệu năng AI | Sai lệch độ trễ hoặc tăng tỉ lệ lỗi AI | Chạy kịch bản AI tuần tự có giãn cách và log chi tiết nguyên nhân từng lượt trong `docs/test/reports/perf/ai/` |
 | Khác biệt hệ điều hành Windows vs Linux (vd `EspeakIpaGeneratorTest`, CRLF) | Test cục bộ Windows lệch với môi trường triển khai | Dùng GitHub Actions (`ubuntu-latest`) làm nguồn chân lý cuối cùng trước khi merge |
 | Số lượng AC lớn (915 AC trên 18 module) dễ sót truy vết hoặc sai tên test | Sai lệch báo cáo rubric | Tự động hóa kiểm tra bằng `generate.py check` và job `Quy ước test` (`generate.py lint`) trên mọi PR |
 
@@ -161,12 +161,12 @@ Sổ đăng ký lỗi tập trung tại [BUG-REGISTER.md](BUG-REGISTER.md) và t
 
 | Số liệu | Giá trị chốt | Minh chứng |
 |---|---|---|
-| Kiểm thử Backend (CI Linux `main`) | **2.002** test (**0** lỗi, **0** thất bại, **4** `*ExternalTest` bỏ qua chủ đích) | GitHub Actions `CI/CD` |
-| Coverage dòng / nhánh Backend (JaCoCo) | **93,8%** dòng (`10.294` dòng) / **83,3%** nhánh (cổng 70%) | GitHub Actions `CI/CD` — artifact `jacoco-report` |
-| Kiểm thử Frontend (Vitest) | **100** file / **1.019** test (**100%** pass) | GitHub Actions `Frontend CI/CD` |
-| Coverage dòng / nhánh Frontend (Vitest) | **82,9%** dòng / **78,3%** nhánh (cổng 70%) | GitHub Actions `Frontend CI/CD` — artifact `coverage-report` |
+| Kiểm thử Backend (CI Linux `main`) | **2.011** test (**0** lỗi, **0** thất bại, **4** `*ExternalTest` bỏ qua chủ đích) | GitHub Actions `CI/CD` |
+| Coverage dòng / nhánh Backend (JaCoCo) | **94,19%** dòng (cổng 70%) | GitHub Actions `CI/CD` — artifact `jacoco-report` |
+| Kiểm thử Frontend (Vitest) | **102** file / **1.027** test (**100%** pass) | GitHub Actions `Frontend CI/CD` |
+| Coverage dòng / nhánh Frontend (Vitest) | **82,28%** dòng / **77,17%** nhánh (cổng 70%) | GitHub Actions `Frontend CI/CD` — artifact `coverage-report` |
 | Kiểm thử E2E / UI (Playwright Chromium) | **9** file / **25** test case (**100%** pass trên CI `main`) | GitHub Actions `E2E Tests (Playwright)` |
 | Kiểm thử Phi chức năng | **2** file bảo mật + **12** kịch bản hiệu năng (`perf/`) | `docs/test/reports/perf/` |
-| Tỉ lệ test tự động hóa | **96,2%** (`717` AC tự động / `28` AC thủ công) | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) & `generate.py report` |
-| Truy vết AC → test | **915** AC trên **18** module; **1.272/1.272** tham chiếu hợp lệ (`0` lỗi); **237** AC có ca âm, **87** AC có ca biên | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) |
-| Sổ đăng ký lỗi | **17/17** lỗi đã đóng (**0** lỗi mở, **0** Critical/Blocker) | [BUG-REGISTER.md](BUG-REGISTER.md) |
+| Tỉ lệ test tự động hóa | **78,5%** (`718/915` AC); `96,2%` nếu tính trên `718` AC tự động và `28` AC thủ công | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) & `generate.py report` |
+| Truy vết AC → test | **915** AC trên **18** module; **1.278/1.278** tham chiếu hợp lệ (`0` lỗi); **365** AC có ca âm, **147** AC có ca biên | [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) |
+| Sổ đăng ký lỗi | **19/19** lỗi đã đóng (**0** lỗi mở, **0** Critical/Blocker) | [BUG-REGISTER.md](BUG-REGISTER.md) |
