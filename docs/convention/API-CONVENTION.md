@@ -1,23 +1,47 @@
 # API Convention — LinguaLoop
 
-Quy ước chung cho mọi REST API của backend. Code nền nằm ở `common/`, `config/`, `security/` (Kế giữ). Muốn đổi định dạng hoặc thêm mã lỗi thì gửi PR nhỏ.
+Quy ước chung khi thiết kế REST API của backend.
 
-## 1. Đường dẫn
+## 1. Base URL and Version Prefix
 
-- Mọi endpoint bắt đầu bằng `/api/v1`. Tên tài nguyên dùng danh từ số nhiều, viết thường, nối bằng `-`: `/api/v1/lessons/{id}/sentences`.
-- Màn giáo viên dùng `/api/v1/instructor/**` (vai trò `INSTRUCTOR` hoặc `ADMIN`). Màn admin dùng `/api/v1/admin/**` (chỉ `ADMIN`).
-- Không cần đăng nhập: `/api/v1/auth/**`, `/actuator/health`, Swagger (`/swagger-ui.html`, `/v3/api-docs`). Mọi đường dẫn khác đều cần token.
+| Môi trường | Base URL |
+|---|---|
+| Local | `http://localhost:8080/api/v1` |
+| Production | `https://api.lingualoop.tech/api/v1` |
 
-## 2. Header
+- Tiền tố `/api/v1` do `WebConfig` tự gắn cho mọi controller, nên trong `@RequestMapping` chỉ viết phần sau, vd `@RequestMapping("/lessons")`.
+- Đường dẫn chia theo tác nhân:
 
-| Header | Chiều | Ý nghĩa |
+| Tiền tố | Ai được gọi |
+|---|---|
+| `/api/v1/teacher/**` | `TEACHER`, `ADMIN` |
+| `/api/v1/admin/**` | `ADMIN` |
+| Còn lại | Mọi người dùng đã đăng nhập |
+
+- Không cần token: `/auth/**`, `GET /public/lessons/showcase`, `/payments/vnpay/ipn`, `/actuator/health`, Swagger (`/swagger-ui.html`, `/v3/api-docs`).
+
+## 2. HTTP Methods
+
+| Method | Dùng để | Status thành công |
 |---|---|---|
-| `Authorization: Bearer <token>` | request | Access token JWT do `JwtTokenService` cấp |
-| `X-Request-Id` | request (tuỳ chọn) / response | Mã request dạng UUID. Client có thể tự gửi (`crypto.randomUUID()`), nếu không gửi thì server sinh. Mã này xuất hiện trong log và trong `traceId` của lỗi |
+| `GET` | Đọc dữ liệu, không thay đổi gì | `200` |
+| `POST` | Tạo mới, hoặc gọi một hành động (`/decks/{id}/publish`) | `201` khi tạo, `200`/`202`/`204` khi là hành động |
+| `PUT` | Cập nhật tài nguyên | `200` (trả bản mới) hoặc `204` |
+| `DELETE` | Xoá | `204` |
 
-## 3. Response thành công
+Dự án không dùng `PATCH`.
 
-Controller trả `ApiResponse<T>`:
+## 3. Request Headers
+
+| Header | Ý nghĩa |
+|---|---|
+| `Authorization: Bearer <accessToken>` | Bắt buộc với mọi endpoint cần đăng nhập |
+| `Content-Type: application/json` | Body JSON. Upload file dùng `multipart/form-data` (tối đa 2 MB/file) |
+| `X-Request-Id` | Tuỳ chọn, UUID. Client không gửi thì server sinh. Luôn trả lại ở response và trùng `traceId` của lỗi |
+
+## 4. Response Success
+
+Mọi response thành công bọc trong `ApiResponse<T>`:
 
 ```json
 {
@@ -27,7 +51,28 @@ Controller trả `ApiResponse<T>`:
 }
 ```
 
-Danh sách có phân trang trả `ApiResponse<PageResponse<T>>`. `page` đánh số từ 0. Tạo bằng `PageResponse.from(page)`:
+| Field | Kiểu | Ý nghĩa |
+|---|---|---|
+| `success` | `boolean` | Luôn `true` (lỗi dùng `ErrorResponse`, xem mục 5) |
+| `data` | `T` | Dữ liệu trả về |
+| `timestamp` | `Instant` | Thời điểm server trả response, UTC |
+
+`T` là kiểu dữ liệu nằm trong `data`. Ví dụ method `public ApiResponse<ProPlanView> create(...)` thì `data` là một `ProPlanView`. Các dạng thường gặp:
+
+| Kiểu trả về | `data` là |
+|---|---|
+| `ApiResponse<ProPlanView>` | Một object |
+| `ApiResponse<List<AdminTopicResponse>>` | Mảng, không phân trang |
+| `ApiResponse<PageResponse<LessonSummaryResponse>>` | Một trang dữ liệu (xem Pagination bên dưới) |
+| `ApiResponse<Void>` | `null`, chỉ báo thành công |
+
+Controller luôn tạo bằng `ApiResponse.ok(dto)`. Frontend lấy `data` bằng `response.data.data` và khai báo type cho `T` trong `types.ts` của feature.
+
+- Không có `message`: frontend tự hiện câu thông báo. Endpoint có nhiều kiểu kết quả thì trả field enum trong `data`, vd `"result": "PERFECT"`.
+- JSON field viết `camelCase`. Thời gian ở UTC, định dạng ISO-8601.
+- `204` không có body.
+
+**Pagination.** Danh sách dài trả `ApiResponse<PageResponse<T>>`, tạo bằng `PageResponse.from(page)`:
 
 ```json
 {
@@ -37,17 +82,11 @@ Danh sách có phân trang trả `ApiResponse<PageResponse<T>>`. `page` đánh s
 }
 ```
 
-Thời gian luôn ở UTC, định dạng ISO-8601.
+Query param: `page` (đếm từ 0, mặc định 0), `size` (mỗi endpoint tự đặt mặc định và mức tối đa), `sort` nếu endpoint hỗ trợ.
 
-Response thành công **không có `message` hay `code`**. Frontend biết mình vừa gọi API nào nên tự hiện câu thông báo đã dịch. Nếu một endpoint có nhiều kiểu kết quả thành công cần hiển thị khác nhau, đặt chúng thành field enum trong DTO của `data`, không trả câu chữ:
+## 5. Response Error
 
-```json
-{ "success": true, "data": { "result": "PERFECT", "accuracy": 1.0, "streakMilestone": 7 } }
-```
-
-## 4. Response lỗi
-
-Mọi lỗi, kể cả 401/403 do Spring Security trả, đều có cùng một dạng `ErrorResponse`:
+Mọi lỗi, kể cả 401/403 của Spring Security, đều trả `ErrorResponse`:
 
 ```json
 {
@@ -64,97 +103,56 @@ Mọi lỗi, kể cả 401/403 do Spring Security trả, đều có cùng một 
 }
 ```
 
-- Frontend xử lý và dịch theo `code`. `message` chỉ là câu dự phòng cho dev đọc, không hiển thị cho người dùng.
-- `errors` chỉ có phần tử khi lỗi validate. Các lỗi khác trả mảng rỗng.
-- Trong `errors[]`, `code` là tên annotation constraint (`NotBlank`, `Size`, `Min`, `Email`, ...). `params` là thuộc tính của constraint đó (`min`, `max`, `value`, ...) để chèn vào câu dịch.
-- `details` là object dữ liệu kèm theo của lỗi nghiệp vụ để frontend chèn vào câu dịch (vd `remainingAttempts`, `lockedUntil`). Luôn có mặt, rỗng `{}` nếu lỗi không có dữ liệu kèm. Service ném `new BusinessException(code, Map.of("remainingAttempts", 3))`. Không đặt dữ liệu nhạy cảm vào đây.
-- Lỗi 500 không bao giờ chứa chi tiết exception. Muốn tra nguyên nhân thì tìm log theo `traceId`.
+| Field | Ý nghĩa |
+|---|---|
+| `code` | Mã lỗi (`ErrorCode`). Frontend dịch theo khoá `errors.<code>` |
+| `message` | Câu dự phòng cho dev, không hiển thị cho người dùng |
+| `errors` | Chỉ có phần tử khi lỗi validate. `code` là tên constraint (`NotBlank`, `Size`...), `params` để chèn vào câu dịch `validation.<code>` |
+| `details` | Dữ liệu kèm lỗi nghiệp vụ, vd `remainingAttempts`. Luôn có, rỗng là `{}`. Không chứa dữ liệu nhạy cảm |
+| `traceId` | Tra log theo mã này. Lỗi 500 không bao giờ lộ chi tiết exception |
 
-### Mã lỗi (`ErrorCode`)
+**Status code và mã lỗi chung:**
 
-| code | HTTP | Khi nào |
+| HTTP | `code` | Khi nào |
 |---|---|---|
-| `VALIDATION_FAILED` | 400 | `@Valid` trên body hoặc tham số không đạt |
-| `BAD_REQUEST` | 400 | JSON sai cú pháp, thiếu tham số, sai kiểu tham số |
-| `UNAUTHORIZED` | 401 | Không gửi token |
-| `TOKEN_INVALID` | 401 | Token sai chữ ký, sai issuer hoặc đã hết hạn |
-| `FORBIDDEN` | 403 | Đã đăng nhập nhưng vai trò không đủ quyền |
-| `NOT_FOUND` | 404 | Không có dữ liệu hoặc không có endpoint |
-| `METHOD_NOT_ALLOWED` | 405 | Sai HTTP method |
-| `CONFLICT` | 409 | Trùng dữ liệu, vi phạm ràng buộc DB |
-| `PAYLOAD_TOO_LARGE` | 413 | File upload vượt giới hạn (vd file ghi âm) |
-| `UNSUPPORTED_MEDIA_TYPE` | 415 | Sai `Content-Type` hoặc `Accept` |
-| `QUOTA_EXCEEDED` | 429 | Hết lượt Free/Pro trong ngày |
-| `AUTH_INVALID_CREDENTIALS` | 401 | Sai email hoặc mật khẩu (email không tồn tại cũng trả y hệt). `details.remainingAttempts` |
-| `AUTH_ACCOUNT_LOCKED` | 423 | Tạm khoá đăng nhập do nhập sai 5 lần liên tiếp (15 phút). `details.lockedUntil` |
-| `AUTH_ACCOUNT_DISABLED` | 403 | Tài khoản bị quản trị viên khoá (chỉ báo sau khi đã đúng mật khẩu) |
-| `AUTH_EMAIL_NOT_VERIFIED` | 403 | Đúng mật khẩu nhưng email chưa xác thực, không cấp phiên |
-| `AUTH_EMAIL_TAKEN` | 409 | Đăng ký với email đã có (không phân biệt hoa thường) |
-| `AUTH_LINK_INVALID` | 400 | Liên kết trong thư sai, hết hạn hoặc đã dùng |
-| `AUTH_REFRESH_INVALID` | 401 | Refresh token thiếu, sai, hết hạn hoặc đã bị thu hồi; cookie bị xoá kèm theo |
-| `AUTH_GOOGLE_TOKEN_INVALID` | 401 | Google từ chối authorization code (sai, hết hạn, đã dùng) hoặc email Google chưa xác thực |
-| `AUTH_GOOGLE_UNAVAILABLE` | 503 | Không gọi được Google (timeout, 5xx), Google từ chối client (sai secret), hoặc chưa cấu hình `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` |
-| `AUTH_GOOGLE_LINK_CONFLICT` | 409 | Email đã gắn với một tài khoản Google khác |
-| `AUTH_CURRENT_PASSWORD_WRONG` | 400 | Sai mật khẩu hiện tại khi đổi mật khẩu. `details.remainingAttempts`; sai lần thứ 5 trả `AUTH_ACCOUNT_LOCKED` |
-| `DICTATION_EASY_UNAVAILABLE` | 422 | Nghe chép mức Easy cho câu không có từ nào khoét được (toàn thán từ, tên riêng, dấu câu); frontend gợi ý chọn mức khác |
-| `INTERNAL_ERROR` | 500 | Lỗi không lường trước |
+| 400 | `VALIDATION_FAILED` | Body hoặc tham số không qua `@Valid` |
+| 400 | `BAD_REQUEST` | JSON sai cú pháp, thiếu hoặc sai kiểu tham số |
+| 401 | `UNAUTHORIZED` | Không gửi token |
+| 401 | `TOKEN_INVALID` | Token sai hoặc hết hạn |
+| 403 | `FORBIDDEN` | Đăng nhập rồi nhưng không đủ quyền |
+| 404 | `NOT_FOUND` | Không có dữ liệu hoặc endpoint |
+| 405 | `METHOD_NOT_ALLOWED` | Sai HTTP method |
+| 409 | `CONFLICT` | Trùng dữ liệu, sai trạng thái |
+| 413 | `PAYLOAD_TOO_LARGE` | File upload quá lớn |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Sai `Content-Type` |
+| 422 | `<FEATURE>_...` | Dữ liệu đúng định dạng nhưng vi phạm quy tắc nghiệp vụ |
+| 429 | `QUOTA_EXCEEDED` | Hết credit AI |
+| 503 | `<FEATURE>_UNAVAILABLE` | Dịch vụ ngoài (Google, Azure, YouTube, S3) không gọi được |
+| 500 | `INTERNAL_ERROR` | Lỗi không lường trước |
 
-### Thêm mã lỗi mới
+Mã lỗi riêng của từng feature xem trong `common/exception/ErrorCode.java`.
 
-1. Thêm hằng vào `common/exception/ErrorCode.java`, đặt tên theo dạng `<FEATURE>_<VAN_DE>` (vd `LESSON_NOT_PUBLISHED`), kèm HTTP status và message dự phòng.
-2. Trong service ném `new BusinessException(ErrorCode.LESSON_NOT_PUBLISHED)`. Với các trường hợp thường gặp có sẵn `NotFoundException`, `ConflictException`, `ForbiddenException`.
-3. Không bắt exception rồi tự trả `ResponseEntity` lỗi trong controller. `GlobalExceptionHandler` đã lo phần này.
+**Thêm mã lỗi mới:** thêm hằng `<FEATURE>_<VAN_DE>` vào `ErrorCode` (kèm HTTP status và message dự phòng), service ném `new BusinessException(ErrorCode.X, Map.of(...))`, và thêm khoá dịch `errors.<code>` vào cả `vi` lẫn `en`. Controller không tự bắt exception; `GlobalExceptionHandler` lo phần này.
 
-## 5. Đa ngôn ngữ (vi / en)
+## 6. Authentication
 
-- **Backend không trả câu chữ cho người dùng.** Frontend (`react-i18next`) dịch mọi thứ theo các mã:
-  - lỗi chung: `errors.<ErrorCode>`, vd `errors.QUOTA_EXCEEDED`
-  - lỗi field: `validation.<code>`, vd `validation.Size` = "Từ {{min}} đến {{max}} ký tự"
-  - kết quả nghiệp vụ: `<feature>.<field>.<ENUM>`, vd `dictation.result.PERFECT`
-- PR thêm hằng vào `ErrorCode` hoặc thêm enum kết quả phải thêm khoá dịch vào cả `vi` và `en`.
-- Ngôn ngữ của người dùng lưu ở `users.ui_language` (`vi` | `en`, mặc định `vi`). Trước khi đăng nhập, frontend dùng `localStorage`/trình duyệt.
-- Ngoại lệ duy nhất là **email** (xác thực, quên mật khẩu): backend tự dịch bằng `MessageSource` (`messages_vi.properties`, `messages_en.properties`), ngôn ngữ lấy theo `users.ui_language`.
-- Nội dung học (bài, câu, nghĩa từ điển) là dữ liệu trong DB, không thuộc phạm vi i18n.
+- **Access token**: JWT, hạn 1 giờ, trả trong body `AuthResponse { accessToken, expiresAt, user }`. Frontend giữ trong bộ nhớ và gửi qua `Authorization: Bearer`.
+- **Claim**: `sub` = id người dùng (UUID), `role` (`student` | `teacher` | `admin`), `sid` = mã phiên, `iss` = `lingualoop`, `exp`.
+- **Refresh token**: nằm trong cookie `ll_refresh` (`HttpOnly`, `Path=/api/v1/auth`, 30 ngày, trượt theo lần dùng), không nằm trong body. Frontend gọi với `credentials: 'include'`.
+- **Khi token hết hạn**: gặp `401 TOKEN_INVALID` thì gọi `POST /auth/refresh` một lần rồi thử lại; gặp `AUTH_REFRESH_INVALID` thì về trang đăng nhập.
+- **CSRF**: chặn bằng CORS allow-list (`app.cors.allowed-origins`), không dùng `*`.
+- **Lấy người dùng hiện tại**: trong controller dùng `@CurrentUserId UUID userId`, ngoài controller dùng `SecurityUtils.currentUserId()`. Không bao giờ đọc `userId` từ body hay query.
+- **Phân quyền** chi tiết hơn mức URL thì dùng `@PreAuthorize`.
 
-## 6. Xác thực và người dùng hiện tại
+## 7. RESTful Rules
 
-- Token chứa `sub` = id người dùng (UUID), `role` (`student` | `instructor` | `admin`), `sid` = mã phiên đăng nhập (UUID, bằng `family_id` của refresh token; token cũ không có thì bỏ qua), `iss` = `lingualoop` và `exp` (mặc định 1 giờ).
-- Feature `auth` cấp token bằng `JwtTokenService.issueAccessToken(userId, Role.STUDENT, sessionId)` sau khi kiểm tra mật khẩu bằng bean `PasswordEncoder` (BCrypt). Refresh token do feature `auth` quyết định.
-- Controller lấy id người đang đăng nhập bằng `@CurrentUserId`. Không đọc `userId` từ body hay query:
-
-  ```java
-  @GetMapping("/api/v1/me/saved-words")
-  public ApiResponse<PageResponse<SavedWordResponse>> list(@CurrentUserId UUID userId, Pageable pageable) { ... }
-  ```
-
-- Ngoài controller dùng `SecurityUtils.currentUserId()`.
-- Phân quyền chi tiết hơn mức URL thì dùng `@PreAuthorize("hasRole('ADMIN')")`.
-
-### Phiên đăng nhập (access token + refresh token)
-
-- Access token (JWT, 1 giờ) nằm trong body `AuthResponse { accessToken, expiresAt, user }`. Frontend chỉ giữ trong bộ nhớ, gửi qua `Authorization: Bearer`.
-- Refresh token **không nằm trong body** mà trong cookie `ll_refresh`: `HttpOnly`, `Path=/api/v1/auth`, `Max-Age` 30 ngày, trượt theo lần dùng (không dùng 30 ngày thì hết hạn). `SameSite` và `Secure` lấy từ `app.auth.cookie.*`: local `Lax`/`false`, prod `None`/`true` (frontend và backend khác domain). DB chỉ lưu SHA-256 của token.
-- `POST /auth/login` và `POST /auth/refresh` đặt cookie mới. Mỗi lần refresh, token cũ bị thu hồi và token mới cùng chuỗi (`family_id`) được cấp. Dùng lại token đã thu hồi quá 10 giây là dấu hiệu bị trộm, cả chuỗi bị thu hồi. Trong 10 giây vẫn được đổi, để nhiều tab refresh cùng lúc không đá nhau.
-- `POST /auth/refresh` và `POST /auth/logout` dựa vào cookie nên có nguy cơ CSRF. Lớp chặn chính là **CORS allow-list**: Spring từ chối (`403`) mọi request mang `Origin` không nằm trong `app.cors.allowed-origins`, kể cả request thật chứ không riêng preflight; trình duyệt luôn gửi `Origin` trên `POST` cross-origin. Không dùng header tuỳ biến như `X-Requested-With` làm lớp chặn, vì JavaScript của trang nào cũng tự đặt được, tác dụng của nó phụ thuộc hoàn toàn vào CORS.
-- Frontend gặp `401 TOKEN_INVALID` thì gọi `/auth/refresh` một lần rồi thử lại; gặp `AUTH_REFRESH_INVALID` thì về trang đăng nhập. `/auth/logout` luôn trả 204 và xoá cookie.
-- CORS bật `allowCredentials=true`, nên `app.cors.allowed-origins` phải là danh sách origin cụ thể, không dùng `*`. Đây cũng là chốt chặn CSRF nên phải kiểm tra kỹ `CORS_ALLOWED_ORIGINS` khi deploy. Prod dùng `SameSite=None` nên `SameSite` không còn che chắn. Frontend gọi với `credentials: 'include'`.
-
-### Đăng nhập Google và tạo/đổi mật khẩu
-
-- `POST /auth/google {code}` → `200 AuthResponse` + cookie `ll_refresh`, giống `/auth/login`. Dùng **authorization code flow**: frontend chuyển người dùng sang Google (`client_id`, `redirect_uri` = `<origin>/authenticate`, `scope=openid email profile`, `state`), Google chuyển về `/authenticate?code=...&state=...`, frontend kiểm tra `state` rồi gửi `code` lên đây. Backend đổi `code` lấy access token ở `POST https://oauth2.googleapis.com/token` (form body, kèm `client_secret`), rồi gọi `GET https://openidconnect.googleapis.com/v1/userinfo` (Bearer) để lấy `sub`, `email`, `email_verified`, `name`, `picture`, bằng OpenFeign (`auth/google/GoogleTokenClient`, `GoogleUserInfoClient`). Cấu hình: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (chỉ ở backend, không commit), `GOOGLE_REDIRECT_URI` (phải trùng frontend và Google Console). Lỗi: `AUTH_GOOGLE_TOKEN_INVALID` (401), `AUTH_GOOGLE_UNAVAILABLE` (503), `AUTH_GOOGLE_LINK_CONFLICT` (409), `AUTH_ACCOUNT_DISABLED` (403).
-- Tìm tài khoản theo `sub` (`users.auth_uid`), không thấy thì theo email: gắn `sub` vào tài khoản đó, hoặc tạo học viên mới (email đã xác thực, không mật khẩu, `terms_accepted_at` còn trống để hỏi ở onboarding). Nếu tài khoản email-mật khẩu trước đó **chưa xác thực email** thì mật khẩu bị xoá và mọi phiên cũ bị thu hồi (BR-AUTH-08).
-- Đăng nhập Google không chịu khoá 5 lần sai (khoá chỉ áp dụng cho mật khẩu).
-- `PUT /users/me/password {currentPassword?, newPassword}` → `204`, cần Bearer token. `currentPassword` bắt buộc khi tài khoản đã có mật khẩu (thiếu thì `VALIDATION_FAILED` với `errors[].field = currentPassword`), bỏ qua khi tài khoản Google chưa tạo mật khẩu. `newPassword` 8-72 byte như đăng ký. Sai mật khẩu hiện tại tính vào bộ đếm khoá giống đăng nhập. Thành công thì thu hồi mọi phiên **trừ phiên hiện tại** (claim `sid` của access token); token không có `sid` thì thu hồi tất cả. Frontend gọi lại `GET /users/me` để cập nhật `hasPassword`.
-- Lỗi validate phụ thuộc dữ liệu (không biểu diễn được bằng Bean Validation) ném `FieldValidationException(field, constraint)`: `GlobalExceptionHandler` trả `VALIDATION_FAILED` kèm `errors[]` như lỗi `@Valid`.
-
-### Quên và đặt lại mật khẩu
-
-- `POST /auth/forgot-password {email}` → luôn `202`, không body (BR-AUTH-04). Email sai định dạng thì `400 VALIDATION_FAILED`. Chỉ gửi thư khi email có tài khoản, tài khoản không bị quản trị viên khoá (BR-AUTH-10) và thư đặt lại gần nhất đã quá 60 giây (`app.auth.resend-cooldown`, tính riêng cho từng loại thư). Cấp token mới thì các link đặt lại cũ hết hiệu lực. Tài khoản Google chưa có mật khẩu nhận thư "đặt mật khẩu" cùng link.
-- Link trong thư: `<frontend-url>/reset-password?token=...`, hiệu lực 30 phút (`app.auth.reset-ttl`), dùng một lần. DB chỉ lưu SHA-256 của token.
-- `POST /auth/reset-password/validate {token}` → `200 {data: {valid: true}}`. Chỉ kiểm tra, không dùng hết token, để trang đặt lại báo link hỏng ngay khi mở link. Token sai, đã dùng hoặc hết hạn thì `400 AUTH_LINK_INVALID`.
-- `POST /auth/reset-password {token, newPassword}` → `204`, **không cấp phiên** (frontend chuyển sang trang đăng nhập). `newPassword` 8-72 byte như đăng ký (`400 VALIDATION_FAILED`, `errors[].field = newPassword`); token hỏng thì `400 AUTH_LINK_INVALID`. Trong một transaction: đánh dấu token đã dùng, lưu mật khẩu, đánh dấu email đã xác thực (BR-AUTH-05), thu hồi **mọi** phiên (BR-AUTH-09) và xoá bộ đếm sai mật khẩu để tài khoản đang bị khoá đăng nhập được ngay.
-- Thư của `forgot-password` và `verify-email/resend` gửi ở luồng nền sau khi transaction đã commit (`@Async`), nên thời gian phản hồi không phụ thuộc SMTP; nếu gửi đồng bộ thì email có tài khoản sẽ chậm hơn và lộ việc tài khoản tồn tại. Lỗi gửi chỉ được ghi log. `register` vẫn gửi đồng bộ vì cần báo `mailSent`.
-
-## 7. Entity
-
-Entity có đủ ba cột `id uuid`, `created_at`, `updated_at` thì kế thừa `common/entity/BaseEntity`, khi đó hai cột thời gian được tự điền. Bảng thiếu `updated_at` hoặc dùng khoá ghép thì tự khai báo các cột này.
+1. URL là **danh từ số nhiều**, viết thường, nối bằng `-`: `/shadowing-attempts`, `/vocab/saved-words`.
+2. Tài nguyên con lồng dưới tài nguyên cha: `/lessons/{lessonId}/sentences`, `/decks/{deckId}/groups`.
+3. Hành động không phải CRUD dùng `POST /{id}/<động-từ>`: `/decks/{deckId}/publish`, `/reports/{reportId}/takedown`.
+4. Dữ liệu của chính người đang đăng nhập dùng `/me` (`/users/me`), không truyền id người dùng.
+5. Id trong path là UUID.
+6. Lọc, tìm kiếm, sắp xếp, phân trang qua **query param**, không qua body của `GET`.
+7. Method và status code đúng nghĩa như mục 2. Không trả `200` kèm `success: false`.
+8. Request và response dùng DTO riêng, không trả entity.
+9. Backend chỉ trả mã (`code`, enum), không trả câu hiển thị cho người dùng. Ngoại lệ là email, backend tự dịch theo `users.ui_language`.
+10. Mọi lỗi đi qua `GlobalExceptionHandler` để có cùng một dạng `ErrorResponse`.
