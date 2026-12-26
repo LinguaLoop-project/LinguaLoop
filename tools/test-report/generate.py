@@ -40,9 +40,12 @@ LEGEND = (
     "(định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái))."
 )
 STATUS_DEFS = [
-    (STATUS_HAVE, "AC đã có test tự động (JUnit, Vitest hoặc Playwright) kiểm tra đầy đủ."),
-    (STATUS_PART, "Đã có test nhưng chưa phủ hết AC. Ví dụ chỉ có luồng thành công mà thiếu trường hợp lỗi hoặc biên, "
-                  "hoặc chỉ test ở backend mà chưa test giao diện. Cần bổ sung test."),
+    (STATUS_HAVE, "AC đã có test tự động (JUnit, Vitest hoặc Playwright) kiểm tra đầy đủ. "
+                  "Nếu kết quả của AC do máy chủ quyết định (dữ liệu, phân quyền, credit, nội dung thông báo lỗi) "
+                  "thì test backend là đủ."),
+    (STATUS_PART, "Đã có test nhưng chưa phủ hết AC. Ví dụ thiếu trường hợp lỗi hoặc biên, hoặc AC đòi một thành phần "
+                  "giao diện (nút, liên kết, lỗi dưới ô, giữ dữ liệu đã nhập, màn hình riêng) mà chưa có test giao diện. "
+                  "Cần bổ sung test."),
     (STATUS_MISS, "Chưa có test nào cho AC này và cần viết."),
     (STATUS_MANUAL, "AC chỉ kiểm tra bằng tay, vì khó hoặc không đáng tự động hoá. Ví dụ phát âm với Azure Speech thật, "
                     "nghe chất lượng audio, cảm nhận giao diện, thanh toán thật. Kết quả ghi trong biên bản test tay hoặc nghiệm thu."),

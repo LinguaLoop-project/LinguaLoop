@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/GA-quan-ly-goi-han-muc-ai/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 44 AC, 27 đã có test, 4 một phần, 0 thiếu, 13 thủ công.
+Tổng hợp: 44 AC, 24 đã có test, 7 một phần, 0 thiếu, 13 thủ công.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -26,7 +26,7 @@ Tổng hợp: 44 AC, 27 đã có test, 4 một phần, 0 thiếu, 13 thủ công
 | AC-GA-17 | Thêm gói thành công | UC-GA-04 | D | AdminProPlanApiIntegrationTest.create_savesPlanNotOnSale_AC_GA_17; `frontend/src/features/credit/margin.test.ts` | Đã có |
 | AC-GA-18 | Cảnh báo biên thấp nhưng vẫn lưu được | UC-GA-04 | D | `frontend/src/features/credit/margin.test.ts` (giao diện chưa có test tự động) | Một phần |
 | AC-GA-19 | Hủy thêm gói | UC-GA-04 | D | Chưa có test tự động; chỉ ở giao diện | Thủ công |
-| AC-GA-20 | Thiếu hoặc sai thông tin | UC-GA-04 | A, B | AdminProPlanApiIntegrationTest.create_invalidValues_savesNothing_AC_GA_20 | Đã có |
+| AC-GA-20 | Thiếu hoặc sai thông tin | UC-GA-04 | A, B | AdminProPlanApiIntegrationTest.create_invalidValues_savesNothing_AC_GA_20 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
 | AC-GA-21 | Trùng tên gói | UC-GA-04 | A | AdminProPlanApiIntegrationTest.create_duplicateNameIgnoringCase_isRefused_AC_GA_21 | Đã có |
 | AC-GA-22 | Mất kết nối khi lưu | UC-GA-04 | A | Chưa có test tự động; kiểm tra thủ công trên PlanFormDialog | Thủ công |
 | AC-GA-42 | Thêm gói giá 0 đồng | UC-GA-04 | B | AdminProPlanApiIntegrationTest.create_freePlan_isAllowed_AC_GA_42; `frontend/src/features/credit/margin.test.ts` | Đã có |
@@ -34,7 +34,7 @@ Tổng hợp: 44 AC, 27 đã có test, 4 một phần, 0 thiếu, 13 thủ công
 | AC-GA-24 | Sửa tên và thời hạn, có cảnh báo biên thấp | UC-GA-05 | D | AdminProPlanApiIntegrationTest.update_nameAndMonths_AC_GA_24; `frontend/src/features/credit/margin.test.ts` | Đã có |
 | AC-GA-25 | Hủy sửa | UC-GA-05 | D | Chưa có test tự động; chỉ ở giao diện | Thủ công |
 | AC-GA-26 | Không có thay đổi nào | UC-GA-05 | A | AdminProPlanApiIntegrationTest.update_withoutChanges_isRefused_AC_GA_26 | Đã có |
-| AC-GA-27 | Thiếu hoặc sai thông tin | UC-GA-05 | A, B | AdminProPlanApiIntegrationTest.update_invalidValues_isRefused_AC_GA_27 | Đã có |
+| AC-GA-27 | Thiếu hoặc sai thông tin | UC-GA-05 | A, B | AdminProPlanApiIntegrationTest.update_invalidValues_isRefused_AC_GA_27 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
 | AC-GA-28 | Trùng tên gói | UC-GA-05 | A | AdminProPlanApiIntegrationTest.update_toAnotherPlansName_isRefused_AC_GA_28 | Đã có |
 | AC-GA-29 | Gói đã bị người khác sửa | UC-GA-05 | A | AdminProPlanApiIntegrationTest.update_afterAnotherAdminSaved_isRefused_AC_GA_29 | Đã có |
 | AC-GA-30 | Mất kết nối khi lưu | UC-GA-05 | A | Chưa có test tự động; kiểm tra thủ công trên PlanFormDialog | Thủ công |
@@ -46,7 +46,7 @@ Tổng hợp: 44 AC, 27 đã có test, 4 một phần, 0 thiếu, 13 thủ công
 | AC-GA-36 | Mất kết nối khi đổi trạng thái | UC-GA-06 | A | Chưa có test tự động; kiểm tra thủ công trên PlanOnSaleDialog | Thủ công |
 | AC-GA-37 | Cấp credit cho giáo viên thành công | UC-GA-07 | D | AdminTeacherCreditApiIntegrationTest.grant_addsToBalance_recordsAuditAndNotifiesTeacher_AC_GA_37 | Đã có |
 | AC-GA-38 | Hủy cấp credit | UC-GA-07 | D | Chưa có test tự động; chỉ ở giao diện | Thủ công |
-| AC-GA-39 | Thiếu hoặc sai thông tin | UC-GA-07 | A, B | AdminTeacherCreditApiIntegrationTest.grant_invalidAmountOrNote_grantsNothing_AC_GA_39 | Đã có |
+| AC-GA-39 | Thiếu hoặc sai thông tin | UC-GA-07 | A, B | AdminTeacherCreditApiIntegrationTest.grant_invalidAmountOrNote_grantsNothing_AC_GA_39 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
 | AC-GA-40 | Tài khoản không còn đủ điều kiện nhận credit | UC-GA-07 | A | AdminTeacherCreditApiIntegrationTest.grant_toLockedTeacherOrStudent_isRefused_AC_GA_40 | Đã có |
 | AC-GA-41 | Mất kết nối khi lưu | UC-GA-07 | A | Chưa có test tự động; kiểm tra thủ công trên GrantCreditDialog | Thủ công |
 | AC-GA-43 | Giáo viên đang bị khóa | UC-GA-07 | D | AdminTeacherCreditApiIntegrationTest.detail_ofLockedTeacher_stillShowsBalance_AC_GA_43 (ẩn nút "Cấp credit" ở giao diện chưa có test tự động) | Một phần |

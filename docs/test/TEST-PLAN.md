@@ -95,7 +95,7 @@ Hệ thống triển khai đủ **5 tầng kiểm thử** (vượt ngưỡng ≥
 | Tỉ lệ test case tự động hóa | ≥ 70% | Bảng truy vết: số AC có test tự động (Đã có hoặc Một phần) / tổng số AC | **Đạt — 78,5%** (`718/915`). Nếu chỉ tính trên AC đã được kiểm, gồm cả thủ công: `718/746` = 96,2% |
 | Kết quả lần chạy CI cuối trên `main` | 100% test pass | GitHub Actions (`CI/CD`, `Frontend CI/CD`, `E2E Tests (Playwright)`) | **Đạt — 100% pass** |
 | Defect mức Critical/Blocker còn mở lúc bảo vệ | 0 | [BUG-REGISTER.md](BUG-REGISTER.md) & GitHub Issues | **Đạt — 0 lỗi mở** (19/19 lỗi đã đóng) |
-| Truy vết AC → test (0 tham chiếu hỏng) | 100% tham chiếu hợp lệ; ≥ 80% AC đã có hoặc đang phủ test | `generate.py check` & [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) | Tham chiếu: **đạt**, `1278/1278` hợp lệ. Độ phủ AC: **chưa đạt ngưỡng 80%**, `718/915` = **78,5%** đã có/một phần; `451/915` = **49,3%** đầy đủ |
+| Truy vết AC → test (0 tham chiếu hỏng) | 100% tham chiếu hợp lệ; ≥ 80% AC đã có hoặc đang phủ test | `generate.py check` & [TRACEABILITY-AC-TEST.md](TRACEABILITY-AC-TEST.md) | Tham chiếu: **đạt**, `1278/1278` hợp lệ. Độ phủ AC: **chưa đạt ngưỡng 80%**, `718/915` = **78,5%** đã có/một phần; `410/915` = **44,8%** đầy đủ |
 | Bao phủ ca âm và ca biên | Đầy đủ ở các module cốt lõi | Cột "Loại" trong `docs/test/traceability/*.md` | **Đạt** (ca âm đã phủ `324/365` AC, ca biên `143/147` AC; `134` AC chưa có test nên chưa gán loại) |
 
 ### 6.3. Chỉ tiêu hiệu năng và độ tin cậy (khớp Bản cam kết)

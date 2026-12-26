@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/HT-hoc-the-on-tap/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 85 AC, 27 đã có test, 44 một phần, 14 thiếu.
+Tổng hợp: 85 AC, 26 đã có test, 45 một phần, 14 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -60,7 +60,7 @@ Tổng hợp: 85 AC, 27 đã có test, 44 một phần, 14 thiếu.
 | AC-HT-82 | Trình độ đã chọn được ưu tiên hơn lịch sử luyện | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_chosenLevelWinsOverHistory_forNewWordsAndLessonSuggestions_AC_HT_82, VocabSuggestionServiceTest.startedDeck_winsOverTheLevelRule_AC_HT_82 | Đã có |
 | AC-HT-83 | Câu điểm cao đã lâu chưa luyện lấp sau câu điểm thấp, câu luyện lâu nhất trước | UC-HT-05 | D, A, B | DailyReviewApiIntegrationTest.plan_highScoreSentencesNotPractisedForSevenDays_fillAfterLowScoreOnes_oldestFirst_AC_HT_83; DailyReviewApiIntegrationTest.plan_highScoreSentences_skipProLessonsForFreeLearners_AC_HT_83 | Đã có |
 | AC-HT-84 | Học viên chưa luyện câu nào được mời luyện một bài cụ thể | UC-HT-05 | D | DailyReviewApiIntegrationTest.plan_learnerWhoNeverPractisedASentence_isInvitedToStartWithSpecificLessons_AC_HT_84; `frontend/src/features/review/flow.test.ts` (mô tả phiên không ghi "0 câu"), DailyReviewApiIntegrationTest.plan_nothingToReview_suggestsAnUnpracticedDictationLessonOfTheLowestLevel_AC_HT_84 | Đã có |
-| AC-HT-85 | Báo câu vừa luyện sẽ được ôn lại; không hướng dẫn khi đã luyện từ trước | UC-HT-05 | D, A | DailyReviewApiIntegrationTest.plan_firstPracticeToday_isToldTheSentenceWillBeReviewedLater_AC_HT_85; DailyReviewApiIntegrationTest.plan_learnerWhoPractisedBefore_hasNoGuideEvenWhenNothingIsDue_AC_HT_85 | Đã có |
+| AC-HT-85 | Báo câu vừa luyện sẽ được ôn lại; không hướng dẫn khi đã luyện từ trước | UC-HT-05 | D, A | DailyReviewApiIntegrationTest.plan_firstPracticeToday_isToldTheSentenceWillBeReviewedLater_AC_HT_85; DailyReviewApiIntegrationTest.plan_learnerWhoPractisedBefore_hasNoGuideEvenWhenNothingIsDue_AC_HT_85 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
 | AC-HT-42 | Lưu một nghĩa mới từ từ điển | UC-HT-06 | D | SavedWordApiIntegrationTest.save_createsACardFromTheDictionaryMeaning_AC_HT_42 (chưa test giao diện) | Một phần |
 | AC-HT-43 | Lưu trùng một nghĩa đang lưu không báo lỗi | UC-HT-06 | D | SavedWordApiIntegrationTest.save_twice_keepsOneCard_AC_HT_43, SavedWordApiIntegrationTest.save_atTheSameTime_keepsOneCard_AC_HT_43 (chưa test giao diện) | Một phần |
 | AC-HT-44 | Lưu nhiều nghĩa khác nhau của cùng một từ | UC-HT-06 | D | SavedWordApiIntegrationTest.save_twoMeaningsOfOneWord_makesTwoCards_AC_HT_44 (chưa test giao diện) | Một phần |
