@@ -2,7 +2,7 @@
 
 > Nguồn AC: `docs/srs/PR-goi-pro/usecase.md`. **Loại**: D (dương), A (âm), B (biên). **Trạng thái**: `Đã có`, `Một phần`, `Thiếu`, `Thủ công`, `Không áp dụng` (định nghĩa ở [mục lục](../TRACEABILITY-AC-TEST.md#định-nghĩa-trạng-thái)).
 
-Tổng hợp: 24 AC, 19 đã có test, 2 một phần, 3 thiếu.
+Tổng hợp: 24 AC, 16 đã có test, 5 một phần, 3 thiếu.
 
 | AC | Tên | UC | Loại | Test | Trạng thái |
 |---|---|---|:---:|---|---|
@@ -19,9 +19,9 @@ Tổng hợp: 24 AC, 19 đã có test, 2 một phần, 3 thiếu.
 | AC-PR-11 | Thông báo lỗi khi mất kết nối lúc tạo đơn nâng cấp | UC-PR-02 | A | `e2e/tests/student/pro-upgrade.spec.ts` (UI, giả lập lỗi 503) | Đã có |
 | AC-PR-12 | Thanh toán VNPAY thành công kích hoạt gói Pro ngay lập tức | UC-PR-03 | D | ProPaymentApiIntegrationTest.ipnSuccess_activatesProWithPlanCredits_AC_PR_12 | Đã có |
 | AC-PR-13 | Chống cộng trùng thời hạn khi nhận cả Return URL và IPN nhiều lần | UC-PR-03 | B | ProPaymentApiIntegrationTest.repeatedIpnAndReturn_activateOnlyOnce_AC_PR_13; ProPaymentApiIntegrationTest.concurrentIpnAndReturn_activateOnlyOnce_AC_PR_13 | Đã có |
-| AC-PR-14 | Hủy thanh toán trên cổng VNPAY giữ nguyên gói hiện tại | UC-PR-03 | A | ProPaymentApiIntegrationTest.canceledOnVnpay_keepsCurrentPlan_AC_PR_14 | Đã có |
-| AC-PR-15 | Đơn thanh toán tự động hết hạn sau 15 phút | UC-PR-03 | B | ProPaymentApiIntegrationTest.expire_pendingOrder_after15Minutes_AC_PR_15 | Đã có |
-| AC-PR-16 | Giao dịch VNPAY thất bại hoặc sai chữ ký không nâng cấp tài khoản | UC-PR-03 | A | ProPaymentApiIntegrationTest.failedPaymentOrWrongAmount_doesNotActivate_AC_PR_16 | Đã có |
+| AC-PR-14 | Hủy thanh toán trên cổng VNPAY giữ nguyên gói hiện tại | UC-PR-03 | A | ProPaymentApiIntegrationTest.canceledOnVnpay_keepsCurrentPlan_AC_PR_14 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
+| AC-PR-15 | Đơn thanh toán tự động hết hạn sau 15 phút | UC-PR-03 | B | ProPaymentApiIntegrationTest.expire_pendingOrder_after15Minutes_AC_PR_15 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
+| AC-PR-16 | Giao dịch VNPAY thất bại hoặc sai chữ ký không nâng cấp tài khoản | UC-PR-03 | A | ProPaymentApiIntegrationTest.failedPaymentOrWrongAmount_doesNotActivate_AC_PR_16 | Một phần (quy tắc ở backend đã có test; phần giao diện chưa có test tự động) |
 | AC-PR-17 | Không cho phép tự khai báo hoàn tất thanh toán từ phía trình duyệt | UC-PR-03 | A | ProPaymentApiIntegrationTest.return_forgedBrowserResult_isRejected_AC_PR_17; VnpayGatewayTest.verify_rejectsTamperedAmountMissingHashAndForeignSecret_AC_PR_17 | Đã có |
 | AC-PR-18 | Tự động kích hoạt qua IPN khi mất mạng hoặc tắt trình duyệt sau khi thanh toán | UC-PR-03 | D | ProPaymentApiIntegrationTest.ipn_browserNeverReturns_activatesPro_AC_PR_18 | Đã có |
 | AC-PR-23 | Thoát giữa chừng rồi thanh toán lại sẽ hủy đơn chờ cũ và tạo mã đơn VNPAY mới | UC-PR-03 | D | ProPaymentApiIntegrationTest.retry_pendingOrder_cancelsPreviousAndIssuesNewTxnRef_AC_PR_23 | Đã có |
