@@ -1,0 +1,84 @@
+package com.lingualoop.backend.tutor.service;
+
+import java.time.Clock;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import com.lingualoop.backend.common.exception.NotFoundException;
+import com.lingualoop.backend.shadowing.dto.AttemptSnapshot;
+import com.lingualoop.backend.shadowing.service.AttemptSnapshots;
+import com.lingualoop.backend.tutor.domain.PracticeWord;
+import com.lingualoop.backend.tutor.domain.PracticeWordSelector;
+import com.lingualoop.backend.tutor.domain.SentenceResult;
+import com.lingualoop.backend.tutor.domain.SentenceResults;
+import com.lingualoop.backend.tutor.domain.TutorOfferPolicy;
+import com.lingualoop.backend.tutor.domain.TutorThresholds;
+import com.lingualoop.backend.tutor.dto.TutorDtos;
+import com.lingualoop.backend.tutor.entity.TutorLessonEvent;
+import com.lingualoop.backend.tutor.entity.TutorOffer;
+import com.lingualoop.backend.tutor.repository.TutorLessonEventRepository;
+import com.lingualoop.backend.tutor.repository.TutorOfferRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class TutorOfferServiceImpl implements TutorOfferService {
+
+    private final AttemptSnapshots snapshots;
+    private final TutorOfferPolicy policy;
+    private final PracticeWordSelector selector;
+    private final TutorOfferRepository offers;
+    private final TutorLessonEventRepository lessonEvents;
+    private final TransactionTemplate tx;
+    private final Clock clock;
+
+    @Override
+    public TutorDtos.OfferResponse evaluate(UUID userId, long attemptId) {
+        AttemptSnapshot current = snapshots.load(userId, attemptId);
+        List<SentenceResult> previous = SentenceResults.of(
+                snapshots.previous(userId, attemptId, TutorThresholds.REPEAT_WINDOW - 1));
+        SentenceResult result = SentenceResults.of(current);
+
+        TutorOfferPolicy.Decision decision = policy.decide(
+                new TutorOfferPolicy.Context(result, previous, sentencesSinceLastOffer(userId, current)));
+        if (!decision.offer()) {
+            return new TutorDtos.OfferResponse(false, decision.reason().name(), null, List.of());
+        }
+        List<PracticeWord> words = selector.select(result, previous);
+        if (words.isEmpty()) {
+            return new TutorDtos.OfferResponse(false, TutorOfferPolicy.Reason.NO_SIGNIFICANT_ERROR.name(), null, List.of());
+        }
+        TutorOffer saved = tx.execute(status -> offers.save(
+                TutorOffer.of(userId, current.lessonId(), attemptId)));
+        return new TutorDtos.OfferResponse(true, decision.reason().name(), saved.getId(), words);
+    }
+
+    @Override
+    public void decline(UUID userId, Long offerId) {
+        tx.executeWithoutResult(status -> offers.findByIdAndUserId(offerId, userId)
+                .orElseThrow(() -> new NotFoundException("Offer not found"))
+                .decline(clock.instant()));
+    }
+
+    @Override
+    public void recordLessonEvent(UUID userId, UUID lessonId, String event) {
+        TutorLessonEvent saved = TutorLessonEvent.of(userId, lessonId, event, clock.instant());
+        try {
+            lessonEvents.save(saved);
+        } catch (DataIntegrityViolationException e) {
+            throw new NotFoundException("Lesson not found"); // khoá ngoại tới lessons
+        }
+    }
+
+    /** Số lượt đã đọc kể từ lượt của lần mời gần nhất trong bài, tính cả lượt hiện tại; null nếu chưa mời lần nào. */
+    private Integer sentencesSinceLastOffer(UUID userId, AttemptSnapshot current) {
+        return offers.findFirstByUserIdAndLessonIdOrderByCreatedAtDesc(userId, current.lessonId())
+                .map(offer -> snapshots.countSince(userId, current.lessonId(), offer.getAttemptId(), current.attemptId()))
+                .orElse(null);
+    }
+}

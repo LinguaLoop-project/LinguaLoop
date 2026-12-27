@@ -9,10 +9,10 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.lingualoop.backend.ai.FeedbackRequest;
+import com.lingualoop.backend.ai.feedback.FeedbackRequest;
 import com.lingualoop.backend.common.exception.NotFoundException;
 import com.lingualoop.backend.lesson.dto.SentenceView;
-import com.lingualoop.backend.level.LearnerLevelService;
+import com.lingualoop.backend.level.service.LearnerLevelService;
 import com.lingualoop.backend.lesson.enums.PracticeMode;
 import com.lingualoop.backend.lesson.service.SentenceQueryService;
 import com.lingualoop.backend.shadowing.azure.ExpectedPhonemes;

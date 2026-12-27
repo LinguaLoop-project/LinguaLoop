@@ -6,8 +6,8 @@ import java.util.Locale;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.lingualoop.backend.tutor.PracticeWord;
-import com.lingualoop.backend.tutor.TutorThresholds;
+import com.lingualoop.backend.tutor.domain.PracticeWord;
+import com.lingualoop.backend.tutor.domain.TutorThresholds;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

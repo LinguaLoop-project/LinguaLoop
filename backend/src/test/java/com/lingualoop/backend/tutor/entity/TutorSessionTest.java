@@ -9,10 +9,10 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
-import com.lingualoop.backend.tutor.AttemptTarget;
-import com.lingualoop.backend.tutor.SessionOutcome;
-import com.lingualoop.backend.tutor.TutorThresholds;
-import com.lingualoop.backend.tutor.WordStatus;
+import com.lingualoop.backend.tutor.domain.AttemptTarget;
+import com.lingualoop.backend.tutor.domain.SessionOutcome;
+import com.lingualoop.backend.tutor.domain.TutorThresholds;
+import com.lingualoop.backend.tutor.domain.WordStatus;
 import com.lingualoop.backend.tutor.entity.TutorSession.WordSeed;
 
 /** Chuyển trạng thái của Phiên gia sư (không cần DB): từ luyện, Lượt chấm, lạc đề, kết thúc. */

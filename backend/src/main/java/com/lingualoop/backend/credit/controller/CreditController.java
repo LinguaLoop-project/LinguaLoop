@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.lingualoop.backend.common.response.ApiResponse;
-import com.lingualoop.backend.credit.CreditService;
+import com.lingualoop.backend.credit.service.CreditService;
 import com.lingualoop.backend.credit.dto.CreditBalance;
 import com.lingualoop.backend.security.CurrentUserId;
 

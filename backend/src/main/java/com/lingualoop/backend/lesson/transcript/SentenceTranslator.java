@@ -13,9 +13,9 @@ import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.lingualoop.backend.ai.GeminiJsonClient;
-import com.lingualoop.backend.ai.GeminiJsonClient.Request;
-import com.lingualoop.backend.ai.GeminiJsonClient.Result;
+import com.lingualoop.backend.ai.client.GeminiJsonClient;
+import com.lingualoop.backend.ai.client.GeminiJsonClient.Request;
+import com.lingualoop.backend.ai.client.GeminiJsonClient.Result;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.config.LessonImportProperties;
 

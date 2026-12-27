@@ -3,7 +3,7 @@ package com.lingualoop.backend.tutor.entity;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-import com.lingualoop.backend.tutor.WordStatus;
+import com.lingualoop.backend.tutor.domain.WordStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
@@ -73,7 +73,7 @@ public class TutorSessionWord {
 
     /** Từ đã chuẩn hóa ({@code Words.normalize}), tính tại chỗ vì DB không lưu. */
     public String getWordKey() {
-        return com.lingualoop.backend.tutor.Words.normalize(word);
+        return com.lingualoop.backend.tutor.domain.Words.normalize(word);
     }
 
     public Double best() {

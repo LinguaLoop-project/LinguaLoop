@@ -20,7 +20,7 @@ import com.lingualoop.backend.audit.enums.AuditEntityType;
 import com.lingualoop.backend.audit.service.AuditService;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
-import com.lingualoop.backend.credit.AiFeature;
+import com.lingualoop.backend.credit.domain.AiFeature;
 import com.lingualoop.backend.credit.dto.CreditConfigView;
 import com.lingualoop.backend.credit.dto.UpdateCreditConfigRequest;
 import com.lingualoop.backend.credit.entity.AiFeaturePrice;
