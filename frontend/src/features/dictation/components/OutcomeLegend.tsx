@@ -9,7 +9,7 @@ export interface OutcomeLegendProps {
   wordClasses: WordClass[];
 }
 
-/** Chú thích màu của kết quả, kèm nút "Giải thích" mở ý nghĩa từng loại kết quả và loại từ (AC-DI-46). */
+/** Chú thích màu của kết quả, kèm nút "Giải thích" mở ý nghĩa từng loại kết quả và loại từ. */
 export default function OutcomeLegend({ items, wordClasses }: OutcomeLegendProps) {
   const { t } = useTranslation(["dictation", "stats"]);
   const [open, setOpen] = useState(false);
