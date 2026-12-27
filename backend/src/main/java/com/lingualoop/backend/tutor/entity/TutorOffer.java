@@ -3,7 +3,7 @@ package com.lingualoop.backend.tutor.entity;
 import java.time.Instant;
 import java.util.UUID;
 
-import com.lingualoop.backend.tutor.TutorOfferPolicy;
+import com.lingualoop.backend.tutor.domain.TutorOfferPolicy;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -36,9 +36,9 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import com.lingualoop.backend.support.TestData;
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.ai.AiFeedbackGenerator;
-import com.lingualoop.backend.ai.FeedbackRequest;
-import com.lingualoop.backend.ai.GeneratedFeedback;
+import com.lingualoop.backend.ai.feedback.AiFeedbackGenerator;
+import com.lingualoop.backend.ai.feedback.FeedbackRequest;
+import com.lingualoop.backend.ai.feedback.GeneratedFeedback;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.lesson.entity.Lesson;

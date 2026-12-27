@@ -2,8 +2,8 @@ package com.lingualoop.backend.tutor.entity;
 
 import java.util.Locale;
 
-import com.lingualoop.backend.tutor.SessionOutcome;
-import com.lingualoop.backend.tutor.WordStatus;
+import com.lingualoop.backend.tutor.domain.SessionOutcome;
+import com.lingualoop.backend.tutor.domain.WordStatus;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

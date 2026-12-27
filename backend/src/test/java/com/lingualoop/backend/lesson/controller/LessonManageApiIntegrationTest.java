@@ -35,8 +35,8 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.lingualoop.backend.TestcontainersConfiguration;
-import com.lingualoop.backend.ai.GeminiJsonClient;
-import com.lingualoop.backend.ai.GeminiJsonClient.Result;
+import com.lingualoop.backend.ai.client.GeminiJsonClient;
+import com.lingualoop.backend.ai.client.GeminiJsonClient.Result;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.lesson.LessonTestData;

@@ -22,7 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
-import com.lingualoop.backend.stats.StatsService;
+import com.lingualoop.backend.stats.service.StatsService;
 import com.lingualoop.backend.stats.dto.StatsOverviewView.Streak;
 import com.lingualoop.backend.user.repository.NotificationRepository;
 import com.lingualoop.backend.user.repository.NotificationRepository.LocalReminderTarget;

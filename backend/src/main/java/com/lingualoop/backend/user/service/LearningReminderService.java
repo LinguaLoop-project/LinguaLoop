@@ -8,7 +8,7 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
-import com.lingualoop.backend.stats.StatsService;
+import com.lingualoop.backend.stats.service.StatsService;
 import com.lingualoop.backend.stats.dto.StatsOverviewView;
 import com.lingualoop.backend.user.repository.NotificationRepository;
 import com.lingualoop.backend.user.repository.NotificationRepository.LocalReminderTarget;

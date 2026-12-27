@@ -3,7 +3,7 @@ package com.lingualoop.backend.shadowing.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.lingualoop.backend.ai.GeneratedFeedback;
+import com.lingualoop.backend.ai.feedback.GeneratedFeedback;
 import com.lingualoop.backend.shadowing.entity.AiFeedback;
 import com.lingualoop.backend.shadowing.repository.AiFeedbackRepository;
 

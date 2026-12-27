@@ -17,7 +17,7 @@ import com.lingualoop.backend.audit.enums.AuditEntityType;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.common.response.PageResponse;
-import com.lingualoop.backend.credit.CreditService;
+import com.lingualoop.backend.credit.service.CreditService;
 import com.lingualoop.backend.security.Role;
 import com.lingualoop.backend.subscription.dto.ActiveProOrder;
 import com.lingualoop.backend.subscription.service.SubscriptionQueryService;

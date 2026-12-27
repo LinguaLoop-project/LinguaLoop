@@ -6,12 +6,12 @@ import java.util.function.Consumer;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
-import com.lingualoop.backend.ai.AiFeedbackGenerator;
-import com.lingualoop.backend.ai.FeedbackRequest;
-import com.lingualoop.backend.ai.GeneratedFeedback;
-import com.lingualoop.backend.credit.AiFeature;
-import com.lingualoop.backend.credit.AiUsage;
-import com.lingualoop.backend.credit.CreditService;
+import com.lingualoop.backend.ai.feedback.AiFeedbackGenerator;
+import com.lingualoop.backend.ai.feedback.FeedbackRequest;
+import com.lingualoop.backend.ai.feedback.GeneratedFeedback;
+import com.lingualoop.backend.credit.domain.AiFeature;
+import com.lingualoop.backend.credit.domain.AiUsage;
+import com.lingualoop.backend.credit.service.CreditService;
 import com.lingualoop.backend.shadowing.dto.AiFeedbackResponse;
 import com.lingualoop.backend.shadowing.entity.AiFeedback;
 import com.lingualoop.backend.shadowing.repository.AiFeedbackRepository;

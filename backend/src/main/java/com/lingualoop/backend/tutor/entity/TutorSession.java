@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.lingualoop.backend.tutor.AttemptTarget;
-import com.lingualoop.backend.tutor.SessionOutcome;
-import com.lingualoop.backend.tutor.TutorThresholds;
-import com.lingualoop.backend.tutor.WordStatus;
+import com.lingualoop.backend.tutor.domain.AttemptTarget;
+import com.lingualoop.backend.tutor.domain.SessionOutcome;
+import com.lingualoop.backend.tutor.domain.TutorThresholds;
+import com.lingualoop.backend.tutor.domain.WordStatus;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

@@ -12,9 +12,9 @@ import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
-import com.lingualoop.backend.ai.GeminiJsonClient;
-import com.lingualoop.backend.ai.GeminiJsonClient.Request;
-import com.lingualoop.backend.ai.GeminiJsonClient.Result;
+import com.lingualoop.backend.ai.client.GeminiJsonClient;
+import com.lingualoop.backend.ai.client.GeminiJsonClient.Request;
+import com.lingualoop.backend.ai.client.GeminiJsonClient.Result;
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.config.LessonImportProperties;

@@ -12,10 +12,10 @@ import org.springframework.stereotype.Service;
 
 import com.lingualoop.backend.common.exception.BusinessException;
 import com.lingualoop.backend.common.exception.ErrorCode;
-import com.lingualoop.backend.credit.AiFeature;
-import com.lingualoop.backend.credit.AiUsage;
-import com.lingualoop.backend.credit.CreditHold;
-import com.lingualoop.backend.credit.CreditService;
+import com.lingualoop.backend.credit.domain.AiFeature;
+import com.lingualoop.backend.credit.domain.AiUsage;
+import com.lingualoop.backend.credit.domain.CreditHold;
+import com.lingualoop.backend.credit.service.CreditService;
 import com.lingualoop.backend.lesson.dto.request.CreateLessonFromYouTubeRequest;
 import com.lingualoop.backend.lesson.dto.response.CreatedLessonResponse;
 import com.lingualoop.backend.lesson.dto.response.YouTubePreviewResponse;

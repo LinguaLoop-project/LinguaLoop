@@ -18,9 +18,9 @@ import com.lingualoop.backend.common.exception.ErrorCode;
 import com.lingualoop.backend.common.response.ApiResponse;
 import com.lingualoop.backend.credit.dto.LiveUsageRequest;
 import com.lingualoop.backend.security.CurrentUserId;
-import com.lingualoop.backend.tutor.TutorAttemptService;
-import com.lingualoop.backend.tutor.TutorOfferService;
-import com.lingualoop.backend.tutor.TutorSessionService;
+import com.lingualoop.backend.tutor.service.TutorAttemptService;
+import com.lingualoop.backend.tutor.service.TutorOfferService;
+import com.lingualoop.backend.tutor.service.TutorSessionService;
 import com.lingualoop.backend.tutor.dto.TutorDtos;
 
 import java.io.IOException;
