@@ -237,7 +237,7 @@
       "practiceLibrary": "Pick a lesson to practice",
       "practiceAria": "{{action}}: {{group}} words",
       "help": {
-        "toggle": "What are these word types?",
+        "toggle": "What do these mean?",
         "intro": "Every word of the original sentence is automatically placed in exactly one of these six types, so you can see which type you miss most.",
         "examples": "Examples: {{list}}",
         "function": {

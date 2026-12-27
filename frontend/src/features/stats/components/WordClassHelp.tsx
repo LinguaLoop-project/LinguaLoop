@@ -1,47 +1,53 @@
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { HelpButton, HelpPanel, HelpRow, HelpSection } from "@/components/common/HelpDisclosure";
 
 const CLASSES = ["function", "content", "inflected", "number", "proper", "other"] as const;
 
-/** Nút "!" mở phần giải thích ý nghĩa và ví dụ của sáu nhóm từ (BR-TH-12, BR-TH-17). */
+const OUTCOMES = [
+  { outcome: "omitted", swatch: "bg-danger" },
+  { outcome: "substituted", swatch: "bg-warning" },
+  { outcome: "misspelled", swatch: "bg-info" },
+] as const;
+
+/** Nút "Giải thích" mở ý nghĩa của ba loại lỗi và sáu nhóm từ (BR-TH-12, BR-TH-17). */
 export default function WordClassHelp() {
-  const { t } = useTranslation("stats");
+  const { t } = useTranslation(["stats", "dictation"]);
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
     <>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={t("weakness.dictation.help.toggle")}
-        title={t("weakness.dictation.help.toggle")}
-        onClick={() => setOpen((v) => !v)}
-        className={`inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border text-[13px] font-bold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-          open ? "border-primary bg-primary-soft text-primary-text" : "border-border-strong text-text-muted hover:bg-surface-hover hover:text-text"
-        }`}
-      >
-        !
-      </button>
+      <HelpButton open={open} panelId={panelId} label={t("weakness.dictation.help.toggle")} onToggle={() => setOpen((v) => !v)} />
       {open && (
-        <div
-          id={panelId}
-          className="mb-4 mt-1 basis-full rounded-md border border-border bg-bg-elevated p-4 text-sm"
-        >
-          <p className="text-text-muted">{t("weakness.dictation.help.intro")}</p>
-          <dl className="mt-3 flex flex-col gap-3">
+        <HelpPanel id={panelId}>
+          <HelpSection title={t("dictation:legendHelp.outcomes")}>
+            {OUTCOMES.map(({ outcome, swatch }) => {
+              const list = t(`dictation:legendHelp.examples.${outcome}`, { defaultValue: "" });
+              return (
+                <HelpRow
+                  key={outcome}
+                  term={t(`dictation:legend.${outcome}`)}
+                  swatch={swatch}
+                  example={list ? t("stats:weakness.dictation.help.examples", { list }) : undefined}
+                >
+                  {t(`dictation:legendHelp.${outcome}`)}
+                </HelpRow>
+              );
+            })}
+          </HelpSection>
+          <HelpSection title={t("dictation:legendHelp.wordClasses")} intro={t("weakness.dictation.help.intro")}>
             {CLASSES.map((key) => (
-              <div key={key}>
-                <dt className="font-semibold">{t(`weakness.dictation.class.${key}`)}</dt>
-                <dd className="text-text-muted">
-                  {t(`weakness.dictation.help.${key}.desc`)}{" "}
-                  <span className="text-text">{t("weakness.dictation.help.examples", { list: t(`weakness.dictation.help.${key}.examples`) })}</span>
-                </dd>
-              </div>
+              <HelpRow
+                key={key}
+                term={t(`stats:weakness.dictation.class.${key}`)}
+                example={t("stats:weakness.dictation.help.examples", { list: t(`stats:weakness.dictation.help.${key}.examples`) })}
+              >
+                {t(`stats:weakness.dictation.help.${key}.desc`)}
+              </HelpRow>
             ))}
-          </dl>
-        </div>
+          </HelpSection>
+        </HelpPanel>
       )}
     </>
   );
