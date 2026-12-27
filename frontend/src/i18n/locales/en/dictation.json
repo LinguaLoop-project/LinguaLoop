@@ -85,6 +85,21 @@
     "inserted": "Extra",
     "revealed": "Opened"
   },
+  "legendHelp": {
+    "toggle": "What do these mean?",
+    "outcomes": "Result types",
+    "wordClasses": "Word types",
+    "correct": "Typed correctly. Capital letters and punctuation don't count.",
+    "omitted": "The sentence has this word but you did not type it.",
+    "substituted": "Very different from the correct word, or missing its -s, -ed or -ing ending.",
+    "misspelled": "Only very few letters are off, or you typed a homophone.",
+    "inserted": "You typed a word that is not in the sentence.",
+    "revealed": "You used a hint, so this word earns no points.",
+    "examples": {
+      "substituted": "worked → work",
+      "misspelled": "library → libary, two → too"
+    }
+  },
   "tip": {
     "inserted": "Extra word",
     "youTyped": "you typed “{{word}}”",

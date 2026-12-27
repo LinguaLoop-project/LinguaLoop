@@ -84,6 +84,21 @@
     "inserted": "Thừa",
     "revealed": "Đã mở"
   },
+  "legendHelp": {
+    "toggle": "Giải thích",
+    "outcomes": "Loại kết quả",
+    "wordClasses": "Loại từ",
+    "correct": "Gõ đúng từ. Viết hoa và dấu câu không bị tính.",
+    "omitted": "Câu có từ này nhưng bạn chưa gõ.",
+    "substituted": "Gõ khác hẳn từ đúng, hoặc thiếu đuôi -s, -ed, -ing.",
+    "misspelled": "Chỉ lệch rất ít chữ cái, hoặc nhầm với từ đồng âm.",
+    "inserted": "Bạn gõ từ không có trong câu.",
+    "revealed": "Bạn đã xem gợi ý nên từ này không được tính điểm.",
+    "examples": {
+      "substituted": "worked → work",
+      "misspelled": "library → libary, two → too"
+    }
+  },
   "tip": {
     "inserted": "Thừa từ",
     "youTyped": "bạn gõ “{{word}}”",

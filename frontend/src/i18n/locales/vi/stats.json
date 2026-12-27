@@ -219,7 +219,7 @@
       "practiceLibrary": "Chọn bài để luyện",
       "practiceAria": "{{action}} nhóm {{group}}",
       "help": {
-        "toggle": "Giải thích các loại từ",
+        "toggle": "Giải thích",
         "intro": "Mỗi từ của câu gốc được tự động xếp vào đúng một trong sáu loại này để bạn biết mình hay sai ở loại nào.",
         "examples": "Ví dụ: {{list}}",
         "function": {

@@ -5,6 +5,7 @@ import Mascot, { type MascotMood } from "@/components/common/Mascot";
 import { ClickableText, LookupWord } from "@/features/dictionary";
 import type { DictationLevel, GradedWord, PromptToken, WordOutcome } from "../types";
 import { LEVEL_CHIP, SCORE_TEXT, scoreTone } from "../utils";
+import OutcomeLegend from "./OutcomeLegend";
 
 export interface ResultDiffProps {
   score: number;
@@ -121,8 +122,13 @@ export default function ResultDiff({
       counts.set(id, { n: (counts.get(id)?.n ?? 0) + 1, outcome: word.outcome });
     }
   }
+  const wrongClasses = [
+    ...new Set((words ?? []).flatMap((word) => (word.wordClass && isChipOutcome(word.outcome) ? [word.wordClass] : []))),
+  ];
   const perfect = words !== null && counts.size === 0 && score === 100;
-  const legend = words?.some((word) => word.outcome === "revealed") ? [...LEGEND, REVEALED_LEGEND] : LEGEND;
+  // Easy chỉ chấm từng ô trống nên không bao giờ có từ thừa.
+  const baseLegend = level === "easy" ? LEGEND.filter(({ outcome }) => outcome !== "inserted") : LEGEND;
+  const legend = words?.some((word) => word.outcome === "revealed") ? [...baseLegend, REVEALED_LEGEND] : baseLegend;
   const byPosition = new Map((words ?? []).flatMap((word) => (word.position === null ? [] : [[word.position, word] as const])));
 
   return (
@@ -198,16 +204,7 @@ export default function ResultDiff({
               </Badge>
             </div>
           )}
-          {words && (
-            <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-text-muted">
-              {legend.map(({ outcome, swatch }) => (
-                <li key={outcome} className="flex items-center gap-1.5">
-                  <i aria-hidden="true" className={`inline-block h-3 w-3 rounded-[4px] ${swatch}`} />
-                  {t(`legend.${outcome}`)}
-                </li>
-              ))}
-            </ul>
-          )}
+          {words && <OutcomeLegend items={legend} wordClasses={wrongClasses} />}
         </div>
       </div>
       <div className="flex items-center gap-2.5 text-[13px] text-text-muted">
